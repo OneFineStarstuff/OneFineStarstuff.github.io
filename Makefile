@@ -90,7 +90,8 @@ governance-artifact-inventory:
 governance-policy-test:
 	opa fmt --fail docs/schemas/policies/ai_governance.rego
 	opa fmt --fail docs/schemas/policies/ai_governance_test.rego
-	opa test docs/schemas/policies/ai_governance.rego docs/schemas/policies/ai_governance_test.rego
+	opa fmt --fail egrc/policies/egrc_fail_closed_test.rego
+	opa test docs/schemas/policies/ai_governance.rego docs/schemas/policies/ai_governance_test.rego egrc/policies/egrc_fail_closed.rego egrc/policies/egrc_fail_closed_test.rego
 
 governance-validator-test: governance-deps-check
 	python docs/schemas/test_governance_artifacts_validation.py -v
