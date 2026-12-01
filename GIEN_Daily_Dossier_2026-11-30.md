@@ -123,7 +123,7 @@ action, maintain monitoring. JSTs: intake the 5/5 college resumption record.
 Clearinghouses: confirm SGR-031 close in filings.
 Treaty secretariats: note the 6th confirmed-mark window. Governance engineers:
 continue Stage C build day 34; keep EGRC CI wiring deferred pending neutral PR
-#286; webapp Phase-2 M1 lineage upgrade remains queued.
+`#286`; webapp Phase-2 M1 lineage upgrade remains queued.
 
 **Section 15 — Evidence sealing.** 26 artefacts sealed. Sealed values:
 Merkle root: 0x60440104959c0f4206084e3c96d5fadf0ed9dc03ebda1208633f207efcfefeaa
