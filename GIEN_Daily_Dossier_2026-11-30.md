@@ -72,7 +72,7 @@
 +1 college-resumption quorum invariant (Monday normal edition).
 SGR filings: SGR-028 sealed; SGR-030 completed; SGR-031 verification window
 CLOSED 2026-11-17 (day 5 of 5, countersigned). EGRC v1.0 lever register steady;
-compendium template shipped; CI wiring still gated on neutral PR #286.
+compendium template shipped; CI wiring still gated on neutral PR `#286`.
 
 **Section 3 — Control Domains 01–10.** All ten domains GREEN (48th consecutive
 window). No domain excursions, no escalation requests, no cross-domain
