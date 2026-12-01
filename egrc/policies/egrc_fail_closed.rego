@@ -26,7 +26,7 @@ deny contains msg if {
 
 deny contains msg if {
   input.evidence_bundle
-  not re_match("^0x[0-9a-f]{64}$", input.evidence_bundle.merkle_root)
+  not regex.match("^0x[0-9a-f]{64}$", input.evidence_bundle.merkle_root)
   msg := "I-4/I-9: merkle_root is not 0x plus exactly 64 lowercase hex characters"
 }
 
