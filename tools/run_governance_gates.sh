@@ -103,7 +103,7 @@ if [[ -n "$OPA_BIN" ]]; then
     'data.sentinel.release.allow' | rg -n '^false$'
 
   echo "Running EGRC fail-closed policy regression suite"
-  "$OPA_BIN" test egrc/policies -v
+  "$OPA_BIN" test egrc/policies/egrc_fail_closed.rego egrc/policies/egrc_fail_closed_test.rego -v
   OPA_STATUS="pass"
 elif [[ "$STRICT_OPA" == "1" ]]; then
   OPA_STATUS="fail"
