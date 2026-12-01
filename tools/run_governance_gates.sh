@@ -100,7 +100,37 @@ if [[ -n "$OPA_BIN" ]]; then
     'data.sentinel.release.allow' | rg -n '^true$'
   "$OPA_BIN" eval --format=raw --data governance_artifacts/rego/release_gate.rego \
     --input governance_artifacts/conftest/release_gate_policy_deny_test.yaml \
-    'data.sentinel.release.allow' | rg -n '^false$'
+    'data.sentinel.release.allow' | rg -n '^false
+elif [[ "$STRICT_OPA" == "1" ]]; then
+  OPA_STATUS="fail"
+  python - <<PY
+import json
+from pathlib import Path
+p=Path("$REPORT_PATH")
+d=json.loads(p.read_text()) if p.exists() else {}
+d["status"]="fail"
+d["opa_status"]="fail"
+d["error"]="OPA unavailable in strict mode"
+p.write_text(json.dumps(d, indent=2)+"\n")
+PY
+  echo "OPA unavailable and strict mode enabled; failing." >&2
+  exit 1
+else
+  echo "OPA not found; skipping OPA eval in local run" >&2
+fi
+
+python - <<PY
+import json
+from pathlib import Path
+p=Path("$REPORT_PATH")
+d=json.loads(p.read_text()) if p.exists() else {}
+d["opa_status"]="$OPA_STATUS"
+d["runner_status"]="pass"
+p.write_text(json.dumps(d, indent=2)+"\n")
+PY
+
+  echo "Running EGRC fail-closed policy regression suite"
+  "$OPA_BIN" test egrc/policies -v
   OPA_STATUS="pass"
 elif [[ "$STRICT_OPA" == "1" ]]; then
   OPA_STATUS="fail"
