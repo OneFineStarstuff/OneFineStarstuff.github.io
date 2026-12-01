@@ -32,6 +32,7 @@ export async function initializeTokenBlacklist() {
 
     // Clean up expired tokens periodically
     await cleanupExpiredTokens();
+    scheduleTokenCleanup();
 
     logger.startup('TokenBlacklist', 'initialized');
   } catch (error) {
@@ -225,20 +226,40 @@ function hashToken(token) {
   return crypto.createHash('sha256').update(token).digest('hex');
 }
 
+let cleanupTimer = null;
+
 /**
- * Schedule periodic cleanup
+ * Schedule periodic cleanup (idempotent — repeated calls reuse the same timer)
  */
 export function scheduleTokenCleanup() {
+  if (cleanupTimer) {
+    return cleanupTimer;
+  }
+
   // Clean up every hour
-  setInterval(async () => {
+  cleanupTimer = setInterval(async () => {
     try {
       await cleanupExpiredTokens();
     } catch (error) {
       logger.error('Scheduled token cleanup failed:', error);
     }
   }, 60 * 60 * 1000); // 1 hour
+  // Never keep the process alive just to run maintenance.
+  cleanupTimer.unref?.();
 
   logger.startup('TokenBlacklist', 'cleanup scheduled');
+  return cleanupTimer;
+}
+
+/**
+ * Stop the periodic cleanup loop
+ */
+export function stopTokenCleanup() {
+  if (cleanupTimer) {
+    clearInterval(cleanupTimer);
+    cleanupTimer = null;
+    logger.startup('TokenBlacklist', 'cleanup stopped');
+  }
 }
 
 /**
@@ -298,6 +319,7 @@ export default {
   cleanupExpiredTokens,
   getBlacklistStats,
   scheduleTokenCleanup,
+  stopTokenCleanup,
   clearAllBlacklistedTokens,
   getRecentlyBlacklistedTokens
 };
