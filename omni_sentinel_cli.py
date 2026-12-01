@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import random
+
 # pylint: disable=missing-docstring, too-many-instance-attributes, broad-exception-caught
 # pylint: disable=import-outside-toplevel, disallowed-name, unused-argument, f-string-without-interpolation
 """
@@ -443,7 +444,7 @@ class TelemetryMonitor:
     def get_history(self, last_n: Optional[int] = None) -> List[TelemetrySnapshot]:
         """Retrieve telemetry history"""
         with self.lock:
-            if last_n:
+            if last_n is not None:
                 return self.telemetry_history[-last_n:]
             return self.telemetry_history.copy()
 
@@ -538,6 +539,9 @@ class VisualizationEngine:
 # ============================================================================
 # Omni-Sentinel Main Controller
 # ============================================================================
+
+
+DEFAULT_DURATION_SECONDS = 3600
 
 
 class OmniSentinel:
@@ -830,8 +834,8 @@ Examples:
   # Run for 60 seconds with verbose output
   python omni_sentinel_cli.py --duration 60 --verbose
 
-  # Run continuously and export audit log on exit
-  python omni_sentinel_cli.py --audit-log sentinel_audit.json
+  # Run continuously only when explicitly requested
+  python omni_sentinel_cli.py --continuous --audit-log sentinel_audit.json
 
   # Fast sampling (50ms interval)
   python omni_sentinel_cli.py --interval 50 --duration 30
@@ -841,8 +845,14 @@ Examples:
     parser.add_argument(
         "--duration",
         type=int,
-        default=None,
-        help="Monitoring duration in seconds (default: infinite)",
+        default=DEFAULT_DURATION_SECONDS,
+        help=f"Monitoring duration in seconds (default: {DEFAULT_DURATION_SECONDS})",
+    )
+
+    parser.add_argument(
+        "--continuous",
+        action="store_true",
+        help="Opt in to an indefinite run; otherwise the finite duration applies",
     )
 
     parser.add_argument(
@@ -902,7 +912,7 @@ Version 1.0 | Classification: CONFIDENTIAL - BOARD USE ONLY
 Configuration:
   Region:          {args.region}
   Sample Interval: {args.interval}ms
-  Duration:        {'Infinite' if args.duration is None else f'{args.duration}s'}
+  Duration:        {'Infinite (explicit opt-in)' if args.continuous else f'{args.duration}s'}
   Verbose:         {args.verbose}
   Seed:            {args.seed}
 
@@ -923,7 +933,10 @@ Press Ctrl+C to stop monitoring...
 
     try:
         # Run monitoring loop
-        sentinel.run(duration_sec=args.duration, verbose=args.verbose)
+        sentinel.run(
+            duration_sec=None if args.continuous else args.duration,
+            verbose=args.verbose,
+        )
     except KeyboardInterrupt:
         print("\nShutdown requested by user...")
     finally:

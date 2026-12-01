@@ -627,8 +627,6 @@ class DirectiveEvaluatorAgent extends AgentBase {
       return this._failResult(base, 0, 'Directive is empty or too short to constitute a viable use case.', text)
     }
 
-    const tl = text.toLowerCase()
-
     // Step 2: Criterion 1 — Goal Clarity
     const goalSignals = [
       /govern/i, /compliance/i, /risk\s*(management|assess|mitigat)/i,
@@ -13378,7 +13376,6 @@ app.get('/api/governance-index', (_, res) => res.json({
 
 // Governance Index — sub-endpoints
 app.get('/api/governance-index/pillars', (_, res) => {
-  const idx = {}
   // Quick pillar summary
   res.json({
     count: 9,

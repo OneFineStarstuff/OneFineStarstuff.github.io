@@ -46,3 +46,7 @@ governance-validation-suite-report.json
 # Operational artifacts
 worm_batch_*.json
 monitor.log
+
+# Runtime process state (never commit a stale operational PID)
+*.pid
+monitor.pid
