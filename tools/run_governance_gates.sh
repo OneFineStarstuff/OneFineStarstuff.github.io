@@ -29,6 +29,8 @@ report_path.write_text(json.dumps(report, indent=2) + "\n")
 PYINNER
 }
 
+# The ERR trap assigns `status` when it executes; ShellCheck cannot see assignments inside trap strings.
+# shellcheck disable=SC2154
 trap 'status=$?; mark_failure_report "$LINENO" "$status"; exit "$status"' ERR
 
 python tools/validate_governance_artifacts.py --report "$REPORT_PATH"
