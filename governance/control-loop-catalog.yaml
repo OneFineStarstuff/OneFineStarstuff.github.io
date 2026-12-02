@@ -143,7 +143,7 @@ controls:
     interval_ms: 6000
     first_run: "immediate"
     source: "GET /api/risk/scores"
-    current_evidence_state: "REPORTED"
+    current_evidence_state: "UNVERIFIED"
     stop_conditions:
       - "risk page pulse target removed"
       - "a newer poller replaces current token"
@@ -162,7 +162,7 @@ controls:
     execution: "backend_interval"
     interval_ms: 3600000
     source: "token blacklist store"
-    current_evidence_state: "OPERATIONAL_CODE_PATH"
+    current_evidence_state: "REPORTED"
     stop_conditions:
       - "service shutdown invokes stopTokenCleanup"
     required_remediation:
@@ -175,7 +175,7 @@ controls:
     owner_role: "DevSecOps"
     execution: "github_actions_cron"
     cron_utc: "0 * * * *"
-    current_evidence_state: "SCHEDULED_WORKFLOW_TEMPLATE"
+    current_evidence_state: "REPORTED"
     source: "repository, workflow, and infrastructure configuration"
     required_remediation:
       - "emit signed drift result and source commit"
@@ -193,7 +193,7 @@ controls:
       - "sample limit reached"
       - "SIGINT received"
       - "SIGTERM received"
-    current_evidence_state: "SIMULATED_DIAGNOSTIC"
+    current_evidence_state: "SIMULATED"
     required_remediation:
       - "record seed, parameters, code version, and run ID"
       - "never describe this bounded diagnostic as continuous production monitoring"
@@ -209,7 +209,7 @@ controls:
       - "sample limit reached"
       - "SIGINT received"
       - "SIGTERM received"
-    current_evidence_state: "SIMULATED_DIAGNOSTIC"
+    current_evidence_state: "SIMULATED"
     required_remediation:
       - "record seed, parameters, code version, and run ID"
       - "never describe this bounded diagnostic as continuous production monitoring"
@@ -220,7 +220,7 @@ controls:
     execution: "ui_interval"
     interval_ms: 900
     progress_steps: 6
-    current_evidence_state: "DEMONSTRATION_ONLY"
+    current_evidence_state: "SIMULATED"
     stop_conditions:
       - "six progress steps completed"
       - "modal closed"
@@ -236,7 +236,7 @@ controls:
     execution: "ui_interval"
     interval_ms: 400
     progress_increment_percent: 25
-    current_evidence_state: "DEMONSTRATION_ONLY"
+    current_evidence_state: "SIMULATED"
     stop_conditions:
       - "progress reaches 100 percent"
       - "component unmounted"
@@ -257,7 +257,7 @@ controls:
       - "signed G-SRI evidence JSON"
       - "PQC WORM commit evidence JSON"
       - "TEE/TPM attestation evidence JSON"
-    current_evidence_state: "REQUIRES_INPUT_EVIDENCE"
+    current_evidence_state: "UNAVAILABLE"
     fail_closed_conditions:
       - "G-SRI evidence absent, stale, unsigned, or above policy threshold"
       - "WORM evidence absent, wrong bucket, unsigned, expired, or over lag SLO"
@@ -278,7 +278,7 @@ controls:
     signing_algorithm_label: "ML-DSA-65"
     current_storage: "in-memory chain"
     current_key_custody: "process-memory generated key pair"
-    current_evidence_state: "LOCAL_CRYPTOGRAPHIC_DEMONSTRATION"
+    current_evidence_state: "SIMULATED"
     required_remediation:
       - "implement durable object-store adapter and verify upload receipt"
       - "persist key identifiers and public trust anchors under key governance"
@@ -330,7 +330,7 @@ controls:
     execution: "on_import_export_and_ci"
     polling_interval: null
     pinned_compatibility_version: "1.1.2"
-    current_evidence_state: "SCHEMA_ARTEFACTS_PRESENT_VALIDATOR_INTEGRATION_PENDING"
+    current_evidence_state: "UNAVAILABLE"
     required_remediation:
       - "validate schema and OSCAL model version"
       - "validate references, profile resolution, control IDs, and metadata"
@@ -342,7 +342,7 @@ controls:
     owner_role: "Policy engineering"
     execution: "on_policy_decision_and_ci"
     polling_interval: null
-    current_evidence_state: "SIMULATED_IN_PROMPT_UI"
+    current_evidence_state: "SIMULATED"
     required_remediation:
       - "pin signed Rego bundles by digest"
       - "execute server-side and fail closed for protected actions"
@@ -355,7 +355,7 @@ controls:
     execution: "workload_start_and_freshness_policy"
     polling_interval: null
     evidence_freshness_minutes: 30
-    current_evidence_state: "SIMULATED_IN_24H_MONITOR"
+    current_evidence_state: "SIMULATED"
     required_remediation:
       - "verify signed quote, nonce, certificate chain, node identity, and PCR policy"
       - "reject replayed, stale, invalid, or unknown attestations"
