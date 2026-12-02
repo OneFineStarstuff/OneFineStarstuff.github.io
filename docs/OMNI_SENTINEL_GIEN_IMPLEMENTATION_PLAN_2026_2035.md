@@ -778,7 +778,7 @@ delegated acts, and jurisdictional applicability before release.
   <https://eur-lex.europa.eu/eli/reg/2022/2554/oj>
 - ISO/IEC 42001:2023: <https://www.iso.org/standard/42001>
 - NIST AI RMF Generative AI Profile, AI 600-1:
-  <https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence>
+  <https://doi.org/10.6028/NIST.AI.600-1>
 - NIST OSCAL 1.1.2 reference:
   <https://pages.nist.gov/OSCAL-Reference/models/v1.1.2/>
 - NIST OSCAL release news (includes later releases):
