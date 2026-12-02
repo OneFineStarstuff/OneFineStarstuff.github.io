@@ -119,6 +119,7 @@ def test_run_with_zero_duration_stops_before_sampling(monkeypatch):
 
         @staticmethod
         def sample(_phase):
+            """Record the call and fail the test if sampling ever happens."""
             sample_calls.append(True)
             raise AssertionError("zero-duration run must not sample telemetry")
 

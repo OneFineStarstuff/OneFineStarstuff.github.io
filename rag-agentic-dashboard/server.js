@@ -904,9 +904,9 @@ wss.on('connection', (ws) => {
 
   ws.on('error', (err) => {
     // Unhandled 'error' events on a socket crash the whole process.
-    console.error(`[WS] Socket error (${clientId}): ${err.message}`);
-    clients.delete(ws);
-  });
+    console.error(`[WS] Socket error (${clientId}): ${err.message}`)
+    clients.delete(ws)
+  })
 
   ws.on('close', () => {
     clients.delete(ws)
@@ -917,16 +917,16 @@ wss.on('connection', (ws) => {
 function broadcast (type, data) {
   const msg = JSON.stringify({ type, data, timestamp: Date.now() })
   clients.forEach(ws => {
-    if (ws.readyState !== WebSocket.OPEN) return;
+    if (ws.readyState !== WebSocket.OPEN) return
     try {
-      ws.send(msg);
+      ws.send(msg)
     } catch (err) {
       // A half-closed socket must never throw back into a scheduled loop.
-      console.error(`[WS] send failed (${ws.clientId || 'unknown'}): ${err.message} — dropping client`);
-      clients.delete(ws);
-      try { ws.terminate(); } catch (_e) { /* socket already gone */ }
+      console.error(`[WS] send failed (${ws.clientId || 'unknown'}): ${err.message} — dropping client`)
+      clients.delete(ws)
+      try { ws.terminate() } catch (_e) { /* socket already gone */ }
     }
-  });
+  })
 }
 
 function handleCommand (ws, data) {
@@ -1030,18 +1030,18 @@ function runAllAgents () {
 
 // Every autonomous loop is registered so it can be cleared deterministically on
 // shutdown, and each cycle is isolated so one failed run cannot kill the process.
-const scheduledLoops = [];
+const scheduledLoops = []
 
 function scheduleLoop (label, everyMs, fn) {
   const timer = setInterval(() => {
     try {
-      fn();
+      fn()
     } catch (err) {
-      console.error(`[SCHEDULER] ${label} cycle failed: ${err.message}`);
+      console.error(`[SCHEDULER] ${label} cycle failed: ${err.message}`)
     }
-  }, everyMs);
-  scheduledLoops.push({ label, everyMs, timer });
-  return timer;
+  }, everyMs)
+  scheduledLoops.push({ label, everyMs, timer })
+  return timer
 }
 
 // Performance agent — high frequency
