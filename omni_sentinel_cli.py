@@ -674,16 +674,23 @@ class OmniSentinel:
             duration_sec: Run for specified duration (None = infinite)
             verbose: Enable detailed output
         """
+        if duration_sec is not None and duration_sec < 0:
+            raise ValueError("duration_sec must be non-negative or None")
+
         self.running = True
         self._log_phase_transition(PhaseState.MONITORING, "Monitoring started")
 
-        start_time = time.time()
+        start_time = time.monotonic()
         iteration = 0
 
         try:
             while self.running and not self.shutdown_event.is_set():
-                # Check duration limit
-                if duration_sec and (time.time() - start_time > duration_sec):
+                # Check finite duration explicitly; zero means stop before sampling.
+                if (
+                    duration_sec is not None
+                    and time.monotonic() - start_time >= duration_sec
+                ):
+                    self.running = False
                     break
 
                 # Sample telemetry
@@ -714,6 +721,7 @@ class OmniSentinel:
                 )
             )
         finally:
+            self.running = False
             self._log_phase_transition(PhaseState.TERMINATED, "Monitoring stopped")
 
     def _handle_rule_action(self, rule: Rule, snapshot: TelemetrySnapshot):
@@ -891,6 +899,9 @@ Examples:
     )
 
     args = parser.parse_args()
+
+    if not args.continuous and args.duration <= 0:
+        parser.error("--duration must be greater than zero unless --continuous is specified")
 
     # Initialize Omni-Sentinel
     sentinel = OmniSentinel(sample_interval_ms=args.interval)
