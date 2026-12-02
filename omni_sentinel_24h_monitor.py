@@ -89,6 +89,7 @@ def main(argv=None):
     stop_requested = False
 
     def _request_stop(signum, _frame):
+        """Mark the monitor as stopped when a termination signal arrives."""
         nonlocal stop_requested
         stop_requested = True
         print(f"\nSignal {signum} received - stopping monitor...")

@@ -12,6 +12,8 @@ DEFAULT_SEED = 20261201
 
 
 class StopRequested:
+    """Signal-aware stop flag shared by the simulation loop."""
+
     requested = False
 
 
@@ -41,6 +43,7 @@ def simulate_data_stream(
 
 
 def parse_args(argv=None):
+    """Parse command-line options for the finite SCP run."""
     parser = argparse.ArgumentParser(
         description="Run the finite, simulation-only SCP monitor."
     )
@@ -75,6 +78,7 @@ def main(argv=None):
     stop = StopRequested()
 
     def request_stop(signum, _frame):
+        """Stop the simulation loop when a termination signal arrives."""
         stop.requested = True
         print(f"\nSignal {signum} received; stopping simulation...")
 

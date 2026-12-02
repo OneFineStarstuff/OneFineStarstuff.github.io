@@ -104,6 +104,7 @@ class PerseusEngine:
 
 
 def parse_args(argv=None):
+    """Parse command-line options for the finite Perseus run."""
     parser = argparse.ArgumentParser(
         description="Run the finite, simulation-only Perseus monitor."
     )
@@ -138,6 +139,7 @@ def main(argv=None):
     stop = StopRequested()
 
     def request_stop(signum, _frame):
+        """Stop the simulation loop when a termination signal arrives."""
         stop.requested = True
         print(f"\nSignal {signum} received; stopping simulation...")
 

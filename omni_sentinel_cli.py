@@ -901,14 +901,21 @@ Examples:
     args = parser.parse_args()
 
     if not args.continuous and args.duration <= 0:
-        parser.error("--duration must be greater than zero unless --continuous is specified")
+        parser.error(
+            "--duration must be greater than zero unless --continuous is specified"
+        )
+
+    duration_label = (
+        "Infinite (explicit opt-in)" if args.continuous else f"{args.duration}s"
+    )
 
     # Initialize Omni-Sentinel
     sentinel = OmniSentinel(sample_interval_ms=args.interval)
     sentinel.monitor.region = args.region
     sentinel.monitor.seed = args.seed
 
-    print(f"""
+    print(
+        f"""
 {'='*80}
   ___                  _       ____             _   _            _
  / _ \\ _ __ ___  _ __ (_)     / ___|  ___ _ __ | |_(_)_ __   ___| |
@@ -923,7 +930,7 @@ Version 1.0 | Classification: CONFIDENTIAL - BOARD USE ONLY
 Configuration:
   Region:          {args.region}
   Sample Interval: {args.interval}ms
-  Duration:        {'Infinite (explicit opt-in)' if args.continuous else f'{args.duration}s'}
+  Duration:        {duration_label}
   Verbose:         {args.verbose}
   Seed:            {args.seed}
 
@@ -940,7 +947,8 @@ Rule Conflict Resolution Priority:
 
 Press Ctrl+C to stop monitoring...
 {'='*80}
-""")
+"""
+    )
 
     try:
         # Run monitoring loop

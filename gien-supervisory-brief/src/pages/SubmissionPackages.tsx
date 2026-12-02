@@ -180,7 +180,7 @@ export default function SubmissionPackages() {
 
   // One interval per transmission run, cleared on completion, close or unmount.
   useEffect(() => {
-    if (!simulatingTransmission) return;
+    if (!simulatingTransmission) return undefined;
 
     transmissionTimerRef.current = globalThis.setInterval(() => {
       setTransmissionStep((prev) => Math.min(prev + 1, 6));
@@ -610,7 +610,7 @@ export default function SubmissionPackages() {
                       Download / Print as PDF
                     </div>
                     <p className="text-xs text-gray-400 mt-1.5 leading-relaxed">
-                      Generates a print-friendly document using the browser's native print engine. Formatted for regulatory archive compliance.
+                      Generates a print-friendly document using the browser&apos;s native print engine. Formatted for regulatory archive compliance.
                     </p>
                   </div>
                   <button

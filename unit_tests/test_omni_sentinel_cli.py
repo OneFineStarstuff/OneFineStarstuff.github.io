@@ -17,9 +17,12 @@ def load_cli_module(monkeypatch):
 
 
 def install_fake_sentinel(monkeypatch, module):
+    """Install a fake OmniSentinel class and return the instances it creates."""
     instances = []
 
     class FakeSentinel:
+        """Minimal stand-in for the CLI's OmniSentinel class."""
+
         def __init__(self, sample_interval_ms):
             self.sample_interval_ms = sample_interval_ms
             self.monitor = SimpleNamespace(
@@ -33,12 +36,15 @@ def install_fake_sentinel(monkeypatch, module):
             instances.append(self)
 
         def run(self, duration_sec=None, verbose=False):
+            """Record the run arguments instead of starting a monitoring loop."""
             self.run_arguments = {
                 "duration_sec": duration_sec,
                 "verbose": verbose,
             }
 
-        def export_audit_log(self, _path):
+        @staticmethod
+        def export_audit_log(_path):
+            """No-op stand-in for the real audit log export."""
             return None
 
     monkeypatch.setattr(module, "OmniSentinel", FakeSentinel)
@@ -46,9 +52,8 @@ def install_fake_sentinel(monkeypatch, module):
 
 
 @pytest.mark.parametrize("duration", ["0", "-1"])
-def test_main_rejects_nonpositive_duration_without_continuous(
-    monkeypatch, duration
-):
+def test_main_rejects_nonpositive_duration_without_continuous(monkeypatch, duration):
+    """A non-positive duration must fail unless --continuous is given."""
     module = load_cli_module(monkeypatch)
     instances = install_fake_sentinel(monkeypatch, module)
     monkeypatch.setattr(
@@ -65,6 +70,7 @@ def test_main_rejects_nonpositive_duration_without_continuous(
 
 
 def test_main_requires_explicit_continuous_opt_in_for_zero_duration(monkeypatch):
+    """--continuous must map a zero duration to an explicit infinite run."""
     module = load_cli_module(monkeypatch)
     instances = install_fake_sentinel(monkeypatch, module)
     monkeypatch.setattr(
@@ -83,6 +89,7 @@ def test_main_requires_explicit_continuous_opt_in_for_zero_duration(monkeypatch)
 
 
 def test_main_passes_positive_duration_to_monitor(monkeypatch):
+    """A positive duration must reach the monitor unchanged."""
     module = load_cli_module(monkeypatch)
     instances = install_fake_sentinel(monkeypatch, module)
     monkeypatch.setattr(
@@ -101,13 +108,17 @@ def test_main_passes_positive_duration_to_monitor(monkeypatch):
 
 
 def test_run_with_zero_duration_stops_before_sampling(monkeypatch):
+    """A zero-duration run must exit before sampling any telemetry."""
     module = load_cli_module(monkeypatch)
     sample_calls = []
 
     class NeverSampleMonitor:
+        """Monitor double that fails if the loop ever samples telemetry."""
+
         sample_interval_ms = 100
 
-        def sample(self, _phase):
+        @staticmethod
+        def sample(_phase):
             sample_calls.append(True)
             raise AssertionError("zero-duration run must not sample telemetry")
 
@@ -125,7 +136,9 @@ def test_run_with_zero_duration_stops_before_sampling(monkeypatch):
     assert sample_calls == []
     assert sentinel.running is False
 
+
 def test_run_rejects_negative_duration(monkeypatch):
+    """A negative duration must be rejected outright."""
     module = load_cli_module(monkeypatch)
     sentinel = object.__new__(module.OmniSentinel)
 
