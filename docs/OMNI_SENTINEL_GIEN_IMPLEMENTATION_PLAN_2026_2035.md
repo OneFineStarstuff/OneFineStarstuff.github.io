@@ -258,10 +258,12 @@ assessment data format, not a certification, law, or guarantee of compliance.
 
 ## 6. OSCAL 1.1.2 validation and export pipeline
 
-Pin OSCAL 1.1.2 as the required compatibility target for the current migration
-and stored artefacts. Add a separate compatibility test against the newer OSCAL
-release before changing the production baseline; never silently validate an
-artefact against whichever schema happens to be newest.
+Pin OSCAL 1.1.2 as the required compatibility target for artefacts in the
+current migration and stored baseline. NIST records OSCAL 1.2.3 as the latest
+patch release (6 August 2026); maintain a separate 1.2.3 compatibility lane
+and a reviewed migration plan. Never silently validate an artefact against
+whichever schema happens to be newest. The version pin is a schema compatibility
+decision, not a certification or a regulatory approval.
 
 **Validation stages**
 
@@ -401,9 +403,13 @@ The inspected `PQCWormLoggerV2` currently signs canonical in-memory batches with
 ML-DSA-65, keeps a hash-linked chain in process memory, and constructs a
 retention metadata object. Its `bucket` value is a string, not proof of cloud
 storage. The inspected code does not perform an S3 object write and generates a
-signing key pair in process memory when one is not supplied. These properties
-are useful for a local cryptographic demonstration but are not a durable WORM
-deployment.
+signing key pair in process memory when one is not supplied. The repository
+does not establish that the Python cryptographic package is a FIPS 140-validated
+cryptographic module; naming an algorithm from FIPS 204 is not evidence of
+module validation. The 24-hour monitor imports a separate `PQCWORMLogger` from
+`pqc_worm_logger.py`, so integration with `PQCWormLoggerV2` must not be
+assumed. These properties are useful for a local cryptographic demonstration
+but are not a durable WORM deployment.
 
 **Required production boundary**
 
