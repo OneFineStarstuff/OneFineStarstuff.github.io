@@ -21,8 +21,9 @@
         "no-constant-condition"
       ]
     },
-    "include": [
-      "dummy_test.ts"
+    "exclude": [
+      "scripts/",
+      "lint/"
     ]
   }
 }
