@@ -466,7 +466,7 @@ the jobs are running.
 
 | Task | Current configured cadence | Inputs / source | Current classification | Expected behavior after updates |
 |---|---|---|---|---|
-| Omni-Sentinel 24-hour monitor | 1-second sample; 60-second checkpoint; 300-second WORM batch commit; 24-hour default bounded run | Synthetic CPU, memory, latency, entropy/fairness values; randomised G-SRI inputs; simulated TPM/PCR result; local PQC logger | SIMULATED / bounded invocation | Replace synthetic collectors with signed adapters; use approved source freshness; commit durable object receipts; stop on deadline or SIGTERM; preserve partial batch on exit |
+| Omni-Sentinel monitor | 1s sample; 60s checkpoint; 300s WORM batch; 24h bounded run | Synthetic telemetry/G-SRI, simulated PCR, local logger | SIMULATED | Replace with signed collectors and a quote verifier; store verified receipts; preserve pending batches on stop |
 | RAG dashboard performance agent | 2 seconds | Current in-process dashboard KPI state | SIMULATED | Feed actual service metrics through authenticated telemetry adapter; stale feed creates alert/unknown state |
 | RAG dashboard risk agent | 8 seconds | In-process risk-agent state | SIMULATED | Evaluate versioned risk snapshots; write alert record before notifications |
 | RAG dashboard compliance agent | 12 seconds | In-process compliance-agent state | SIMULATED | Consume crosswalk assessments and evidence freshness; no “compliant” output without verified evidence |
@@ -474,14 +474,14 @@ the jobs are running.
 | RAG dashboard forecasting agent | 20 seconds | Simulated KPI series | SIMULATED | Forecast only from provenance-backed data; clearly separate projection from observation |
 | RAG dashboard ASI synthesis loop | 10 seconds | In-process synthesis state | SIMULATED | Keep as a non-authoritative simulation until independently evaluated; no autonomous production policy changes |
 | RAG dashboard state broadcast | 3 seconds | Current process KPI/adoption state | SIMULATED | Broadcast versioned snapshots with source time and stale marker; isolate clients with send failures |
-| Browser risk pulse | 6 seconds | Page-owned risk endpoint/pulse target | UI poller | One active loop per page; stop on unmount/target removal; skip hidden page polling; surface stale timestamp |
-| Token blacklist cleanup | 1 hour | Token store expiry data | Operational service timer | Idempotent schedule; catch/log failure; unref timer; clear on shutdown; alert on consecutive failures if service SLO requires |
-| Governance workflow drift scan | Hourly cron | Repository/deployment/terraform drift evidence | Scheduled CI workflow | Scheduled run performs drift detection only; release gates and production deploy remain push/release-only |
+| Browser risk pulse | 6 seconds | GET /api/risk/scores | UNVERIFIED UI poller | Show last-success time; validate response; bound fetch duration; stop stale/duplicate pollers |
+| Token blacklist cleanup | 1 hour | Token blacklist store | REPORTED code path; deployment not verified | Keep idempotent cleanup and timer shutdown; measure lag and alert on repeated failure |
+| Governance drift scan | Hourly cron definition | Repository and infrastructure configuration | REPORTED workflow configuration | Emit signed drift result; open remediation item; never deploy from scheduled scan |
 | Perseus diagnostic | 40 samples × 500 ms default interval | Seeded diagnostic inputs | Bounded diagnostic | Finite test run; support SIGINT/SIGTERM; emit run ID and seed; never present as live monitor |
 | SCP diagnostic | 40 samples × 500 ms default interval | Seeded diagnostic inputs | Bounded diagnostic | Same finite-run and evidence-label rules |
-| Submission Packages UI simulations | UI interval timers while user starts the action | Local progress state | DEMONSTRATION only | Clear on completion/close/unmount; never represent as actual WORM upload or regulator transmission |
-| Daily Sentinel operational evidence check | Runbook says daily; CLI default source-age limit 30 minutes and WORM commit-lag limit 900 seconds | Dashboard/API status, signed G-SRI JSON, WORM commit JSON, TPM/TEE attestation JSON | One-shot check; schedule not proven by runbook | Schedule externally with owned runner; publish timestamped JSON; fail closed when critical evidence missing, stale, unsigned, or inconsistent |
-| RAGHealthMonitor UI | No active polling loop demonstrated; static October 2026 metric fixture | Hard-coded metric values, arrays, replay fixtures | SIMULATED / static | Subscribe to signed metric event stream or query sealed snapshots; expose evaluation ID, window, freshness, and provenance |
+| Submission Packages UI | 900ms transmission steps; 400ms archive progress | Local progress state | SIMULATED | Clear timers on completion, close, and unmount; do not claim actual regulator transmission or durable archive |
+| Daily Sentinel evidence check | Runbook says daily; 30m evidence age; 900s WORM lag | Dashboard, G-SRI, WORM, and attestation JSON | UNAVAILABLE until evidence supplied | Schedule with owned runner; timestamp results; route failed controls; hold dependent release actions |
+| RAGHealthMonitor UI | No active polling demonstrated; static October 2026 fixture | Hard-coded metrics and replay fixtures | SIMULATED | Consume sealed snapshots; expose evaluation ID, window, freshness, and provenance |
 
 ### 12.1 Operational check defaults and remediation
 
