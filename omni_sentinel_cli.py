@@ -445,6 +445,10 @@ class TelemetryMonitor:
         """Retrieve telemetry history"""
         with self.lock:
             if last_n is not None:
+                if last_n < 0:
+                    raise ValueError("last_n must be non-negative or None")
+                if last_n == 0:
+                    return []
                 return self.telemetry_history[-last_n:]
             return self.telemetry_history.copy()
 
