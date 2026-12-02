@@ -1,0 +1,376 @@
+catalog_version: "1.0.0"
+reviewed_at_utc: "2026-12-02T00:00:00Z"
+repository_baseline: "709f8bd1e6a89f886ff450cf9d4a7090e86cff3c"
+classification: "PROPOSED_CONTROL_CATALOG"
+evidence_notice: >
+  Current cadences are source-code configuration, not proof that a task is
+  deployed or running. Synthetic, local, and UI-only sources are not production
+  evidence. Target behaviors below are requirements, not completed integrations.
+
+status_vocabulary:
+  - VERIFIED
+  - REPORTED
+  - SIMULATED
+  - INFERRED
+  - STALE
+  - UNVERIFIED
+  - UNAVAILABLE
+  - CONFLICTED
+
+controls:
+  - id: omni-sentinel-24h-monitor
+    name: "Omni-Sentinel bounded operational monitor"
+    owner_role: "Telemetry operations"
+    execution: "bounded_process"
+    default_window_hours: 24
+    sample_interval_seconds: 1
+    checkpoint_interval_seconds: 60
+    worm_commit_interval_seconds: 300
+    stop_conditions:
+      - "monotonic deadline reached"
+      - "SIGTERM received"
+      - "fatal collector or logger error"
+    current_sources:
+      - "randomised CPU, memory, latency, entropy, and fairness fixtures"
+      - "randomised G-SRI inputs"
+      - "HardwareAttestation.verify hard-coded simulation result"
+      - "local PQCWORMLogger adapter"
+    current_evidence_state: "SIMULATED"
+    current_limitations:
+      - "G-SRI is not calculated from verified production source telemetry"
+      - "PCR_MATCH is hard-coded true by the simulation verifier"
+      - "no verified cloud Object Lock receipt is emitted by this monitor"
+    required_remediation:
+      - "replace synthetic collectors with authenticated, signed adapters"
+      - "replace the attestation stub with a quote-verification service"
+      - "verify durable batch receipt, object version, and Object Lock metadata"
+      - "mark missing or stale evidence UNAVAILABLE or STALE"
+      - "preserve and verify pending batch on normal shutdown"
+    audit_events:
+      - "telemetry.window.started"
+      - "telemetry.sample.recorded"
+      - "telemetry.window.checkpointed"
+      - "telemetry.window.stopped"
+      - "telemetry.window.failed"
+
+  - id: rag-performance-agent
+    name: "RAG dashboard performance agent"
+    owner_role: "Platform SRE"
+    execution: "process_interval"
+    interval_ms: 2000
+    source: "in-process dashboard KPI state"
+    current_evidence_state: "SIMULATED"
+    required_remediation:
+      - "ingest authenticated latency and service-health telemetry"
+      - "attach source timestamps and collector versions"
+      - "alert on stale feed and consecutive collection failures"
+
+  - id: rag-risk-agent
+    name: "RAG dashboard risk agent"
+    owner_role: "Model risk"
+    execution: "process_interval"
+    interval_ms: 8000
+    source: "in-process risk-agent state"
+    current_evidence_state: "SIMULATED"
+    required_remediation:
+      - "consume signed risk snapshots and versioned thresholds"
+      - "persist alert before notification"
+      - "deduplicate, assign, and escalate risk events"
+
+  - id: rag-compliance-agent
+    name: "RAG dashboard compliance agent"
+    owner_role: "Compliance engineering"
+    execution: "process_interval"
+    interval_ms: 12000
+    source: "in-process compliance-agent state"
+    current_evidence_state: "SIMULATED"
+    required_remediation:
+      - "consume versioned crosswalk assessments and control evidence"
+      - "retain applicability, assessor, and freshness per mapping"
+      - "never infer COMPLIANT from a missing evidence field"
+
+  - id: rag-governance-agent
+    name: "RAG dashboard governance agent"
+    owner_role: "AI governance office"
+    execution: "process_interval"
+    interval_ms: 15000
+    source: "in-process governance-agent state"
+    current_evidence_state: "SIMULATED"
+    required_remediation:
+      - "check owner assignment, approval quorum, and expiring exceptions"
+      - "write decision and remediation evidence to the audit event stream"
+
+  - id: rag-forecasting-agent
+    name: "RAG dashboard forecasting agent"
+    owner_role: "Risk analytics"
+    execution: "process_interval"
+    interval_ms: 20000
+    source: "simulated KPI series"
+    current_evidence_state: "SIMULATED"
+    required_remediation:
+      - "accept only provenance-backed input snapshots"
+      - "display forecast horizon, assumptions, uncertainty, and sample size"
+      - "keep forecast values separate from observed telemetry"
+
+  - id: asi-synthesis-loop
+    name: "ASI synthesis simulation"
+    owner_role: "AI safety governance"
+    execution: "process_interval"
+    interval_ms: 10000
+    source: "in-process synthesis state"
+    current_evidence_state: "SIMULATED"
+    required_remediation:
+      - "keep non-authoritative until independently evaluated"
+      - "prohibit autonomous policy edits, permission changes, and deployment"
+      - "record evaluation inputs, limitations, and independent reviewer"
+
+  - id: rag-state-broadcast
+    name: "RAG dashboard state broadcast"
+    owner_role: "Platform SRE"
+    execution: "process_interval"
+    interval_ms: 3000
+    source: "in-process KPI and adoption state"
+    current_evidence_state: "SIMULATED"
+    required_remediation:
+      - "broadcast versioned snapshots with source timestamp and status"
+      - "isolate failed websocket clients and apply bounded backpressure"
+      - "do not rebroadcast stale data as current"
+
+  - id: browser-risk-pulse
+    name: "Browser risk pulse poller"
+    owner_role: "Frontend platform"
+    execution: "page_lifecycle_timeout"
+    interval_ms: 6000
+    first_run: "immediate"
+    source: "GET /api/risk/scores"
+    current_evidence_state: "REPORTED"
+    stop_conditions:
+      - "risk page pulse target removed"
+      - "a newer poller replaces current token"
+      - "page owner tears down the poller"
+    pause_conditions:
+      - "document visibility is hidden"
+    required_remediation:
+      - "show last-success timestamp and stale marker"
+      - "validate response shape and bound fetch duration"
+      - "use authenticated API transport and avoid unsafe wildcard messaging"
+      - "preserve one active poller per page"
+
+  - id: token-blacklist-cleanup
+    name: "Expired-token blacklist cleanup"
+    owner_role: "Identity platform"
+    execution: "backend_interval"
+    interval_ms: 3600000
+    source: "token blacklist store"
+    current_evidence_state: "OPERATIONAL_CODE_PATH"
+    stop_conditions:
+      - "service shutdown invokes stopTokenCleanup"
+    required_remediation:
+      - "retain idempotent scheduling and timer unref behavior"
+      - "emit failure counters and alert after configured consecutive failures"
+      - "measure cleanup lag and ensure the task does not overlap itself"
+
+  - id: governance-drift-scan
+    name: "Repository and infrastructure drift scan"
+    owner_role: "DevSecOps"
+    execution: "github_actions_cron"
+    cron_utc: "0 * * * *"
+    current_evidence_state: "SCHEDULED_WORKFLOW_TEMPLATE"
+    source: "repository, workflow, and infrastructure configuration"
+    required_remediation:
+      - "emit signed drift result and source commit"
+      - "open remediation record when drift is detected"
+      - "keep scheduled invocation non-deploying and non-destructive"
+
+  - id: perseus-diagnostic
+    name: "Perseus finite diagnostic"
+    owner_role: "Runtime engineering"
+    execution: "bounded_cli"
+    default_samples: 40
+    sample_interval_seconds: 0.5
+    default_seed: 20261201
+    stop_conditions:
+      - "sample limit reached"
+      - "SIGINT received"
+      - "SIGTERM received"
+    current_evidence_state: "SIMULATED_DIAGNOSTIC"
+    required_remediation:
+      - "record seed, parameters, code version, and run ID"
+      - "never describe this bounded diagnostic as continuous production monitoring"
+
+  - id: scp-diagnostic
+    name: "SCP finite diagnostic"
+    owner_role: "Runtime engineering"
+    execution: "bounded_cli"
+    default_samples: 40
+    sample_interval_seconds: 0.5
+    default_seed: 20261201
+    stop_conditions:
+      - "sample limit reached"
+      - "SIGINT received"
+      - "SIGTERM received"
+    current_evidence_state: "SIMULATED_DIAGNOSTIC"
+    required_remediation:
+      - "record seed, parameters, code version, and run ID"
+      - "never describe this bounded diagnostic as continuous production monitoring"
+
+  - id: submission-transmission-ui
+    name: "Submission package transmission progress simulation"
+    owner_role: "Frontend platform"
+    execution: "ui_interval"
+    interval_ms: 900
+    progress_steps: 6
+    current_evidence_state: "DEMONSTRATION_ONLY"
+    stop_conditions:
+      - "six progress steps completed"
+      - "modal closed"
+      - "component unmounted"
+    required_remediation:
+      - "retain timer cleanup on all terminal paths"
+      - "display simulated transmission state"
+      - "do not claim that a regulator received a submission"
+
+  - id: submission-archive-ui
+    name: "Submission package archive progress simulation"
+    owner_role: "Frontend platform"
+    execution: "ui_interval"
+    interval_ms: 400
+    progress_increment_percent: 25
+    current_evidence_state: "DEMONSTRATION_ONLY"
+    stop_conditions:
+      - "progress reaches 100 percent"
+      - "component unmounted"
+    required_remediation:
+      - "retain timer cleanup on completion and unmount"
+      - "replace fake archive anchor with a real export-job receipt only after integration"
+
+  - id: daily-sentinel-evidence-check
+    name: "Daily Sentinel operational evidence check"
+    owner_role: "Sentinel operations"
+    execution: "one_shot_cli"
+    runbook_frequency: "daily"
+    scheduler_evidence: "not established by the runbook"
+    default_evidence_max_age_minutes: 30
+    default_worm_max_lag_seconds: 900
+    sources:
+      - "dashboard/API health"
+      - "signed G-SRI evidence JSON"
+      - "PQC WORM commit evidence JSON"
+      - "TEE/TPM attestation evidence JSON"
+    current_evidence_state: "REQUIRES_INPUT_EVIDENCE"
+    fail_closed_conditions:
+      - "G-SRI evidence absent, stale, unsigned, or above policy threshold"
+      - "WORM evidence absent, wrong bucket, unsigned, expired, or over lag SLO"
+      - "attestation absent, stale, PCR mismatch, untrusted, or unsigned"
+      - "dashboard health fails outside approved maintenance"
+    required_remediation:
+      - "schedule with an owned CI runner or operations scheduler"
+      - "emit timestamped JSON and Markdown results"
+      - "route each failure to its control owner"
+      - "block evidence-dependent release until critical failures are resolved"
+
+  - id: pqc-worm-logger-v2
+    name: "PQC WORM logger v2 demonstration"
+    owner_role: "Platform security"
+    execution: "batch_threshold"
+    batch_size_threshold: 10
+    timed_flush: false
+    signing_algorithm_label: "ML-DSA-65"
+    current_storage: "in-memory chain"
+    current_key_custody: "process-memory generated key pair"
+    current_evidence_state: "LOCAL_CRYPTOGRAPHIC_DEMONSTRATION"
+    required_remediation:
+      - "implement durable object-store adapter and verify upload receipt"
+      - "persist key identifiers and public trust anchors under key governance"
+      - "verify S3 object version, Object Lock mode, and retain-until value"
+      - "add bounded queue, retry, idempotency, and independent chain verifier"
+      - "verify the cryptographic module assurance separately from algorithm naming"
+
+  - id: rag-health-monitor-ui
+    name: "RAG Health Monitor frontend"
+    owner_role: "RAG platform"
+    execution: "static_snapshot"
+    polling_interval: null
+    source: "hard-coded metric fixtures and local replay fixtures"
+    current_evidence_state: "SIMULATED"
+    required_remediation:
+      - "consume sealed evaluation events and snapshot IDs"
+      - "show retrieval, latency, citation, freshness, privacy, and injection metrics"
+      - "quarantine untrusted or stale sources with an audit event"
+      - "distinguish SPA fixture replay from enterprise release enforcement"
+
+  - id: prompt-architect-ui
+    name: "PromptArchitect frontend"
+    owner_role: "AI product governance"
+    execution: "user_initiated"
+    polling_interval: null
+    source: "three local template fixtures and simulated scan array"
+    current_evidence_state: "SIMULATED"
+    required_remediation:
+      - "introduce immutable backend template versions and content digests"
+      - "add schema-validated variables, diff, evaluation, review, and approval"
+      - "call version-pinned server-side OPA; label preview-only scans as simulation"
+      - "audit publish, canary, rollback, and collaborator actions"
+
+  - id: compliance-matrix-ui
+    name: "Compliance matrix frontend"
+    owner_role: "Compliance engineering"
+    execution: "user_initiated"
+    polling_interval: null
+    source: "framework and assessment fixtures"
+    current_evidence_state: "SIMULATED"
+    required_remediation:
+      - "bind every control cell to an evidence ID and applicable provision"
+      - "display scope, freshness, confidence, assessor, and remediation"
+      - "separate law, standard, voluntary guidance, contract, and fictional controls"
+
+  - id: oscal-validation
+    name: "OSCAL import/export validation"
+    owner_role: "Compliance engineering"
+    execution: "on_import_export_and_ci"
+    polling_interval: null
+    pinned_compatibility_version: "1.1.2"
+    current_evidence_state: "SCHEMA_ARTEFACTS_PRESENT_VALIDATOR_INTEGRATION_PENDING"
+    required_remediation:
+      - "validate schema and OSCAL model version"
+      - "validate references, profile resolution, control IDs, and metadata"
+      - "emit deterministic report and manifest digest"
+      - "test compatibility with newer OSCAL releases before migration"
+
+  - id: opa-policy-evaluation
+    name: "OPA policy scan and decision"
+    owner_role: "Policy engineering"
+    execution: "on_policy_decision_and_ci"
+    polling_interval: null
+    current_evidence_state: "SIMULATED_IN_PROMPT_UI"
+    required_remediation:
+      - "pin signed Rego bundles by digest"
+      - "execute server-side and fail closed for protected actions"
+      - "record input evidence IDs, policy bundle, result, and explanation"
+      - "test absent, malformed, stale, conflicting, and exception inputs"
+
+  - id: tee-tpm-attestation
+    name: "TEE/TPM attestation verifier"
+    owner_role: "Infrastructure security"
+    execution: "workload_start_and_freshness_policy"
+    polling_interval: null
+    evidence_freshness_minutes: 30
+    current_evidence_state: "SIMULATED_IN_24H_MONITOR"
+    required_remediation:
+      - "verify signed quote, nonce, certificate chain, node identity, and PCR policy"
+      - "reject replayed, stale, invalid, or unknown attestations"
+      - "quarantine untrusted workload under approved policy"
+      - "separate simulation evidence type from production evidence type"
+
+  - id: risk-index-evaluation
+    name: "Systemic risk index evaluation"
+    owner_role: "Model risk and telemetry"
+    execution: "per_signed_snapshot"
+    polling_interval: null
+    source: "current frontend fixture arrays; future signed telemetry envelope"
+    current_evidence_state: "SIMULATED"
+    required_remediation:
+      - "calculate once in the telemetry service with versioned formulas"
+      - "store inputs, units, thresholds, and policy version"
+      - "keep slow-frequency Ω-GAR data separate from daily risk alerts"
+      - "record evidence before sending alert notifications"
