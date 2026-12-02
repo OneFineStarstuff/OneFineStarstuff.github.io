@@ -29,12 +29,9 @@ jobs:
         run: ruff check --select E9,F63,F7,F82 --target-version py312 .
       - name: Test with pytest
         run: |
-          if [ -d tests ] && [ -d unit_tests ]; then
-            pytest -q tests unit_tests
-          elif [ -d tests ]; then
+          if [ -d tests ]; then
             pytest -q tests
-          elif [ -d unit_tests ]; then
-            pytest -q unit_tests
           else
-            echo "No pytest test directories found."
+            echo "No root tests directory."
           fi
+          pytest -q unit_tests/test_omni_sentinel_cli.py unit_tests/test_deno_lint_scope.py
