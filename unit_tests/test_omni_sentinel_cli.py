@@ -145,3 +145,31 @@ def test_run_rejects_negative_duration(monkeypatch):
 
     with pytest.raises(ValueError, match="duration_sec must be non-negative"):
         sentinel.run(duration_sec=-1)
+
+
+def test_get_history_with_zero_limit_returns_empty_list(monkeypatch):
+    """A zero history limit must return no telemetry samples."""
+    module = load_cli_module(monkeypatch)
+    monitor = module.TelemetryMonitor()
+    monitor.telemetry_history = [object(), object()]
+
+    assert monitor.get_history(last_n=0) == []
+
+
+def test_get_history_rejects_negative_limit(monkeypatch):
+    """Negative history limits must be rejected instead of slicing unexpectedly."""
+    module = load_cli_module(monkeypatch)
+    monitor = module.TelemetryMonitor()
+    monitor.telemetry_history = [object(), object()]
+
+    with pytest.raises(ValueError, match="last_n must be non-negative or None"):
+        monitor.get_history(last_n=-1)
+
+
+def test_get_history_returns_requested_tail(monkeypatch):
+    """A positive history limit must return only the requested newest samples."""
+    module = load_cli_module(monkeypatch)
+    monitor = module.TelemetryMonitor()
+    monitor.telemetry_history = [1, 2, 3]
+
+    assert monitor.get_history(last_n=2) == [2, 3]
