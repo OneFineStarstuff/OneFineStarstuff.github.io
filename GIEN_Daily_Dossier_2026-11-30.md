@@ -59,7 +59,8 @@
 | Δ_OSCAL | 0 | rev 1165 |
 | Evidence quote age | 12 h | at seal (≤ 19 h bound) |
 
-**Section 2 — Constitutional verification.** TLA+ invariant proofs under CFE-1.0 / Protocol SGR-028 for epochs 2026–2035 and 2035–2100+: rev 1195, 72/72 passing, +1 college-resumption quorum invariant (Monday normal edition). SGR filings: SGR-028 sealed; SGR-030 completed; SGR-031 verification window CLOSED 2026-11-17 (day 5 of 5, countersigned). EGRC v1.0 lever register steady; compendium template shipped; CI wiring still gated on neutral PR #286.
+**Section 2 — Constitutional verification.** TLA+ invariant proofs under CFE-1.0 / Protocol SGR-028 for epochs 2026–2035 and 2035–2100+: rev 1195, 72/72 passing, +1 college-resumption quorum invariant (Monday normal edition). SGR filings: SGR-028 sealed; SGR-030 completed; SGR-031 verification window CLOSED 2026-11-17 (day 5 of 5, countersigned).
+EGRC v1.0 lever register steady; compendium template shipped; CI wiring still gated on neutral PR #286.
 
 **Section 3 — Control Domains 01–10.** All ten domains GREEN (48th consecutive window). No domain excursions, no escalation requests, no cross-domain dependency alerts.
 
@@ -81,7 +82,8 @@
 
 **Section 13 — Ω-GAR long-horizon.** CESI 0.559, UCSI 0.729, UCI 0.755, CDS 0.105; Infinity Pillar readiness 99% held; dissolution arc nominal; Safeguard Mode drills idle; Codex/Epitaph/Invocation OMEGA integrity verified.
 
-**Section 14 — Recommended supervisory actions (24-hour plan).** G-SIFIs: no action, maintain monitoring. JSTs: intake the 5/5 college resumption record. Clearinghouses: confirm SGR-031 close in filings. Treaty secretariats: note the 6th confirmed-mark window. Governance engineers: continue Stage C build day 34; keep EGRC CI wiring deferred pending neutral PR #286; webapp Phase-2 M1 lineage upgrade remains queued.
+**Section 14 — Recommended supervisory actions (24-hour plan).** G-SIFIs: no action, maintain monitoring. JSTs: intake the 5/5 college resumption record. Clearinghouses: confirm SGR-031 close in filings. Treaty secretariats: note the 6th confirmed-mark window. Governance engineers: continue Stage C build day 34;
+keep EGRC CI wiring deferred pending neutral PR #286; webapp Phase-2 M1 lineage upgrade remains queued.
 
 **Section 15 — Evidence sealing.** 26 artefacts sealed. Sealed values:
 Merkle root: 0x60440104959c0f4206084e3c96d5fadf0ed9dc03ebda1208633f207efcfefeaa (chain-linked to dossier-333 root 0x41e95ecae7d66ceff4c73babfbb5a9cb17666501fcb5be95a52b7d531836eea4)
