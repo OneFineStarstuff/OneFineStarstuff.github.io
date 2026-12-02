@@ -182,7 +182,7 @@ export default function SubmissionPackages() {
   useEffect(() => {
     if (!simulatingTransmission) return;
 
-    transmissionTimerRef.current = window.setInterval(() => {
+    transmissionTimerRef.current = globalThis.setInterval(() => {
       setTransmissionStep((prev) => Math.min(prev + 1, 6));
     }, 900);
 
@@ -218,7 +218,7 @@ export default function SubmissionPackages() {
     setArchiveProgress(0);
     setGeneratedArchiveData(null);
 
-    archiveTimerRef.current = window.setInterval(() => {
+    archiveTimerRef.current = globalThis.setInterval(() => {
       setArchiveProgress((prev) => Math.min(prev + 25, 100));
     }, 400);
   };
