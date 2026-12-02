@@ -124,3 +124,10 @@ def test_run_with_zero_duration_stops_before_sampling(monkeypatch):
 
     assert sample_calls == []
     assert sentinel.running is False
+
+def test_run_rejects_negative_duration():
+    module = importlib.import_module("omni_sentinel_cli")
+    sentinel = object.__new__(module.OmniSentinel)
+
+    with pytest.raises(ValueError, match="duration_sec must be non-negative"):
+        sentinel.run(duration_sec=-1)
