@@ -100,9 +100,7 @@ class PQCWORMLogger:
                 temporary.unlink(missing_ok=True)
             except OSError:
                 pass
-            print(
-                f"[WORM-SIMULATION] {timestamp} - local artifact write failed: {exc}"
-            )
+            print(f"[WORM-SIMULATION] {timestamp} - local artifact write failed: {exc}")
             return False
 
         self.batch.clear()
