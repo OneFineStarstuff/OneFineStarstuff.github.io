@@ -11,7 +11,6 @@ import importlib.util
 import json
 import sys
 import types
-from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -200,3 +199,43 @@ def test_local_worm_logger_marks_storage_and_signature_as_simulated(
     assert payload["signature_state"] == "SIMULATED_NOT_PQC"
     assert payload["signature_scheme"] == "HMAC-SHA512-DEMO-PLACEHOLDER"
     assert "pqc_signature" not in payload
+
+
+
+def test_failed_new_batch_write_overrides_a_valid_older_batch():
+    from omni_sentinel_24h_monitor import resolve_worm_status
+
+    assert (
+        resolve_worm_status(
+            previous_status=True,
+            commit_succeeded=False,
+            verification_result=True,
+        )
+        is False
+    )
+
+
+def test_successful_verification_clears_unknown_state():
+    from omni_sentinel_24h_monitor import resolve_worm_status
+
+    assert (
+        resolve_worm_status(
+            previous_status=None,
+            commit_succeeded=True,
+            verification_result=True,
+        )
+        is True
+    )
+
+
+def test_no_new_verification_preserves_last_known_state():
+    from omni_sentinel_24h_monitor import resolve_worm_status
+
+    assert (
+        resolve_worm_status(
+            previous_status=False,
+            commit_succeeded=None,
+            verification_result=None,
+        )
+        is False
+    )
