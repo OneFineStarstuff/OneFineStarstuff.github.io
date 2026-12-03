@@ -28,9 +28,7 @@ def load_monitor(monkeypatch):
         def to_dict(self):
             return dict(self.__dict__)
 
-    cli.PhaseState = SimpleNamespace(
-        MONITORING=SimpleNamespace(value="MONITORING")
-    )
+    cli.PhaseState = SimpleNamespace(MONITORING=SimpleNamespace(value="MONITORING"))
     cli.TelemetrySnapshot = FakeTelemetrySnapshot
 
     worm = types.ModuleType("pqc_worm_logger")
@@ -179,7 +177,6 @@ def test_alerting_engine_requires_two_clean_cycles_and_ack_to_deescalate(
     assert engine.evaluate(10, True, True)[0] == module.AlertLevel.GREEN
 
 
-
 def test_local_worm_logger_marks_storage_and_signature_as_simulated(
     tmp_path, monkeypatch
 ):
@@ -199,7 +196,6 @@ def test_local_worm_logger_marks_storage_and_signature_as_simulated(
     assert payload["signature_state"] == "SIMULATED_NOT_PQC"
     assert payload["signature_scheme"] == "HMAC-SHA512-DEMO-PLACEHOLDER"
     assert "pqc_signature" not in payload
-
 
 
 def test_failed_new_batch_write_overrides_a_valid_older_batch():
