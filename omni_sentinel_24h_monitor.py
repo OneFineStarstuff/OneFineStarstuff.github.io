@@ -50,9 +50,7 @@ class IntervalScheduler:
     """Monotonic, seconds-based scheduler independent of monitor sample rate."""
 
     def __init__(self, interval_seconds: float, start_time: float | None = None):
-        self.interval_seconds = validate_interval_seconds(
-            "scheduler", interval_seconds
-        )
+        self.interval_seconds = validate_interval_seconds("scheduler", interval_seconds)
         origin = time.monotonic() if start_time is None else float(start_time)
         if not math.isfinite(origin):
             raise ValueError("start_time must be finite")
@@ -65,9 +63,7 @@ class IntervalScheduler:
             raise ValueError("now must be finite")
         if current < self.next_due:
             return False
-        missed = math.floor(
-            (current - self.next_due) / self.interval_seconds
-        ) + 1
+        missed = math.floor((current - self.next_due) / self.interval_seconds) + 1
         self.next_due += missed * self.interval_seconds
         return True
 
@@ -87,6 +83,20 @@ ALERT_RANK = {
     AlertLevel.ELEVATED: 2,
     AlertLevel.RED: 3,
 }
+
+
+
+def resolve_worm_status(
+    previous_status: bool | None,
+    commit_succeeded: bool | None = None,
+    verification_result: bool | None = None,
+) -> bool | None:
+    """Resolve the current local-WORM state without masking a failed new write."""
+    if commit_succeeded is False:
+        return False
+    if verification_result is not None:
+        return verification_result
+    return previous_status
 
 REMEDIATION_ACTIONS = {
     AlertLevel.GREEN: [
@@ -146,8 +156,7 @@ class AlertingEngine:
         elif g_sri >= G_SRI_ELEVATED:
             desired = AlertLevel.ELEVATED
             reason = (
-                f"SIMULATED_G_SRI {g_sri:.2f} >= elevated band "
-                f"{G_SRI_ELEVATED}"
+                f"SIMULATED_G_SRI {g_sri:.2f} >= elevated band " f"{G_SRI_ELEVATED}"
             )
         elif g_sri >= G_SRI_ELEVATED * 0.85:
             desired = AlertLevel.EL1
@@ -255,9 +264,10 @@ class WORMObjectLockVerifier:
             payload = json.load(handle)
         if not isinstance(payload, dict):
             raise ValueError("batch payload must be a JSON object")
-        return WORMObjectLockVerifier._parse_timestamp(
-            payload.get("timestamp")
-        ), payload
+        return (
+            WORMObjectLockVerifier._parse_timestamp(payload.get("timestamp")),
+            payload,
+        )
 
     def verify_latest(self) -> bool:
         """Verify the newest local artifact; absent expected evidence is failure."""
@@ -301,14 +311,10 @@ class WORMObjectLockVerifier:
             )
             return False
         if payload.get("evidence_state") != "SIMULATED":
-            print(
-                f"[WORM-VERIFY] evidence state is not SIMULATED in {path}"
-            )
+            print(f"[WORM-VERIFY] evidence state is not SIMULATED in {path}")
             return False
         if payload.get("object_lock_metadata_simulated") is not True:
-            print(
-                f"[WORM-VERIFY] simulated Object Lock marker missing in {path}"
-            )
+            print(f"[WORM-VERIFY] simulated Object Lock marker missing in {path}")
             return False
         if payload.get("digest_semantics") != (
             "SHA384_CANONICAL_BATCH_DIGEST_NOT_A_MERKLE_TREE"
@@ -415,15 +421,24 @@ def main() -> int:
             telemetry.latency_blocks = int(telemetry.latency_ms / 20)
             g_sri = gsri_engine.calculate(telemetry)
 
-            worm_ok = verifier.last_verification_status
+            commit_succeeded = None
             if batch_schedule.due(now):
                 pending = getattr(worm_logger, "batch", [])
-                if pending and not worm_logger.commit_batch():
-                    worm_ok = False
-                    verifier.last_verification_status = False
-                    print("[WORM-COMMIT] local simulated batch write failed")
+                if pending:
+                    commit_succeeded = worm_logger.commit_batch()
+                    if not commit_succeeded:
+                        verifier.last_verification_status = False
+                        print("[WORM-COMMIT] local simulated batch write failed")
+
+            verification_result = None
             if verify_schedule.due(now):
-                worm_ok = verifier.verify_latest()
+                verification_result = verifier.verify_latest()
+
+            worm_ok = resolve_worm_status(
+                previous_status=verifier.last_verification_status,
+                commit_succeeded=commit_succeeded,
+                verification_result=verification_result,
+            )
 
             level, reason = alerting.evaluate(g_sri, attested, worm_ok)
             status = {
