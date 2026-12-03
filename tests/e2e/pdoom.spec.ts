@@ -1,13 +1,11 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 
 /** A3 (WP-114): p(doom) renders inside its GREEN band from the shared bands.json source. */
 test('rendered p(doom) sits inside its bands.json GREEN threshold', async ({ page }) => {
-  const here = dirname(fileURLToPath(import.meta.url));
   const bands = JSON.parse(
-    readFileSync(resolve(here, '../../webapp/src/data/bands.json'), 'utf8')
+    readFileSync(resolve(process.cwd(), 'webapp/src/data/bands.json'), 'utf8')
   );
   const greenBelow: unknown = bands.lowerIsBetter?.p_doom_pct?.greenBelow;
 
