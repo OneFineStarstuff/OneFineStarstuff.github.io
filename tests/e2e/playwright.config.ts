@@ -1,8 +1,9 @@
 import { defineConfig } from '@playwright/test';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 
-const configDirectory = dirname(fileURLToPath(import.meta.url));
+// The repository root is CommonJS (no root package.json "type": "module").
+// Use __dirname rather than import.meta.url so Playwright can load this TS config.
+const configDirectory = __dirname;
 
 export default defineConfig({
   testDir: configDirectory,
