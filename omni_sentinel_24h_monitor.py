@@ -128,18 +128,21 @@ class AlertingEngine:
         self, g_sri: float, pcr_match: bool, worm_ok: bool
     ) -> tuple[str, str]:
         """Evaluate evidence and return the effective level and its reason."""
-        if not worm_ok:
-            desired = AlertLevel.RED
-            reason = "LOCAL_SIMULATION_WORM_ARTIFACT_INTEGRITY_FAILED"
-        elif not pcr_match:
+        if not pcr_match:
             desired = AlertLevel.RED
             reason = "SIMULATED_PCR_MATCH_FALSE"
+        elif worm_ok is False:
+            desired = AlertLevel.RED
+            reason = "LOCAL_SIMULATION_WORM_ARTIFACT_INTEGRITY_FAILED"
         elif g_sri >= G_SRI_THRESHOLD:
             desired = AlertLevel.RED
             reason = (
                 f"SIMULATED_G_SRI {g_sri:.2f} >= "
                 f"intervention threshold {G_SRI_THRESHOLD}"
             )
+        elif worm_ok is None:
+            desired = AlertLevel.EL1
+            reason = "LOCAL_SIMULATION_WORM_ARTIFACT_NOT_VERIFIED_YET"
         elif g_sri >= G_SRI_ELEVATED:
             desired = AlertLevel.ELEVATED
             reason = (
@@ -233,6 +236,7 @@ class WORMObjectLockVerifier:
 
     def __init__(self):
         self.last_verified_batch_id: str | None = None
+        self.last_verification_status: bool | None = None
         self.evidence_state = "SIMULATED_LOCAL_ARTIFACT_CHECK"
 
     @staticmethod
@@ -260,6 +264,7 @@ class WORMObjectLockVerifier:
         import hashlib
 
         self.last_verified_batch_id = None
+        self.last_verification_status = False
         candidates = glob.glob("worm_batch_*.json")
         if not candidates:
             print("[WORM-VERIFY] no local batch artifact is available")
@@ -291,10 +296,24 @@ class WORMObjectLockVerifier:
             print(f"[WORM-VERIFY] simulated retention is not 10y in {path}")
             return False
         if payload.get("storage_mode") != "local_simulation":
-            print(f"[WORM-VERIFY] storage mode is not marked local_simulation in {path}")
+            print(
+                f"[WORM-VERIFY] storage mode is not marked local_simulation in {path}"
+            )
             return False
         if payload.get("evidence_state") != "SIMULATED":
-            print(f"[WORM-VERIFY] evidence state is not SIMULATED in {path}")
+            print(
+                f"[WORM-VERIFY] evidence state is not SIMULATED in {path}"
+            )
+            return False
+        if payload.get("object_lock_metadata_simulated") is not True:
+            print(
+                f"[WORM-VERIFY] simulated Object Lock marker missing in {path}"
+            )
+            return False
+        if payload.get("digest_semantics") != (
+            "SHA384_CANONICAL_BATCH_DIGEST_NOT_A_MERKLE_TREE"
+        ):
+            print(f"[WORM-VERIFY] digest semantics are missing or unknown in {path}")
             return False
 
         data = payload.get("data")
@@ -309,6 +328,7 @@ class WORMObjectLockVerifier:
             return False
 
         self.last_verified_batch_id = payload["batch_id"]
+        self.last_verification_status = True
         print(
             f"[WORM-VERIFY] local simulation artifact {path} is internally "
             f"consistent; batch={self.last_verified_batch_id}"
@@ -390,11 +410,12 @@ def main() -> int:
             telemetry.latency_blocks = int(telemetry.latency_ms / 20)
             g_sri = gsri_engine.calculate(telemetry)
 
-            worm_ok = True
+            worm_ok = verifier.last_verification_status
             if batch_schedule.due(now):
                 pending = getattr(worm_logger, "batch", [])
                 if pending and not worm_logger.commit_batch():
                     worm_ok = False
+                    verifier.last_verification_status = False
                     print("[WORM-COMMIT] local simulated batch write failed")
             if verify_schedule.due(now):
                 worm_ok = verifier.verify_latest()
