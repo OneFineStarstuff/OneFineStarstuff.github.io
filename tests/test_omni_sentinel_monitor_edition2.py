@@ -76,6 +76,7 @@ def make_batch(batch_id: str, timestamp: str, data: list[dict]) -> dict:
         "storage_mode": "local_simulation",
         "evidence_state": "SIMULATED",
         "object_lock_metadata_simulated": True,
+        "digest_semantics": "SHA384_CANONICAL_BATCH_DIGEST_NOT_A_MERKLE_TREE",
         "merkle_root": digest,
         "data": data,
     }
