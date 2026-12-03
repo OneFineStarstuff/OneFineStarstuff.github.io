@@ -20,8 +20,11 @@ export default function MerkleInspector() {
   async function run() {
     setStatus('running');
     try {
-      const ids = Object.keys(EVIDENCE_318).sort();
-      const leaves = await Promise.all(ids.map((id) => sha384Hex(JSON.stringify(EVIDENCE_318[id]))));
+      const leaves = await Promise.all(
+        Object.entries(EVIDENCE_318)
+          .sort(([leftId], [rightId]) => leftId.localeCompare(rightId))
+          .map(([, payload]) => sha384Hex(JSON.stringify(payload)))
+      );
       const { root, levels } = await recomputeMerkleRoot(leaves);
       const sealed = DOSSIER_318.merkleRoot;
       setResult({ leafCount: leaves.length, levels, recomputed: root, sealed, match: root === sealed });

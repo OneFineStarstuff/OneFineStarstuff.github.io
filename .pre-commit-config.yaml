@@ -1,3 +1,7 @@
+ci:
+  # Keep automated formatting from rewriting unrelated files in pull requests.
+  autofix_prs: false
+
 repos:
   - repo: local
     hooks:
