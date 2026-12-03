@@ -125,7 +125,7 @@ class AlertingEngine:
         return True
 
     def evaluate(
-        self, g_sri: float, pcr_match: bool, worm_ok: bool
+        self, g_sri: float, pcr_match: bool, worm_ok: bool | None
     ) -> tuple[str, str]:
         """Evaluate evidence and return the effective level and its reason."""
         if not pcr_match:
@@ -309,6 +309,11 @@ class WORMObjectLockVerifier:
             print(
                 f"[WORM-VERIFY] simulated Object Lock marker missing in {path}"
             )
+            return False
+        if payload.get("digest_semantics") != (
+            "SHA384_CANONICAL_BATCH_DIGEST_NOT_A_MERKLE_TREE"
+        ):
+            print(f"[WORM-VERIFY] digest semantics missing or unknown in {path}")
             return False
         if payload.get("digest_semantics") != (
             "SHA384_CANONICAL_BATCH_DIGEST_NOT_A_MERKLE_TREE"
