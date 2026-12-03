@@ -13,13 +13,13 @@ if [ ! -d "$SOURCE_DIR" ]; then
 fi
 
 HITS=$(
-  grep -rn \
+  grep -rnF \
     --include='*.ts' \
     --include='*.tsx' \
     --include='*.js' \
     --include='*.jsx' \
-    "Math\\.random" "$SOURCE_DIR" |
-    grep -vE ':[0-9]+:[[:space:]]*(//|/\\*|\\*)' || true
+    'Math.random' "$SOURCE_DIR" |
+    awk -F: '$3 !~ /^[[:space:]]*[/*]/' || true
 )
 
 if [ -z "$HITS" ]; then
