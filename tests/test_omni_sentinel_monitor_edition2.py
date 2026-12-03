@@ -73,6 +73,9 @@ def make_batch(batch_id: str, timestamp: str, data: list[dict]) -> dict:
         "timestamp": timestamp,
         "object_lock_mode": "COMPLIANCE",
         "retention_period": "10y",
+        "storage_mode": "local_simulation",
+        "evidence_state": "SIMULATED",
+        "object_lock_metadata_simulated": True,
         "merkle_root": digest,
         "data": data,
     }
@@ -174,3 +177,25 @@ def test_alerting_engine_requires_two_clean_cycles_and_ack_to_deescalate(
 
     engine.acknowledge_deescalation()
     assert engine.evaluate(10, True, True)[0] == module.AlertLevel.GREEN
+
+
+
+def test_local_worm_logger_marks_storage_and_signature_as_simulated(
+    tmp_path, monkeypatch
+):
+    from pqc_worm_logger import PQCWORMLogger
+
+    monkeypatch.chdir(tmp_path)
+    logger = PQCWORMLogger(batch_size_threshold=0)
+    assert logger.add_entry({"event": "test"}) is True
+    assert logger.commit_batch() is True
+
+    artifacts = list(tmp_path.glob("worm_batch_*.json"))
+    assert len(artifacts) == 1
+    payload = json.loads(artifacts[0].read_text(encoding="utf-8"))
+    assert payload["evidence_state"] == "SIMULATED"
+    assert payload["storage_mode"] == "local_simulation"
+    assert payload["object_lock_metadata_simulated"] is True
+    assert payload["signature_state"] == "SIMULATED_NOT_PQC"
+    assert payload["signature_scheme"] == "HMAC-SHA512-DEMO-PLACEHOLDER"
+    assert "pqc_signature" not in payload
