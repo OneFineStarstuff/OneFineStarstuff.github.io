@@ -18,7 +18,7 @@ cat > "$TMP_DIR/src/implementation.ts" <<'EOF'
 export const nonDeterministicValue = Math.random();
 EOF
 
-if DETERMINISM_SCAN_DIR="$TMP_DIR/src" "$ROOT_DIR/scripts/determinism_scan.sh" >/dev/null 2>&1; then
+if DETERMINISM_SCAN_DIR="$TMP_DIR/src" sh "$ROOT_DIR/scripts/determinism_scan.sh" >/dev/null 2>&1; then
   echo "FAIL: scanner did not reject executable Math.random usage" >&2
   exit 1
 fi
