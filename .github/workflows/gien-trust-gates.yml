@@ -1,55 +1,149 @@
-name: gien-trust-gates
+name: GIEN Release Gate
 
-# WP-119 (CI trust gate wiring, wave P0 of the EU AI Act / DORA compliance plan).
-# Wakes the dormant WP-114 backbone: determinism scan, crosswalk validation,
-# OSCAL drift diff, reproducible build, e2e trust invariants.
-# Action pinning: tags are used here; the neutral PR #218 lane owns pinning every
-# action to an immutable SHA before production use. Simulated governance artefact.
-on: [push, pull_request]
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: gien-release-gate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   determinism:
+    name: determinism
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - name: Determinism scan (Math.random ban, A1 companion)
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Determinism scan (A1)
         run: |
           chmod +x scripts/determinism_scan.sh
           ./scripts/determinism_scan.sh
+
   crosswalk:
+    name: crosswalk
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node.js 22
+        uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+        with:
+          node-version: "22"
+      - name: Install crosswalk validator dependencies
+        run: npm install --no-save --no-package-lock --no-audit --no-fund yaml@2 ajv@8
       - name: Validate compliance crosswalk (B7)
-        run: |
-          npm install --no-save yaml@^2 ajv@^8
-          node scripts/validate_crosswalk.mjs
+        run: node scripts/validate_crosswalk.mjs
+
   oscal-diff:
+    name: oscal-diff
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
-      - name: OSCAL drift diff vs base (exit 2 keeps the gate red)
+      - name: Set up Node.js 22
+        uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+        with:
+          node-version: "22"
+      - name: Install OSCAL diff parser
+        run: npm install --no-save --no-package-lock --no-audit --no-fund yaml@2
+      - name: Compare EU AI Act and DORA controls with pull-request base
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
         run: |
-          git fetch origin main
-          node scripts/oscal_diff.mjs --base origin/main
+          git fetch --no-tags origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+          node scripts/oscal_diff.mjs --base "origin/${BASE_REF}"
+
   reproducible-build:
+    name: reproducible-build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - name: Reproducible build gate (A4; prints REPRODUCIBLE: <hash> or exits 1)
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node.js 22
+        uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+        with:
+          node-version: "22"
+      - name: Install web application dependencies
+        working-directory: webapp
+        run: npm install --no-package-lock --no-audit --no-fund
+      - name: Reproducible web application build (A4)
         run: |
           chmod +x scripts/reproducible-build.sh
           ./scripts/reproducible-build.sh
+
   e2e:
+    name: e2e
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - name: Install webapp deps and Playwright
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Node.js 22
+        uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+        with:
+          node-version: "22"
+      - name: Install web application dependencies
+        working-directory: webapp
+        run: npm install --no-package-lock --no-audit --no-fund
+      - name: Install pinned Playwright test runner
+        run: npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test@1.65.2
+      - name: Install Chromium and operating-system dependencies
+        run: npx playwright install --with-deps chromium
+      - name: Run watermark and p(doom) trust invariants (A2, A3)
+        run: npx playwright test tests/e2e/watermark.spec.ts tests/e2e/pdoom.spec.ts --config tests/e2e/playwright.config.ts
+
+  release-gate:
+    name: release-gate
+    if: always()
+    needs:
+      - determinism
+      - crosswalk
+      - oscal-diff
+      - reproducible-build
+      - e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require every applicable trust check to pass
+        env:
+          DETERMINISM_RESULT: ${{ needs.determinism.result }}
+          CROSSWALK_RESULT: ${{ needs.crosswalk.result }}
+          OSCAL_RESULT: ${{ needs.oscal-diff.result }}
+          BUILD_RESULT: ${{ needs.reproducible-build.result }}
+          E2E_RESULT: ${{ needs.e2e.result }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
-          cd webapp && npm install && npx playwright install --with-deps
-      - name: Watermark and p(doom) trust invariants (A2, A3)
-        run: npx playwright test tests/e2e/watermark.spec.ts tests/e2e/pdoom.spec.ts
+          set -eu
+          failed=0
+          check_result() {
+            name="$1"
+            result="$2"
+            allow_skipped="$3"
+            if [ "$result" = "success" ]; then
+              echo "PASS: $name"
+            elif [ "$allow_skipped" = "yes" ] && [ "$result" = "skipped" ]; then
+              echo "SKIP: $name (not applicable to this event)"
+            else
+              echo "FAIL: $name returned $result"
+              failed=1
+            fi
+          }
+          check_result determinism "$DETERMINISM_RESULT" no
+          check_result crosswalk "$CROSSWALK_RESULT" no
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            check_result oscal-diff "$OSCAL_RESULT" no
+          else
+            check_result oscal-diff "$OSCAL_RESULT" yes
+          fi
+          check_result reproducible-build "$BUILD_RESULT" no
+          check_result e2e "$E2E_RESULT" no
+          exit "$failed"
