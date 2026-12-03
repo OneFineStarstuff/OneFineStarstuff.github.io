@@ -1,0 +1,456 @@
+---
+catalog_version: "1.0.0"
+reviewed_at_utc: "2026-12-03T00:00:00Z"
+repository_default_branch: "main"
+work_branch: "fix/wp137-monitoring-evidence-catalog-2026-12-03"
+classification: "PROPOSED_CONTROL_CATALOG"
+evidence_notice: >
+  Cadences below are code configuration, runbook targets, or proposed controls.
+  They are not evidence that a process is deployed or running. SIMULATED,
+  REPORTED, UNVERIFIED, and UNAVAILABLE states must not be promoted to VERIFIED
+  without source-specific verification evidence.
+
+evidence_states:
+  - VERIFIED
+  - REPORTED
+  - SIMULATED
+  - INFERRED
+  - STALE
+  - UNVERIFIED
+  - UNAVAILABLE
+  - CONFLICTED
+
+controls:
+  - id: omni-t1-gsri-sample
+    name: "Edition 2 systemic-risk sample"
+    owner: "Telemetry operations"
+    execution: "process_loop"
+    interval_seconds: 1
+    source: "randomised in-process telemetry fixtures"
+    evidence_state: "SIMULATED"
+    purpose: "Create a demonstration risk snapshot and G-SRI value."
+    post_update_behavior:
+      - "Use authenticated metrics collectors and source timestamps."
+      - "Bind values to formula, unit, input evidence, and policy versions."
+      - "Expose stale and unavailable inputs without defaulting to zero."
+    remediation:
+      - "Create a risk incident on a policy threshold breach."
+      - "Hold only the affected promotion or protected action."
+      - "Assign a risk owner and preserve evidence."
+
+  - id: omni-t2-pcr-placeholder
+    name: "Edition 2 simulated PCR status"
+    owner: "Infrastructure security"
+    execution: "per_sample"
+    interval_seconds: 1
+    source: "HardwareAttestation.verify simulation stub"
+    evidence_state: "SIMULATED"
+    purpose: "Exercise the monitor attestation decision path."
+    post_update_behavior:
+      - "Replace the stub with signed TPM/TEE quote verification."
+      - "Validate nonce, identity, certificate chain, PCR policy and freshness."
+      - "Return a signed verifier receipt and an explicit evidence status."
+    remediation:
+      - "Mark absent, stale or invalid quotes UNAVAILABLE, STALE or UNVERIFIED."
+      - "Hold or quarantine the affected workload under approved policy."
+      - "Require security-owner review before restart."
+
+  - id: omni-t3-audit-append
+    name: "Edition 2 audit-event append"
+    owner: "Platform security"
+    execution: "per_sample"
+    interval_seconds: 1
+    source: "monitor snapshot, simulated PCR state, alert state"
+    evidence_state: "SIMULATED"
+    purpose: "Append a monitor event to a local pending batch."
+    post_update_behavior:
+      - "Validate a canonical evidence envelope."
+      - "Use stable event IDs, parent evidence references and idempotency keys."
+      - "Add bounded queues, backpressure and explicit write acknowledgements."
+    remediation:
+      - "Raise an audit pipeline alert when append fails."
+      - "Preserve failed events for controlled retry."
+      - "Hold protected actions that require a durable audit record."
+
+  - id: omni-t4-local-batch-write
+    name: "Edition 2 local batch persistence"
+    owner: "Platform security"
+    execution: "monotonic_interval"
+    interval_seconds: 300
+    source: "local in-process pending event list"
+    evidence_state: "SIMULATED"
+    purpose: "Persist local demo batches for repeatable tests."
+    post_update_behavior:
+      - "Keep local test adapter separate from production storage evidence."
+      - "Implement a durable object-store adapter with read-back verification."
+      - "Verify bucket, object version, actual lock mode and retain-until date."
+    remediation:
+      - "Fail closed on write failure."
+      - "Preserve pending events and retry idempotently."
+      - "Open an owner-assigned incident after retry exhaustion."
+
+  - id: omni-t5-local-batch-verify
+    name: "Edition 2 local artifact verification"
+    owner: "Platform security"
+    execution: "monotonic_interval"
+    interval_seconds: 300
+    source: "local worm_batch JSON files"
+    evidence_state: "SIMULATED"
+    purpose: "Verify newest local demo artifact metadata and SHA-384 digest."
+    post_update_behavior:
+      - "Add independent verification of durable object versions."
+      - "Verify signed manifests, key IDs, Merkle inclusion proofs and retention."
+      - "Keep digest-only local checks distinct from Merkle verification."
+    remediation:
+      - "Treat missing or corrupt expected artifacts as verification failure."
+      - "Do not fall back to an older good object silently."
+      - "Hold evidence-dependent releases and preserve the failed artifact."
+
+  - id: omni-t6-checkpoint
+    name: "Edition 2 monitor checkpoint heartbeat"
+    owner: "Sentinel operations"
+    execution: "monotonic_interval"
+    interval_seconds: 60
+    source: "monitor process state and simulated metrics"
+    evidence_state: "SIMULATED"
+    purpose: "Emit a low-volume operator heartbeat."
+    post_update_behavior:
+      - "Include process version, source freshness, queue depth and last batch."
+      - "Sign the heartbeat and register its audit event."
+      - "Keep samples in telemetry storage rather than flooding the audit log."
+    remediation:
+      - "Alert on missing heartbeat and inspect scheduler lag."
+      - "Restart only via controlled supervisor workflow."
+      - "Preserve pending events and record recovery."
+
+  - id: omni-t7-alert-engine
+    name: "Edition 2 alert evaluation"
+    owner: "Model risk"
+    execution: "per_sample"
+    interval_seconds: 1
+    source: "simulated G-SRI, simulated PCR, local artifact state"
+    evidence_state: "SIMULATED"
+    purpose: "Evaluate GREEN, EL-1, ELEVATED and RED simulation states."
+    post_update_behavior:
+      - "Persist and deduplicate alerts before notification."
+      - "Require two clean cycles and explicit acknowledgement for downgrade."
+      - "Bind rule, threshold, owner, severity and remediation evidence."
+    remediation:
+      - "Escalate immediately on a stronger severity."
+      - "Do not clear on missing evidence."
+      - "Require human review for recovery and exceptions."
+
+  - id: rag-r1-performance
+    name: "RAG performance agent"
+    owner: "Platform SRE"
+    execution: "server_interval"
+    interval_ms: 2000
+    source: "rag-agentic-dashboard in-process state"
+    evidence_state: "SIMULATED"
+    purpose: "Refresh dashboard performance and latency indicators."
+    post_update_behavior:
+      - "Consume authenticated telemetry and display source timestamps."
+      - "Expose sample size, service version and freshness."
+    remediation:
+      - "Raise observability alert on stale or unavailable feeds."
+      - "Preserve last-good values with their observation time."
+
+  - id: rag-r2-risk
+    name: "RAG risk agent"
+    owner: "Model risk"
+    execution: "server_interval"
+    interval_ms: 8000
+    source: "rag-agentic-dashboard in-process state"
+    evidence_state: "SIMULATED"
+    purpose: "Refresh risk summary state."
+    post_update_behavior:
+      - "Consume signed risk snapshots and versioned thresholds."
+      - "Write alert records before sending notifications."
+    remediation:
+      - "Deduplicate alerts and assign the risk owner."
+      - "Hold affected release actions pending review."
+
+  - id: rag-r3-compliance
+    name: "RAG compliance agent"
+    owner: "Compliance engineering"
+    execution: "server_interval"
+    interval_ms: 12000
+    source: "rag-agentic-dashboard in-process state"
+    evidence_state: "SIMULATED"
+    purpose: "Refresh framework and control summaries."
+    post_update_behavior:
+      - "Consume provision-to-control mappings and evidence freshness."
+      - "Keep law, standard, guidance and fictional protocol distinct."
+    remediation:
+      - "Mark missing evidence UNAVAILABLE."
+      - "Assign corrective action to the control owner."
+
+  - id: rag-r4-governance
+    name: "RAG governance agent"
+    owner: "AI governance office"
+    execution: "server_interval"
+    interval_ms: 15000
+    source: "rag-agentic-dashboard in-process state"
+    evidence_state: "SIMULATED"
+    purpose: "Refresh approval and policy workflow state."
+    post_update_behavior:
+      - "Check signed approvals, quorum and exception expiry."
+      - "Record ownership and review due dates."
+    remediation:
+      - "Hold protected action where approval evidence is missing."
+      - "Escalate expired exceptions to the governance owner."
+
+  - id: rag-r5-forecasting
+    name: "RAG forecasting agent"
+    owner: "Risk analytics"
+    execution: "server_interval"
+    interval_ms: 20000
+    source: "simulated dashboard KPI series"
+    evidence_state: "SIMULATED"
+    purpose: "Refresh forecast panels."
+    post_update_behavior:
+      - "Use provenance-backed observations."
+      - "Expose forecast horizon, assumptions, sample size and uncertainty."
+    remediation:
+      - "Mark forecast unavailable when source quality is inadequate."
+      - "Never display a projection as an observed value."
+
+  - id: rag-r6-asi-simulation
+    name: "ASI synthesis simulation"
+    owner: "AI safety governance"
+    execution: "server_interval"
+    interval_ms: 10000
+    source: "in-process experimental synthesis state"
+    evidence_state: "SIMULATED"
+    purpose: "Refresh a non-authoritative synthesis panel."
+    post_update_behavior:
+      - "Require independent evaluation and a documented safety case."
+      - "Prohibit autonomous policy, permission or deployment changes."
+    remediation:
+      - "Pause the simulation when evaluation quality is inadequate."
+      - "Notify the AI Safety owner."
+
+  - id: rag-r7-state-broadcast
+    name: "RAG state broadcast"
+    owner: "Platform SRE"
+    execution: "server_interval"
+    interval_ms: 3000
+    source: "rag-agentic-dashboard in-process state"
+    evidence_state: "SIMULATED"
+    purpose: "Broadcast refreshed UI state."
+    post_update_behavior:
+      - "Publish versioned events with source time and evidence status."
+      - "Bound payload size and apply backpressure."
+      - "Prevent duplicate scheduler initialisation and overlapping cycles."
+    remediation:
+      - "Isolate failed clients."
+      - "Show stale state instead of replaying old values as current."
+      - "Clear timers on graceful shutdown."
+
+  - id: browser-risk-pulse
+    name: "Browser risk pulse"
+    owner: "Frontend platform"
+    execution: "self_rescheduling_timeout"
+    interval_ms: 6000
+    source: "GET /api/risk/scores"
+    evidence_state: "UNVERIFIED"
+    purpose: "Refresh the browser risk indicator."
+    post_update_behavior:
+      - "Authenticate endpoint and validate response schema."
+      - "Bound request duration and cancel requests on unmount."
+      - "Skip hidden tabs and validate postMessage origin."
+    remediation:
+      - "Show STALE or UNAVAILABLE after timeout or schema failure."
+      - "Do not substitute zero for absent observations."
+
+  - id: token-blacklist-cleanup
+    name: "Expired token blacklist cleanup"
+    owner: "Identity platform"
+    execution: "backend_interval"
+    interval_ms: 3600000
+    source: "token blacklist store"
+    evidence_state: "REPORTED"
+    purpose: "Remove expired blacklist records."
+    post_update_behavior:
+      - "Make scheduling idempotent and prevent overlapping runs."
+      - "Retain timer handle, clear on shutdown and unref where appropriate."
+      - "Measure cleanup lag."
+    remediation:
+      - "Retry within bounded budget."
+      - "Alert Identity Platform after repeated failures."
+
+  - id: submission-transmission-ui
+    name: "Submission transmission progress UI"
+    owner: "Frontend platform"
+    execution: "component_interval"
+    interval_ms: 900
+    source: "component-local progress state"
+    evidence_state: "SIMULATED"
+    purpose: "Animate six submission progress steps."
+    post_update_behavior:
+      - "Clear timers on completion, close and unmount."
+      - "Show a server receipt only after authenticated submission integration."
+    remediation:
+      - "Cancel demonstration on close or unmount."
+      - "Never claim regulator receipt from animation progress."
+
+  - id: submission-archive-ui
+    name: "Submission archive progress UI"
+    owner: "Frontend platform"
+    execution: "component_interval"
+    interval_ms: 400
+    source: "component-local progress state"
+    evidence_state: "SIMULATED"
+    purpose: "Animate archive progress in 25 percent increments."
+    post_update_behavior:
+      - "Clear timers on completion and unmount."
+      - "Link to real archive receipt only after durable export succeeds."
+    remediation:
+      - "Show error and preserve source package for retry."
+      - "Do not fabricate an anchor hash."
+
+  - id: governance-drift-scan
+    name: "Governance drift scan"
+    owner: "DevSecOps"
+    execution: "scheduled_workflow_template"
+    cron_utc: "0 * * * *"
+    source: "repository and infrastructure configuration"
+    evidence_state: "REPORTED"
+    purpose: "Detect repository, policy and infrastructure drift."
+    post_update_behavior:
+      - "Deploy an owned non-destructive scheduled workflow."
+      - "Record source commit, policy digest, changed resource IDs and test state."
+    remediation:
+      - "Open a finding and block affected release."
+      - "Do not deploy or perform destructive changes from scheduled scans."
+
+  - id: daily-sentinel-check
+    name: "Daily Sentinel operational evidence check"
+    owner: "Sentinel operations"
+    execution: "one_shot_cli"
+    runbook_frequency: "daily"
+    scheduler_deployment: "not verified"
+    max_evidence_age_minutes: 30
+    max_worm_commit_lag_seconds: 900
+    sources:
+      - "Sentinel dashboard/API health"
+      - "G-SRI evidence JSON"
+      - "WORM batch evidence JSON"
+      - "TEE/TPM attestation evidence JSON"
+    evidence_state: "UNAVAILABLE"
+    purpose: "Validate the daily evidence pack."
+    post_update_behavior:
+      - "Run from an owned scheduler with protected credentials."
+      - "Emit signed JSON and Markdown results."
+      - "Route each failure to its control owner."
+    remediation:
+      - "Hold evidence-dependent promotion on missing or stale critical evidence."
+      - "Preserve failed evidence and record owner acknowledgement."
+
+  - id: rag-health-monitor-ui
+    name: "RAG Health Monitor frontend"
+    owner: "RAG platform"
+    execution: "static_snapshot"
+    interval_ms: null
+    source: "hard-coded metric and replay fixtures"
+    evidence_state: "SIMULATED"
+    purpose: "Render RAG service and evaluation indicators."
+    post_update_behavior:
+      - "Consume sealed evaluation events and stable snapshot IDs."
+      - "Expose pipeline stage, citation, freshness and latency data."
+    remediation:
+      - "Quarantine an affected source partition when justified."
+      - "Preserve quarantine evidence and show stale/unavailable state."
+
+  - id: prompt-architect-ui
+    name: "PromptArchitect frontend"
+    owner: "AI product governance"
+    execution: "user_initiated"
+    interval_ms: null
+    source: "local prompt templates and simulated policy scans"
+    evidence_state: "SIMULATED"
+    purpose: "Support prompt template authoring and governance."
+    post_update_behavior:
+      - "Add immutable versions, typed variables, diffs and evaluation history."
+      - "Use version-pinned server-side OPA decisions."
+      - "Require review, approval, canary and rollback records."
+    remediation:
+      - "Block promotion when scan/evaluation fails."
+      - "Restore a previously approved version through audited rollback."
+
+  - id: compliance-matrix-ui
+    name: "Compliance matrix frontend"
+    owner: "Compliance engineering"
+    execution: "user_initiated"
+    interval_ms: null
+    source: "framework and control fixtures"
+    evidence_state: "SIMULATED"
+    purpose: "Display cross-jurisdictional control coverage."
+    post_update_behavior:
+      - "Bind each matrix cell to provision, control and evidence IDs."
+      - "Display scope, freshness, assessor, applicability and remediation."
+      - "Separate statutory law, standards, guidance and fictional protocols."
+    remediation:
+      - "Mark missing evidence UNAVAILABLE and assign the control owner."
+
+  - id: oscal-validation
+    name: "OSCAL import/export validation"
+    owner: "Compliance engineering"
+    execution: "on_import_export_and_ci"
+    interval_ms: null
+    pinned_legacy_version: "1.1.2"
+    current_patch_lane: "1.2.3"
+    source: "OSCAL artifacts and pinned NIST schemas"
+    evidence_state: "UNAVAILABLE"
+    purpose: "Validate machine-readable controls and assessments."
+    post_update_behavior:
+      - "Validate schema, semantic references, profile resolution and metadata."
+      - "Emit deterministic reports with schema and input digests."
+    remediation:
+      - "Reject invalid packages and return structured remediation findings."
+
+  - id: opa-policy-evaluation
+    name: "OPA policy evaluation"
+    owner: "Policy engineering"
+    execution: "on_decision_and_ci"
+    interval_ms: null
+    source: "versioned Rego bundle and evidence envelope"
+    evidence_state: "SIMULATED"
+    purpose: "Evaluate policy decisions for protected actions."
+    post_update_behavior:
+      - "Use reviewed signed bundles pinned by digest."
+      - "Record input evidence, bundle digest, evaluator, decision and reason."
+    remediation:
+      - "Deny or hold protected action on missing, malformed or stale inputs."
+      - "Require expiring, approved exceptions."
+
+  - id: tee-tpm-verifier
+    name: "TEE/TPM attestation verifier"
+    owner: "Infrastructure security"
+    execution: "workload_start_and_freshness_event"
+    interval_ms: null
+    target_freshness_minutes: 30
+    source: "signed TPM/TEE quote and verifier receipt"
+    evidence_state: "UNAVAILABLE"
+    purpose: "Establish trust in protected workload execution."
+    post_update_behavior:
+      - "Verify identity, nonce, signature, certificate chain and PCR policy."
+      - "Reject replay, stale, unknown or revoked attestations."
+    remediation:
+      - "Hold/quarantine workload under approved policy."
+      - "Require new quote and security-owner approval."
+
+  - id: regulator-export
+    name: "Regulator export manifest validation"
+    owner: "Compliance engineering"
+    execution: "on_export"
+    interval_ms: null
+    source: "selected evidence IDs, OSCAL artifacts, policy receipts"
+    evidence_state: "UNAVAILABLE"
+    purpose: "Create a reproducible and classifiable supervisory package."
+    post_update_behavior:
+      - "Hash all files and emit canonical manifest."
+      - "Verify simulation status, classification, signature and provenance."
+    remediation:
+      - "Reject package if manifest, signature, source or schema validation fails."
+      - "Preserve rejected export and assign a remediation owner."
