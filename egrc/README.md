@@ -37,6 +37,7 @@ formal acceptance decision.
 | `policies/egrc_classification.rego` | I-10: recorded, valid classification per component; NEITHER requires rationale |
 | `policies/egrc_monotonic.rego` | I-12: no lever weakens an active control or invariant |
 | `compendium-template.md` | Quarterly evidence compendium template (WP-131): the inert skeleton copied and filled each quarter, sealed at the compendium date, and fed to the exit session |
+| `drafts/vkfm-v4-rotation-draft.md` | vkFMv3 -> vkFMv4 rotation draft (WP-136, CLASS_1, T-CRYPTO): staged key-schedule transition proposal, inert until the five-of-five college quorum promotes it |
 
 ## Lever classes and quorums
 
@@ -94,5 +95,7 @@ encodings only. Wiring the policies into the CI trust-gate workflow is a
 separate lever (warn-then-enforce, CLASS_2) so that this PR keeps the one-WP-
 per-PR discipline and touches no workflow YAML until the quoting fix in PR
 #286 lands. The quarterly compendium template shipped in WP-131
-(`compendium-template.md`). Remaining follow-ups: e2e wiring and the
-vkFMv3-to-vkFMv4 rotation draft (CLASS_1).
+(`compendium-template.md`) and the vkFMv3-to-vkFMv4 rotation draft in WP-136
+(`drafts/vkfm-v4-rotation-draft.md`, CLASS_1, inert). Remaining follow-ups:
+e2e wiring, export-path watermark coverage, crosswalk v2, and the OPA
+pin-fill quorum ticket (lever L-Q2027-Q1-01).
