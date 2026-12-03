@@ -6,7 +6,7 @@
 
 ---
 
-### **1. Executive Summary**
+## **1. Executive Summary**
 
 This report summarizes the operational performance for the second month of the SCP sandbox, with a specific focus on validating system resilience. All baseline stability metrics remain nominal.
 

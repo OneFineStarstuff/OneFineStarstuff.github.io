@@ -3,7 +3,7 @@
 **Document ID:** `OS-ARTIFACT-EAG-003-V1.0`
 **Classification:** Internal // Technical Specification
 
-# **DevSecOps Containment Risk Analysis**
+## **DevSecOps Containment Risk Analysis**
 
 ---
 

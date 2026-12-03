@@ -1,3 +1,5 @@
+# Omni-Sentinel Continuous Monitoring and Alerting Task Register
+
 <title>
 Omni-Sentinel Continuous Monitoring and Alerting Task Register — Loop Inventory, Configuration Baseline, and Post-Update Behavior (WP-137, 2026-12-03)
 </title>
@@ -7,8 +9,6 @@ This register clarifies, documents, and summarizes every continuously looping mo
 </abstract>
 
 <content>
-
-# Omni-Sentinel Continuous Monitoring and Alerting Task Register
 
 **Edition:** Edition 2 — WP-137 (2026-12-03)
 **Classification:** CONFIDENTIAL — BOARD USE ONLY (fictional governance simulation)

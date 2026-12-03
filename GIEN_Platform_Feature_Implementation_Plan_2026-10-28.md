@@ -1,3 +1,5 @@
+# GIEN Governance Platform — Comprehensive Implementation Plan and Architectural Design (WP-072)
+
 <title>
 GIEN Governance Platform — Comprehensive Implementation Plan and Architectural Design: RAGHealthMonitor Telemetry, Systemic-Risk Visualization, Voice Command Interfaces, Compliance Scanners, Audit Logging, Role-Based Access Control, and Enterprise AI Safety and Governance Reports aligned with the EU AI Act, NIST AI RMF 1.0, ISO/IEC 42001, ANSM, and GDPR — Work Package WP-072
 </title>

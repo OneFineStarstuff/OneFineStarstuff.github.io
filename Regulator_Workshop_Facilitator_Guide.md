@@ -5,7 +5,7 @@
 
 ---
 
-### **Setup (Pre-Meeting)**
+## **Setup (Pre-Meeting)**
 *   **Room:** U-shaped table to encourage discussion.
 *   **Tech:** Projector for the 10-slide deck, whiteboard/flip chart for capturing discussion points.
 *   **Materials:** Printed copies of the slide deck for all attendees.

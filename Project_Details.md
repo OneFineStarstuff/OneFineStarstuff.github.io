@@ -1,4 +1,4 @@
-🚀 AI‑Enhanced Creative Engine
+# 🚀 AI‑Enhanced Creative Engine
 - Generates, tests, and refines assets (logos, 3D emblems, motion graphics) in iterative cycles.
 - Integrates adaptive lighting, materials, and deployment‑ready formats so it can feed directly into branding, web, or presentations.
 - Could learn your aesthetic preferences over time and accelerate refinement.

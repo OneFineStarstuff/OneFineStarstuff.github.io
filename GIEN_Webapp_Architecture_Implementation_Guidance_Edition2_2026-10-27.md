@@ -1,3 +1,5 @@
+# GIEN Regulator-Ready Governance Web Application — Implementation Guidance, Edition 2 (WP-070)
+
 <title>
 GIEN Regulator-Ready Enterprise AI Governance and Systemic-Risk Supervisory Web Application — Consolidated Architectural and Implementation Guidance, Edition 2 (2026–2035) — Work Package WP-070
 </title>

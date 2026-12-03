@@ -34,7 +34,7 @@ ARSA-DTs are the evolution of the Supervisory Digital Twin, designed to operate 
     2.  **Deadman Heartbeat Integration:** The self-attestation proof must incorporate a recent, valid heartbeat from the Federated Dead-Man's Handshake protocol, proving the ARSA-DT is alive and connected to the global consensus.
     3.  **Treaty-Anchored Reporting Logic:** The proof must certify that the ARSA-DT's reporting outputs adhere to the formatting and semantic requirements of the currently active ICGC/GASO treaty protocols.
 *   **Circuit Diagram Snippet (Conceptual):**
-    ```
+    ```text
     // Circuit: ARSA_Self_Attest_v1
     Inputs: prevState, currentState, deadman_heartbeat, gaso_treaty_spec
 

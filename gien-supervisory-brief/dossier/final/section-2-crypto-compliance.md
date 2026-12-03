@@ -8,7 +8,7 @@
 
 ---
 
-### 2.1 Post-Quantum WORM Merkle-DAG Audit Ledger
+## 2.1 Post-Quantum WORM Merkle-DAG Audit Ledger
 
 The Omni-Sentinel Post-Quantum WORM Merkle-DAG audit ledger maintained uninterrupted cryptographic integrity across all mesh nodes in the 24-hour evaluation window.
 

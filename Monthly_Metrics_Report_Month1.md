@@ -6,7 +6,7 @@
 
 ---
 
-### **1. Executive Summary**
+## **1. Executive Summary**
 
 This report summarizes the operational performance, stability, and governance posture of the Sentinel AI / ASI Supervisory Control Plane (SCP) sandbox for its first month of operation.
 

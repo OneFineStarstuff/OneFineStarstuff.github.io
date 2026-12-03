@@ -86,7 +86,7 @@ Key obligations the backbones must evidence:
 
 ### 3.2 Target architecture (end state 2028-Q1)
 
-```
+```text
 PR opened
   └─ G1 INTEGRITY gates (current): lineage + PQC + Rego policy + quorum
   └─ G2 OBLIGATION gates (new): AI Act evidence object complete?

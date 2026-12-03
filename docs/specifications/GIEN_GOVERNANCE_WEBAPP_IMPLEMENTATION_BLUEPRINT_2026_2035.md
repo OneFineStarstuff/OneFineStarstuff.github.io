@@ -1,3 +1,5 @@
+# Navigating the Landscape of AI Safety and Global Governance — Governance Webapp Implementation Blueprint (2026–2035)
+
 <title>Navigating the Landscape of AI Safety and Global Governance</title>
 
 <abstract>
@@ -6,7 +8,7 @@ Implementation blueprint for the fictional GIEN Phase VI-δ and Omni-Sentinel AI
 
 <content>
 
-# Executive summary
+## Executive summary
 
 Build the product as an **evidence-management and supervisory decision-support system**, not as a source of regulatory approval. Each finding must answer: what system is in scope, which control applies, what evidence supports the result, who reviewed it, what remains unresolved, and what action is authorized.
 
@@ -165,9 +167,11 @@ AAP-1, CFE-1.0, Protocol SGR-028 and GIEN constitutional constructs are project-
 
 Submission packages should include: tagged report XML; manifest with paths, media types, source statuses, digests, timestamps and schema/tool versions; conformant OSCAL artefacts where required; claim-to-evidence index; exceptions/remediation; validation results; human sign-off; and limitations/unavailable evidence. Required wrapper:
 
-    <title>GIEN Supervisory Technical Dossier — [system / reporting window]</title>
-    <abstract>Scope, window, evidence status, material risks, limits and approvals.</abstract>
-    <content>Inventory, applicability, controls, tests, lineage, incidents, exceptions, remediation and sign-offs.</content>
+```text
+<title>GIEN Supervisory Technical Dossier — [system / reporting window]</title>
+<abstract>Scope, window, evidence status, material risks, limits and approvals.</abstract>
+<content>Inventory, applicability, controls, tests, lineage, incidents, exceptions, remediation and sign-offs.</content>
+```
 
 ## 9. Cross-jurisdictional mapping
 

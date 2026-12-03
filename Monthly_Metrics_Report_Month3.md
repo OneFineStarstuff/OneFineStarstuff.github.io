@@ -6,7 +6,7 @@
 
 ---
 
-### **1. Executive Summary**
+## **1. Executive Summary**
 
 This report concludes the final month of the initial three-month SCP sandbox evaluation period. This month's primary objective was to demonstrate **automated governance lifecycle management**, building upon the stability and resilience proven in Months 1 and 2.
 

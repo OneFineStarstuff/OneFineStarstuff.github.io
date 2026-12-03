@@ -28,7 +28,7 @@ This dossier is the day-203 (2026-07-22 UTC) regulator-ready consolidated superv
 
 ---
 
-# SECTION 1 — DASHBOARD CHECKLIST: ALL 10 GIEN CONTROL DOMAINS ⚙/◇
+## SECTION 1 — DASHBOARD CHECKLIST: ALL 10 GIEN CONTROL DOMAINS ⚙/◇
 
 Steady-state baseline carried from GIEN-DOSSIER-2026-202 §1 (incorporated by chain reference); day-203 deltas and domain verdicts:
 
@@ -53,7 +53,7 @@ Steady-state baseline carried from GIEN-DOSSIER-2026-202 §1 (incorporated by ch
 
 ---
 
-# SECTION 2 — TREATY-GRADE MECHANISMS, CONSTITUTIONAL INVARIANTS & ADVISORY CLOSE-OUT ◇/⚙
+## SECTION 2 — TREATY-GRADE MECHANISMS, CONSTITUTIONAL INVARIANTS & ADVISORY CLOSE-OUT ◇/⚙
 
 ### 2.1 Mechanisms & invariants
 
@@ -99,7 +99,7 @@ Close-out anchor: `0xa9fd11a08eb8fcbbb5b7a17b35d804d6a1d45dc85a2562f10b181d46157
 
 ---
 
-# SECTION 3 — SGR-028 / CFE-1.0 CONSTITUTIONAL & CRYPTOGRAPHIC GOVERNANCE ANALYSIS ◇
+## SECTION 3 — SGR-028 / CFE-1.0 CONSTITUTIONAL & CRYPTOGRAPHIC GOVERNANCE ANALYSIS ◇
 
 ### 3.1 Daily corpus verification
 
@@ -126,7 +126,7 @@ B-register anchor: `0x4555fe700f20daa42347da48cd9dc460b987d0f59df77d15524abc771a
 
 ---
 
-# SECTION 4 — OSCAL-MAPPED REPORTING & CROSS-JURISDICTIONAL COMPLIANCE MATRIX
+## SECTION 4 — OSCAL-MAPPED REPORTING & CROSS-JURISDICTIONAL COMPLIANCE MATRIX
 
 ### 4.1 OSCAL control-layer, behaviour-layer & planetary-layer results ⚙/◇
 
@@ -160,7 +160,7 @@ CJCM-delta anchor: `0xf22fa0f0428408d0f97c724b9ae105a0551ae60318826996a88f5b69e1
 
 ---
 
-# SECTION 5 — PQC, WORM/MERKLE LEDGER INTEGRITY & ZK-VERIFIED AI CONTROLS ⚙/◇
+## SECTION 5 — PQC, WORM/MERKLE LEDGER INTEGRITY & ZK-VERIFIED AI CONTROLS ⚙/◇
 
 ### 5.1 zk-verified AI controls (standing verification set)
 
@@ -186,7 +186,7 @@ Daily root anchored 00:05:01Z; chain **191→195→196→197→198→199→200�
 
 ---
 
-# SECTION 6 — EPOCH POSTURE 2026–2035 AND 2035–2100+, ROADMAP & REGISTRATION STATUS
+## SECTION 6 — EPOCH POSTURE 2026–2035 AND 2035–2100+, ROADMAP & REGISTRATION STATUS
 
 ### 6.1 Epoch 2026–2035 (operational/design ⚙/◇)
 
@@ -209,7 +209,7 @@ Covenant-status anchor: `0x51a69eb53cb139158a12a5fbd1cdb339d405077d45e1132ccbdb8
 
 ---
 
-# SECTION 7 — SUPERVISORY DESIGN GUIDANCE OF THE DAY ◇
+## SECTION 7 — SUPERVISORY DESIGN GUIDANCE OF THE DAY ◇
 
 Steady-state guidance items promoted from this arc's engineering sections, now standing practice:
 
@@ -221,12 +221,12 @@ Steady-state guidance items promoted from this arc's engineering sections, now s
 
 ---
 
-# SECTION 8 — CERTIFICATE, TRANSMITTAL, MANIFEST & SEALED STATUS
+## SECTION 8 — CERTIFICATE, TRANSMITTAL, MANIFEST & SEALED STATUS
 
 ### 8.1 Certificate & transmittal
 
 > **CERT-2026-203-01 — CERTIFICATE OF SUPERVISORY SUBMISSION READINESS.** The Daily GIEN Phase VI-δ Consolidated Supervisory Dossier dated 2026-07-22 (GIEN-DOSSIER-2026-203, Steady-State Resumption Edition) is **READY FOR SUPERVISORY SUBMISSION**: suite 19/19 PASS at `d281bd54` ⚙; 40 controls 37 PASS / 3 WARN / 0 FAIL; **dossier-level WARN register empty** (GIEN-SUP-2026-301 closed); FAI verified (anchor `0x76a1486b8aec16f688332b2c9ab6b2ab22dbfc1d9104521e425f357aade4c4f0`); MI-1 respected; tiers disclosed per ED1-CONST-03. Anchor: `0x4037f8d4253afa3eabbb3f26ee026bb925a5bb842af37c91773d1bb149dc4a1f`. Signed CGO/A3 · IVH/A4 (ML-DSA-65 detached ◇).
-
+>
 > **SUPERVISORY TRANSMITTAL — TO** the supervisory colleges (EU AI Office/ECB-SSM · Fed/OCC · MAS · HKMA · FCA/PRA), **2026-07-22**: we transmit dossier 203, resuming steady-state daily supervision after the consolidation days. Material items: posture GREEN 0 FAIL; G-SRI 29.76; **advisory GIEN-SUP-2026-301 closed in production on schedule** (MAS college notified with verification recipe); zkML coverage 87% (+1pp, ahead of B-3 curve); SCN-2026-191/192 (adverse-action probe, WORM ingestion stress) both clean with new FCRA/ECOA and SEC 17a-4 evidence bindings; Red Dawn scenario #5 opens 2026-07-28. Verification invitation: suite re-execution + Panels 13–15 replay + anchor recomputation per GIEN-GUIDE-2026-07-19. Anchor: `0x12d08349ce6c7a52014a759d6664e2c9e0421481537a13909ebe1d5646fd14ab`.
 
 ### 8.2 Transmission package manifest

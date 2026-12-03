@@ -6,7 +6,7 @@
 
 ---
 
-### **1. Objective**
+## **1. Objective**
 
 This document outlines the plan for a series of low-level, simulated stress tests to be conducted within the Supervisory Control Plane (SCP) sandbox during the upcoming monthly cycle.
 

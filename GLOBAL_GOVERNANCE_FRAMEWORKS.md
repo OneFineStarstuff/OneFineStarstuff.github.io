@@ -3,7 +3,7 @@
 **Document ID:** `OS-REPORT-AIS-002-V1.0`
 **Classification:** Confidential // Architectural Blueprint
 
-# **Global Governance Frameworks for AI Safety**
+## **Global Governance Frameworks for AI Safety**
 
 ---
 
