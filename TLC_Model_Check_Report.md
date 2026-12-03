@@ -6,16 +6,16 @@
 
 ## 1. Executive Summary
 
-This report documents the results of the initial run of the TLC model checker against the first draft of the SIP v3.0 formal specification.
+This report documents the results of the initial run of the TLC model checker against the first draft of the SIP v3.0 formal specification. 
 
 **The model checker found a critical flaw in the protocol's design, violating the `NoSilentDivergence` invariant.**
 
-Specifically, the model discovered a scenario where two institutions can have different logs, but the `network_state` variable is never updated to `"DivergenceDetected"`. This is a major finding and validates the necessity of this formal verification project.
+Specifically, the model discovered a scenario where two institutions can have different logs, but the `network_state` variable is never updated to `"DivergenceDetected"`. This is a major finding and validates the necessity of this formal verification project. 
 
 ## 2. Model Checking Configuration
 
 *   **Specification:** `SIP_v3_Formal_Specification.tla`
-*   **Invariants Checked:**
+*   **Invariants Checked:** 
     *   `TypeInv`: PASSED
     *   `RootConvergence`: PASSED (but misleading, see analysis)
     *   `NoSilentDivergence`: **FAILED**
@@ -33,7 +33,7 @@ TLC produced a counterexample trace that demonstrates the violation of the `NoSi
 5.  `ReceiveAttestation` fires, correctly appending the attestation to `node_logs["InstB"]`.
 6.  **Divergence:** At this point, `node_logs["InstA"]` and `node_logs["InstB"]` are different. The `NoSilentDivergence` invariant is now violated because `network_state` is still `"Stable"`.
 
-The root cause is simple: the current specification **lacks any process or logic to actually check for divergence and update the `network_state` variable.** The invariant is defined, but no part of the protocol enforces it.
+The root cause is simple: the current specification **lacks any process or logic to actually check for divergence and update the `network_state` variable.** The invariant is defined, but no part of the protocol enforces it. 
 
 The `RootConvergence` invariant passed only because the `ProposeSTH` and `SignSTH` processes were not specified in enough detail to actually cause a disagreement between the roots in the scenarios TLC explored. This is a false positive and will be addressed in the next iteration.
 

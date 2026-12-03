@@ -7,7 +7,7 @@
 
 This document presents the formal proposal from the GIEN Federated Pilot working group to transition the pilot program into a permanent, production-level network. The pilot has been an outstanding success, meeting all of its technical and governance objectives ahead of schedule.
 
-We have definitively proven that a secure, high-speed, and reliable network for sharing anonymized AI threat intelligence between G-SIFI institutions is not only possible but essential. The successful execution of all three threat-sharing drills demonstrated the network's ability to rapidly disseminate actionable intelligence about data drift, novel attack vectors, and complex recursive events.
+We have definitively proven that a secure, high-speed, and reliable network for sharing anonymized AI threat intelligence between G-SIFI institutions is not only possible but essential. The successful execution of all three threat-sharing drills demonstrated the network's ability to rapidly disseminate actionable intelligence about data drift, novel attack vectors, and complex recursive events. 
 
 We, the undersigned representatives of the participating institutions and the lead regulator, have unanimous confidence in the system's value and readiness. We request formal approval to operationalize the GIEN, moving it from a pilot to a permanent, trusted component of our collective AI risk management infrastructure.
 

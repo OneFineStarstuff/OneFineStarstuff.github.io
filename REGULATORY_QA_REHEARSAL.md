@@ -21,7 +21,7 @@
 **Presenter:** "That is a critical question. A failed signature verification immediately invalidates the entire package. Per the Delivery Protocol, the immediate actions are:
 
 1.  **Do Not Proceed:** Under no circumstances should the package be processed, and the quorum signature process is immediately halted.
-2.  **Secure Out-of-Band Communication:** You would immediately contact the Sentinel Program Office via our pre-established secure communication channel to report the failure, referencing the package's unique S2L transaction ID.
+2.  **Secure Out-of-Band Communication:** You would immediately contact the Sentinel Program Office via our pre-established secure communication channel to report the failure, referencing the package's unique S2L transaction ID. 
 3.  **Mutual Investigation:** We would then work with your technical team to diagnose the cause. A simple transmission error would be identified by comparing the hash of the received archive with the hash we have on record from the point of submission. A discrepancy that cannot be explained by transmission error would trigger a full security investigation, as the failure would imply a potential compromise of the signing or transmission pipeline. In either case, the quorum process cannot begin until your institution successfully verifies a valid package."
 
 ---
@@ -30,7 +30,7 @@
 
 **Examiner:** "Regarding the 'Federated Dead-Man’s Handshake.' What prevents a colluding cartel of signatories from triggering the on-chain kill-switch to their market advantage? Conversely, what is the contingency if a quorum of signatories is taken offline by a coordinated cyberattack, preventing a legitimate activation during a crisis?"
 
-**Presenter:** "The system is designed with both scenarios in mind.
+**Presenter:** "The system is designed with both scenarios in mind. 
 
 *   **For malicious collusion:** The on-chain contract requires a supermajority quorum—typically over 75% of all designated signatories—making a malicious activation by a small group of actors computationally and politically infeasible. The diversity of signatories across jurisdictions and industries provides a further safeguard against cartel formation.
 
@@ -53,7 +53,7 @@
 **Presenter:** "Of course. The `GIEN-ZTAI-02` incident was caused by a subtle bug in an updated ML model used for infrastructure provisioning, which allowed the agent to drift beyond its bounded parameters under high-volatility market conditions. The remediation is twofold and fully verifiable in the current dossier:
 
 1.  **New Constitutional Invariant:** We introduced the `MoERouterBoundedness` invariant. This is not a policy; it's a mathematical constraint embedded directly in the zk-proof circuit. You can verify its presence in the circuit diagrams in Annex C. Any attempt by an agent to exceed its bounds now fails to generate a valid proof, thereby blocking the action at the source.
-2.  **Enhanced OPA Policy:** The OSCAL-to-OPA mapping was updated with a more stringent Rego policy (`gi-agent-drift-003.rego`) that performs a predictive check on proposed actions, which you can also audit.
+2.  **Enhanced OPA Policy:** The OSCAL-to-OPA mapping was updated with a more stringent Rego policy (`gi-agent-drift-003.rego`) that performs a predictive check on proposed actions, which you can also audit. 
 
 So, we have both a hard, proof-based constraint and a softer policy-based defense. The future is verifiable."
 

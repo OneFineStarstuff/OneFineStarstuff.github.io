@@ -243,11 +243,11 @@ Record actual actor and decision, not just the displayed role. Where roles overl
 
 CI gates: TypeScript strict build/lint/tests; route smoke and accessibility; deterministic metric/threshold/freshness/UTC tests; prompt injection, RAG access, citation and output-schema tests; positive/negative Rego tests; pinned OSCAL/JSON Schema validation; export authorization/redaction/CSV formula-injection tests; VoiceCommander denial/ambiguity tests; emergency-stop persistence/idempotency/timeout drills; privacy deletion/retention tests; dependency/SBOM/CodeQL/secret/container scans; and evidence-manifest integrity.
 
-**Phase 0:** map current routes/dependencies/sources, label fixtures, define metrics, fix workflow YAML and add evidence schemas.
-**Phase 1:** secure application shell, OIDC, typed APIs, accessible dashboard and AlertHistory.
-**Phase 2:** RAG lineage, applicability data model, OSCAL/OPA checks and versioned dossiers.
-**Phase 3:** metric method registry, freshness/uncertainty, Digital Twin replay and backend stop controller in non-production.
-**Phase 4:** CCaaS privacy/legal review, redaction/retention/rights and offline workflow-recommendation evaluation.
+**Phase 0:** map current routes/dependencies/sources, label fixtures, define metrics, fix workflow YAML and add evidence schemas.  
+**Phase 1:** secure application shell, OIDC, typed APIs, accessible dashboard and AlertHistory.  
+**Phase 2:** RAG lineage, applicability data model, OSCAL/OPA checks and versioned dossiers.  
+**Phase 3:** metric method registry, freshness/uncertainty, Digital Twin replay and backend stop controller in non-production.  
+**Phase 4:** CCaaS privacy/legal review, redaction/retention/rights and offline workflow-recommendation evaluation.  
 **Phase 5:** threat model, penetration test, independent control review, resilience drills, restore/key-rotation tests and management review.
 
 A workflow state of startup_failure with no jobs/logs must be distinguished from a test failure; it indicates a workflow-startup/infrastructure outcome pending separate diagnosis.

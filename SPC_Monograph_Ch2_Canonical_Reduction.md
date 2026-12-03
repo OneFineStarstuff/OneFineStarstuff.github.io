@@ -57,7 +57,7 @@ This property establishes that any semantic map `f` from `X` can be "factored th
 
 ### **2.5 The Initiality of the Canonical Factorization**
 
-We now elevate the universal property to a categorical statement, which reveals its true power.
+We now elevate the universal property to a categorical statement, which reveals its true power. 
 
 **Definition 2.6 (Category of Semantic Factorizations).** Let `I: X → S` be an interpretation. The **category of semantic factorizations of I**, denoted `Fact(I)`, is defined as follows:
 - **Objects:** An object is a pair `(Y, f)` where `f: X → Y` is a function compatible with `∼_I`.

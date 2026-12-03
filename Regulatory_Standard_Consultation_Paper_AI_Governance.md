@@ -10,7 +10,7 @@
 
 This paper invites public comment on a proposed new regulatory standard for the management and supervision of artificial intelligence (AI) and machine learning (ML) models within Global Systemically Important Financial Institutions (G-SIFIs).
 
-Over the past several years, this committee has closely monitored a multi-institutional initiative that developed a novel, three-tiered architecture for AI governance. This architecture, consisting of a local Supervisory Control Plane (SCP), a federated Governance Incident Exchange Network (GIEN), and a meta-analytical Hydra Defense Layer (HDL), has proven to be highly effective in managing both idiosyncratic and systemic AI risks in a live production environment.
+Over the past several years, this committee has closely monitored a multi-institutional initiative that developed a novel, three-tiered architecture for AI governance. This architecture, consisting of a local Supervisory Control Plane (SCP), a federated Governance Incident Exchange Network (GIEN), and a meta-analytical Hydra Defense Layer (HDL), has proven to be highly effective in managing both idiosyncratic and systemic AI risks in a live production environment. 
 
 We have concluded that the principles underlying this architecture represent a new, higher standard of care. This proposal aims to codify these principles into a mandatory framework for all G-SIFIs to ensure the stability and integrity of the global financial system in an era of advanced AI.
 

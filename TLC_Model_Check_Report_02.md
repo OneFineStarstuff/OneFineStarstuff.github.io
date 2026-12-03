@@ -15,7 +15,7 @@ However, as predicted, the increased realism of the model has revealed a new, mo
 ## 2. Model Checking Configuration
 
 *   **Specification:** `SIP_v3_Formal_Specification.tla` (with `CheckDivergence` process)
-*   **Invariants Checked:**
+*   **Invariants Checked:** 
     *   `TypeInv`: PASSED
     *   `RootConvergence`: **FAILED**
     *   `NoSilentDivergence`: **PASSED**

@@ -12,7 +12,7 @@ Regulators and senior executives are not interested in the raw data; they need t
 
 *(Use a clean, corporate template. Logos in the corners.)*
 
----
+--- 
 
 **(Top Left Quadrant) The Governance Stack: Our Defense-in-Depth**
 
@@ -26,7 +26,7 @@ Regulators and senior executives are not interested in the raw data; they need t
 
 *Next to the diagram, have a single, large green checkmark with the text: **"All Layers Verified & Nominal"**.*
 
----
+--- 
 
 **(Top Right Quadrant) Daily Operational Status**
 
@@ -39,7 +39,7 @@ Regulators and senior executives are not interested in the raw data; they need t
 
 *Add a single sentence below: "Continuous, automated verification confirms all systems are operating securely and within design parameters."*
 
----
+--- 
 
 **(Bottom Half of Slide) The Supervisory Evolution Timeline**
 
@@ -56,7 +56,7 @@ Regulators and senior executives are not interested in the raw data; they need t
 
 *A large arrow should point to **[CURRENT]** to orient the viewer.*
 
----
+--- 
 
 ## 3. Key Takeaways for Presenters
 

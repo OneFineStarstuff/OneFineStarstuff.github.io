@@ -12,7 +12,7 @@ This document presents the comprehensive design, formal specification, and imple
 
 ## **1. Unified SCP Core and Zero-Trust Governance Stack**
 
-The core of the system is a unified SCP instance deployed per institution, operating within a zero-trust governance stack.
+The core of the system is a unified SCP instance deployed per institution, operating within a zero-trust governance stack. 
 
 *   **SCP Core + Governance State Machine (GSM):** The central decision engine, implemented in Go for performance and concurrency. The GSM formally defines the operational states of a supervised model (e.g., `Normal`, `Warning`, `Contained`, `PendingApproval`, `Halted`). Transitions are not arbitrary but are governed by strict, auditable rules.
 *   **Trusted Execution Environments (TEEs):** All SCP Core components and supervised AI models run within TEEs (e.g., Intel SGX, AMD SEV). This ensures runtime integrity, protecting both the model's IP and the SCP's decision-making process from host-level compromise.

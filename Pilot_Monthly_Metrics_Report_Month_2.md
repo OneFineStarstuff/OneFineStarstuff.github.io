@@ -6,7 +6,7 @@
 
 ## 1. Executive Summary
 
-This inaugural report for the SCP Live Pilot Program confirms the successful completion of the initial setup and integration phase. Over the past two months, the Supervisory Control Plane has been successfully deployed into the pre-production Kubernetes environment and fully integrated with the target credit scoring model.
+This inaugural report for the SCP Live Pilot Program confirms the successful completion of the initial setup and integration phase. Over the past two months, the Supervisory Control Plane has been successfully deployed into the pre-production Kubernetes environment and fully integrated with the target credit scoring model. 
 
 The system is stable, telemetry is flowing, and all core components, including the PQC-WORM log and TEE attestations, are operating within nominal parameters. The pilot has officially moved from setup to live operation. The focus for the upcoming month will be the execution of the first live Human-in-the-Loop (HITL) workflow involving business operators.
 

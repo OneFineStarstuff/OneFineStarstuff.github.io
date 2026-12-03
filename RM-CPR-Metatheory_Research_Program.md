@@ -6,7 +6,7 @@
 
 ### **1. Vision and Scope**
 
-This document outlines a research program for the formal metatheory of the RM-CPR Governance Architecture Model (GAM). The GAM (RM-CPR-GAM-1.0) posits that the RM-CPR ecosystem can be modeled as a closed system of constitutional governance, serving as a structural proof system. This program aims to provide the rigorous mathematical foundations required to realize that vision.
+This document outlines a research program for the formal metatheory of the RM-CPR Governance Architecture Model (GAM). The GAM (RM-CPR-GAM-1.0) posits that the RM-CPR ecosystem can be modeled as a closed system of constitutional governance, serving as a structural proof system. This program aims to provide the rigorous mathematical foundations required to realize that vision. 
 
 The central goal is to develop a **Semantic Preservation Calculus**, a formal system that not only describes the state and operations of the governance ecosystem but also guarantees that the *meaning* encoded in its constitutional core is preserved through all operations and future evolution.
 

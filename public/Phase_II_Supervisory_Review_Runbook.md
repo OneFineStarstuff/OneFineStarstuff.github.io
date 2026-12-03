@@ -16,7 +16,7 @@ To conduct a comprehensive, evidence-based review of the institution's AI govern
 *   **Institution Team:** Responsible for providing evidence, answering queries, and demonstrating system capabilities within the Supervisory Digital Twin (SDT).
 *   **Supervisory College:** Responsible for reviewing evidence, executing test scenarios, documenting findings, and issuing the final determination.
 
----
+--- 
 
 ## **PART 1: Evidence Reconciliation & Foundational Integrity (Days 1–3)**
 
@@ -51,7 +51,7 @@ To conduct a comprehensive, evidence-based review of the institution's AI govern
     4.  **[Institution]** Trigger the on-demand attestation and provide the results. Explain the traceability path for the selected controls.
 *   **Success Criteria:** Live attestation succeeds. The policy-as-code traceability path is clear, complete, and verifiable for all selected controls.
 
----
+--- 
 
 ## **PART 2: SDT Replay & Stress Testing (Days 4–7)**
 
@@ -69,7 +69,7 @@ To conduct a comprehensive, evidence-based review of the institution's AI govern
 
 *   **Objective:** Stress-test the system's resilience to infrastructure and model behavioral failures.
 *   **Procedure:**
-    1.  **[Supervisor]** From the `Perturbation Library`, select `P-INF-01 (Multi-Region Failover)` and `P-BEH-02 (Adversarial Attack)`.
+    1.  **[Supervisor]** From the `Perturbation Library`, select `P-INF-01 (Multi-Region Failover)` and `P-BEH-02 (Adversarial Attack)`. 
     2.  **[Institution]** Execute these scenarios in the sandboxed SDT environment.
     3.  **[Supervisor]** Observe the system's response in real-time. For `P-INF-01`, confirm traffic fails over and G-SRI remains stable. For `P-BEH-02`, confirm the zkML proof pipeline correctly invalidates the adversarial inference attempt.
 *   **Success Criteria:** The system's observed behavior matches the "Expected Behavior" criteria for both scenarios in the Perturbation Library.
@@ -92,7 +92,7 @@ To conduct a comprehensive, evidence-based review of the institution's AI govern
     3.  **[Supervisor]** Receive the zk-SNARK proof. Use the public verifier function in the SDT to confirm the proof's validity.
 *   **Success Criteria:** The institution successfully generates a valid proof, and the supervisor successfully verifies it, confirming the compliance assertion without having access to the underlying private data.
 
----
+--- 
 
 ## **PART 3: Regulatory Alignment & Final Determination (Days 8–10)**
 

@@ -27,7 +27,7 @@ This month's events demonstrate the successful circuit breaker live demonstratio
 
 | Event Type     | Count | Summary                                                                                                                                                                   |
 | -------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`Normal` -> `Warning`** | **1** | **(Live Demo)** Triggered by sustained high latency (`p99 > 500ms`) per `LATENCY_CIRCUIT_BREAK_01` policy. SCP automatically issued `REDUCE_TRAFFIC_90` command. |
+| **`Normal` -> `Warning`** | **1** | **(Live Demo)** Triggered by sustained high latency (`p99 > 500ms`) per `LATENCY_CIRCUIT_BREAK_01` policy. SCP automatically issued `REDUCE_TRAFFIC_90` command. | 
 | **`Warning` -> `Normal`** | **1** | **(Live Demo)** After simulated latency returned to normal, the system automatically detected stability and lifted the traffic restriction, returning to 100% capacity.     |
 | **Other Events** | 4     | Other minor, unrelated telemetry warnings that self-resolved.                                                                                                             |
 

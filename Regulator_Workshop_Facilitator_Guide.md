@@ -46,7 +46,7 @@
 *   **(40-80 mins) Facilitated Group Discussion:**
     *   **Action:** Go to the whiteboard. Write down the four questions as headers.
     *   **Facilitator:** "Let's start with question one: What are the biggest blind spots you see today?" (Go around the room).
-    *   **Facilitator:** As the discussion flows, guide it through the other questions. Focus on capturing key points on the whiteboard.
+    *   **Facilitator:** As the discussion flows, guide it through the other questions. Focus on capturing key points on the whiteboard. 
     *   **Key Topics to Probe:**
         *   **Governance Drift:** Is this real? Have they seen examples? How would they currently even look for it?
         *   **Systemic Coordination Risks:** If one firm's AI governance drifts, how could it affect others? What happens if interacting AI agents from different firms create a systemic issue?

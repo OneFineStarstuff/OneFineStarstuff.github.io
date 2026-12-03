@@ -8,7 +8,7 @@
 
 This document presents the formal proposal to deploy the Supervisory Control Plane (SCP) into the live production environment. The SCP Live Pilot Program, conducted over the past twelve months, has been an unqualified success. All pilot objectives were met or exceeded, providing overwhelming evidence of the SCP's stability, effectiveness, and readiness for a production role.
 
-The pilot has demonstrated that the SCP is not merely a theoretical construct but a robust, operational system that provides unparalleled, evidence-based assurance for high-risk AI models. We have proven its ability to operate continuously for thousands of hours, seamlessly integrate with business workflows through the HITL process, and automatically verify model fairness using zero-knowledge proofs.
+The pilot has demonstrated that the SCP is not merely a theoretical construct but a robust, operational system that provides unparalleled, evidence-based assurance for high-risk AI models. We have proven its ability to operate continuously for thousands of hours, seamlessly integrate with business workflows through the HITL process, and automatically verify model fairness using zero-knowledge proofs. 
 
 We have full confidence in the system's ability to enhance the safety, soundness, and compliance of our most critical AI systems. We respectfully request sign-off to proceed with a phased production deployment in the upcoming year.
 

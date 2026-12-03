@@ -36,13 +36,13 @@ export interface MatrixCell {
 export const MATRIX_ROWS: MatrixRow[] = [
   { id: 'CD-01', domainId: 'CD-01', name: 'Constitutional Invariant Enforcement', description: 'TLA+-verified enforcement of CI-001..CI-024 across governance epochs.', isSubControl: false },
   { id: 'CD-01.1', domainId: 'CD-01', name: 'TLA+ Kernel Specification Proofs', description: 'Automated formal proofs for kernel safety invariants (CI-001..CI-008).', isSubControl: true },
-
+  
   { id: 'CD-02', domainId: 'CD-02', name: 'AI Model Governance & Drift Containment', description: 'Model registry, drift telemetry and tiered containment for Sentinel model estate.', isSubControl: false },
   { id: 'CD-02.1', domainId: 'CD-02', name: 'StaR-MoE Policy & Routing Audit', description: 'Routing distribution stability and expert load balancing checks.', isSubControl: true },
-
+  
   { id: 'CD-03', domainId: 'CD-03', name: 'Cryptographic Integrity & PQC Ledger', description: 'Post-quantum WORM Merkle-DAG audit ledger and FIPS 203/204/205 suite.', isSubControl: false },
   { id: 'CD-03.1', domainId: 'CD-03', name: 'ML-DSA-65 Signature Verification', description: 'FIPS 204 signature verification on all published governance attestation blocks.', isSubControl: true },
-
+  
   { id: 'CD-04', domainId: 'CD-04', name: 'Zero-Trust Architecture & TEE Attestation', description: 'RTEE node attestation, zero-trust policy enforcement and root-of-trust coherence.', isSubControl: false },
   { id: 'CD-04.1', domainId: 'CD-04', name: 'vTPM Quote Quorum Verification', description: 'Hardware PCR measurement validation across distributed enclave cluster.', isSubControl: true },
 

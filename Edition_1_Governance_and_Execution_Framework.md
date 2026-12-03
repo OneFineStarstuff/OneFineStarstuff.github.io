@@ -1,9 +1,9 @@
 # Edition 1 SAF Campaign: Architectural and Operational Framework
 
-**Document ID:** SAF-OP-ED1-2026
-**Status:** Normative / Frozen Baseline
-**Authority:** Sentinel AI Governance Suite (Edition 1)
-**Classification:** Public / Regulatory Specification
+**Document ID:** SAF-OP-ED1-2026  
+**Status:** Normative / Frozen Baseline  
+**Authority:** Sentinel AI Governance Suite (Edition 1)  
+**Classification:** Public / Regulatory Specification  
 
 ---
 

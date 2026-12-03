@@ -9,7 +9,7 @@
 
 ## **1.0 Introduction: The Necessity of Global Cooperation**
 
-While the Omni-Sentinel stack provides the technical means for verifiable AI governance, technology alone is insufficient. The existential risks outlined in our first report are global in nature and respect no borders. A malicious AI developed in one nation can affect all nations. A structural failure in a globally integrated AI network can cascade across the planet.
+While the Omni-Sentinel stack provides the technical means for verifiable AI governance, technology alone is insufficient. The existential risks outlined in our first report are global in nature and respect no borders. A malicious AI developed in one nation can affect all nations. A structural failure in a globally integrated AI network can cascade across the planet. 
 
 Therefore, a robust, enforceable, and global governance framework is not an option; it is a prerequisite for long-term civilizational survival. This report details the proposed multi-layered framework that the Omni-Sentinel architecture is designed to support and enforce.
 
@@ -53,6 +53,6 @@ As civilization expands, this framework is designed to evolve:
 
 ## **4.0 Conclusion**
 
-Global AI governance is not a political ideal; it is an engineering requirement. The frameworks and treaties proposed in this document—the ICGC, the GASO treaty, and their future successors—provide the necessary structure for global cooperation.
+Global AI governance is not a political ideal; it is an engineering requirement. The frameworks and treaties proposed in this document—the ICGC, the GASO treaty, and their future successors—provide the necessary structure for global cooperation. 
 
 The Omni-Sentinel stack is the instrument that makes this structure a verifiable reality, transforming international agreements from paper promises into cryptographically enforced constraints. It provides the trust, transparency, and technical assurance required for nations to collaborate on managing the most profound technological transition in human history.

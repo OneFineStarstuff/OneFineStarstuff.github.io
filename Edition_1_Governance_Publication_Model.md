@@ -1,9 +1,9 @@
 # Edition 1 Governance Publication Model & EV-SAF-002 Operational Baseline
 
-**Document ID:** SENTINEL-GOV-ED1-PUB
-**Version:** Edition 1.0 (Frozen)
-**Status:** Normative Archival Record
-**Classification:** Public / Regulatory Reference
+**Document ID:** SENTINEL-GOV-ED1-PUB  
+**Version:** Edition 1.0 (Frozen)  
+**Status:** Normative Archival Record  
+**Classification:** Public / Regulatory Reference  
 
 ---
 
