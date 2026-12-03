@@ -302,7 +302,7 @@ class WORMObjectLockVerifier:
             print(f"[WORM-VERIFY] batch data is not a JSON array in {path}")
             return False
         recomputed = hashlib.sha384(
-            json.dumps(data, sort_keys=True, separators=(",", ":")).encode()
+            json.dumps(data, sort_keys=True).encode()
         ).hexdigest()
         if recomputed != payload.get("merkle_root"):
             print(f"[WORM-VERIFY] local artifact digest mismatch in {path}")
