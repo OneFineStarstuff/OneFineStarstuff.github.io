@@ -6,7 +6,10 @@ The governance and delivery repository for the **GIEN** planetary governance mes
 
 ## What lives here
 
-- **Daily supervisory dossiers** — one `GIEN_Daily_Dossier_YYYY-MM-DD.md` per day at repo root, in the canonical 10-section supervisory package format (header block + dashboard checklist, corpus index, perturbations and drills, PQC signature blocks, submission readiness certificate, transmission manifest). Latest: [GIEN_Daily_Dossier_2026-11-04.md](GIEN_Daily_Dossier_2026-11-04.md)
+- **Daily supervisory dossiers** — one `GIEN_Daily_Dossier_YYYY-MM-DD.md` per day at repo root, in the canonical 10-section supervisory package format (header block + dashboard checklist, corpus index, perturbations and drills, PQC signature blocks, submission readiness certificate, transmission manifest). Latest: [GIEN_Daily_Dossier_2026-12-04.md](GIEN_Daily_Dossier_2026-12-04.md)
+- **Continuous monitoring and alerting task register** — [OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md](OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md) (WP-137): the authoritative inventory of all continuously looping monitoring and alerting tasks (T1-T6 in-process, S1-S10 supervisory), each with purpose, current configuration, polling frequency, telemetry sources, and post-update remediation contracts
+- **CI trust / knowledge backbone compliance plan** — [GIEN_CI_Trust_Knowledge_Backbone_Compliance_Plan.md](GIEN_CI_Trust_Knowledge_Backbone_Compliance_Plan.md) (WP-137): implementation and compliance plan mapped to EU AI Act (Regulation (EU) 2024/1689) and DORA (Regulation (EU) 2022/2554) timelines, EUR-Lex verified
+- **Operational monitor** — `omni_sentinel_24h_monitor.py` (Edition 2, WP-137): the continuously looping monitor with the alerting ladder (GREEN / EL-1 / ELEVATED / RED), TEE/TPM PCR attestation, G-SRI computation, and the pqc_worm_logger S3 Object Lock batch verification task (T5)
 - **Governance platform SPA** — `gien-platform/`, a runnable regulator-ready supervisory dashboard (React 18 + TypeScript + Vite; CI-verified via the path-scoped `gien-platform-ci.yml` workflow)
 - **Schema-first Governance Telemetry API** — `api/` with an OpenAPI 3.1 schema of record and a drift gate (WP-087 control C1)
 - **Governance artifacts** — OSCAL 1.1.2 catalogs, OPA/Rego release gates, TLA+ containment specs, Circom G-SRI circuits, and the PQC WORM logger
