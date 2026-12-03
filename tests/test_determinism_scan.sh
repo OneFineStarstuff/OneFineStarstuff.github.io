@@ -12,7 +12,7 @@ cat > "$TMP_DIR/src/comment.ts" <<'EOF'
 /// Math.random should not trigger this scanner in documentation.
 EOF
 
-DETERMINISM_SCAN_DIR="$TMP_DIR/src" "$ROOT_DIR/scripts/determinism_scan.sh" >/dev/null
+DETERMINISM_SCAN_DIR="$TMP_DIR/src" sh "$ROOT_DIR/scripts/determinism_scan.sh" >/dev/null
 
 cat > "$TMP_DIR/src/implementation.ts" <<'EOF'
 export const nonDeterministicValue = Math.random();
