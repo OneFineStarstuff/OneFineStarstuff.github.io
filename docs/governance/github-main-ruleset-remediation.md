@@ -1,7 +1,7 @@
 # Main-branch ruleset remediation
 
-**Repository:** OneFineStarstuff/OneFineStarstuff.github.io  
-**Ruleset:** #First Ruleset (ID 3073436)  
+**Repository:** OneFineStarstuff/OneFineStarstuff.github.io
+**Ruleset:** #First Ruleset (ID 3073436)
 **Purpose:** record the intended GitHub-hosted protection configuration after the CI release gate is stable.
 
 This document is a configuration runbook. It does not itself change GitHub-hosted ruleset settings.

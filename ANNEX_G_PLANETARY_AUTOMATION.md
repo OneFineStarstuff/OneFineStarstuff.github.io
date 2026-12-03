@@ -20,7 +20,7 @@ CAOT will be a new set of international accords, building upon the ICGC/GASO fra
 *   **Sovereignty-Constraint Enforcement:** The primary technical innovation is the concept of **Treaty-Circuit Diagrams**. These are formal logic circuits that directly encode treaty-level sovereignty constraints into the OPA/Rego policy engine and the underlying zk-proof generation process.
     *   **Example Treaty-Circuit (`CAOT-ECON-001` - Economic Stability):**
         *   **Input:** An ARSA-DT proposes a portfolio rebalancing action that crosses a jurisdictional border.
-        *   **Circuit Logic:** The circuit will verify that the proposed action does not violate (1) the host nation's capital control laws, (2) the agent's own risk parameters, and (3) the global systemic risk thresholds defined in the GASO accords. 
+        *   **Circuit Logic:** The circuit will verify that the proposed action does not violate (1) the host nation's capital control laws, (2) the agent's own risk parameters, and (3) the global systemic risk thresholds defined in the GASO accords.
         *   **Output:** A zero-knowledge proof that is only valid if all three constraints are met. Without a valid proof, the action is automatically blocked by the Omni-Sentinel Mesh.
 
 ---
@@ -37,16 +37,16 @@ ARSA-DTs are the evolution of the Supervisory Digital Twin, designed to operate 
     ```
     // Circuit: ARSA_Self_Attest_v1
     Inputs: prevState, currentState, deadman_heartbeat, gaso_treaty_spec
-    
+
     // Constraint 1: Prove valid state transition
     constrains(is_valid_transition(prevState, currentState));
-    
+
     // Constraint 2: Prove liveness
     constrains(is_recent_heartbeat(deadman_heartbeat));
-    
+
     // Constraint 3: Prove reporting compliance
     constrains(is_compliant_report(currentState, gaso_treaty_spec));
-    
+
     // Output: zk-SNARK proof
     ```
 
