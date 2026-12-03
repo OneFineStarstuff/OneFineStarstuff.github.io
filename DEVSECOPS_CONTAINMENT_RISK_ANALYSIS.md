@@ -32,7 +32,7 @@ An incident is triggered when one of the following detection vectors fires:
 
 1.  **ZKP Attestation Failure (Vector: `ZKP_FAIL`):** An AutonomousSupervisoryAgent (ASA) reports that a target agent has failed to provide a valid and timely Zero-Knowledge Proof. This is the most serious detection vector.
 2.  **Policy Violation (Vector: `POLICY_VIOLATION`):** An agent's internal OPA engine blocks an action that would have violated a loaded policy.
-3.  **Drift Threshold Breach (Vector: `DRIFT_BREACH`):** A model's operational drift metric (monitored in the Governance Cockpit) exceeds its pre-defined safe operating parameters.
+3.  **Drift Threshold Breach (Vector: `DRIFT_BREACH`):** A model's operational drift metric (monitored in the Governance Cockpit) exceeds its predefined safe operating parameters.
 4.  **Human Escalation (Vector: `MANUAL_ESCALATION`):** A human operator manually triggers a containment protocol through the Governance Cockpit.
 
 ---

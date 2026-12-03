@@ -84,6 +84,7 @@ ALERT_RANK = {
     AlertLevel.RED: 3,
 }
 
+
 def resolve_worm_status(
     previous_status: bool | None,
     commit_succeeded: bool | None = None,
@@ -95,6 +96,7 @@ def resolve_worm_status(
     if verification_result is not None:
         return verification_result
     return previous_status
+
 
 REMEDIATION_ACTIONS = {
     AlertLevel.GREEN: [

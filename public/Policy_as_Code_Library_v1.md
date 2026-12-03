@@ -34,7 +34,7 @@ decision = "RATE_LIMIT" {
 ## 3. Policy: `govern_ambiguous_confidence`
 
 *   **ID:** `GAC-001`
-*   **Description:** This policy is designed for high-value transaction models (e.g., credit origination, large payment processing). It triggers when the model's confidence score for a transaction falls within a pre-defined "grey area" (e.g., between 60% and 75% confidence) for a transaction above a certain monetary value.
+*   **Description:** This policy is designed for high-value transaction models (e.g., credit origination, large payment processing). It triggers when the model's confidence score for a transaction falls within a predefined "grey area" (e.g., between 60% and 75% confidence) for a transaction above a certain monetary value.
 *   **Graduated Intervention:** The policy prescribes a `REDIRECT_TO_HUMAN_REVIEW` action. The specific transaction is flagged and routed to a human expert for final approval, while the model continues to process other, more clear-cut transactions without interruption.
 *   **Rego Code:**
 

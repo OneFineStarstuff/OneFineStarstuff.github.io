@@ -62,9 +62,7 @@ def load_monitor(monkeypatch):
 
 
 def make_batch(batch_id: str, timestamp: str, data: list[dict]) -> dict:
-    digest = hashlib.sha384(
-        json.dumps(data, sort_keys=True).encode()
-    ).hexdigest()
+    digest = hashlib.sha384(json.dumps(data, sort_keys=True).encode()).hexdigest()
     return {
         "batch_id": batch_id,
         "timestamp": timestamp,
@@ -80,9 +78,7 @@ def make_batch(batch_id: str, timestamp: str, data: list[dict]) -> dict:
 
 
 def write_batch(directory: Path, filename: str, payload: dict) -> None:
-    (directory / filename).write_text(
-        json.dumps(payload), encoding="utf-8"
-    )
+    (directory / filename).write_text(json.dumps(payload), encoding="utf-8")
 
 
 def test_verifier_fails_closed_when_a_committed_batch_is_expected(
@@ -94,9 +90,7 @@ def test_verifier_fails_closed_when_a_committed_batch_is_expected(
     assert module.WORMObjectLockVerifier().verify_latest() is False
 
 
-def test_verifier_selects_latest_batch_by_timestamp_not_filename(
-    tmp_path, monkeypatch
-):
+def test_verifier_selects_latest_batch_by_timestamp_not_filename(tmp_path, monkeypatch):
     module = load_monitor(monkeypatch)
     monkeypatch.chdir(tmp_path)
 

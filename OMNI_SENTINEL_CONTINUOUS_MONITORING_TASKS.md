@@ -182,7 +182,7 @@ These tasks run in the GIEN/Sentinel control planes and CI system. Each is liste
 ### S10 — Daily dossier sealing and transmission
 
 - **Purpose.** Freeze the 24h evaluation window (09:00 UTC to 09:00 UTC), seal the ten-section dossier, sign with the three PQC primitives, chain the Merkle root, and transmit the proof package.
-- **Current configuration.** Dossier-337 sealed and transmitted (Google Drive docx+pdf, Notion, GitHub, knowledge baseline). Next: dossier-338, Friday 2026-12-04, window 2026-12-03 09:00 → 2026-12-04 09:00 UTC.
+- **Current configuration.** Dossier-337 sealed and transmitted (Google Drive docx+PDF, Notion, GitHub, knowledge baseline). Next: dossier-338, Friday 2026-12-04, window 2026-12-03 09:00 → 2026-12-04 09:00 UTC.
 - **Frequency.** Daily at window close (09:00 UTC).
 - **Telemetry sources.** All of the above; window roots of T4/T5; OSCAL rev; TLA+ rev.
 - **Post-update behavior and remediation.** After the compliance update the certificate block additionally asserts EU AI Act Article 17 QM evidence completeness and DORA Article 30 register state. Remediation for unsealable windows: certificate withheld; regulator notified; incident timeline assembled from S1/S5 logs.

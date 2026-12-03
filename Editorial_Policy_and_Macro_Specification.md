@@ -22,8 +22,7 @@ This checklist must be applied to all chapter submissions to ensure absolute com
     - [ ] **Confirm that the Semantic Quotient Functor is exclusively denoted by the macro `\QFunctor` (which renders as `Q`)** throughout the text, definitions, and diagrams.
 
 4.  **Absence of Contradictory Definitions:**
-    - [ ] **Ensure no local or chapter-specific `
-ewcommand` or `\def` statements exist** that override the centrally-defined policy macros from the monograph's main style file.
+    - [ ] **Ensure no local or chapter-specific `\newcommand` or `\def` statements exist** that override the centrally-defined policy macros from the monograph's main style file.
 
 ### **2. Formal Specification of the Macro-Expansion Map**
 

@@ -19,7 +19,7 @@ This dossier is the day-203 (2026-07-22 UTC) regulator-ready consolidated superv
 | **Classification** | G-SIFI CRITICAL / REGULATOR-READY (SR 26-2 / EU AI Act Annex IV / DORA) |
 | **Scope** | G-SIFIs, Global 2000, Fortune 500 financial institutions; 48 mesh nodes; 5 jurisdictions (EU/US/SG/HK/UK) |
 | **Prepared under** | Sentinel Governance Monograph v3.0 · GIES v1.0 · Edition 1 `ED1-SPEC-2026-001` · SGI v6.0 · UCI v6.0 · CFE-1.0 |
-| **Verification anchor** | Runnable assurance suite **19/19 PASS** at repo head commit `d281bd54` (re-executable: `bash governance_artifacts/run_runnable_assurance.sh`) |
+| **Verification anchor** | Runnable assurance suite **19/19 PASS** at repository head commit `d281bd54` (re-executable: `bash governance_artifacts/run_runnable_assurance.sh`) |
 | **Dossier chain** | 191 → 195 → 196 → 197 → 198 → 199 → 200 → 201 → 202 → **203** (Merkle-linked, §8) |
 | **G-SRI (composite)** | **29.76 / 100** (Stable; Δ −0.05 vs 2026-07-21; threshold < 85.0) |
 | **Overall Posture** | **[OPERATIONAL – GREEN]** — **dossier-level WARN register now EMPTY** (render-seed closed §2.3); 3 dashboard WARN; 1 `[COVERAGE GAP]` (zkML 87%) |

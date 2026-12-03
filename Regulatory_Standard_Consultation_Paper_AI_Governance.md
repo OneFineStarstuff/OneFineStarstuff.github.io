@@ -19,7 +19,7 @@ We have concluded that the principles underlying this architecture represent a n
 We propose that all G-SIFIs be required to implement systems that adhere to the following three pillars of AI governance:
 
 *   **Pillar 1: Real-Time, Automated Local Supervision (The SCP Principle)**
-    *   **Requirement:** All critical AI models must be governed by an automated system capable of real-time monitoring, policy enforcement, and intervention. This system must operate independently of the model it governs and be capable of taking automated actions (e.g., containment, shutdown) based on pre-defined, auditable policies.
+    *   **Requirement:** All critical AI models must be governed by an automated system capable of real-time monitoring, policy enforcement, and intervention. This system must operate independently of the model it governs and be capable of taking automated actions (e.g., containment, shutdown) based on predefined, auditable policies.
     *   **Rationale:** Manual, periodic review is no longer sufficient to manage the risks posed by high-speed, autonomous models. Continuous, automated supervision is required.
 
 *   **Pillar 2: Federated Threat Intelligence Sharing (The GIEN Principle)**

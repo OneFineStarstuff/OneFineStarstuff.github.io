@@ -28,7 +28,7 @@ The light-delay between star systems makes real-time coordination impossible. To
 
 *   **Instantaneous, Tamper-Proof Coordination:** While bulk data will still travel at light-speed, critical, low-bandwidth alerts can be transmitted instantaneously via a network of quantum-entangled transceivers.
     *   **Application (GALACTIC SHIELD Alert):** If an ARSA-DT in the Alpha Centauri system detects a potential rogue AI event, it can use its quantum-linked channel to instantly change the state of its entangled counterpart in the Sol system. This is not communication in the classical sense, but a change of state.
-    *   **Alert Mechanism:** The state change (e.g., from `0` to `1`) is a pre-defined, treaty-level alert signal—a 'canary in the coal mine.' It does not convey complex information but acts as an unambiguous, instantaneous trigger for local containment protocols, long before the first data packets arrive years later.
+    *   **Alert Mechanism:** The state change (e.g., from `0` to `1`) is a predefined, treaty-level alert signal—a 'canary in the coal mine.' It does not convey complex information but acts as an unambiguous, instantaneous trigger for local containment protocols, long before the first data packets arrive years later.
 
 ---
 

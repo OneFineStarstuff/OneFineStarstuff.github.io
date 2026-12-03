@@ -105,7 +105,7 @@ Web Speech API capture -> closed grammar matcher (intent + slots) -> command dis
 2. Emergency-stop state machine: requested -> confirmed -> active (global banner, autonomous actions disabled) -> resume-confirmed; every transition is a WORM-committed event; resume is the only exit path.
 3. Voice capture is opt-in with explicit microphone consent; no voice audio persistence — transcripts of recognized intents only, tokenized.
 4. Accessibility: all voice paths have keyboard equivalents; focus management on the stop modal; WCAG 2.2 AA.
-5. Acceptance: every command reachable by keyboard alone; emergency stop round-trip audited end to end in fixture replay.
+5. Acceptance: every command reachable by keyboard alone; emergency stop round-trip audited end-to-end in fixture replay.
 
 ## 5. Feature 4 — Compliance Scanners (OSCAL 1.1.2 / OPA-Rego, 17-regime crosswalk)
 

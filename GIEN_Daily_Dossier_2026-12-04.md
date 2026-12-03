@@ -76,7 +76,7 @@ This dossier is issued for the 24-hour evaluation window 2026-12-03 09:00 UTC â†
 | Channel | Destination | Status |
 |---|---|---|
 | GitHub (WP-137) | OneFineStarstuff/OneFineStarstuff.github.io, PR from genspark_ai_developer â†’ main | DELIVERED |
-| Google Drive (docx + pdf) | Folder 0AIoDPGpK9GFHUk9PVA | QUEUED |
+| Google Drive (docx + PDF) | Folder 0AIoDPGpK9GFHUk9PVA | QUEUED |
 | Notion Closing Summary | Parent page 252e11aa-13a9-8183-b3e7-ff81ba0dbce2 (Genspark Integration) | QUEUED |
 | Knowledge baseline | projects topic dossier-338 bullet | QUEUED |
 

@@ -18,7 +18,7 @@ This framework document (GIEN-ASPE-FRAMEWORK-2026-001) is the design-and-complia
 | **Registration Date** | 2026-07-20 (UTC) · registered alongside GIEN-DOSSIER-2026-201 (consolidation day 1) |
 | **Governing instrument (design)** | **Planetary Governance Compact PGC-2028-001** ▽ (ratification target 2028; treaty round 2026-Q4 is the on-ramp) |
 | **Lineage** | Sentinel v2.4 · Omni-Sentinel v4.0 · SCP v3.0 · GIEN Phase VI-δ · Edition 1 `ED1-SPEC-2026-001` · CFE-1.0 · Charter (GIEN-DOSSIER-2026-200 §9) · Covenant phase ladder (GIEN-DOSSIER-2026-201 §8) |
-| **Verification anchor (2026 bindings)** | Runnable assurance suite **19/19 PASS** at repo head `14e8ebb6` (`bash governance_artifacts/run_runnable_assurance.sh`) |
+| **Verification anchor (2026 bindings)** | Runnable assurance suite **19/19 PASS** at repository head `14e8ebb6` (`bash governance_artifacts/run_runnable_assurance.sh`) |
 | **Document root anchor** | `0x537a7f2162f16afb172db39afc8634d63f431aa24397ebf929a616dbd4a80e75` |
 | **Status** | **REGISTERED — FORWARD-DESIGN ARTEFACT OF RECORD** (Book 5 covenant register candidate, artefact class LXXII+) |
 

@@ -186,7 +186,7 @@ For policy modules, zk circuits, evidence anchoring contracts, and supervisory a
 2. Require static analysis, property tests, fuzzing, formal assertions, and independent review for critical modules.
 3. Separate author, reviewer, signer, deployer, and break-glass roles.
 4. Record every policy and contract deployment as WORM evidence with source digest, build digest, test results, reviewer IDs, and approval record.
-5. Use time locks for non-emergency changes and pre-defined emergency restrictions for incident response.
+5. Use time locks for non-emergency changes and predefined emergency restrictions for incident response.
 
 ## 13. 24-hour monitoring and integrity checks
 
