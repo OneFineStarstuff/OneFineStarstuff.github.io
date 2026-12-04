@@ -68,7 +68,7 @@ the ladder.
   evaluation window ending 09:00 UTC.
 - Register-reported configuration (not verified through the external
   scheduler in this review): scheduled task "Daily GIEN Supervisory
-  Dossier", ID ee980045, cron 30 15 * * * in Asia/Rangoon (09:00 UTC).
+  Dossier", ID ee980045, cron `30 15 * * *` in Asia/Rangoon (09:00 UTC).
   The recorded prompt embeds prior baselines and delivery guards. Treat
   the cadence as an intended schedule until a scheduler execution record
   confirms it.
