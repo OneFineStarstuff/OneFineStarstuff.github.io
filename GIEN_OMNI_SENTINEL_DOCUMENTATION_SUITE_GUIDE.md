@@ -1,4 +1,4 @@
-# GIEN and Omni-Sentinel Regulator-Ready Documentation Suite:
+# GIEN and Omni-Sentinel Regulator-Ready Documentation Suite
 Design Guidelines and Prompt-Engineering Questionnaire
 
 | Field | Value |
