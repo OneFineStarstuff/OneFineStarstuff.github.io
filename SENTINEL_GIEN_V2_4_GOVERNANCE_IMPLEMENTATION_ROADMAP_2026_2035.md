@@ -1,9 +1,9 @@
 <title>Governing AI Safety and Global Risk: Sentinel/GIEN v2.4 Enterprise Implementation Roadmap (2026–2035)</title>
 
 <abstract>
-**Document ID:** GIEN-OS-ARCH-2026-2035-001  
-**Revision:** 1.0 — 4 December 2026  
-**Repository baseline:** main at b5ba1260d48743ab7d1bea5d4de21945c10e512b  
+**Document ID:** GIEN-OS-ARCH-2026-2035-001
+**Revision:** 1.0 — 4 December 2026
+**Repository baseline:** main at b5ba1260d48743ab7d1bea5d4de21945c10e512b
 **Purpose:** evidence-first implementation, assurance, and regulatory mapping for the fictional GIEN / Omni-Sentinel supervisory platform.
 
 This report distinguishes (1) repository facts observed on the reviewed commit, (2) simulation-only GIEN telemetry and thresholds, (3) proposed target-state controls, and (4) real law or standards. It does not certify a real AI system, attest a production enclave, prove a cloud retention setting, or establish legal compliance. All GIEN indices, control-domain results, simulated drills, and supervisory-digital-twin outcomes remain simulation placeholders until backed by authenticated source records.
@@ -40,8 +40,8 @@ The WP-138 documentation update is intended to correct the monitoring register's
 
 ## 1.3 Release posture
 
-**Repository posture:** PARTIALLY VERIFIED — several CI workflows passed on the WP-137 commit, but the trust-gates workflow and Super-Linter were red, and Deno setup failed.  
-**Simulation posture:** SIMULATION ONLY — all supervisory values, thresholds, attestations, index histories, and drill results remain placeholders.  
+**Repository posture:** PARTIALLY VERIFIED — several CI workflows passed on the WP-137 commit, but the trust-gates workflow and Super-Linter were red, and Deno setup failed.
+**Simulation posture:** SIMULATION ONLY — all supervisory values, thresholds, attestations, index histories, and drill results remain placeholders.
 **Production assurance posture:** NOT ESTABLISHED — no live telemetry source, TPM quote, S3 retention readback, PQC signature verification, or independently assessed deployment was demonstrated by the inspected files.
 
 # 2. Evidence and status semantics
