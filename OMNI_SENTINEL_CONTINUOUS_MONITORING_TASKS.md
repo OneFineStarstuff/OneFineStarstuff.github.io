@@ -84,32 +84,6 @@ the ladder.
 - Remediation: if the dossier is missing by 11:00 UTC, Class C-01
   verifies and repairs only the missing delivery legs.
 
-## 4. Class C, delivery assurance loop
-
-### C-01 Dossier safety-net chain
-
-- Purpose: guarantee each daily dossier is verified on all four
-  channels even when a dispatcher leg fails.
-- Register-reported configuration (external scheduler not independently
-  verified here): one-time tasks named "Dossier-NNN safety net
-  (one-time)" intended for 11:00 UTC daily; the register records an
-  active-slot limit of 5 and a terminal-state constraint for completed
-  tasks. Retain scheduler run IDs and API responses as evidence before
-  treating these settings as current.
-- Frequency: daily at 11:00 UTC, one chain link per day.
-- Telemetry sources: GitHub main, Notion workspace search, Google
-  Drive folder listing, Knowledge baseline.
-- Expected behavior after planned updates: unchanged. This register
-  becomes the reference the net prompts embed instead of ad-hoc
-  prose.
-- Remediation: known failure mode, fire-sessions usually lack the
-  scheduling tools, so the next verification turn must create or
-  repurpose the next net directly. Never touch paused dispatcher
-  4c6448ae or paused legacy nets 9bb5bf3c and ff283ca7. Permanent
-  0-byte Drive artefacts 1oOrdvKRJKjeLAC-hHiRCIy_VaSr61iav and
-  18JxtmIjOuH-kyYdOqY2s39HubP-_-tjF are flagged for manual deletion
-  and always ignored by the guard.
-
 ### A-03 CI trust gates and PR quality loop
 
 - Purpose: keep every PR lint-clean and trust-gated before merge.
@@ -195,6 +169,33 @@ the ladder.
 - Expected behavior after planned updates: unchanged.
 - Remediation: a missing bullet is a repair leg, added by the next
   verification turn.
+
+## 4. Class C, delivery assurance loop
+
+### C-01 Dossier safety-net chain
+
+- Purpose: guarantee each daily dossier is verified on all four
+  channels even when a dispatcher leg fails.
+- Register-reported configuration (external scheduler not independently
+  verified here): one-time tasks named "Dossier-NNN safety net
+  (one-time)" intended for 11:00 UTC daily; the register records an
+  active-slot limit of 5 and a terminal-state constraint for completed
+  tasks. Retain scheduler run IDs and API responses as evidence before
+  treating these settings as current.
+- Frequency: daily at 11:00 UTC, one chain link per day.
+- Telemetry sources: GitHub main, Notion workspace search, Google
+  Drive folder listing, Knowledge baseline.
+- Expected behavior after planned updates: unchanged. This register
+  becomes the reference the net prompts embed instead of ad-hoc
+  prose.
+- Remediation: known failure mode, fire-sessions usually lack the
+  scheduling tools, so the next verification turn must create or
+  repurpose the next net directly. Never touch paused dispatcher
+  4c6448ae or paused legacy nets 9bb5bf3c and ff283ca7. Permanent
+  0-byte Drive artefacts 1oOrdvKRJKjeLAC-hHiRCIy_VaSr61iav and
+  18JxtmIjOuH-kyYdOqY2s39HubP-_-tjF are flagged for manual deletion
+  and always ignored by the guard.
+
 
 ## 5. Class B, simulated supervision loops
 
