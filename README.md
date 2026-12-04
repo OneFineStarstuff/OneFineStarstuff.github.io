@@ -6,7 +6,7 @@ The governance and delivery repository for the **GIEN** planetary governance mes
 
 ## What lives here
 
-- **Daily supervisory dossiers** — one `GIEN_Daily_Dossier_YYYY-MM-DD.md` per day at repo root, in the canonical 10-section supervisory package format (header block + dashboard checklist, corpus index, perturbations and drills, PQC signature blocks, submission readiness certificate, transmission manifest). Latest: [GIEN_Daily_Dossier_2026-11-04.md](GIEN_Daily_Dossier_2026-11-04.md)
+- **Daily supervisory dossiers** — one `GIEN_Daily_Dossier_YYYY-MM-DD.md` per day at repository root, in the canonical 10-section supervisory package format (header block + dashboard checklist, corpus index, perturbations and drills, PQC signature blocks, submission readiness certificate, transmission manifest). Latest: [GIEN_Daily_Dossier_2026-11-04.md](GIEN_Daily_Dossier_2026-11-04.md)
 - **Governance platform SPA** — `gien-platform/`, a runnable regulator-ready supervisory dashboard (React 18 + TypeScript + Vite; CI-verified via the path-scoped `gien-platform-ci.yml` workflow)
 - **Schema-first Governance Telemetry API** — `api/` with an OpenAPI 3.1 schema of record and a drift gate (WP-087 control C1)
 - **Governance artifacts** — OSCAL 1.1.2 catalogs, OPA/Rego release gates, TLA+ containment specs, Circom G-SRI circuits, and the PQC WORM logger
@@ -16,7 +16,7 @@ The governance and delivery repository for the **GIEN** planetary governance mes
 
 ## Delivery convention
 
-Work ships as numbered work packages (`WP-nnn`) via PRs from the `genspark_ai_developer` branch into `main`; the prior day's PR is merged before the next dispatch. Daily dossiers are additionally exported to Drive (docx + pdf) with a Notion closing summary.
+Work ships as numbered work packages (`WP-nnn`) via PRs from the `genspark_ai_developer` branch into `main`; the prior day's PR is merged before the next dispatch. Daily dossiers are additionally exported to Drive (docx + PDF) with a Notion closing summary.
 
 ## Compliance crosswalk
 
