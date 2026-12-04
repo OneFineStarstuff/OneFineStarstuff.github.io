@@ -1,5 +1,5 @@
 import process from 'node:process'
-import { Buffer as _Buffer } from 'node:buffer'
+import os from 'node:os'
 /**
  * Winston Logger Configuration
  * Provides structured logging with multiple transports and security features
@@ -199,7 +199,7 @@ const logger = winston.createLogger({
     version: process.env.npm_package_version || '1.0.0',
     environment: NODE_ENV,
     pid: process.pid,
-    hostname: require('os').hostname()
+    hostname: os.hostname()
   },
   transports,
   exitOnError: false,

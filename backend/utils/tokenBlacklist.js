@@ -3,6 +3,7 @@
  * Manages blacklisted JWT tokens for secure logout and token invalidation
  */
 
+import crypto from 'node:crypto'
 import { query } from '../config/database.js'
 import logger from './logger.js'
 
@@ -217,7 +218,6 @@ export async function getBlacklistStats () {
  * Hash token for secure storage
  */
 function hashToken (token) {
-  const crypto = require('crypto')
   return crypto.createHash('sha256').update(token).digest('hex')
 }
 
