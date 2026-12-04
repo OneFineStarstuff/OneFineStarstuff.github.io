@@ -1,3 +1,4 @@
+# Governing AI Safety and Global Risk: Sentinel/GIEN v2.4 Enterprise Implementation Roadmap (2026–2035)
 <title>Governing AI Safety and Global Risk: Sentinel/GIEN v2.4 Enterprise Implementation Roadmap (2026–2035)</title>
 
 <abstract>
@@ -70,9 +71,9 @@ roadmap. It does not convert the synthetic monitor, local logger, or attestation
 ## 1.3 Release posture
 
 **Repository posture:** PARTIALLY VERIFIED — several CI workflows passed on the WP-137 commit, but the trust-gates
-workflow and Super-Linter were red, and Deno setup failed. 
+workflow and Super-Linter were red, and Deno setup failed.
 **Simulation posture:** SIMULATION ONLY — all supervisory values, thresholds, attestations, index histories, and drill
-results remain placeholders. 
+results remain placeholders.
 **Production assurance posture:** NOT ESTABLISHED — no live telemetry source, TPM quote, S3 retention readback, PQC
 signature verification, or independently assessed deployment was demonstrated by the inspected files.
 
