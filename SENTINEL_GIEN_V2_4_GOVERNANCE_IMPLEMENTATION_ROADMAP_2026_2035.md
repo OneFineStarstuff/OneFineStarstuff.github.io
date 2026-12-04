@@ -297,7 +297,7 @@ P0 actions:
 
 ## 7.2 Frontend architecture
 
-Use shared typed contracts for RiskIndexReading, EvidenceRef, MonitoringTask, AlertEvent, AttestationResult, WormVerificationResult, OsmalControlMapping, and DailyDossier. Treat data-source adapters as server-side only.
+Use shared typed contracts for RiskIndexReading, EvidenceRef, MonitoringTask, AlertEvent, AttestationResult, WormVerificationResult, OSCALControlMapping, and DailyDossier. Treat data-source adapters as server-side only.
 
 React/TypeScript modules should separate page composition, data hooks, domain calculations, policy state, evidence drawers, and exports. A shared threshold schema should be consumed by dashboard, server calculator, tests and report generator. Never retype threshold values in charts or cards.
 
@@ -347,7 +347,7 @@ This is a scoping map, not a legal opinion. Applicability depends on entity type
 
 ## 8.1 EU AI Act timing for planning
 
-Use the current consolidated EUR-Lex text and verify amendments before every filing. The reviewed consolidated text is dated 27 July 2026. Article 113 provides staged application: the general application date is 2 August 2026; Chapters I and II applied from 2 February 2025, subject to listed amendments effective 2 December 2026; specified GPAI and governance provisions applied from 2 August 2025; high-risk obligations for Annex III systems apply from 2 December 2027; high-risk obligations for Annex I product-safety systems apply from 2 August 2028. Legacy GPAI models placed on the market before 2 August 2025 have an 2 August 2027 compliance transition. Certain legacy synthetic-content systems must take steps to comply with Article 50(2) by 2 December 2026. Public-authority legacy high-risk systems have a 2 August 2030 transition in the consolidated text. These are not one universal “full enforcement” date.
+Use the current consolidated EUR-Lex text and verify amendments before every filing. The reviewed consolidated text is dated 27 July 2026. Article 113 provides staged application: the general application date is 2 August 2026; Chapters I and II applied from 2 February 2025, subject to listed amendments effective 2 December 2026; specified GPAI and governance provisions applied from 2 August 2025; high-risk obligations for Annex III systems apply from 2 December 2027; high-risk obligations for Annex I product-safety systems apply from 2 August 2028. Legacy GPAI models placed on the market before 2 August 2025 have a compliance transition date of 2 August 2027. Certain legacy synthetic-content systems must take steps to comply with Article 50(2) by 2 December 2026. Public-authority legacy high-risk systems have a 2 August 2030 transition in the consolidated text. These are not one universal “full enforcement” date.
 
 ## 8.2 DORA and NIS2 interaction
 
