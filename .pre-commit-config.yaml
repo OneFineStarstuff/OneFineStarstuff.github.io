@@ -1,3 +1,8 @@
+---
+# Keep auto-fix formatters local: legacy corpus cleanup must be staged separately.
+ci:
+  skip: [end-of-file-fixer, trailing-whitespace]
+
 repos:
   - repo: local
     hooks:
