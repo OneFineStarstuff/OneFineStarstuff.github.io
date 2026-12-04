@@ -27,14 +27,17 @@ ladder.
 
 Three loop classes are in scope:
 
-- Class A, platform and repository loops: real automation whose
-  configuration is inspectable in this repository and in the
-  scheduling layer.
-- Class B, simulated supervision loops: the fictional Omni-Sentinel
-  telemetry and control loops that the daily dossiers report on.
-  All values are placeholders by design.
-- Class C, delivery assurance loops: the cross-channel verification
-  and duplication guard protecting the four delivery channels.
+- Class A, platform and repository loops: repository-resident automation
+  whose workflow or code configuration can be inspected. External
+  scheduler, deployment, and knowledge-service claims are marked
+  REGISTER-REPORTED / NOT INDEPENDENTLY VERIFIED unless separately
+  evidenced.
+- Class B, simulated supervision loops: fictional Omni-Sentinel telemetry
+  and control loops reported by the daily simulation dossiers. Their
+  values are placeholders, not observations of a real deployment.
+- Class C, delivery assurance loops: the cross-channel dossier safety net
+  and duplicate-delivery guard. Its external scheduler configuration is
+  recorded but not independently verified from repository code.
 
 Out of scope: one-shot incident response playbooks (containment
 architecture report) and quarterly compendium production (egrc/).
@@ -63,30 +66,36 @@ the ladder.
 
 - Purpose: produce the daily GIEN regulator dossier for the 24 h
   evaluation window ending 09:00 UTC.
-- Current configuration: scheduled task "Daily GIEN Supervisory
-  Dossier", id ee980045, recurring cron 30 15 * * * in Asia/Rangoon
-  (09:00 UTC). The prompt is self-contained: it embeds the prior
-  sealed baselines, the duplicate guard, the string-form Notion title
-  rule and the parent-page disambiguation.
+- Register-reported configuration (not verified through the external
+  scheduler in this review): scheduled task "Daily GIEN Supervisory
+  Dossier", ID ee980045, cron 30 15 * * * in Asia/Rangoon (09:00 UTC).
+  The recorded prompt embeds prior baselines and delivery guards. Treat
+  the cadence as an intended schedule until a scheduler execution record
+  confirms it.
 - Frequency: daily at 09:00 UTC; a run may start up to 60 min late.
 - Telemetry sources: repository git state, prior dossier baseline
   block, work package ledger.
 - Expected behavior after planned updates: cadence unchanged. Once
   the e2e EGRC CI wiring lands (gated on neutral PR #286), the
   dispatcher PR must also pass the EGRC end-to-end gate before merge.
-- Remediation: if the dossier is missing by 11:00 UTC, the Class C
-  safety net (A-02) verifies and repairs only the missing legs.
+- Evidence status: the recurring task ID and cron are recorded by this
+  register; the scheduler itself is external to this repository and was
+  not independently queried in this review.
+- Remediation: if the dossier is missing by 11:00 UTC, Class C-01
+  verifies and repairs only the missing delivery legs.
 
-### A-02 Dossier safety-net chain
+## 4. Class C, delivery assurance loop
+
+### C-01 Dossier safety-net chain
 
 - Purpose: guarantee each daily dossier is verified on all four
   channels even when a dispatcher leg fails.
-- Current configuration: one-time scheduled tasks named "Dossier-NNN
-  safety net (one-time)" firing at 11:00 UTC each day. Active slot
-  limit is 5 (scheduled plus paused); when create hits the limit, the
-  oldest fulfilled one-time slot is repurposed via update. Observed
-  2026-12-04: a one-time task in status completed is terminal and
-  cannot be resumed (invalid transition completed to scheduled).
+- Register-reported configuration (external scheduler not independently
+  verified here): one-time tasks named "Dossier-NNN safety net
+  (one-time)" intended for 11:00 UTC daily; the register records an
+  active-slot limit of 5 and a terminal-state constraint for completed
+  tasks. Retain scheduler run IDs and API responses as evidence before
+  treating these settings as current.
 - Frequency: daily at 11:00 UTC, one chain link per day.
 - Telemetry sources: GitHub main, Notion workspace search, Google
   Drive folder listing, Knowledge baseline.
@@ -104,10 +113,15 @@ the ladder.
 ### A-03 CI trust gates and PR quality loop
 
 - Purpose: keep every PR lint-clean and trust-gated before merge.
-- Current configuration: GitHub Actions workflows for lint, Deno
-  check, markdownlint and the path-scoped gien-platform CI. The
-  trust-gates step currently fails at workflow parse level; the
-  repair is the open neutral PR #286 (step-name quoting fix).
+- Current configuration: GitHub Actions workflows run on push / pull
+  request, with path-scoped `gien-platform-ci.yml`. At inspected HEAD
+  b5ba126, `gien-trust-gates.yml` fails before jobs start because the
+  `REPRODUCIBLE:` step-name colon is unquoted. PR #286 contains the
+  quoting correction but its trust-gates check still reported
+  `startup_failure`; do not assume the PR alone resolves the workflow.
+  The same HEAD's Super-Linter run reports three textlint findings
+  (ID, repository, PDF); Deno failed during setup with `TypeError:
+  terminated`, before lint/tests ran.
 - Frequency: per push and per PR.
 - Telemetry sources: workflow run results, check runs on the head
   commit.
@@ -137,9 +151,12 @@ the ladder.
 
 - Purpose: confirm the published governance webapp deploys on every
   change.
-- Current configuration: deploy previews on PRs, production deploy on
-  merge to main.
-- Frequency: per PR and per merge to main.
+- Register-reported configuration: deploy previews on PRs and production
+  deployment after merge to main. This review did not validate Vercel or
+  Netlify provider-side deployments, project bindings, or deployment
+  credentials; current external health is UNKNOWN.
+- Frequency: intended per PR and per merge to main; provider-side run
+  evidence is required to confirm.
 - Telemetry sources: deploy status, build logs.
 - Expected behavior after planned updates: the export-path watermark
   coverage work package adds a check so a deploy whose export paths
@@ -170,16 +187,16 @@ the ladder.
 
 - Purpose: keep the durable Knowledge ledger in sync with every
   delivery.
-- Current configuration: unique-anchor edits to the projects
-  Knowledge topic after each merged PR, re-including the anchor
-  text so the anchor stays unique.
-- Frequency: per turn.
+- Register-reported configuration: unique-anchor updates to the Projects
+  Knowledge topic after each merged PR. The connected Knowledge service
+  is outside repository evidence and was not independently inspected.
+- Frequency: intended per delivery / turn; verify with service receipt.
 - Telemetry sources: Knowledge bullets, work package ledger.
 - Expected behavior after planned updates: unchanged.
 - Remediation: a missing bullet is a repair leg, added by the next
   verification turn.
 
-## 4. Class B, simulated supervision loops
+## 5. Class B, simulated supervision loops
 
 All values in this class are fictional placeholders taken from
 dossier-337 (window 2026-12-02 09:00 to 2026-12-03 09:00 UTC). The
@@ -191,10 +208,13 @@ measurements of any real system.
 - Purpose: maintain the GIEN systemic-risk index family that anchors
   every dossier: S_sys, G-SRI, C-SRI, CGR-I, CCR-I, G-SRI-VII,
   A-SRI, P-SRI, p(doom), p(doom)_kernel, delta_drift, delta_OSCAL.
-- Current configuration: the Sentinel v2.4 supervisory bus aggregates
-  the indices over the 24 h window ending 09:00 UTC with 0.1 step
-  granularity. Last sealed values: G-SRI 24.3 (49th improving of the
-  last 50), S_sys 0.160, p(doom) 0.05 percent at the kernel floor.
+- Simulation baseline only: dossier-337 reports a 24 h roll-up ending
+  09:00 UTC, including G-SRI 24.3, S_sys 0.160 and p(doom) 0.05%.
+  Repository reality: `omni_sentinel_24h_monitor.py` creates its inputs
+  with Python `random` and derives G-SRI from synthetic components;
+  `telemetry/gsri_monitor.py` is a one-shot CLI that accepts explicit
+  `--reading index=value` arguments. No live supervisory bus or source
+  adapter was verified. Do not display these figures as operational data.
 - Frequency: continuous sampling, windowed seal at 09:00 UTC.
 - Telemetry sources: G-SRI circuit outputs (Circom), supervisory bus
   feeds, kernel p(doom) estimator.
@@ -209,9 +229,13 @@ measurements of any real system.
 
 - Purpose: verify hardware and runtime attestation coherence and
   enclave density.
-- Current configuration: 52 of 52 enclaves attested at 99.7 percent;
-  density record 19th window at 99.6 percent or better; PCR_MATCH is
-  required on every measured boot chain; zero transients expected.
+- Simulation baseline only: dossier-337 reports 52/52 enclaves and
+  99.7% coherence. Repository reality: `HardwareAttestation.verify()`
+  in `omni_sentinel_24h_monitor.py` returns a hard-coded `True`; the Go
+  file contains a PCR byte-comparison helper but no TPM/TEE quote
+  acquisition, nonce verification, signed baseline, or integration
+  invoked by the monitor. PCR_MATCH is therefore NOT VERIFIED by the
+  current Python loop.
 - Frequency: continuous, with a per-window rollup.
 - Telemetry sources: PCR_MATCH ratios, TEE density counters,
   transient registers.
@@ -225,21 +249,37 @@ measurements of any real system.
 
 - Purpose: guarantee the append-only PQC Merkle-DAG audit ledger is
   tamper-evident and retention-locked.
-- Current configuration: pqc_worm_logger writes Merkle-DAG entries to
-  S3 with Object Lock in compliance mode. Signatures use ML-DSA-87
-  (FIPS 204), SLH-DSA (FIPS 205) and Falcon-1024. One frozen Merkle
-  root per dossier window, chain-linked to the prior root; hashes
-  are 0x-prefixed and exactly 64 lowercase hex characters.
-- Frequency: continuous append, hourly verification sweep, seal per
-  window at 09:00 UTC.
-- Telemetry sources: PQC signature blocks, root chain, Object Lock
-  retention metadata.
+- Simulation scaffold only: dossier-337 describes WORM/S3/PQC outcomes,
+  but repository reality differs. `pqc_worm_logger.py` writes local
+  `worm_batch_*.json` files; it does not call AWS S3, set bucket Object
+  Lock, or read back retention metadata. `object_lock_mode` and
+  `retention_period` are JSON fields, not S3 evidence. Its digest is a
+  SHA-384 hex string (96 hex characters), while the legacy dossier/register
+  format elsewhere says 64 hex characters (SHA-256 length); the contract
+  must be corrected consistently. The `pqc_signature` field is HMAC-SHA512
+  using an environment key or a default placeholder, not ML-DSA, SLH-DSA,
+  or Falcon. This logger is not a Merkle-DAG implementation.
+- Current frequency: local file writes occur when the in-memory batch
+  reaches 10 entries; the one-second loop can therefore flush roughly
+  every 10 seconds, earlier than the explicit 300-iteration checkpoint.
+  No S3 verification sweep exists in the inspected code. Proposed target:
+  verify immediately after each remote object write, run an hourly
+  retention/root audit, and run a mandatory pre-seal verification.
+- Current telemetry: local JSON payload, SHA-384 digest and placeholder
+  HMAC; S3 Object Lock mode / retain-until / version ID are unavailable.
+  Proposed telemetry: AWS GetObjectRetention, GetObjectLockConfiguration,
+  object version ID, retention timestamp, signed manifest, recomputed
+  content digest, and prior-root linkage.
 - Expected behavior after planned updates: the vkFMv4 rotation draft
   (lever L-Q2027-Q2-01, PROPOSED, inert) adds a five-stage key
   rotation requiring five-of-five college quorum; until quorum the
   rotation stays inert and the loop behavior is unchanged.
-- Remediation: a root mismatch or missing Object Lock is L3
-  fail-closed: seal halt, no dossier transmission, on-call page.
+- Remediation: until real S3 and signature verification are implemented,
+  classify the control as NOT IMPLEMENTED / SIMULATED, not GREEN. Once
+  enabled, a root mismatch, missing COMPLIANCE retention, invalid
+  signature, unexpected object version, or missing chain link is L3:
+  stop sealing and transmission, quarantine the batch, preserve evidence,
+  page the security/on-call owner, and require independent re-verification.
 
 ### B-04 zkML proof pipeline health and liveness loop
 
@@ -348,7 +388,7 @@ measurements of any real system.
   every exported artefact.
 - Remediation: stale evidence at seal is L2 and forces a re-seal.
 
-## 5. Planned updates and expected post-update behavior
+## 6. Planned updates and expected post-update behavior
 
 | Queued update | Lever or gate | Loops affected | Expected post-update behavior |
 | --- | --- | --- | --- |
@@ -358,7 +398,7 @@ measurements of any real system.
 | OPA pin-fill quorum ticket | L-Q2027-Q1-01 | A-04, B-07 | pinned, checksum-verified OPA in CI |
 | vkFMv4 key rotation | L-Q2027-Q2-01, PROPOSED, inert | B-03 | five-stage rotation after five-of-five college quorum |
 
-## 6. Verification and change control
+## 7. Verification and change control
 
 - One work package per PR; delivery branches start fresh from main.
 - The racing duplicate guard runs before any dossier work.
