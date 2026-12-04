@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Page, Card, StatusBadge, Disclosure, download } from '../components/ui';
-import { DEPLOY_CONTRACT_VERSION, API_CONTRACT_HASH, BASE_BUILD_SPECS, dispatchBuilds, evaluateDispatchDiscipline, evaluateVersionSync, replayDeployFixtures, type BuildSpec, type DeployEnvironment, type VersionPair } from '../deploy/contract';
+import { DEPLOY_CONTRACT_VERSION, CONTRACT_HASH, BASE_BUILD_SPECS, dispatchBuilds, evaluateDispatchDiscipline, evaluateVersionSync, replayDeployFixtures, type BuildSpec, type DeployEnvironment, type VersionPair } from '../deploy/contract';
 
 type Band = 'GREEN' | 'AMBER' | 'RED';
 
@@ -47,7 +47,7 @@ const PAIR_DEFS: { environment: DeployEnvironment; label: string; client: string
 ];
 
 const syncPairs = PAIR_DEFS.map(p => {
-  const pair: VersionPair = { window_id: WINDOW_ID, ts: T0, environment: p.environment, client_version: p.client, server_version: p.server, client_contract_hash: API_CONTRACT_HASH, server_contract_hash: API_CONTRACT_HASH };
+  const pair: VersionPair = { window_id: WINDOW_ID, ts: T0, environment: p.environment, client_version: p.client, server_version: p.server, client_contract_hash: CONTRACT_HASH, server_contract_hash: CONTRACT_HASH };
   return { ...p, evaluation: evaluateVersionSync(pair) };
 });
 

@@ -147,10 +147,10 @@ Panels 13–15 replay determinism re-verified across 1,312 checks with 100% bit-
 
 ## SECTION 10 — TRANSMITTAL & SEALED DOSSIER STATUS
 
-**Transmission Package Manifest (26 artefacts):** Executive Summary; Annotated Compliance Matrix (16 regimes); Redacted Stakeholder Version; Supervisory Corpus Manifest; SDT Replay Bundles (Panels 13–15); DRILL-050 Iron-Vesper freeze bundle; TLA+ proof transcripts (72); zkML fairness attestations; PQC ledger continuity proofs; TEE attestation coherence report (52/52); Drive exports (docx + pdf pair); Notion closing summary.
+**Transmission Package Manifest (26 artefacts):** Executive Summary; Annotated Compliance Matrix (16 regimes); Redacted Stakeholder Version; Supervisory Corpus Manifest; SDT Replay Bundles (Panels 13–15); DRILL-050 Iron-Vesper freeze bundle; TLA+ proof transcripts (72); zkML fairness attestations; PQC ledger continuity proofs; TEE attestation coherence report (52/52); Drive exports (docx + PDF pair); Notion closing summary.
 
 **External exports this cycle:**
-- Google Drive dossier export (docx + pdf pair) — filed 2026-10-18 by the daily pipeline (09:00 UTC schedule restored and nominal after the 2026-10-17 stall).
+- Google Drive dossier export (docx + PDF pair) — filed 2026-10-18 by the daily pipeline (09:00 UTC schedule restored and nominal after the 2026-10-17 stall).
 - Notion closing summary — filed under the Genspark Integration workspace page.
 
 **GitHub delivery:** This dossier is delivered to the OneFineStarstuff.github.io repository as work package WP-055 via pull request from `genspark_ai_developer` into `main` (WP-054 / PR #172 merged prior to dispatch).
