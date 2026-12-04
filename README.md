@@ -13,6 +13,7 @@ The governance and delivery repository for the **GIEN** planetary governance mes
 - **Architecture and implementation guidance** — webapp design editions (WP-064 → WP-083), the regulator-defensible CI/CD pipeline design (WP-087), and the feature implementation plan (WP-072)
 - **Continuous monitoring register:** OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md (WP-137) catalogs every looping monitoring and alerting task with purpose, configuration, cadence, telemetry sources, post-update expected behavior and remediation ladders.
 - **Documentation suite guide:** GIEN_OMNI_SENTINEL_DOCUMENTATION_SUITE_GUIDE.md (WP-141) fixes the suite design: audience layering, fictional-versus-real separation rules, dashboard and PQC depth levels, daily dossier formats and retention, and the generation questionnaire.
+- **Prompt-engineering configuration questionnaire:** Regulator_Ready_Prompt_Engineering_Questionnaire.md (GIEN-PEQ-001, WP-142) — the full operator instrument behind the suite guide's questionnaire: four primary and two supplementary configuration dimensions, every option scored on compliance clarity, developer usability and auditability, with a compiled JSON configuration block and a system-prompt skeleton.
 
 ## Delivery convention
 
