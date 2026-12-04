@@ -496,7 +496,7 @@ function simulateOmegaGarDissolution(cfg: OmegaGarDissolutionConfig, timestamp: 
   const sampleInvariants = ['CI-001', 'CI-002', 'CI-018', 'CI-022', 'CI-023', 'CI-024'];
   const invariantStepStatuses: InvariantStepStatus[] = Array.from({ length: 10 }).map((_, i) => {
     const year = 2081 + i * 2;
-    const invs = sampleInvariants.map((id) => ({
+    const invs: InvariantStepStatus['invariants'] = sampleInvariants.map((id) => ({
       id,
       name: `Invariant ${id}`,
       status: id === 'CI-024' ? 'SEALED' : cfg.trigger === 'EMERGENCY' ? 'ELEVATED' : 'VERIFIED',
@@ -699,7 +699,7 @@ function simulateRegulatoryShift(cfg: RegulatoryShiftConfig, timestamp: string):
     scenarioTitle: 'Regulatory Regime Shift',
     runTimestamp: timestamp,
     outcomeScore: score,
-    overallStatus: overallStatus === 'PARTIAL' ? 'ELEVATED' : overallStatus,
+    overallStatus,
     summary: `Shift to ${cfg.targetRegime} over ${cfg.gracePeriodMonths} months (${cfg.crossBorderMode} mode). Outcome score: ${score}/100.`,
     events: [
       { step: 1, at: 'M0', label: `Ratify Treaty (${cfg.targetRegime})`, state: 'DONE', description: 'Jurisdictional consensus agreement.' },

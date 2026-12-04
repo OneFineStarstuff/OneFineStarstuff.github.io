@@ -5,6 +5,11 @@
 
 name: KACG Governance Pipeline
 
+# Serialize runs per workflow/ref so hourly scheduled runs cannot stack.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
+
 on:
   push:
     branches: [main, release/*]
@@ -42,7 +47,9 @@ jobs:
   # ═══════════════════════════════════════════════════════════════════════════
   gate-1-static-analysis:
     name: "G1: Static Analysis & Schema Validation"
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       gate_status: ${{ steps.gate-decision.outputs.status }}
     steps:
@@ -122,7 +129,9 @@ jobs:
   # ═══════════════════════════════════════════════════════════════════════════
   gate-2-opa-policy:
     name: "G2: OPA Policy Evaluation"
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: gate-1-static-analysis
     outputs:
       gate_status: ${{ steps.gate-decision.outputs.status }}
@@ -186,7 +195,9 @@ jobs:
   # ═══════════════════════════════════════════════════════════════════════════
   gate-3-security-scan:
     name: "G3: Security & Compliance Scan"
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: gate-2-opa-policy
     outputs:
       gate_status: ${{ steps.gate-decision.outputs.status }}
@@ -252,7 +263,9 @@ jobs:
   # ═══════════════════════════════════════════════════════════════════════════
   gate-4-terraform-plan:
     name: "G4: Terraform Plan & Drift Detection"
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: gate-3-security-scan
     outputs:
       gate_status: ${{ steps.gate-decision.outputs.status }}
@@ -333,7 +346,9 @@ jobs:
   # ═══════════════════════════════════════════════════════════════════════════
   gate-5-evidence-signing:
     name: "G5: Evidence Bundle Generation & Signing"
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: gate-4-terraform-plan
     outputs:
       gate_status: ${{ steps.gate-decision.outputs.status }}
@@ -425,8 +440,9 @@ jobs:
   deploy-governance:
     name: "Deploy Governance Changes"
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: [gate-1-static-analysis, gate-2-opa-policy, gate-3-security-scan, gate-4-terraform-plan, gate-5-evidence-signing]
-    if: github.ref == 'refs/heads/main' && needs.gate-5-evidence-signing.outputs.gate_status == 'PASS'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.gate-5-evidence-signing.outputs.gate_status == 'PASS'
     environment:
       name: production
       url: https://governance.internal.example.com
@@ -494,6 +510,7 @@ jobs:
   drift-detection:
     name: "Hourly Drift Detection"
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     if: github.event_name == 'schedule'
     steps:
       - uses: actions/checkout@v4

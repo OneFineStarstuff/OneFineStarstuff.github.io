@@ -34,3 +34,4 @@ jobs:
           else
             echo "No root tests directory."
           fi
+          pytest -q unit_tests/test_omni_sentinel_cli.py unit_tests/test_deno_lint_scope.py

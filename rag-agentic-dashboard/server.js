@@ -627,8 +627,6 @@ class DirectiveEvaluatorAgent extends AgentBase {
       return this._failResult(base, 0, 'Directive is empty or too short to constitute a viable use case.', text)
     }
 
-    const tl = text.toLowerCase()
-
     // Step 2: Criterion 1 — Goal Clarity
     const goalSignals = [
       /govern/i, /compliance/i, /risk\s*(management|assess|mitigat)/i,
@@ -904,6 +902,12 @@ wss.on('connection', (ws) => {
     } catch (_e) { /* intentional */ }
   })
 
+  ws.on('error', (err) => {
+    // Unhandled 'error' events on a socket crash the whole process.
+    console.error(`[WS] Socket error (${clientId}): ${err.message}`)
+    clients.delete(ws)
+  })
+
   ws.on('close', () => {
     clients.delete(ws)
     console.log(`[WS] Client disconnected: ${clientId} (total: ${clients.size})`)
@@ -913,7 +917,15 @@ wss.on('connection', (ws) => {
 function broadcast (type, data) {
   const msg = JSON.stringify({ type, data, timestamp: Date.now() })
   clients.forEach(ws => {
-    if (ws.readyState === WebSocket.OPEN) ws.send(msg)
+    if (ws.readyState !== WebSocket.OPEN) return
+    try {
+      ws.send(msg)
+    } catch (err) {
+      // A half-closed socket must never throw back into a scheduled loop.
+      console.error(`[WS] send failed (${ws.clientId || 'unknown'}): ${err.message} — dropping client`)
+      clients.delete(ws)
+      try { ws.terminate() } catch (_e) { /* socket already gone */ }
+    }
   })
 }
 
@@ -1016,47 +1028,63 @@ function runAllAgents () {
 // SECTION 5: AUTONOMOUS AGENT SCHEDULING
 // ══════════════════════════════════════════════════════════════════════════════
 
+// Every autonomous loop is registered so it can be cleared deterministically on
+// shutdown, and each cycle is isolated so one failed run cannot kill the process.
+const scheduledLoops = []
+
+function scheduleLoop (label, everyMs, fn) {
+  const timer = setInterval(() => {
+    try {
+      fn()
+    } catch (err) {
+      console.error(`[SCHEDULER] ${label} cycle failed: ${err.message}`)
+    }
+  }, everyMs)
+  scheduledLoops.push({ label, everyMs, timer })
+  return timer
+}
+
 // Performance agent — high frequency
-setInterval(() => {
+scheduleLoop('performance-agent', AGENT_INTERVALS.performance, () => {
   const result = agents.performance.execute()
   driftMetrics()
   broadcast('AGENT_TELEMETRY', { agent: 'performance', finding: result.finding })
-}, AGENT_INTERVALS.performance)
+})
 
 // Risk agent
-setInterval(() => {
+scheduleLoop('risk-agent', AGENT_INTERVALS.risk, () => {
   const result = agents.risk.execute()
   broadcast('AGENT_FINDING', { agent: 'risk', finding: result.finding })
-}, AGENT_INTERVALS.risk)
+})
 
 // Compliance agent
-setInterval(() => {
+scheduleLoop('compliance-agent', AGENT_INTERVALS.compliance, () => {
   const result = agents.compliance.execute()
   broadcast('AGENT_FINDING', { agent: 'compliance', finding: result.finding })
-}, AGENT_INTERVALS.compliance)
+})
 
 // Governance agent
-setInterval(() => {
+scheduleLoop('governance-agent', AGENT_INTERVALS.governance, () => {
   const result = agents.governance.execute()
   broadcast('AGENT_FINDING', { agent: 'governance', finding: result.finding })
-}, AGENT_INTERVALS.governance)
+})
 
 // Forecasting agent
-setInterval(() => {
+scheduleLoop('forecasting-agent', AGENT_INTERVALS.forecasting, () => {
   const result = agents.forecasting.execute()
   broadcast('AGENT_FINDING', { agent: 'forecasting', finding: result.finding })
-}, AGENT_INTERVALS.forecasting)
+})
 
 // ASI Synthesis — meta-reasoning cycle
-setInterval(() => {
+scheduleLoop('asi-synthesis', AGENT_INTERVALS.asi, () => {
   const result = asiEngine.execute()
   broadcast('ASI_SYNTHESIS', { finding: result.finding })
-}, AGENT_INTERVALS.asi)
+})
 
 // State broadcast (for metric panels)
-setInterval(() => {
+scheduleLoop('state-broadcast', 3000, () => {
   broadcast('STATE_UPDATE', { kpis: STATE.kpis, adoption: STATE.adoption })
-}, 3000)
+})
 
 // ══════════════════════════════════════════════════════════════════════════════
 // SECTION 6: REST API ENDPOINTS
@@ -13348,7 +13376,6 @@ app.get('/api/governance-index', (_, res) => res.json({
 
 // Governance Index — sub-endpoints
 app.get('/api/governance-index/pillars', (_, res) => {
-  const idx = {}
   // Quick pillar summary
   res.json({
     count: 9,
@@ -26778,6 +26805,38 @@ app.get('/api/gcir-zk-recursive-2035/evidence-pack', (req, res) => res.json(GCIR
 
 // SECTION 10: START SERVER
 // ══════════════════════════════════════════════════════════════════════════════
+
+// Deterministic shutdown: stop every autonomous loop before closing the server so
+// a restart never leaves orphaned timers behind.
+let shuttingDown = false
+
+function shutdown (signal) {
+  if (shuttingDown) return
+  shuttingDown = true
+  console.log(`\n[SHUTDOWN] ${signal} received — stopping ${scheduledLoops.length} scheduled loops`)
+  scheduledLoops.forEach(({ label, timer }) => {
+    clearInterval(timer)
+    console.log(`[SHUTDOWN] cleared loop: ${label}`)
+  })
+  scheduledLoops.length = 0
+
+  clients.forEach(ws => {
+    try {
+      ws.close(1001, 'server shutting down')
+    } catch (_e) { /* socket already gone */ }
+  })
+  wss.close()
+
+  server.close(() => {
+    console.log('[SHUTDOWN] HTTP server closed')
+    process.exit(0)
+  })
+  // Hard stop if a client socket refuses to drain.
+  setTimeout(() => process.exit(0), 5000).unref()
+}
+
+process.once('SIGINT', () => shutdown('SIGINT'))
+process.once('SIGTERM', () => shutdown('SIGTERM'))
 
 const PORT = 4200
 server.listen(PORT, '0.0.0.0', () => {

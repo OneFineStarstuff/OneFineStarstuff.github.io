@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import random
+
 # pylint: disable=missing-docstring, too-many-instance-attributes, broad-exception-caught
 # pylint: disable=import-outside-toplevel, disallowed-name, unused-argument, f-string-without-interpolation
 """
@@ -443,7 +444,11 @@ class TelemetryMonitor:
     def get_history(self, last_n: Optional[int] = None) -> List[TelemetrySnapshot]:
         """Retrieve telemetry history"""
         with self.lock:
-            if last_n:
+            if last_n is not None:
+                if last_n < 0:
+                    raise ValueError("last_n must be non-negative or None")
+                if last_n == 0:
+                    return []
                 return self.telemetry_history[-last_n:]
             return self.telemetry_history.copy()
 
@@ -538,6 +543,9 @@ class VisualizationEngine:
 # ============================================================================
 # Omni-Sentinel Main Controller
 # ============================================================================
+
+
+DEFAULT_DURATION_SECONDS = 3600
 
 
 class OmniSentinel:
@@ -670,16 +678,23 @@ class OmniSentinel:
             duration_sec: Run for specified duration (None = infinite)
             verbose: Enable detailed output
         """
+        if duration_sec is not None and duration_sec < 0:
+            raise ValueError("duration_sec must be non-negative or None")
+
         self.running = True
         self._log_phase_transition(PhaseState.MONITORING, "Monitoring started")
 
-        start_time = time.time()
+        start_time = time.monotonic()
         iteration = 0
 
         try:
             while self.running and not self.shutdown_event.is_set():
-                # Check duration limit
-                if duration_sec and (time.time() - start_time > duration_sec):
+                # Check finite duration explicitly; zero means stop before sampling.
+                if (
+                    duration_sec is not None
+                    and time.monotonic() - start_time >= duration_sec
+                ):
+                    self.running = False
                     break
 
                 # Sample telemetry
@@ -710,6 +725,7 @@ class OmniSentinel:
                 )
             )
         finally:
+            self.running = False
             self._log_phase_transition(PhaseState.TERMINATED, "Monitoring stopped")
 
     def _handle_rule_action(self, rule: Rule, snapshot: TelemetrySnapshot):
@@ -830,8 +846,8 @@ Examples:
   # Run for 60 seconds with verbose output
   python omni_sentinel_cli.py --duration 60 --verbose
 
-  # Run continuously and export audit log on exit
-  python omni_sentinel_cli.py --audit-log sentinel_audit.json
+  # Run continuously only when explicitly requested
+  python omni_sentinel_cli.py --continuous --audit-log sentinel_audit.json
 
   # Fast sampling (50ms interval)
   python omni_sentinel_cli.py --interval 50 --duration 30
@@ -841,8 +857,14 @@ Examples:
     parser.add_argument(
         "--duration",
         type=int,
-        default=None,
-        help="Monitoring duration in seconds (default: infinite)",
+        default=DEFAULT_DURATION_SECONDS,
+        help=f"Monitoring duration in seconds (default: {DEFAULT_DURATION_SECONDS})",
+    )
+
+    parser.add_argument(
+        "--continuous",
+        action="store_true",
+        help="Opt in to an indefinite run; otherwise the finite duration applies",
     )
 
     parser.add_argument(
@@ -882,12 +904,22 @@ Examples:
 
     args = parser.parse_args()
 
+    if not args.continuous and args.duration <= 0:
+        parser.error(
+            "--duration must be greater than zero unless --continuous is specified"
+        )
+
+    duration_label = (
+        "Infinite (explicit opt-in)" if args.continuous else f"{args.duration}s"
+    )
+
     # Initialize Omni-Sentinel
     sentinel = OmniSentinel(sample_interval_ms=args.interval)
     sentinel.monitor.region = args.region
     sentinel.monitor.seed = args.seed
 
-    print(f"""
+    print(
+        f"""
 {'='*80}
   ___                  _       ____             _   _            _
  / _ \\ _ __ ___  _ __ (_)     / ___|  ___ _ __ | |_(_)_ __   ___| |
@@ -902,7 +934,7 @@ Version 1.0 | Classification: CONFIDENTIAL - BOARD USE ONLY
 Configuration:
   Region:          {args.region}
   Sample Interval: {args.interval}ms
-  Duration:        {'Infinite' if args.duration is None else f'{args.duration}s'}
+  Duration:        {duration_label}
   Verbose:         {args.verbose}
   Seed:            {args.seed}
 
@@ -919,11 +951,15 @@ Rule Conflict Resolution Priority:
 
 Press Ctrl+C to stop monitoring...
 {'='*80}
-""")
+"""
+    )
 
     try:
         # Run monitoring loop
-        sentinel.run(duration_sec=args.duration, verbose=args.verbose)
+        sentinel.run(
+            duration_sec=None if args.continuous else args.duration,
+            verbose=args.verbose,
+        )
     except KeyboardInterrupt:
         print("\nShutdown requested by user...")
     finally:

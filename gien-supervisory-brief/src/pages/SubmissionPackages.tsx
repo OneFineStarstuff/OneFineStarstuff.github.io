@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -104,6 +104,11 @@ export default function SubmissionPackages() {
     anchorHash: string;
   } | null>(null);
 
+  // Timers for the two simulations. Both are cleared on completion and on
+  // unmount so a closed modal or a navigation never leaves a loop running.
+  const transmissionTimerRef = useRef<number | null>(null);
+  const archiveTimerRef = useRef<number | null>(null);
+
   // Manifest table pagination state
   const [manifestPage, setManifestPage] = useState<number>(1);
   const pageSize = 5;
@@ -173,25 +178,30 @@ export default function SubmissionPackages() {
     setTransmissionCompleted(false);
   };
 
+  // One interval per transmission run, cleared on completion, close or unmount.
   useEffect(() => {
-    if (!simulatingTransmission) return;
-    if (transmissionStep >= 6) {
-      setTransmissionCompleted(true);
-      return;
-    }
+    if (!simulatingTransmission) return undefined;
 
-    const timer = setInterval(() => {
-      setTransmissionStep((prev) => {
-        if (prev >= 6) {
-          clearInterval(timer);
-          setTransmissionCompleted(true);
-          return 6;
-        }
-        return prev + 1;
-      });
+    transmissionTimerRef.current = globalThis.setInterval(() => {
+      setTransmissionStep((prev) => Math.min(prev + 1, 6));
     }, 900);
 
-    return () => clearInterval(timer);
+    return () => {
+      if (transmissionTimerRef.current !== null) {
+        clearInterval(transmissionTimerRef.current);
+        transmissionTimerRef.current = null;
+      }
+    };
+  }, [simulatingTransmission]);
+
+  useEffect(() => {
+    if (!simulatingTransmission || transmissionStep < 6) return;
+
+    if (transmissionTimerRef.current !== null) {
+      clearInterval(transmissionTimerRef.current);
+      transmissionTimerRef.current = null;
+    }
+    setTransmissionCompleted(true);
   }, [simulatingTransmission, transmissionStep]);
 
   const closeTransmissionModal = () => {
@@ -202,25 +212,40 @@ export default function SubmissionPackages() {
 
   // Inline Archive Generation handler
   const handleGenerateArchive = () => {
+    if (archiveTimerRef.current !== null) clearInterval(archiveTimerRef.current);
+
     setGeneratingArchive(true);
     setArchiveProgress(0);
     setGeneratedArchiveData(null);
 
-    const interval = setInterval(() => {
-      setArchiveProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setGeneratingArchive(false);
-          setGeneratedArchiveData({
-            archiveId: `ARCHIVE-${new Date().toISOString().slice(0, 10)}-${filingReference.slice(-3)}`,
-            anchorHash: fakeHash(`archive-anchor:${filingReference}:${Date.now()}`),
-          });
-          return 100;
-        }
-        return prev + 25;
-      });
+    archiveTimerRef.current = globalThis.setInterval(() => {
+      setArchiveProgress((prev) => Math.min(prev + 25, 100));
     }, 400);
   };
+
+  // Finish the archive once progress reaches 100%, then stop the loop.
+  useEffect(() => {
+    if (!generatingArchive || archiveProgress < 100) return;
+
+    if (archiveTimerRef.current !== null) {
+      clearInterval(archiveTimerRef.current);
+      archiveTimerRef.current = null;
+    }
+    setGeneratingArchive(false);
+    setGeneratedArchiveData({
+      archiveId: `ARCHIVE-${new Date().toISOString().slice(0, 10)}-${filingReference.slice(-3)}`,
+      anchorHash: fakeHash(`archive-anchor:${filingReference}:${Date.now()}`),
+    });
+  }, [generatingArchive, archiveProgress, filingReference]);
+
+  // Clear any in-flight simulation timer when the page unmounts.
+  useEffect(
+    () => () => {
+      if (transmissionTimerRef.current !== null) clearInterval(transmissionTimerRef.current);
+      if (archiveTimerRef.current !== null) clearInterval(archiveTimerRef.current);
+    },
+    []
+  );
 
   // Pagination for corpus manifest table
   const totalPages = Math.ceil(SUPERVISORY_MANIFEST_ARTEFACTS.length / pageSize);
@@ -585,7 +610,7 @@ export default function SubmissionPackages() {
                       Download / Print as PDF
                     </div>
                     <p className="text-xs text-gray-400 mt-1.5 leading-relaxed">
-                      Generates a print-friendly document using the browser's native print engine. Formatted for regulatory archive compliance.
+                      Generates a print-friendly document using the browser&apos;s native print engine. Formatted for regulatory archive compliance.
                     </p>
                   </div>
                   <button
