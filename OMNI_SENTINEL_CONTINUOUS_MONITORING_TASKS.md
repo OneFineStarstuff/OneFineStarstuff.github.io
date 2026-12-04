@@ -202,7 +202,9 @@ the ladder.
 All values in this class are fictional placeholders taken from
 dossier-337 (window 2026-12-02 09:00 to 2026-12-03 09:00 UTC). The
 loops and thresholds are the simulation contract; the numbers are not
-measurements of any real system.
+measurements of any real system. Except where a repository demo loop is
+identified explicitly, the listed polling cadences are intended or
+simulated cadences, not evidence of deployed collectors.
 
 ### B-01 Systemic-risk index poller
 
@@ -216,7 +218,7 @@ measurements of any real system.
   `telemetry/gsri_monitor.py` is a one-shot CLI that accepts explicit
   `--reading index=value` arguments. No live supervisory bus or source
   adapter was verified. Do not display these figures as operational data.
-- Frequency: continuous sampling, windowed seal at 09:00 UTC.
+- Current frequency: synthetic demo sampling once per second; the CLI monitor is invoked with explicit readings and has no scheduler. Proposed target: source-driven/event ingestion, 1-minute aggregation, and a window seal at 09:00 UTC.
 - Telemetry sources: G-SRI circuit outputs (Circom), supervisory bus
   feeds, kernel p(doom) estimator.
 - Expected behavior after planned updates: crosswalk v2 keeps the
@@ -237,7 +239,7 @@ measurements of any real system.
   acquisition, nonce verification, signed baseline, or integration
   invoked by the monitor. PCR_MATCH is therefore NOT VERIFIED by the
   current Python loop.
-- Frequency: continuous, with a per-window rollup.
+- Current frequency: called once per iteration of the one-second demo loop; because the result is hard-coded TRUE, this is not an attestation polling cadence. Proposed target: attestation at measured boot, admission and release, plus risk-based periodic re-attestation and per-window roll-up.
 - Telemetry sources: PCR_MATCH ratios, TEE density counters,
   transient registers.
 - Expected behavior after planned updates: thresholds unchanged;
