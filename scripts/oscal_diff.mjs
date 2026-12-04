@@ -1,29 +1,148 @@
 #!/usr/bin/env node
-// A7 (WP-114): Delta_OSCAL diff between two operational-catalog snapshots.
-// Usage: node scripts/oscal_diff.mjs prev.json next.json [--allow]
-// Snapshot shape: { rev: '1165', regimes: { 'EU AI Act': ['EUAI-01'], 'DORA': ['DORA-01'] } }
-// Exit codes: 0 no drift; 2 drift without --allow; 3 usage error.
+// A7 (WP-140): compare OSCAL control IDs from repository YAML or legacy JSON snapshots.
+// Usage: node scripts/oscal_diff.mjs <previous.yaml|json> <current.yaml|json> [--allow]
+// Exit codes: 0 no control drift (or explicitly approved); 2 unapproved control drift; 3 invalid input.
 import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
-const [prevPath, nextPath] = process.argv.slice(2, 4);
-const allow = process.argv.includes('--allow');
-if (!prevPath || !nextPath) {
-  console.error('usage: node scripts/oscal_diff.mjs <prev.json> <next.json> [--allow]');
-  process.exit(3);
+function requireObject(value, description) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    throw new TypeError(description + ' must be an object');
+  }
 }
-const prev = JSON.parse(readFileSync(prevPath, 'utf-8'));
-const next = JSON.parse(readFileSync(nextPath, 'utf-8'));
-const focus = ['EU AI Act', 'DORA'];
-let drift = 0;
-for (const regime of focus) {
-  const a = new Set(prev.regimes?.[regime] ?? []);
-  const b = new Set(next.regimes?.[regime] ?? []);
-  const added = [...b].filter((x) => !a.has(x));
-  const removed = [...a].filter((x) => !b.has(x));
-  if (added.length || removed.length) drift++;
-  console.log('Delta_OSCAL ' + regime + ': +' + added.length + ' / -' + removed.length);
-  added.forEach((c) => console.log('  + ' + c));
-  removed.forEach((c) => console.log('  - ' + c));
+
+function normalizeControlIds(controls, regimeName) {
+  if (!Array.isArray(controls)) {
+    throw new TypeError('controls must be an array for regime: ' + regimeName);
+  }
+
+  const ids = controls.map((control) => {
+    if (typeof control === 'string') return control;
+    if (control && typeof control === 'object' && !Array.isArray(control)) return control.id;
+    return undefined;
+  });
+
+  if (ids.some((id) => typeof id !== 'string' || id.trim() === '')) {
+    throw new TypeError('every control must have a non-empty string ID for regime: ' + regimeName);
+  }
+
+  const sorted = [...ids].sort();
+  if (new Set(sorted).size !== sorted.length) {
+    throw new TypeError('duplicate control IDs found for regime: ' + regimeName);
+  }
+  return sorted;
 }
-console.log('Delta_OSCAL: rev ' + prev.rev + ' -> ' + next.rev + ' (' + (prev.rev !== next.rev ? 'changed' : 'unchanged') + '), drift regimes: ' + drift);
-process.exit(drift && !allow ? 2 : 0);
+
+export function normalizeSnapshot(document) {
+  requireObject(document, 'crosswalk snapshot');
+
+  const revision = document.revision ?? document.catalog_rev ?? document.rev ?? document.version;
+  if (typeof revision !== 'string' && typeof revision !== 'number') {
+    throw new TypeError('snapshot must include revision, catalog_rev, rev, or version');
+  }
+
+  const regimes = {};
+  if (Array.isArray(document.regimes)) {
+    for (const regime of document.regimes) {
+      requireObject(regime, 'regime');
+      if (typeof regime.name !== 'string' || regime.name.trim() === '') {
+        throw new TypeError('each regime must have a non-empty name');
+      }
+      if (Object.hasOwn(regimes, regime.name)) {
+        throw new TypeError('duplicate regime name: ' + regime.name);
+      }
+      regimes[regime.name] = normalizeControlIds(regime.controls, regime.name);
+    }
+  } else {
+    requireObject(document.regimes, 'regimes');
+    for (const [name, controls] of Object.entries(document.regimes)) {
+      if (!name.trim()) throw new TypeError('regime names cannot be empty');
+      regimes[name] = normalizeControlIds(controls, name);
+    }
+  }
+
+  if (Object.keys(regimes).length === 0) {
+    throw new TypeError('snapshot must contain at least one regime');
+  }
+
+  return {
+    revision: String(revision),
+    regimes: Object.fromEntries(
+      Object.entries(regimes).sort(([left], [right]) => left.localeCompare(right)),
+    ),
+  };
+}
+
+export function diffSnapshots(previousInput, nextInput) {
+  const previous = normalizeSnapshot(previousInput);
+  const next = normalizeSnapshot(nextInput);
+  const names = [...new Set([
+    ...Object.keys(previous.regimes),
+    ...Object.keys(next.regimes),
+  ])].sort();
+
+  const changedRegimes = [];
+  for (const regime of names) {
+    const before = new Set(previous.regimes[regime] ?? []);
+    const after = new Set(next.regimes[regime] ?? []);
+    const added = [...after].filter((id) => !before.has(id)).sort();
+    const removed = [...before].filter((id) => !after.has(id)).sort();
+    if (added.length || removed.length) changedRegimes.push({ regime, added, removed });
+  }
+
+  return {
+    previousRevision: previous.revision,
+    nextRevision: next.revision,
+    changedRegimes,
+  };
+}
+
+async function readSnapshot(filePath) {
+  const source = readFileSync(filePath, 'utf8');
+  if (filePath.toLowerCase().endsWith('.json')) {
+    return normalizeSnapshot(JSON.parse(source));
+  }
+  const { parse } = await import('yaml');
+  return normalizeSnapshot(parse(source));
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const allow = args.includes('--allow');
+  const paths = args.filter((arg) => arg !== '--allow');
+
+  if (paths.length !== 2) {
+    console.error('usage: node scripts/oscal_diff.mjs <previous.yaml|json> <current.yaml|json> [--allow]');
+    process.exitCode = 3;
+    return;
+  }
+
+  try {
+    const previous = await readSnapshot(paths[0]);
+    const next = await readSnapshot(paths[1]);
+    const result = diffSnapshots(previous, next);
+
+    console.log('Delta_OSCAL revision: ' + result.previousRevision + ' -> ' + result.nextRevision);
+    for (const change of result.changedRegimes) {
+      console.log('Delta_OSCAL ' + change.regime + ': +' + change.added.length + ' / -' + change.removed.length);
+      change.added.forEach((id) => console.log('  + ' + id));
+      change.removed.forEach((id) => console.log('  - ' + id));
+    }
+
+    if (result.changedRegimes.length && !allow) {
+      console.error('OSCAL control drift detected. A maintainer must apply the oscal-drift-approved label after review.');
+      process.exitCode = 2;
+      return;
+    }
+
+    console.log(result.changedRegimes.length ? 'OSCAL DRIFT EXPLICITLY ALLOWED' : 'OSCAL CONTROL SET UNCHANGED');
+    process.exitCode = 0;
+  } catch (error) {
+    console.error('OSCAL diff failed:', error instanceof Error ? error.message : String(error));
+    process.exitCode = 3;
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await main();
+}
