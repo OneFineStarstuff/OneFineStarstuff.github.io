@@ -1,3 +1,9 @@
+# Formatting hooks remain active for locally staged files. The existing legacy corpus
+# has repository-wide EOF/trailing-whitespace debt. Skip only these two auto-fix hooks
+# in pre-commit.ci to prevent focused PRs from generating broad historical rewrites.
+ci:
+  skip: [end-of-file-fixer, trailing-whitespace]
+
 repos:
   - repo: local
     hooks:
