@@ -11,6 +11,7 @@ The governance and delivery repository for the **GIEN** planetary governance mes
 - **Schema-first Governance Telemetry API** — `api/` with an OpenAPI 3.1 schema of record and a drift gate (WP-087 control C1)
 - **Governance artifacts** — OSCAL 1.1.2 catalogs, OPA/Rego release gates, TLA+ containment specs, Circom G-SRI circuits, and the PQC WORM logger
 - **Architecture and implementation guidance** — webapp design editions (WP-064 → WP-083), the regulator-defensible CI/CD pipeline design (WP-087), and the feature implementation plan (WP-072)
+- **Continuous monitoring register:** OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md (WP-137) catalogs every looping monitoring and alerting task with purpose, configuration, cadence, telemetry sources, post-update expected behavior and remediation ladders.
 
 ## Delivery convention
 
