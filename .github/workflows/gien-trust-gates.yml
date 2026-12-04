@@ -1,55 +1,107 @@
 name: gien-trust-gates
 
-# WP-119 (CI trust gate wiring, wave P0 of the EU AI Act / DORA compliance plan).
-# Wakes the dormant WP-114 backbone: determinism scan, crosswalk validation,
-# OSCAL drift diff, reproducible build, e2e trust invariants.
-# Action pinning: tags are used here; the neutral PR #218 lane owns pinning every
-# action to an immutable SHA before production use. Simulated governance artefact.
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
 permissions:
   contents: read
+
+concurrency:
+  group: gien-trust-gates-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   determinism:
+    name: Determinism scan
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - name: Determinism scan (Math.random ban, A1 companion)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Reject nondeterministic browser code
         run: |
           chmod +x scripts/determinism_scan.sh
           ./scripts/determinism_scan.sh
+
   crosswalk:
+    name: Crosswalk schema and diff unit tests
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - name: Validate compliance crosswalk (B7)
-        run: |
-          npm install --no-save yaml@^2 ajv@^8
-          node scripts/validate_crosswalk.mjs
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Install pinned validation tools
+        run: npm install --no-save --no-package-lock --no-audit --no-fund yaml@2.8.1 ajv@8.17.1
+      - name: Test OSCAL diff semantics
+        run: node --test scripts/oscal_diff.test.mjs
+      - name: Validate compliance crosswalk schema
+        run: node scripts/validate_crosswalk.mjs
+
   oscal-diff:
+    name: OSCAL drift against pull-request base
     if: github.event_name == 'pull_request'
+    needs: crosswalk
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE_REF: ${{ github.event.pull_request.base.ref }}
+      OSCAL_DRIFT_APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'oscal-drift-approved') }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - name: OSCAL drift diff vs base (exit 2 keeps the gate red)
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Install YAML parser
+        run: npm install --no-save --no-package-lock --no-audit --no-fund yaml@2.8.1
+      - name: Compare the actual crosswalk file with the PR base
         run: |
-          git fetch origin main
-          node scripts/oscal_diff.mjs --base origin/main
-  reproducible-build:
+          set -eu
+          git fetch --no-tags origin "refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+          git show "origin/${BASE_REF}:compliance/crosswalk.yaml" > "$RUNNER_TEMP/crosswalk-base.yaml"
+          ALLOW_ARGS=""
+          if [ "$OSCAL_DRIFT_APPROVED" = "true" ]; then
+            ALLOW_ARGS="--allow"
+          fi
+          node scripts/oscal_diff.mjs "$RUNNER_TEMP/crosswalk-base.yaml" compliance/crosswalk.yaml $ALLOW_ARGS
+
+  repeatability:
+    name: Same-run consistency for both app builds
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - name: Reproducible build gate (A4; prints REPRODUCIBLE: <hash> or exits 1)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Compare two clean build outputs for each app workspace
         run: |
           chmod +x scripts/reproducible-build.sh
           ./scripts/reproducible-build.sh
-  e2e:
+
+  webapp-artifact-invariants:
+    name: Webapp bundle watermark and p(doom) smoke checks
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - name: Install webapp deps and Playwright
-        run: |
-          cd webapp && npm install && npx playwright install --with-deps
-      - name: Watermark and p(doom) trust invariants (A2, A3)
-        run: npx playwright test tests/e2e/watermark.spec.ts tests/e2e/pdoom.spec.ts
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Install webapp dependencies
+        working-directory: webapp
+        run: npm install --no-save --no-package-lock --no-audit --no-fund
+      - name: Build webapp
+        working-directory: webapp
+        run: npm run build
+      - name: Verify watermark, disclaimer and p(doom) content in built assets
+        run: node scripts/verify_webapp_build.mjs
