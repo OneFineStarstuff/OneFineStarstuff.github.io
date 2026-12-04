@@ -9,7 +9,7 @@
 
 ## **1.0 Purpose: From Detection to Containment**
 
-This document specifies the enterprise's automated containment strategy for AI safety incidents. Its purpose is to pre-define a clear and predictable set of responses to detected risks, moving containment from a manual, high-latency process to an automated, low-latency one. 
+This document specifies the enterprise's automated containment strategy for AI safety incidents. Its purpose is to pre-define a clear and predictable set of responses to detected risks, moving containment from a manual, high-latency process to an automated, low-latency one.
 
 This framework ensures that AI-driven risks are met with an AI-speed response, orchestrated by the Supervisory Control Plane (SCP) in accordance with the rules defined herein.
 
