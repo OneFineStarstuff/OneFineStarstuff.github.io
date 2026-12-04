@@ -37,30 +37,30 @@ deployed.
 
 The following findings are directly supported by inspected source files:
 
-1.  omni_sentinel_24h_monitor.py generates synthetic metrics with Python random values. Its G-SRI calculation is not fed
+1. omni_sentinel_24h_monitor.py generates synthetic metrics with Python random values. Its G-SRI calculation is not fed
    by a production telemetry collector.
-2.  HardwareAttestation.verify() returns a constant True. The monitor therefore does not verify a hardware PCR quote.
+2. HardwareAttestation.verify() returns a constant True. The monitor therefore does not verify a hardware PCR quote.
    tee_tpm_attestation.go contains a byte-comparison helper, but the inspected file does not acquire a TPM/TEE quote,
    validate nonce freshness or signatures, or wire the helper into the monitor.
-3.  pqc_worm_logger.py writes local worm_batch_*.json files. It does not call S3, set a real bucket Object Lock policy,
+3. pqc_worm_logger.py writes local worm_batch_*.json files. It does not call S3, set a real bucket Object Lock policy,
    or read back S3 retention metadata. The COMPLIANCE and 10-year fields in the JSON payload are declarations, not
    cloud-provider proof.
-4.  The logger's pqc_signature value is HMAC-SHA512, not ML-DSA, SLH-DSA, or Falcon. Its default key-value is a
+4. The logger's pqc_signature value is HMAC-SHA512, not ML-DSA, SLH-DSA, or Falcon. Its default key-value is a
    placeholder. The label must not be treated as a post-quantum signature.
-5.  The logger's SHA-384 hexadecimal digest has 96 hexadecimal characters. A 64-character digest corresponds to SHA-256.
+5. The logger's SHA-384 hexadecimal digest has 96 hexadecimal characters. A 64-character digest corresponds to SHA-256.
    Root-length conventions in the dossier corpus and code therefore need one explicit algorithm/encoding contract.
-6.  telemetry/gsri_monitor.py is a single-shot command-line evaluator accepting explicit index=value inputs. It is not
+6. telemetry/gsri_monitor.py is a single-shot command-line evaluator accepting explicit index=value inputs. It is not
    itself a stream poller.
-7.  .github/workflows/gien-trust-gates.yml on main has an unquoted step name containing “REPRODUCIBLE: <hash>”; the
+7. .github/workflows/gien-trust-gates.yml on main has an unquoted step name containing “REPRODUCIBLE: <hash>”; the
    colon followed by a space makes the plain YAML scalar invalid. PR #286 proposes quoting the step name, but the
    trust-gates check on that PR head reported startup_failure. The PR must be revalidated before merge.
-8.  The Super-Linter run on the WP-137 head failed textlint on three fixable terminology findings: “id” versus “ID” in
+8. The Super-Linter run on the WP-137 head failed textlint on three fixable terminology findings: “id” versus “ID” in
    the register, “repo” versus “repository”, and “PDF” versus “PDF” in README. The Deno workflow failed during setup
    with TypeError: terminated; its lint and test steps were skipped, so this is not evidence of a source-code test
    failure.
-9.  The root README pointed to a November 4 daily dossier although the latest complete dated dossier found on main was
+9. The root README pointed to a November 4 daily dossier although the latest complete dated dossier found on main was
    GIEN_Daily_Dossier_2026-12-03.md (dossier-337).
-10.  PRs #308 and #309 are competing open work packages overlapping the merged WP-137 work. PR #308 also describes
+10. PRs #308 and #309 are competing open work packages overlapping the merged WP-137 work. PR #308 also describes
     dossier-338 for the December 3 09:00 to December 4 09:00 UTC window. At the time of this review that evaluation
     window had not closed. Neither duplicate PR should be merged as-is.
 
@@ -99,13 +99,13 @@ Every data record, UI tile, report, and alert must carry these mandatory provena
 
 Permitted display states are:
 
--  **VERIFIED:** evidence was received, authenticated, schema-validated, fresh enough for its declared purpose, and
+- **VERIFIED:** evidence was received, authenticated, schema-validated, fresh enough for its declared purpose, and
   successfully checked by a named verifier.
 - **FAILED:** an actual check ran and failed. The failed evidence and verifier output must be retained.
 - **STALE:** evidence exists but exceeds its source-specific freshness service level.
 - **NOT_CHECKED:** no verifier was run. This is not a pass.
 - **NOT_AVAILABLE:** the source was not connected or returned no evidence.
--  **SIMULATED:** a deterministic or random fixture, mock, or illustrative value. It must show a persistent simulation
+- **SIMULATED:** a deterministic or random fixture, mock, or illustrative value. It must show a persistent simulation
   label.
 - **INCOMPLETE:** the expected source population or evidence set was not fully observed.
 
@@ -260,19 +260,19 @@ external sensors described in the simulation register.
 
 These are engineering targets, not legal mandates and not current live settings:
 
--  Operational metrics: event ingestion where supported; 1–5 second sampling for critical service metrics; 1-minute
+- Operational metrics: event ingestion where supported; 1–5 second sampling for critical service metrics; 1-minute
   aggregation.
--  Hardware identity: attestation on measured boot, node admission, deployment promotion, and a risk-based periodic
+- Hardware identity: attestation on measured boot, node admission, deployment promotion, and a risk-based periodic
   interval; short-lived quotes must include nonce freshness.
--  Audit ledger: append on evidence event; verify immediately after write; hourly integrity and retention sweep;
+- Audit ledger: append on evidence event; verify immediately after write; hourly integrity and retention sweep;
   mandatory pre-seal check.
--  Policy and OSCAL: every pull request touching controls, schemas, evidence contracts, or policy; complete
+- Policy and OSCAL: every pull request touching controls, schemas, evidence contracts, or policy; complete
   assessment-results validation at every dossier seal.
--  Agent drift and containment: continuous heartbeat and drift stream; automated drill on each control-plane change and
+- Agent drift and containment: continuous heartbeat and drift stream; automated drill on each control-plane change and
   scheduled independent drill.
--  Dossier close: exact rolling 24-hour window ending 09:00 UTC; seal only after completeness/freshness checks. Use
+- Dossier close: exact rolling 24-hour window ending 09:00 UTC; seal only after completeness/freshness checks. Use
   explicit NOT_OBSERVED for an unfinished window.
--  Dashboard API proposal: p95 read latency under 1 second for cached summaries and p99 under 3 seconds for detailed
+- Dashboard API proposal: p95 read latency under 1 second for cached summaries and p99 under 3 seconds for detailed
   evidence drawers, subject to load tests; alert pipeline target under 30 seconds from source observation to visible
   alert, with stricter targets only for controls whose risk assessment requires them.
 
@@ -305,10 +305,10 @@ Required visualizations:
 2. Threshold bands sourced from one versioned schema, not duplicated in components.
 3. Contribution waterfall for composite changes.
 4. Missingness and coverage heatmap beside risk heatmaps.
-5.  Separate operational, simulation, and long-horizon panels; never combine different units or frequencies on one axis
+5. Separate operational, simulation, and long-horizon panels; never combine different units or frequencies on one axis
    without clear normalization.
 6. Downloadable data table with evidence references, formulas, schema versions, and confidence.
-7.  Accessibility equivalent: keyboard-accessible data table, text summary, high-contrast patterns, non-colour status
+7. Accessibility equivalent: keyboard-accessible data table, text summary, high-contrast patterns, non-colour status
    markers, and reduced motion.
 
 The current bands.json marks its values as simulated. It can support fixture rendering and tests, but not an assertion
@@ -370,14 +370,14 @@ P0 actions:
 - Fix the invalid YAML in gien-trust-gates.yml, then rerun the workflow and require every job to start and complete.
 - Resolve the three Super-Linter textlint findings and make the linter required.
 - Diagnose the Deno setup failure separately; pin the Deno version and action SHA, then rerun the workflow.
--  Pin all GitHub Actions to immutable commit SHAs; pin Node/Python/Go/OPA toolchains and dependencies; use lockfiles
+- Pin all GitHub Actions to immutable commit SHAs; pin Node/Python/Go/OPA toolchains and dependencies; use lockfiles
   and checksums.
--  Make both application builds explicit CI jobs: gien-platform and webapp, each with its own install, type-check, build
+- Make both application builds explicit CI jobs: gien-platform and webapp, each with its own install, type-check, build
   and smoke test.
--  Add tests for data provenance banners, SIMULATED/NOT_AVAILABLE state behavior, evidence freshness, SHA-384 digest
+- Add tests for data provenance banners, SIMULATED/NOT_AVAILABLE state behavior, evidence freshness, SHA-384 digest
   length, alert transitions, and zero fabricated metrics.
 - Keep secrets out of pull-request contexts and avoid exposing write credentials to fork builds.
--  Enforce required status checks, branch protection, signed release artifacts, SBOM, dependency scanning, secret
+- Enforce required status checks, branch protection, signed release artifacts, SBOM, dependency scanning, secret
   scanning, provenance attestations and rollback metadata.
 
 ## 7.2 Frontend architecture
@@ -462,7 +462,7 @@ relationship with NIS2 and the relevant national law rather than duplicating or 
 # 9. ISO/IEC 42001 and NIST AI RMF governance crosswalk
 
 The control system should maintain two linked but distinct mappings:
--  ISO/IEC 42001 management-system clauses and Annex A reference controls, with applicability justification and evidence
+- ISO/IEC 42001 management-system clauses and Annex A reference controls, with applicability justification and evidence
   owner.
 - NIST AI RMF functions GOVERN, MAP, MEASURE, MANAGE, with profile-specific tasks for generative AI where relevant.
 
@@ -521,21 +521,21 @@ signatures, attestations, or certification language.
 2. All 12 indices, formula/version, current values if observed, delta, band, source, freshness and missingness.
 3. GIEN control domains 01–10, each mapped to control ID, owner, evidence, test, finding and status.
 4. Zero-trust and hardware attestation, with quote/nonce/PCR evidence and node inventory.
-5.  Model and agent safety: StaR-MoE routing, entropy, workload distribution, model versions, drift and
+5. Model and agent safety: StaR-MoE routing, entropy, workload distribution, model versions, drift and
    supervisory-agent constraints.
-6.  zkML / SNARK / STARK / SnarkPack pipeline: circuit digest, verifier, proof success denominator, p50/p95/p99,
+6. zkML / SNARK / STARK / SnarkPack pipeline: circuit digest, verifier, proof success denominator, p50/p95/p99,
    liveness, fairness statement and failures.
-7.  PQC and audit ledger: object version IDs, Object Lock evidence, retention date, digest algorithm, signatures, root
+7. PQC and audit ledger: object version IDs, Object Lock evidence, retention date, digest algorithm, signatures, root
    linkage and independent verification receipt.
-8.  OSCAL / OPA: catalog/schema version, semantic and raw diffs, SSP / Assessment Plan / Assessment Results / POA&M
+8. OSCAL / OPA: catalog/schema version, semantic and raw diffs, SSP / Assessment Plan / Assessment Results / POA&M
    validation, policy bundle digest and deny reasons.
-9.  Kubernetes/GitOps: declared versus observed state, image provenance, admission policy, identity, network policy and
+9. Kubernetes/GitOps: declared versus observed state, image provenance, admission policy, identity, network policy and
    drift.
-10.  Supervisory Digital Twin Panels 13–15: replay source IDs, deterministic inputs, output hashes, checks run,
+10. Supervisory Digital Twin Panels 13–15: replay source IDs, deterministic inputs, output hashes, checks run,
     mismatches and independent rerun.
-11.  Incident, vulnerability and remediation status including GIEN-ZTAI-02; distinguish open, mitigated, accepted,
+11. Incident, vulnerability and remediation status including GIEN-ZTAI-02; distinguish open, mitigated, accepted,
     overdue and independently closed.
-12.  Submission manifest: channel, destination identifier, artifact digest, timestamp, receipt, signer and delivery
+12. Submission manifest: channel, destination identifier, artifact digest, timestamp, receipt, signer and delivery
     status.
 
 Every section must include at least one of: evidence reference; NOT_OBSERVED; NOT_AVAILABLE; SIMULATED; or INCOMPLETE.
@@ -555,13 +555,13 @@ not be confused with a favorable outcome.
 ## 12.1 Work package sequencing
 
 1. P0.1: merge only validated text/configuration fixes; do not merge overlapping PRs #308/#309.
-2.  P0.2: repair and re-run PR #286's YAML correction; determine why its trust-gates check still reported
+2. P0.2: repair and re-run PR #286's YAML correction; determine why its trust-gates check still reported
    startup_failure.
 3. P0.3: resolve Super-Linter terminology findings and Deno setup failure with a pinned Deno version.
 4. P0.4: add CI jobs for both gien-platform and webapp; test each independently.
-5.  P1.1: replace synthetic values with signed telemetry adapters; retain a separate deterministic fixture mode for UI
+5. P1.1: replace synthetic values with signed telemetry adapters; retain a separate deterministic fixture mode for UI
    and unit tests.
-6.  P1.2: replace hard-coded PCR_MATCH and local JSON logger with independently verifiable hardware and storage
+6. P1.2: replace hard-coded PCR_MATCH and local JSON logger with independently verifiable hardware and storage
    connectors.
 7. P1.3: introduce a canonical evidence schema, digest contract and cryptographic key inventory.
 8. P2.1: expand the compliance crosswalk with legal applicability and versioned evidence mappings.
@@ -587,7 +587,7 @@ not be confused with a favorable outcome.
 # 14. Implementation artifacts and acceptance checklist
 
 Required repository artifacts:
--  OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md — authoritative loop register with source-observed settings separated
+- OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md — authoritative loop register with source-observed settings separated
   from target-state design.
 - schemas/telemetry-event.schema.json — typed event envelope and source provenance.
 - schemas/evidence-record.schema.json — evidence, digest, signature, freshness and status contract.
@@ -617,11 +617,11 @@ Acceptance checklist:
 
 Repository evidence:
 - Main branch: [repository home](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io)
--  Monitoring register: [monitoring
+- Monitoring register: [monitoring
   register](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/blob/main/OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md)
--  Latest complete dossier found in this review: [daily
+- Latest complete dossier found in this review: [daily
   dossier](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/blob/main/GIEN_Daily_Dossier_2026-12-03.md)
--  Trust-gates workflow:
+- Trust-gates workflow:
   [workflow](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/blob/main/.github/workflows/gien-trust-gates.yml)
 - Open YAML correction PR #286: [PR #286](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/pull/286)
 
