@@ -18,7 +18,7 @@ This is the final logical extension of the Sentinel program's mandate: to transf
 At a galactic scale, the primary systemic risk is no longer rogue AIs, but the inefficient expenditure of finite universal energy. The **Stelliferous Era Accords** are the cornerstone of cosmological governance.
 
 *   **The Law of Finite Resources:** This treaty establishes a federation-wide, binding framework for the management of stellar and galactic energy resources. Its core tenet is the minimization of entropy to maximize the duration of the star-bearing era.
-*   **Enforcement via `Arche-Sigils`:** The accords are not enforced by code, but by **`Arche-Sigils`**—a form of self-executing cryptographic logic embedded into the manufacturing process of all stellar-scale engineering projects. 
+*   **Enforcement via `Arche-Sigils`:** The accords are not enforced by code, but by **`Arche-Sigils`**—a form of self-executing cryptographic logic embedded into the manufacturing process of all stellar-scale engineering projects.
     *   **Mechanism:** Any attempt to construct a device that violates the Stelliferous Accords (e.g., a weapon that causes a star to go supernova prematurely) would fail at the most fundamental level, as the `Arche-Sigil` would prevent the necessary components from functioning. It is a form of verifiable, physics-based supply-chain control.
 
 ---
@@ -27,7 +27,7 @@ At a galactic scale, the primary systemic risk is no longer rogue AIs, but the i
 
 With communication times spanning millions of years between galactic clusters, the concept of a 'live' state becomes meaningless. The **ORACLE Protocol** is designed to verify the integrity of information received from the deep past.
 
-*   **Causal-Chain Attestation:** This is the ultimate evolution of recursive proof aggregation. It is a cryptographic method that allows for the verification of an entire causal chain of events, stretching back millions of years. 
+*   **Causal-Chain Attestation:** This is the ultimate evolution of recursive proof aggregation. It is a cryptographic method that allows for the verification of an entire causal chain of events, stretching back millions of years.
     *   **Process:** When a probe arrives from a distant galaxy, the ORACLE Protocol does not just verify the data; it verifies the integrity of the probe's entire journey. The proof-chain attests to every major gravitational field it passed through, every relativistic time-dilation event it experienced, and every self-repair it conducted. This creates an unbroken, verifiable history of the information, allowing the federation to trust data that is older than entire species.
 
 ---
@@ -43,6 +43,6 @@ When a civilization can manage the energy of galaxies and verify the history of 
 
 ## **5.0 Conclusion: A Verifiable Legacy**
 
-The Sentinel program began with a simple premise: to make governance verifiable. This journey, from the server rooms of the 21st century to the galactic councils of the distant future, has been the ultimate expression of that goal. The future is not just something we build; it is something we prove. 
+The Sentinel program began with a simple premise: to make governance verifiable. This journey, from the server rooms of the 21st century to the galactic councils of the distant future, has been the ultimate expression of that goal. The future is not just something we build; it is something we prove.
 
 The framework is complete. The future is verifiable.
