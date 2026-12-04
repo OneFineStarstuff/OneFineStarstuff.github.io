@@ -9,7 +9,7 @@ This document contains the first official library of advanced governance policie
 
 These policies will be used in the upcoming Phase 3 live fire drills to demonstrate the SCP's ability to perform nuanced, graduated interventions.
 
---- 
+---
 
 ## 2. Policy: `govern_latency_spike`
 
@@ -29,7 +29,7 @@ decision = "RATE_LIMIT" {
 }
 ```
 
---- 
+---
 
 ## 3. Policy: `govern_ambiguous_confidence`
 
