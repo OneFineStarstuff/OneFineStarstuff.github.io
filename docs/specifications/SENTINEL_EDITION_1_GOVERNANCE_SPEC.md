@@ -6,6 +6,12 @@
 
 ---
 
+<title>Sentinel AI Governance Suite — Edition 1 Governance Architecture Specification</title>
+<abstract>
+Supervisory artifact of the fictional GIEN governance simulation; the body below carries the full sealed contents, with all simulated metrics and fictional constructs labeled as such.
+</abstract>
+<content>
+
 ## 1. GOVERNANCE PRINCIPLES & CONSTITUTIONAL INVARIANTS
 
 The **Edition 1 governance architecture** formalizes the **semantic governance meta-architecture** for the Sentinel
@@ -163,3 +169,5 @@ extensible to successor editions that address planetary-scale compute distributi
 governance civilization framework** is architecturally supported via the SIP v3.0 protocol.
 
 ---
+
+</content>
