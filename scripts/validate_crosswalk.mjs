@@ -1,16 +1,39 @@
 #!/usr/bin/env node
-// B7 (WP-114): validate compliance/crosswalk.yaml against schemas/crosswalk.schema.json.
-// Install once: npm i -D yaml ajv
-// Exit codes: 0 valid; 1 schema violation; 2 missing deps.
+// B7 (WP-114): validate crosswalk YAML against its Draft 2020-12 JSON Schema.
+// Exit codes: 0 valid; 1 schema violation; 2 missing or invalid input/dependency.
 import { readFileSync } from 'node:fs';
 import YAML from 'yaml';
-import Ajv from 'ajv';
+import Ajv2020 from 'ajv/dist/2020.js';
 
-const doc = YAML.parse(readFileSync('compliance/crosswalk.yaml', 'utf-8'));
-const schema = JSON.parse(readFileSync('schemas/crosswalk.schema.json', 'utf-8'));
-const validate = new Ajv({ allErrors: true }).compile(schema);
-if (!validate(doc)) {
-  console.error('CROSSWALK INVALID:', JSON.stringify(validate.errors, null, 2));
-  process.exit(1);
+const crosswalkPath = 'compliance/crosswalk.yaml';
+const schemaPath = 'schemas/crosswalk.schema.json';
+
+let document;
+let schema;
+try {
+  document = YAML.parse(readFileSync(crosswalkPath, 'utf8'));
+  schema = JSON.parse(readFileSync(schemaPath, 'utf8'));
+} catch (error) {
+  console.error(
+    'CROSSWALK INPUT ERROR:',
+    error instanceof Error ? error.message : String(error),
+  );
+  process.exit(2);
 }
-console.log('CROSSWALK VALID (' + doc.regimes.length + ' regimes, catalog rev ' + doc.catalog_rev + ')');
+
+try {
+  const validate = new Ajv2020({ allErrors: true, strict: true }).compile(schema);
+  if (!validate(document)) {
+    console.error('CROSSWALK INVALID:', JSON.stringify(validate.errors, null, 2));
+    process.exit(1);
+  }
+  console.log(
+    `CROSSWALK VALID (${document.regimes.length} regimes, catalog rev ${document.catalog_rev})`,
+  );
+} catch (error) {
+  console.error(
+    'CROSSWALK VALIDATOR ERROR:',
+    error instanceof Error ? error.message : String(error),
+  );
+  process.exit(2);
+}
