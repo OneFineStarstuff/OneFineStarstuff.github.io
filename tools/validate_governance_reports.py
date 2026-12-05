@@ -226,9 +226,11 @@ def validate_manifest(
     root_required = {"version", "report_pack", "reports"}
     item_required = {"path", "audience", "required"}
     if schema_path is not None and schema_path.exists():
-        schema_root_required, schema_item_required, schema_errors = (
-            _schema_required_sets(schema_path)
-        )
+        (
+            schema_root_required,
+            schema_item_required,
+            schema_errors,
+        ) = _schema_required_sets(schema_path)
         errors.extend(schema_errors)
         if schema_root_required:
             root_required = schema_root_required
