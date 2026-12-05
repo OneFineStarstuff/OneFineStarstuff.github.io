@@ -31,6 +31,34 @@ REPORT_RULES = {
         "## 1) Build Priorities (First 90 Days)",
         "## 4) CI/CD Governance Gate Template",
     ],
+    "docs/reports/DAILY_GIEN_DEVSECOPS_DOSSIER_V2.4.md": [
+        "OVERSIGHT INTELLIGENCE BRIEF (OIB)",
+        "SECTION 1 — OPERATIONAL VERIFICATION & CONTROL VALIDATION (10 DOMAINS)"
+    ],
+    "docs/reports/DAILY_GIEN_DOSSIER_2026-07-18_PHASE_VI_DELTA.md": [
+        "1. Daily supervisory operating verdict",
+        "2. Reference architecture for regulator-verifiable AGI/ASI governance"
+    ],
+    "docs/reports/GIEN_GALACTIC_SUPERVISORY_CORPUS_V1.md": [
+        "1. SEALED SUPERVISORY DOSSIER STATUS & MULTI-CENTURY IMPLICATIONS",
+        "2. TECHNICAL REFINEMENT: TREATY CIRCUITS & SOVEREIGNTY"
+    ],
+    "docs/reports/GIEN_PHASE_VI_DELTA_PLANETARY_GOVERNANCE_DOSSIER.md": [
+        "1. DAILY GIEN DEVSECOPS OPERATIONAL VERIFICATION & SUPERVISORY STATUS",
+        "2. PLANETARY AUTOMATION ROADMAP: PHASE VI-δ TREATY-GOVERNED MESH"
+    ],
+    "docs/reports/SENTINEL_SUPERVISORY_MONOGRAPH_V1.md": [
+        "EXECUTIVE SUMMARY: THE PLANETARY OVERSIGHT INFRASTRUCTURE",
+        "SECTION 1 — GIEN OPERATIONAL VERIFICATION & DASHBOARD"
+    ],
+    "docs/specifications/GIEN_PHASE_VI_DELTA_TECHNICAL_SPECIFICATION.md": [
+        "1. RECURSIVE SNARKPACK ARCHITECTURE",
+        "2. CONSTITUTIONAL INVARIANT SPECIFICATIONS (TLA+)"
+    ],
+    "docs/specifications/SENTINEL_EDITION_1_GOVERNANCE_SPEC.md": [
+        "1. GOVERNANCE PRINCIPLES & CONSTITUTIONAL INVARIANTS",
+        "2. FORMAL GOVERNANCE AUTHORITY MODEL, TRUST BOUNDARIES & LIFECYCLE"
+    ],
 }
 
 REQUIRED_TAGS = ("<title>", "</title>", "<abstract>", "</abstract>", "<content>", "</content>")
