@@ -1,5 +1,11 @@
 # Daily DevSecOps Operational Verification Report
 
+> **Historical fictional template — not a verified operational report.** The claims and
+> numbers below are illustrative and have not been independently verified. Do not use
+> this file as evidence of current monitoring, certification, or legal compliance.
+> See `docs/reports/omni-sentinel-supervisory-dossier-2026-12-02.md` for the
+> scoped evidence review and monitoring inventory.
+
 **System:** Omni-Sentinel / Sentinel AI v2.4 / Sentinel ASI v4.0
 **Date:** [Current Date]
 **G-SRI Level:** 5 (Fully Certified)

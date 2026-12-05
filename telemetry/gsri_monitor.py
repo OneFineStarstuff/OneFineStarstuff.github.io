@@ -17,6 +17,7 @@ Exit codes: 0 = all GREEN, 1 = at least one AMBER, 2 = at least one RED,
 
 import argparse
 import json
+import math
 import sys
 from datetime import datetime, timezone
 
@@ -62,6 +63,10 @@ def main():
     for group in ("lowerIsBetter", "higherIsBetter", "symmetric"):
         specs.update(bands.get(group, {}))
 
+    if not args.reading:
+        print(json.dumps({"level": "ERROR", "event": "no_readings"}))
+        return 3
+
     readings = []
     worst = 0
     for item in args.reading:
@@ -69,6 +74,9 @@ def main():
         try:
             value = float(raw)
         except ValueError:
+            print(json.dumps({"level": "ERROR", "event": "bad_reading", "reading": item}))
+            return 3
+        if not math.isfinite(value):
             print(json.dumps({"level": "ERROR", "event": "bad_reading", "reading": item}))
             return 3
         if key not in specs:
