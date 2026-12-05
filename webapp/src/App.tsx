@@ -71,7 +71,7 @@ function About() {
         matrix (17 regimes) and the drills register; M2 (WP-106) evidence drawers with honest
         root-recomputability semantics and the Merkle inspector; M1 (WP-102) the static shell and
         briefing viewer. WP-114 added the CI trust and knowledge backbone (determinism lint and
-        Playwright invariants, bands-bound p(doom) test, reproducible build gate, accessible
+        Playwright invariants, bands-bound p(doom) test, same-run build-output consistency check, accessible
         Sparkline, checksum-pinned OPA bundles, OSCAL diff focus, glossary, constitution, and
         crosswalk with validator). WP-116 records the ANSM profile promotion from advisory to
         enforced (PROMO-R11 college adjudication, 2026-11-19, with zero gate denies) and upgrades
