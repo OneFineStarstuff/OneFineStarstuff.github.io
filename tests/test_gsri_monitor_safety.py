@@ -42,7 +42,9 @@ class RiskMonitorSafetyTests(unittest.TestCase):
         for value, expected_code, expected_level in cases:
             with self.subTest(value=value):
                 code, report = self.run_monitor("--reading", f"g_sri={value}")
-                self.assertEqual((code, report["level"]), (expected_code, expected_level))
+                self.assertEqual(
+                    (code, report["level"]), (expected_code, expected_level)
+                )
 
     def test_invalid_numeric_readings_are_rejected(self):
         code, report = self.run_monitor("--reading", "g_sri=not-a-number")
