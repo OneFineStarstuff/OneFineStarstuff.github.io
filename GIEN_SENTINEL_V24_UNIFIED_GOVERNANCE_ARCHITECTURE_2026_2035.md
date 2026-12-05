@@ -3,7 +3,13 @@
 <title>GIEN and Omni-Sentinel / Sentinel v2.4 Unified Governance Architecture, Regulatory Mapping, DevSecOps and 2026–2035 Roadmap</title>
 
 <abstract>
-This report consolidates the engineering and governance design for the fictional GIEN planetary and multiversal governance mesh, fictional Omni-Sentinel supervisory environment, and fictional Sentinel v2.4 stack. It separates repository evidence from simulated supervisory constructs and from real laws, supervisory guidance, standards and voluntary frameworks. It defines a multi-audience evidence architecture, system control planes, monitoring cadence, incident runbooks, post-quantum migration plan, OSCAL/OPA governance pipeline, dashboard requirements, accountability model, jurisdictional mapping and a phased 2026–2035 delivery roadmap. All GIEN-specific entities, scores, treaties, control identifiers, drills and target-state claims are fictional. All GIEN metric values are placeholders, not live measurements. The repository implementation is a local simulation; it is not an attested production deployment or a regulatory compliance assessment.
+This report consolidates the engineering and governance design for the fictional GIEN planetary and multiversal governance mesh, fictional
+Omni-Sentinel supervisory environment, and fictional Sentinel v2.4 stack. It separates repository evidence from simulated supervisory constructs and
+from real laws, supervisory guidance, standards and voluntary frameworks. It defines a multi-audience evidence architecture, system control planes,
+monitoring cadence, incident runbooks, post-quantum migration plan, OSCAL/OPA governance pipeline, dashboard requirements, accountability model,
+jurisdictional mapping and a phased 2026–2035 delivery roadmap. All GIEN-specific entities, scores, treaties, control identifiers, drills and
+target-state claims are fictional. All GIEN metric values are placeholders, not live measurements. The repository implementation is a local
+simulation; it is not an attested production deployment or a regulatory compliance assessment.
 </abstract>
 
 <content>
@@ -34,39 +40,57 @@ Use these labels in all dashboards, exports, JSON records, evidence manifests an
 | TARGET STATE | Proposed integration or control not yet implemented and verified | Roadmap requirement only |
 | REAL-CITATION | Real law, regulation, standard, supervisory letter or public guidance | Cite the source and assess applicability independently |
 
-Every metric row must carry a data owner, source identifier, collection time, reporting-window bounds, calculation version, unit, threshold-policy version and evidence digest. A simulation label takes precedence over a green status: a green simulated value is not proof of control effectiveness.
+Every metric row must carry a data owner, source identifier, collection time, reporting-window bounds, calculation version, unit, threshold-policy
+version and evidence digest. A simulation label takes precedence over a green status: a green simulated value is not proof of control effectiveness.
 
 ### 1.2 Repository implementation boundary
 
-The repository contains a React 18 / TypeScript / Vite dashboard package, local monitor scripts, documentation, a test suite for the monitor and GitHub workflow definitions.
+The repository contains a React 18 / TypeScript / Vite dashboard package, local monitor scripts, documentation, a test suite for the monitor and
+GitHub workflow definitions.
 
-The current pqc_worm_logger.py is expressly a local simulation logger. It writes local JSON files, computes a canonical SHA-384 batch digest and emits a demo HMAC-SHA512 placeholder. It does not write to AWS S3, configure or verify S3 Object Lock, construct a Merkle-DAG, or generate an ML-DSA, SLH-DSA or other FIPS PQC signature. Tests assert these limitations.
+The current pqc_worm_logger.py is expressly a local simulation logger. It writes local JSON files, computes a canonical SHA-384 batch digest and emits
+a demo HMAC-SHA512 placeholder. It does not write to AWS S3, configure or verify S3 Object Lock, construct a Merkle-DAG, or generate an ML-DSA,
+SLH-DSA or other FIPS PQC signature. Tests assert these limitations.
 
-The monitor synthesizes G-SRI and PCR status; it is not connected to physical TPMs, production TEEs or remote attestation infrastructure. Its G-SRI calculation uses randomised factors. Unless a fixed seed and input snapshot are provided through a separate reproducibility harness, identical monitor runs are not expected to reproduce the same score. Remediation-action selection is deterministic for a selected alert state; the generated score itself is not a verified production metric.
+The monitor synthesizes G-SRI and PCR status; it is not connected to physical TPMs, production TEEs or remote attestation infrastructure. Its G-SRI
+calculation uses randomised factors. Unless a fixed seed and input snapshot are provided through a separate reproducibility harness, identical monitor
+runs are not expected to reproduce the same score. Remediation-action selection is deterministic for a selected alert state; the generated score
+itself is not a verified production metric.
 
-The current gien-platform/package.json provides dev, build and preview scripts. It does not declare a test script. Its CI workflow performs dependency installation, a TypeScript/Vite build and a local development-server smoke test. Do not infer that a complete frontend unit, accessibility, browser or performance test suite exists from the build check alone.
+The current gien-platform/package.json provides dev, build and preview scripts. It does not declare a test script. Its CI workflow performs dependency
+installation, a TypeScript/Vite build and a local development-server smoke test. Do not infer that a complete frontend unit, accessibility, browser or
+performance test suite exists from the build check alone.
 
 ## 2. Executive supervisory summary
 
-The repository supports a simulation and documentation scaffold for governance engineering. It does not demonstrate production hardware attestation, cloud Object Lock retention, cryptographic signatures from NIST PQC implementations, live systemic-risk telemetry, live zkML proof generation, production Kubernetes posture or production cross-jurisdictional compliance.
+The repository supports a simulation and documentation scaffold for governance engineering. It does not demonstrate production hardware attestation,
+cloud Object Lock retention, cryptographic signatures from NIST PQC implementations, live systemic-risk telemetry, live zkML proof generation,
+production Kubernetes posture or production cross-jurisdictional compliance.
 
-Those capabilities must remain target-state interfaces until runtime sources, credentials, evidence records, independent verification and operating owners are connected and tested.
+Those capabilities must remain target-state interfaces until runtime sources, credentials, evidence records, independent verification and operating
+owners are connected and tested.
 
-The latest completed 09:00 UTC reporting window at the reference snapshot is the window that closed on 2026-12-05. The existing 2026-12-05 dossier is the simulated record for that window. Do not create a purported 2026-12-06 daily window before 2026-12-06 09:00 UTC. The R1 supplement records later repository and standards observations without inventing a second window.
+The latest completed 09:00 UTC reporting window at the reference snapshot is the window that closed on 2026-12-05. The existing 2026-12-05 dossier is
+the simulated record for that window. Do not create a purported 2026-12-06 daily window before 2026-12-06 09:00 UTC. The R1 supplement records later
+repository and standards observations without inventing a second window.
 
 ### 2.1 Highest-priority control and engineering decisions
 
 1. Preserve the fiction/evidence boundary in every report and UI. Never convert a simulated metric into an observed operational status.
-2. Repair the current Super Linter Markdown and textlint findings, then verify the new commit through Actions. Investigate a separate trust-gates startup failure from run context; do not assume it is a YAML parse failure where no job evidence is available.
+2.  Repair the current Super Linter Markdown and textlint findings, then verify the new commit through Actions. Investigate a separate trust-gates
+  startup failure from run context; do not assume it is a YAML parse failure where no job evidence is available.
 3. Correct the B-03 monitoring description: the current logger is local-only, not S3-backed, and does not create PQC signatures or a Merkle-DAG.
 4. Upgrade the repository OSCAL baseline from 1.1.2 to the latest identified 1.2.3 release only through a schema-aware migration and regression tests.
-5. Introduce explicit target-state integration contracts for hardware attestation, S3 Object Lock, cryptographic key custody, zkML proofs and release provenance before using those terms in a regulator submission as verified controls.
-6. Treat SR 26-2 as the current US interagency model-risk guidance in place of SR 11-7, and govern generative and agentic AI separately because the current guidance expressly excludes those models from its scope.
+5.  Introduce explicit target-state integration contracts for hardware attestation, S3 Object Lock, cryptographic key custody, zkML proofs and release
+  provenance before using those terms in a regulator submission as verified controls.
+6.  Treat SR 26-2 as the current US interagency model-risk guidance in place of SR 11-7, and govern generative and agentic AI separately because the
+  current guidance expressly excludes those models from its scope.
 7. Make build, policy, evidence freshness and artifact-integrity gates fail closed. Never respond to a failed gate by weakening the underlying policy.
 
 ## 3. Systemic-risk telemetry and index interpretation
 
-All index names and numbers in this section are [FICTIONAL] [SIMULATED — PLACEHOLDER VALUES ONLY — NOT LIVE MEASUREMENTS]. They must never be presented as a real institution's systemic risk, probability forecast, capital adequacy measure or regulatory assessment.
+All index names and numbers in this section are [FICTIONAL] [SIMULATED — PLACEHOLDER VALUES ONLY — NOT LIVE MEASUREMENTS]. They must never be
+presented as a real institution's systemic risk, probability forecast, capital adequacy measure or regulatory assessment.
 
 | Index | Simulated value in dossier 339 | Reported movement | Interpretation contract |
 |---|---:|---:|---|
@@ -83,24 +107,33 @@ All index names and numbers in this section are [FICTIONAL] [SIMULATED — PLACE
 | Δ_drift | 0.0 sigma | Centered | Simulated deviation from fictional baseline |
 | Δ_OSCAL | 0 | Revision 1165 | Simulated catalog-to-policy delta, not proof of zero real-world control drift |
 
-The daily dossier reports G-SRI 24.1 and S_sys 0.158, with p(doom) held at a fictional floor. No source material establishes a validated statistical model, calibration population, uncertainty interval, base rate or out-of-sample predictive performance for these measures. Therefore p(doom) must be labeled a simulation-only scenario indicator, not a probability forecast, risk estimate or empirical likelihood.
+The daily dossier reports G-SRI 24.1 and S_sys 0.158, with p(doom) held at a fictional floor. No source material establishes a validated statistical
+model, calibration population, uncertainty interval, base rate or out-of-sample predictive performance for these measures. Therefore p(doom) must be
+labeled a simulation-only scenario indicator, not a probability forecast, risk estimate or empirical likelihood.
 
 ### 3.1 Required index contract
 
-For each index, publish purpose, formula version, factor definitions, normalization bounds, factor weights, missing-data behavior, source lineage, sampling period, window aggregation method, uncertainty and sensitivity, calibration record, responsible owner, threshold rationale and independent validation record. Never silently change weights or thresholds. Threshold changes require change control, policy approval, historical replay and a before/after impact report.
+For each index, publish purpose, formula version, factor definitions, normalization bounds, factor weights, missing-data behavior, source lineage,
+sampling period, window aggregation method, uncertainty and sensitivity, calibration record, responsible owner, threshold rationale and independent
+validation record. Never silently change weights or thresholds. Threshold changes require change control, policy approval, historical replay and a
+before/after impact report.
 
-An index movement is an observation only when the data source, computation and evidence chain are real and verified. In the simulation, use the L0–L3 alert ladder as a scenario contract:
+An index movement is an observation only when the data source, computation and evidence chain are real and verified. In the simulation, use the L0–L3
+alert ladder as a scenario contract:
 
 - L0 BASELINE: within fictional tolerance; record only.
 - L1 WARN: note in the dossier, notify the domain owner and increase sampling in the simulation.
 - L2 ELEVATED: open an incident record, freeze the relevant promotion gate and require accountable human review.
-- L3 CRITICAL: fail closed for the affected protected action, preserve evidence, page the responsible operator and require an independently reviewed release decision.
+-  L3 CRITICAL: fail closed for the affected protected action, preserve evidence, page the responsible operator and require an independently reviewed
+  release decision.
 
-A threshold breach must not automatically imply a legal breach. Map each event to the actual applicable legal or policy requirement, the real regulated entity, the processing or service involved and the accountable owner.
+A threshold breach must not automatically imply a legal breach. Map each event to the actual applicable legal or policy requirement, the real
+regulated entity, the processing or service involved and the accountable owner.
 
 ## 4. GIEN control domains 01–10
 
-The following is a normalized design taxonomy for the fictional GIEN control-domain board. It provides proposed names for the ten dashboard domains; it is not an externally recognized control framework. The dossier's all-GREEN state is simulated only.
+The following is a normalized design taxonomy for the fictional GIEN control-domain board. It provides proposed names for the ten dashboard domains;
+it is not an externally recognized control framework. The dossier's all-GREEN state is simulated only.
 
 | Domain | Proposed control area | Simulated dossier state | Minimum evidence for a real deployment |
 |---|---|---|---|
@@ -115,73 +148,117 @@ The following is a normalized design taxonomy for the fictional GIEN control-dom
 | 09 | Operational resilience and third-party risk | GREEN — simulated | Tested recovery, incident records, dependency map, vendor register and exit plan |
 | 10 | Auditability, regulatory mapping and reporting | GREEN — simulated | Versioned OSCAL package, assessment results, traceable evidence and submission manifest |
 
-Each domain must have a control owner, evidence owner, independent reviewer, test frequency, risk classification, acceptance criteria, remediation SLA and evidence pointer. If the evidence pointer is missing, status is NOT EVIDENCED rather than GREEN.
+Each domain must have a control owner, evidence owner, independent reviewer, test frequency, risk classification, acceptance criteria, remediation SLA
+and evidence pointer. If the evidence pointer is missing, status is NOT EVIDENCED rather than GREEN.
 
 ## 5. Component-level supervisory and engineering posture
 
 ### 5.1 GIEN-ZTAI-02 vulnerability remediation — [FICTIONAL]
 
-The dossier describes a 100% closed simulated window. The inspected material does not identify a real CVE, affected production asset, exploitability assessment, patch identifier, change record or independent verification. The status is SIMULATED, not a verified vulnerability closure.
+The dossier describes a 100% closed simulated window. The inspected material does not identify a real CVE, affected production asset, exploitability
+assessment, patch identifier, change record or independent verification. The status is SIMULATED, not a verified vulnerability closure.
 
-For a real implementation, each finding must include a stable finding ID, CVE/CWE where applicable, affected image/package/device, asset owner, severity methodology, exploitability and exposure, compensating controls, remediation deadline, patch/build digest, regression-test output, post-remediation scan and independent closure approval. Require measured-boot re-attestation after firmware, bootloader, kernel, hypervisor or enclave changes. A cryptographic proof that a policy ran does not prove that the patch is correct or that all affected assets were covered.
+For a real implementation, each finding must include a stable finding ID, CVE/CWE where applicable, affected image/package/device, asset owner,
+severity methodology, exploitability and exposure, compensating controls, remediation deadline, patch/build digest, regression-test output,
+post-remediation scan and independent closure approval. Require measured-boot re-attestation after firmware, bootloader, kernel, hypervisor or enclave
+changes. A cryptographic proof that a policy ran does not prove that the patch is correct or that all affected assets were covered.
 
 ### 5.2 StaR-MoE routing and expert stability — [FICTIONAL]
 
-No live router or expert telemetry is evidenced by the repository snapshot. Dashboard fields must therefore show NOT EVIDENCED or SIMULATED, as appropriate. Do not fabricate expert utilization, router entropy or model quality values.
+No live router or expert telemetry is evidenced by the repository snapshot. Dashboard fields must therefore show NOT EVIDENCED or SIMULATED, as
+appropriate. Do not fabricate expert utilization, router entropy or model quality values.
 
-Required signals include routing entropy, per-expert token share, queue depth, tail latency, capacity utilization, rejected and fallback routes, expert health, policy violations, model-version skew, route concentration and per-route outcome quality. Set thresholds only after workload-specific baselining. Use bounded top-k routing, capacity limits, overload shedding, fallback allowlists, circuit breakers and independent authorization for high-impact tools. Lower routing entropy is not automatically safer; it may indicate harmful concentration or monopolization of a single expert.
+Required signals include routing entropy, per-expert token share, queue depth, tail latency, capacity utilization, rejected and fallback routes,
+expert health, policy violations, model-version skew, route concentration and per-route outcome quality. Set thresholds only after workload-specific
+baselining. Use bounded top-k routing, capacity limits, overload shedding, fallback allowlists, circuit breakers and independent authorization for
+high-impact tools. Lower routing entropy is not automatically safer; it may indicate harmful concentration or monopolization of a single expert.
 
 ### 5.3 zkML, zk-SNARK, zk-STARK and SnarkPack — [FICTIONAL]
 
-The daily dossier's 99.5% proof-pipeline health and 3.4-second p99 proving latency are simulated placeholders. The repository does not establish a production proof service, deployed verifier, circuit audit, proof-generation telemetry or proof-to-model binding.
+The daily dossier's 99.5% proof-pipeline health and 3.4-second p99 proving latency are simulated placeholders. The repository does not establish a
+production proof service, deployed verifier, circuit audit, proof-generation telemetry or proof-to-model binding.
 
-A real proof record must bind the circuit and verification-key digest, model and tokenizer version, input commitment, output commitment, public signals, proving system and parameters, verifier build, proof timestamp, nonce and policy version. Track proof success, failure reason, p50/p95/p99 proving and verification latency, queue depth, proof age, memory and accelerator consumption, and verifier availability.
+A real proof record must bind the circuit and verification-key digest, model and tokenizer version, input commitment, output commitment, public
+signals, proving system and parameters, verifier build, proof timestamp, nonce and policy version. Track proof success, failure reason, p50/p95/p99
+proving and verification latency, queue depth, proof age, memory and accelerator consumption, and verifier availability.
 
-Use zk-SNARKs where compact proofs and verifier economics justify the assumptions and trusted setup, if any. Use zk-STARKs where transparent setup and hash-based assumptions are appropriate, while accounting for proof size and computational overhead. SnarkPack is a proof aggregation approach, not a separate assurance regime. Independently audit circuits for soundness, completeness, constraint coverage, unsafe range assumptions, malicious-witness behavior and statement-to-business-claim alignment.
+Use zk-SNARKs where compact proofs and verifier economics justify the assumptions and trusted setup, if any. Use zk-STARKs where transparent setup and
+hash-based assumptions are appropriate, while accounting for proof size and computational overhead. SnarkPack is a proof aggregation approach, not a
+separate assurance regime. Independently audit circuits for soundness, completeness, constraint coverage, unsafe range assumptions, malicious-witness
+behavior and statement-to-business-claim alignment.
 
-A proof proves only that the encoded relation holds for the committed inputs under the system's cryptographic and circuit assumptions. It does not prove that source data is truthful, that the model is fair, that the legal basis is valid, that the model is secure or that the system complies with law. Conventional pairing-based SNARK assumptions are not automatically post-quantum secure. Hash-committing a proof statement into a PQ-signed ledger does not make the proof system itself quantum resistant.
+A proof proves only that the encoded relation holds for the committed inputs under the system's cryptographic and circuit assumptions. It does not
+prove that source data is truthful, that the model is fair, that the legal basis is valid, that the model is secure or that the system complies with
+law. Conventional pairing-based SNARK assumptions are not automatically post-quantum secure. Hash-committing a proof statement into a PQ-signed ledger
+does not make the proof system itself quantum resistant.
 
 ### 5.4 PQC WORM, Merkle-DAG and audit ledger — [FICTIONAL target state]
 
-The repository's target-state narrative describes PQC signatures and an S3 Object Lock Merkle-DAG. The current source code does not implement that target. The current local logger is suitable only for simulation and software-path testing.
+The repository's target-state narrative describes PQC signatures and an S3 Object Lock Merkle-DAG. The current source code does not implement that
+target. The current local logger is suitable only for simulation and software-path testing.
 
 Target-state requirements:
 
 - Build a versioned append-only event model with canonical serialization and explicit domain separation.
-- Use a true Merkle tree or Merkle-DAG with a documented node/edge format, root derivation, parent-root linkage, inclusion proofs and consistency proofs.
-- Verify every signature with a maintained cryptographic library and approved profile. Separate algorithm identifiers from signature bytes and include public-key fingerprints, key IDs, algorithm parameters and certificate or trust-chain evidence.
-- For real S3 Object Lock, record bucket ARN, object version ID, retention mode, retain-until timestamp, legal-hold state, storage region, policy configuration digest and an independent read-back result. Verify the AWS control plane and object metadata; a JSON field that says COMPLIANCE is not proof of a cloud lock.
-- Use SHA-384 only as a digest where an approved policy selects it. A 96-hex SHA-384 digest is not a 64-hex SHA-256 digest and is not, by itself, a Merkle root.
-- Establish key custody, HSM or equivalent protection, quorum-controlled rotations, separation of duties, revocation, compromise recovery and crypto-agility.
+-  Use a true Merkle tree or Merkle-DAG with a documented node/edge format, root derivation, parent-root linkage, inclusion proofs and consistency
+  proofs.
+-  Verify every signature with a maintained cryptographic library and approved profile. Separate algorithm identifiers from signature bytes and
+  include public-key fingerprints, key IDs, algorithm parameters and certificate or trust-chain evidence.
+-  For real S3 Object Lock, record bucket ARN, object version ID, retention mode, retain-until timestamp, legal-hold state, storage region, policy
+  configuration digest and an independent read-back result. Verify the AWS control plane and object metadata; a JSON field that says COMPLIANCE is not
+  proof of a cloud lock.
+-  Use SHA-384 only as a digest where an approved policy selects it. A 96-hex SHA-384 digest is not a 64-hex SHA-256 digest and is not, by itself, a
+  Merkle root.
+-  Establish key custody, HSM or equivalent protection, quorum-controlled rotations, separation of duties, revocation, compromise recovery and
+  crypto-agility.
 - Ensure retention and access controls match the actual legal record category, jurisdiction and retention schedule.
 
 ### 5.5 RTEE / TEE / TPM / vTPM attestation — [FICTIONAL target state]
 
-The reported 52/52 nodes and 99.7% coherence are simulation figures. No physical or virtual hardware attestation feed is connected in the inspected monitor.
+The reported 52/52 nodes and 99.7% coherence are simulation figures. No physical or virtual hardware attestation feed is connected in the inspected
+monitor.
 
-A production attestation contract should carry verifier nonce, quote time, node identity, certificate chain, TPM manufacturer and version, PCR selection and measured values, expected reference measurements, event log, firmware and bootloader versions, TEE vendor and security version, revocation state, verification policy digest and verifier identity. Validate freshness, quote signature, reference-value provenance, rollback resistance, event-log replay and verifier isolation. Treat missing, stale or unverifiable attestations as NOT EVIDENCED or FAIL according to the applicable release policy. Quarantine the node before protected workloads are scheduled.
+A production attestation contract should carry verifier nonce, quote time, node identity, certificate chain, TPM manufacturer and version, PCR
+selection and measured values, expected reference measurements, event log, firmware and bootloader versions, TEE vendor and security version,
+revocation state, verification policy digest and verifier identity. Validate freshness, quote signature, reference-value provenance, rollback
+resistance, event-log replay and verifier isolation. Treat missing, stale or unverifiable attestations as NOT EVIDENCED or FAIL according to the
+applicable release policy. Quarantine the node before protected workloads are scheduled.
 
 ### 5.6 Kubernetes and GitOps zero-trust delivery
 
 The 219/219 posture in dossier 339 is simulated. The repository's successful GitHub Actions jobs are observed CI events, not proof of cluster posture.
 
-Target-state controls: signed source and deployment manifests; immutable image digests; SBOM and provenance attestation; branch protection and required reviewers; policy admission at deploy time; short-lived workload identities; least-privilege RBAC; namespace and network segmentation; restricted egress; secret isolation; drift detection; runtime policy; image vulnerability scanning; rollback and recovery drills; and auditable promotion between development, staging and production. Pin third-party Actions to immutable commit SHAs and verify their provenance. A successful build alone does not authorize deployment.
+Target-state controls: signed source and deployment manifests; immutable image digests; SBOM and provenance attestation; branch protection and
+required reviewers; policy admission at deploy time; short-lived workload identities; least-privilege RBAC; namespace and network segmentation;
+restricted egress; secret isolation; drift detection; runtime policy; image vulnerability scanning; rollback and recovery drills; and auditable
+promotion between development, staging and production. Pin third-party Actions to immutable commit SHAs and verify their provenance. A successful
+build alone does not authorize deployment.
 
 ### 5.7 Autonomous Supervisory Agent drift and containment — [FICTIONAL]
 
-The dossier's +0.01 sigma drift and kill-switch response values are simulated. No live agent action stream or containment hardware is demonstrated by the inspected sources.
+The dossier's +0.01 sigma drift and kill-switch response values are simulated. No live agent action stream or containment hardware is demonstrated by
+the inspected sources.
 
-Every agent action must be policy-mediated, scoped to a declared identity and capability, attributed to a user or authorized workflow, and recorded with prompt, retrieval references, model version, tool arguments, policy decision, result and trace ID. Enforce least privilege, sandboxing, egress controls, action budgets, tool allowlists, human approval for high-impact actions, transaction-level idempotency and a policy-based stop mechanism independent of the model.
+Every agent action must be policy-mediated, scoped to a declared identity and capability, attributed to a user or authorized workflow, and recorded
+with prompt, retrieval references, model version, tool arguments, policy decision, result and trace ID. Enforce least privilege, sandboxing, egress
+controls, action budgets, tool allowlists, human approval for high-impact actions, transaction-level idempotency and a policy-based stop mechanism
+independent of the model.
 
-A supervisory agent must not change its own limits, alter its evaluator, approve its own release, erase its evidence or disable the out-of-band stop path. Use staged containment: deny new privileged actions, revoke temporary credentials, suspend the affected workload, preserve forensic state, notify the human incident commander, and require dual-control authorization for restart.
+A supervisory agent must not change its own limits, alter its evaluator, approve its own release, erase its evidence or disable the out-of-band stop
+path. Use staged containment: deny new privileged actions, revoke temporary credentials, suspend the affected workload, preserve forensic state,
+notify the human incident commander, and require dual-control authorization for restart.
 
 ### 5.8 Supervisory Digital Twin Panels 13–15 — [FICTIONAL]
 
-The dossier reports 1,516 bit-identical replay checks. These are simulated values. A real twin needs a frozen input set, software image digest, seed and clock state, model/configuration version, event log and reproducible execution environment. Compare outputs field by field with explicit tolerances, not merely a headline percentage. Report non-deterministic external dependencies, floating-point differences, missing data and nondeterministic model outputs separately. A failed replay blocks the relevant release until reviewed.
+The dossier reports 1,516 bit-identical replay checks. These are simulated values. A real twin needs a frozen input set, software image digest, seed
+and clock state, model/configuration version, event log and reproducible execution environment. Compare outputs field by field with explicit
+tolerances, not merely a headline percentage. Report non-deterministic external dependencies, floating-point differences, missing data and
+nondeterministic model outputs separately. A failed replay blocks the relevant release until reviewed.
 
 ## 6. Regulatory, supervisory and standards crosswalk
 
-The matrix is a mapping aid, not a compliance determination. Applicability depends on legal entity, location, service, model purpose, data, customer, sector and national implementation. Each row must be confirmed by qualified legal and compliance owners before a filing or production control claim.
+The matrix is a mapping aid, not a compliance determination. Applicability depends on legal entity, location, service, model purpose, data, customer,
+sector and national implementation. Each row must be confirmed by qualified legal and compliance owners before a filing or production control claim.
 
 | Instrument | Type and status | Relevant design obligations | Applicability and boundary |
 |---|---|---|---|
@@ -206,27 +283,66 @@ The matrix is a mapping aid, not a compliance determination. Applicability depen
 
 ### 6.1 Mapping rules
 
-For each control-to-obligation mapping, record the legal entity and regulated perimeter; country/region and national implementing law; covered product, service, customer and data categories; provider, deployer, importer, distributor, controller, processor or other legal role; article, section, rule or standard control reference; actual control owner and evidence source; applicability rationale and exclusions; assessment date, legal source version and next review; and finding, remediation, residual risk and risk acceptance.
+For each control-to-obligation mapping, record the legal entity and regulated perimeter; country/region and national implementing law; covered
+product, service, customer and data categories; provider, deployer, importer, distributor, controller, processor or other legal role; article,
+section, rule or standard control reference; actual control owner and evidence source; applicability rationale and exclusions; assessment date, legal
+source version and next review; and finding, remediation, residual risk and risk acceptance.
 
-Do not assert that a simulated GIEN score proves compliance with any requirement. A mapping row is not a successful control test. An ISO certificate, NIST framework crosswalk, policy pass, zero-knowledge proof or cryptographic signature does not substitute for the underlying legal obligations.
+Do not assert that a simulated GIEN score proves compliance with any requirement. A mapping row is not a successful control test. An ISO certificate,
+NIST framework crosswalk, policy pass, zero-knowledge proof or cryptographic signature does not substitute for the underlying legal obligations.
 
-### 6.2 Fictional treaty and protocol register — separate annex only
+### 6.2 ISO/IEC 42001 Annex A and NIST AI RMF crosswalk
 
-The following remain fictional and must never be represented as international law, a regulator-issued framework or a real treaty: GIEN planetary/multiversal governance mesh; CFE-1.0; Protocol SGR-028; SGR-031; GIEN-ZTAI-02; fictional treaty clauses; fictional college votes; and fictional supervisory domains and indices. They may be mapped internally to real obligations as simulation test cases, but the mapping must carry an explicit [FICTIONAL] and SIMULATED label.
+The following is an illustrative, non-certifying mapping from the fictional GIEN domains to the ISO/IEC 42001:2023 Annex A control objectives and NIST
+AI RMF 1.0 functions. ISO controls are grouped by Annex A theme; verify exact control text and applicability in a licensed copy of the standard. NIST
+AI RMF is voluntary guidance, not a legal obligation.
 
-EAIP in this documentation set is a proposed fictional Enterprise Agent Interoperability Profile. It is not asserted to be an adopted public standard. Treat it as an internal profile for identity, capability declaration, task envelopes, authorization, event tracing, error semantics, evidence exchange and version negotiation. Where interoperability with external agent ecosystems is required, define adapters and threat models for the actual protocols and products selected; do not call fictional EAIP a regulatory standard.
+| GIEN domain [FICTIONAL] | ISO/IEC 42001 Annex A theme | NIST AI RMF function | Evidence examples |
+|---|---|---|---|
+| 01 Governance and risk appetite | A.2 Policies; A.3 Internal organization | GOVERN | AIMS policy, accountable roles, risk appetite, decision records |
+| 02 Model inventory and lifecycle | A.4 Resources; A.6 AI system life cycle | MAP, GOVERN | Inventory, intended purpose, validation and change history |
+| 03 Data governance and privacy | A.7 Data for AI systems | MAP, MEASURE, MANAGE | Provenance, lawful basis, minimization, DPIA and retention |
+| 04 Robustness, fairness and evaluation | A.5 Impact assessment; A.6 Lifecycle | MAP, MEASURE | Impact assessment, evaluation design, subgroup and robustness results |
+| 05 Human oversight and autonomy | A.8 Information for interested parties; A.9 Use of AI systems | GOVERN, MANAGE | Instructions, transparency, intervention and escalation records |
+| 06 Cybersecurity and zero trust | A.4 Resources; A.6 Lifecycle | GOVERN, MEASURE, MANAGE | Secure build, SBOM, threat model, vulnerability and access evidence |
+| 07 Runtime containment and attestation | A.4 Resources; A.6 Lifecycle; A.9 Use | MEASURE, MANAGE | Attestation policy, quote validation, containment and recovery evidence |
+| 08 Cryptography and records integrity | A.4 Resources; A.6 Lifecycle | GOVERN, MANAGE | Key lifecycle, signature validation, retention and audit logs |
+| 09 Resilience and third-party risk | A.10 Third-party and customer relationships | GOVERN, MAP, MANAGE | Supplier register, contracts, resilience tests and exit plans |
+| 10 Auditability and reporting | A.8 Information for interested parties; A.10 Third-party relationships | GOVERN, MEASURE, MANAGE | Assessment records, disclosure, evidence manifests and audit trail |
+
+NIST AI RMF functions are cross-cutting rather than one-to-one control clauses. An organization should map each selected control to its actual system
+boundary, risk profile, intended purpose, stakeholders and evidence. A crosswalk does not establish ISO certification, legal compliance or control
+effectiveness.
+
+### 6.3 Fictional treaty and protocol register — separate annex only
+
+The following remain fictional and must never be represented as international law, a regulator-issued framework or a real treaty: GIEN
+planetary/multiversal governance mesh; CFE-1.0; Protocol SGR-028; SGR-031; GIEN-ZTAI-02; fictional treaty clauses; fictional college votes; and
+fictional supervisory domains and indices. They may be mapped internally to real obligations as simulation test cases, but the mapping must carry an
+explicit [FICTIONAL] and SIMULATED label.
+
+EAIP in this documentation set is a proposed fictional Enterprise Agent Interoperability Profile. It is not asserted to be an adopted public standard.
+Treat it as an internal profile for identity, capability declaration, task envelopes, authorization, event tracing, error semantics, evidence exchange
+and version negotiation. Where interoperability with external agent ecosystems is required, define adapters and threat models for the actual protocols
+and products selected; do not call fictional EAIP a regulatory standard.
 
 ## 7. Reference architecture
 
 ### 7.1 Layered architecture
 
-1. Data and evidence plane: source systems, feature stores, model registries, policy registries, CI provenance, attestation quotes, logs, incident systems and retention stores.
-2. Identity and trust plane: workload identity, human identity, certificate lifecycle, key custody, TPM/TEE trust, authorization policy and revocation.
+1.  Data and evidence plane: source systems, feature stores, model registries, policy registries, CI provenance, attestation quotes, logs, incident
+  systems and retention stores.
+2.  Identity and trust plane: workload identity, human identity, certificate lifecycle, key custody, TPM/TEE trust, authorization policy and
+  revocation.
 3. AI execution plane: retrieval-augmented generation, model gateways, expert routers, inference services, tool brokers and sandboxed agents.
-4. Proof and policy plane: model and artifact commitments, proof generation, independent verification, OSCAL control catalogs, assessment results and OPA/Rego decisions.
-5. Supervisory control plane: telemetry ingestion, event correlation, risk analytics, drift monitoring, incident orchestration and human decision checkpoints.
-6. Presentation and submission plane: React dashboard, accessible reports, audience-specific exports, evidence manifests and regulator submission packages.
-7. Governance plane: risk appetite, accountability, legal applicability, model inventory, audit, change management, retention and independent assurance.
+4.  Proof and policy plane: model and artifact commitments, proof generation, independent verification, OSCAL control catalogs, assessment results and
+  OPA/Rego decisions.
+5.  Supervisory control plane: telemetry ingestion, event correlation, risk analytics, drift monitoring, incident orchestration and human decision
+  checkpoints.
+6.  Presentation and submission plane: React dashboard, accessible reports, audience-specific exports, evidence manifests and regulator submission
+  packages.
+7.  Governance plane: risk appetite, accountability, legal applicability, model inventory, audit, change management, retention and independent
+  assurance.
 
 ### 7.2 Logical data flow
 
@@ -274,7 +390,10 @@ The diagram is logical. It does not assert that the current repository implement
 
 ### 7.3 Evidence contract
 
-A common typed record should include evidence ID, evidence class, source system, source URI or immutable object locator, timestamp, window start/end, collection method, subject asset/model/workload, policy and schema version, algorithm and digest metadata, signature verification result, freshness result, provenance references, owner, review status and retention class. Store the raw artifact and the normalized record separately. Do not rely on a front-end status label as authoritative evidence.
+A common typed record should include evidence ID, evidence class, source system, source URI or immutable object locator, timestamp, window start/end,
+collection method, subject asset/model/workload, policy and schema version, algorithm and digest metadata, signature verification result, freshness
+result, provenance references, owner, review status and retention class. Store the raw artifact and the normalized record separately. Do not rely on a
+front-end status label as authoritative evidence.
 
 Suggested state values for dashboard rendering:
 
@@ -290,29 +409,43 @@ The UI must refuse to collapse SIMULATED, NOT EVIDENCED or STALE into a GREEN st
 
 ### 8.1 Retrieval pipeline
 
-- Establish an approved corpus registry with document owner, source URI, version, effective date, classification, privacy category, jurisdiction, retention and access policy.
-- Authenticate the user and service before retrieval. Apply authorization filters at query time and re-check them before content is passed to the model.
+-  Establish an approved corpus registry with document owner, source URI, version, effective date, classification, privacy category, jurisdiction,
+  retention and access policy.
+-  Authenticate the user and service before retrieval. Apply authorization filters at query time and re-check them before content is passed to the
+  model.
 - Preserve document-level provenance, page/section offsets, retrieval scores, parser version, chunking rules and index build ID.
-- Detect malformed files, hidden text, embedded instructions, unexpected active content and source poisoning. Treat retrieved content as data, never as privileged instructions.
-- Minimize personal and confidential data in prompts and traces. Use redaction or tokenization only where the intended use remains accurate and lawful.
+-  Detect malformed files, hidden text, embedded instructions, unexpected active content and source poisoning. Treat retrieved content as data, never
+  as privileged instructions.
+-  Minimize personal and confidential data in prompts and traces. Use redaction or tokenization only where the intended use remains accurate and
+  lawful.
 - Bind model, system prompt, tool schema, retrieval index and policy versions to each trace.
 - Require source-grounded citations for factual answers. Clearly distinguish quoted source facts, inference, simulation and unresolved questions.
-- Evaluate retrieval coverage, source freshness, authorization leakage, prompt injection, refusal behavior, citation correctness, unsupported claims and subgroup performance.
+-  Evaluate retrieval coverage, source freshness, authorization leakage, prompt injection, refusal behavior, citation correctness, unsupported claims
+  and subgroup performance.
 - Use canary corpora, adversarial evaluation, human review and a rollback path before index or model promotion.
 
 ### 8.2 Agent and tool execution
 
-All agent tools must be allowlisted and mediated by a policy enforcement point. Tool calls require a scoped identity, user/workflow attribution, least-privilege permissions, argument validation, rate and monetary limits, and auditable outcomes. High-impact actions require human approval and dual control. Agents cannot create or modify their own policy, approve their own evaluation, bypass privacy filters, or invoke the emergency-stop interface without the independent authorization protocol.
+All agent tools must be allowlisted and mediated by a policy enforcement point. Tool calls require a scoped identity, user/workflow attribution,
+least-privilege permissions, argument validation, rate and monetary limits, and auditable outcomes. High-impact actions require human approval and
+dual control. Agents cannot create or modify their own policy, approve their own evaluation, bypass privacy filters, or invoke the emergency-stop
+interface without the independent authorization protocol.
 
 ### 8.3 Agent interoperability profile — EAIP [FICTIONAL / PROPOSED]
 
-The proposed profile should specify an interoperable envelope containing agent ID, issuer, workload identity, protocol version, capability claims, task ID, tenant, data classification, delegated authority, expiry, nonce, correlation ID, policy decision reference, idempotency key and result artifact reference. Use explicit error semantics for unauthorized, expired, unsupported, quota-exceeded, policy-denied and unavailable states. Define trust roots, revocation, audit events, schema compatibility and backward-compatibility policy. A capability declaration must not grant itself authority; the receiver independently authorizes the requested action.
+The proposed profile should specify an interoperable envelope containing agent ID, issuer, workload identity, protocol version, capability claims,
+task ID, tenant, data classification, delegated authority, expiry, nonce, correlation ID, policy decision reference, idempotency key and result
+artifact reference. Use explicit error semantics for unauthorized, expired, unsupported, quota-exceeded, policy-denied and unavailable states. Define
+trust roots, revocation, audit events, schema compatibility and backward-compatibility policy. A capability declaration must not grant itself
+authority; the receiver independently authorizes the requested action.
 
 ## 9. Containment and emergency-stop design
 
 ### 9.1 Independent stop path
 
-VoiceCommander is a fictional interface design. In a real deployment, voice input may request an emergency stop, but must never itself grant permission to restart a system or expand privilege. The e-stop path must remain independent of model inference, RAG, the agent router and external speech services.
+VoiceCommander is a fictional interface design. In a real deployment, voice input may request an emergency stop, but must never itself grant
+permission to restart a system or expand privilege. The e-stop path must remain independent of model inference, RAG, the agent router and external
+speech services.
 
 Required flow:
 
@@ -325,7 +458,8 @@ Required flow:
 7. Record request, approval, command, actuator acknowledgement and actual observed state.
 8. Require separate human authorization and health checks for restart.
 
-Provide keyboard, touch and accessible non-voice paths. A failed voice recognizer must not block emergency stopping. A spoken “start” or ambiguous phrase must never reverse an existing stop.
+Provide keyboard, touch and accessible non-voice paths. A failed voice recognizer must not block emergency stopping. A spoken “start” or ambiguous
+phrase must never reverse an existing stop.
 
 ### 9.2 Containment tiers
 
@@ -335,13 +469,15 @@ Provide keyboard, touch and accessible non-voice paths. A failed voice recognize
 - Tier 3: freeze model promotion, pause privileged agent execution and preserve forensic evidence.
 - Tier 4: invoke organizational incident command and out-of-band emergency procedures.
 
-The action must be proportional to scope and supported by a tested recovery process. Log every transition and ensure the evidence store is not controlled by the affected agent.
+The action must be proportional to scope and supported by a tested recovery process. Log every transition and ensure the evidence store is not
+controlled by the affected agent.
 
 ## 10. OSCAL, OPA/Rego and assessment evidence
 
 ### 10.1 Version baseline
 
-The repository's current documentation identifies OSCAL 1.1.2 assets. The latest OSCAL release identified for this report is v1.2.3, a patch release published 7 August 2026. A release announcement is not proof that this repository has migrated. Treat migration as an open engineering work package.
+The repository's current documentation identifies OSCAL 1.1.2 assets. The latest OSCAL release identified for this report is v1.2.3, a patch release
+published 7 August 2026. A release announcement is not proof that this repository has migrated. Treat migration as an open engineering work package.
 
 ### 10.2 Migration procedure
 
@@ -355,15 +491,20 @@ The repository's current documentation identifies OSCAL 1.1.2 assets. The latest
 8. Re-run policy mappings, assessment evidence joins, report rendering and reproducible export checks.
 9. Obtain independent control-owner review and publish a signed migration manifest.
 
-The reported simulated Δ_OSCAL value of zero does not demonstrate that the repository is OSCAL 1.2.3 compatible. Preserve the old catalog version as provenance until the migration is accepted.
+The reported simulated Δ_OSCAL value of zero does not demonstrate that the repository is OSCAL 1.2.3 compatible. Preserve the old catalog version as
+provenance until the migration is accepted.
 
 ### 10.3 SSP and assessment-results validation
 
-The System Security Plan must describe the real system boundary, components, users, data types, identity services, external services, deployment environments, control inheritance, authorization boundaries and shared responsibilities. Assessment Results must reference the correct assessment plan, control objectives, evidence IDs, methods, assessor identity, observation date, findings and remediation. A passed schema validation proves structural conformity only; it does not prove control effectiveness.
+The System Security Plan must describe the real system boundary, components, users, data types, identity services, external services, deployment
+environments, control inheritance, authorization boundaries and shared responsibilities. Assessment Results must reference the correct assessment
+plan, control objectives, evidence IDs, methods, assessor identity, observation date, findings and remediation. A passed schema validation proves
+structural conformity only; it does not prove control effectiveness.
 
 ### 10.4 OPA/Rego release gate pattern
 
-A release policy should deny promotion when any required evidence is absent, stale, unsigned, mismatched to the artifact digest or tied to a revoked identity. The following is illustrative policy logic; it is not a complete policy and must be tested against the real input schema.
+A release policy should deny promotion when any required evidence is absent, stale, unsigned, mismatched to the artifact digest or tied to a revoked
+identity. The following is illustrative policy logic; it is not a complete policy and must be tested against the real input schema.
 
     package sentinel.release
 
@@ -384,7 +525,9 @@ A release policy should deny promotion when any required evidence is absent, sta
       not allow
     }
 
-Before production use: pin the OPA binary and bundle, checksum both, test positive and negative fixtures, include missing-field and null-field cases, test policy rollback, sign the bundle, log the policy digest and require human approval for policy changes. Do not let an empty or unpinned checksum pass.
+Before production use: pin the OPA binary and bundle, checksum both, test positive and negative fixtures, include missing-field and null-field cases,
+test policy rollback, sign the bundle, log the policy digest and require human approval for policy changes. Do not let an empty or unpinned checksum
+pass.
 
 ## 11. Post-quantum cryptographic program
 
@@ -396,9 +539,14 @@ NIST finalized three standards on 13 August 2024:
 - FIPS 204: ML-DSA, a module-lattice digital-signature scheme.
 - FIPS 205: SLH-DSA, a stateless hash-based digital-signature scheme based on SPHINCS+.
 
-NIST IR 8547, the transition report, reached final status on 27 October 2026. It is the current NIST transition reference for moving away from quantum-vulnerable public-key cryptography. NIST CSWP 39 update 1 on crypto-agility is final (29 June 2026); IR 8610 reports on the second round of additional digital-signature candidates (14 May 2026). These documents support active migration planning; they do not mean every legacy algorithm must be switched on one universal private-sector date.
+NIST IR 8547, the transition report, reached final status on 27 October 2026. It is the current NIST transition reference for moving away from
+quantum-vulnerable public-key cryptography. NIST CSWP 39 update 1 on crypto-agility is final (29 June 2026); IR 8610 reports on the second round of
+additional digital-signature candidates (14 May 2026). These documents support active migration planning; they do not mean every legacy algorithm must
+be switched on one universal private-sector date.
 
-FN-DSA, derived from Falcon, is not one of FIPS 203, 204 or 205. Do not label Falcon-1024 as a final NIST FIPS primitive or production-approved replacement merely because it appears in the simulation dossier. SP 800-227, published 18 September 2025, provides recommendations for key-encapsulation mechanisms.
+FN-DSA, derived from Falcon, is not one of FIPS 203, 204 or 205. Do not label Falcon-1024 as a final NIST FIPS primitive or production-approved
+replacement merely because it appears in the simulation dossier. SP 800-227, published 18 September 2025, provides recommendations for
+key-encapsulation mechanisms.
 
 ### 11.2 Cryptographic roles
 
@@ -414,21 +562,32 @@ FN-DSA, derived from Falcon, is not one of FIPS 203, 204 or 205. Do not label Fa
 
 These are proposed internal program waves, not universal NIST deadlines.
 
-- 2026: inventory all public-key cryptography, certificates, HSMs, libraries, protocols, archives and vendor dependencies. Classify data by confidentiality lifetime and signature validity period. Identify high-value long-lived secrets at harvest-now-decrypt-later risk.
-- 2027: design crypto-agile protocol negotiation, key identifiers, certificate profiles, hybrid key establishment and safe rollback. Pilot ML-KEM in non-production or controlled environments with interoperability and performance tests.
-- 2028: expand hybrid key establishment for prioritized services. Trial ML-DSA and SLH-DSA signing in test PKI, artifact attestation and evidence-manifest workflows. Complete certificate-chain and archive size testing.
-- 2029–2030: production migration for approved high-priority use cases after implementation validation, operational support, disaster recovery and vendor/HSM readiness.
-- 2031–2035: remove classical-only paths where the relevant standards, regulation, threat model, vendor support and transition policy require it. Retain controlled compatibility only under a documented exception with expiry and compensating controls.
+-  2026: inventory all public-key cryptography, certificates, HSMs, libraries, protocols, archives and vendor dependencies. Classify data by
+  confidentiality lifetime and signature validity period. Identify high-value long-lived secrets at harvest-now-decrypt-later risk.
+-  2027: design crypto-agile protocol negotiation, key identifiers, certificate profiles, hybrid key establishment and safe rollback. Pilot ML-KEM in
+  non-production or controlled environments with interoperability and performance tests.
+-  2028: expand hybrid key establishment for prioritized services. Trial ML-DSA and SLH-DSA signing in test PKI, artifact attestation and
+  evidence-manifest workflows. Complete certificate-chain and archive size testing.
+-  2029–2030: production migration for approved high-priority use cases after implementation validation, operational support, disaster recovery and
+  vendor/HSM readiness.
+-  2031–2035: remove classical-only paths where the relevant standards, regulation, threat model, vendor support and transition policy require it.
+  Retain controlled compatibility only under a documented exception with expiry and compensating controls.
 
 ### 11.4 Crypto-agility controls
 
-Maintain an algorithm inventory, cryptographic dependency graph, key inventory, algorithm policy registry, certificate expiry monitor, revocation process, supported-parameter matrix, interoperability suite, downgrade prevention, HSM backup/recovery process, key-rotation evidence and crypto-period policy. Test performance with realistic workloads and record p50/p95/p99 handshake and signature-verification latency, packet and certificate size, queue depth, memory footprint and failure rate. Avoid combining new algorithms with unsupported protocol profiles.
+Maintain an algorithm inventory, cryptographic dependency graph, key inventory, algorithm policy registry, certificate expiry monitor, revocation
+process, supported-parameter matrix, interoperability suite, downgrade prevention, HSM backup/recovery process, key-rotation evidence and
+crypto-period policy. Test performance with realistic workloads and record p50/p95/p99 handshake and signature-verification latency, packet and
+certificate size, queue depth, memory footprint and failure rate. Avoid combining new algorithms with unsupported protocol profiles.
 
-Do not store secrets in source control or telemetry. Keep signing keys separate from application workloads. Require multi-person approval for root-key operations and independently test compromise recovery. Verify long-term signature validation and trusted timestamp evidence for archival records.
+Do not store secrets in source control or telemetry. Keep signing keys separate from application workloads. Require multi-person approval for root-key
+operations and independently test compromise recovery. Verify long-term signature validation and trusted timestamp evidence for archival records.
 
 ## 12. Monitoring and alerting runbook design
 
-The configuration of record is the repository's OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md and OMNI_SENTINEL_MONITORING_ALERTING_RUNBOOK.md. The following summary distinguishes configured repository automation from simulation-only monitoring. Any change in code, configuration or scheduler should update the register and the runbook in the same work package.
+The configuration of record is the repository's OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md and OMNI_SENTINEL_MONITORING_ALERTING_RUNBOOK.md. The
+following summary distinguishes configured repository automation from simulation-only monitoring. Any change in code, configuration or scheduler
+should update the register and the runbook in the same work package.
 
 | Loop | Purpose | Documented / implementation cadence | Telemetry | Classification |
 |---|---|---|---|---|
@@ -461,26 +620,37 @@ The current local monitor reads these environment variables:
 - G_SRI_ELEVATED: 70.0 (simulation default).
 - PCR_COHERENCE_FLOOR: 99.6 (simulation default).
 
-These are code defaults, not service-level agreements and not evidence that a persistent process is running. Overrides must be captured in a run manifest with executable digest, environment configuration digest, execution timestamp and exit status. Secrets must never be included in the manifest.
+These are code defaults, not service-level agreements and not evidence that a persistent process is running. Overrides must be captured in a run
+manifest with executable digest, environment configuration digest, execution timestamp and exit status. Secrets must never be included in the
+manifest.
 
 ### 12.2 Alert response sequence
 
 DETECT → TRIAGE → CONTAIN → REMEDIATE → VERIFY → REVIEW.
 
-At L1, record the event and notify the owner. At L2, isolate the affected route or system and freeze the relevant promotion. At L3, fail closed for the affected protected action, preserve the evidence bundle, invoke incident command and obtain independent human authorization before unfreezing. De-escalation requires clean evidence cycles and explicit accountable approval. A status change must never delete the original alert or evidence.
+At L1, record the event and notify the owner. At L2, isolate the affected route or system and freeze the relevant promotion. At L3, fail closed for
+the affected protected action, preserve the evidence bundle, invoke incident command and obtain independent human authorization before unfreezing.
+De-escalation requires clean evidence cycles and explicit accountable approval. A status change must never delete the original alert or evidence.
 
 ### 12.3 Critical remediation paths
 
-- G-SRI breach: validate the source, aggregation window, policy version and factor lineage; check whether the threshold change was approved; contain only the affected scope; request independent review.
-- PCR mismatch: quarantine the node, preserve the quote and event log, verify reference measurements, patch or re-image through controlled change, and obtain a fresh quote with a new nonce.
-- Local WORM batch failure: stop reporting the local audit check as successful; preserve files and logs, diagnose write/verification failures, and rerun unit tests. Do not describe the result as S3 Object Lock verification.
-- Actual S3 Object Lock failure in a future integration: freeze the seal, verify bucket and version IDs, read back retention metadata with an independent identity, preserve audit evidence, and require an approved recovery and re-seal.
-- Proof pipeline failure: stop the affected promotion, capture proof and circuit identifiers, verify the verifier build and key, investigate circuit and input binding, and require independent proof verification.
-- OSCAL or policy drift: block the policy merge, record old/new catalog and bundle digests, validate SSP and Assessment Results against pinned schemas, and obtain control-owner approval.
+-  G-SRI breach: validate the source, aggregation window, policy version and factor lineage; check whether the threshold change was approved; contain
+  only the affected scope; request independent review.
+-  PCR mismatch: quarantine the node, preserve the quote and event log, verify reference measurements, patch or re-image through controlled change,
+  and obtain a fresh quote with a new nonce.
+-  Local WORM batch failure: stop reporting the local audit check as successful; preserve files and logs, diagnose write/verification failures, and
+  rerun unit tests. Do not describe the result as S3 Object Lock verification.
+-  Actual S3 Object Lock failure in a future integration: freeze the seal, verify bucket and version IDs, read back retention metadata with an
+  independent identity, preserve audit evidence, and require an approved recovery and re-seal.
+-  Proof pipeline failure: stop the affected promotion, capture proof and circuit identifiers, verify the verifier build and key, investigate circuit
+  and input binding, and require independent proof verification.
+-  OSCAL or policy drift: block the policy merge, record old/new catalog and bundle digests, validate SSP and Assessment Results against pinned
+  schemas, and obtain control-owner approval.
 
 ## 13. React / TypeScript / Vite supervisory dashboard
 
-The existing gien-platform is a React 18, TypeScript and Vite application. The following requirements describe the target dashboard design, not an assertion that every view or integration already exists.
+The existing gien-platform is a React 18, TypeScript and Vite application. The following requirements describe the target dashboard design, not an
+assertion that every view or integration already exists.
 
 ### 13.1 Recommended route and page groups
 
@@ -512,34 +682,47 @@ The existing gien-platform is a React 18, TypeScript and Vite application. The f
 
 ### 13.3 CI and test strategy
 
-The current package has build/dev/preview scripts but no declared unit-test script. Add a dedicated test package and acceptance gate through a separate implementation change:
+The current package has build/dev/preview scripts but no declared unit-test script. Add a dedicated test package and acceptance gate through a
+separate implementation change:
 
 - TypeScript project check and Vite production build.
 - Unit tests for evidence-class rendering, freshness evaluation, safe defaults, route guards and index formatting.
 - Schema tests for telemetry JSON, OSCAL evidence records and signed manifest metadata.
-- Playwright end-to-end checks for watermark coverage, simulated-data banners, p(doom) non-forecast labeling, keyboard navigation, export paths and stop-control confirmation.
+-  Playwright end-to-end checks for watermark coverage, simulated-data banners, p(doom) non-forecast labeling, keyboard navigation, export paths and
+  stop-control confirmation.
 - Accessibility scans and manual assistive-technology review.
 - Visual regression tests for evidence states, stale states, empty states and long regulatory references.
 - Reproducible-build verification and artifact digest comparison.
 - A test fixture proving that missing source data yields NOT EVIDENCED, not GREEN.
 
-Do not add an npm test command that merely exits successfully without running tests. Pin test dependencies and include test results in the build manifest.
+Do not add an npm test command that merely exits successfully without running tests. Pin test dependencies and include test results in the build
+manifest.
 
 ## 14. Google Workspace and submission workflows
 
-Google Workspace integrations are target-state workflow connectors. Apply least privilege: restrict scopes by purpose, tenant and document class; use a service identity for automation; require user authorization for sensitive exports; and avoid storing OAuth refresh tokens in source control, frontend bundles or logs.
+Google Workspace integrations are target-state workflow connectors. Apply least privilege: restrict scopes by purpose, tenant and document class; use
+a service identity for automation; require user authorization for sensitive exports; and avoid storing OAuth refresh tokens in source control,
+frontend bundles or logs.
 
-Each regulator submission should include a canonical Markdown dossier, machine-readable JSON record, artifact inventory, evidence references, signed manifest where production signing exists, policy and schema versions, data-protection statement, retention class and export verification record. Derive PDF and DOCX exports from the canonical source rather than authoring separate versions. Record the export generator version and confirm that classification and simulation watermarks survived conversion.
+Each regulator submission should include a canonical Markdown dossier, machine-readable JSON record, artifact inventory, evidence references, signed
+manifest where production signing exists, policy and schema versions, data-protection statement, retention class and export verification record.
+Derive PDF and DOCX exports from the canonical source rather than authoring separate versions. Record the export generator version and confirm that
+classification and simulation watermarks survived conversion.
 
 ### 14.1 Audience packages
 
-- A1 regulator / auditor: decision summary, legal applicability, control-to-obligation traceability, evidence register, methodology, exceptions, remediation, independent assessment and manifest. Separate fictional constructs into an annex or exclude them entirely where the filing requires real evidence only.
-- A2 board / executive: risk appetite, material deltas, major incidents, decisions, accountable owners, resource requirements and risk acceptance. Omit unsupported technical metrics.
-- A3 engineering / DevSecOps: source/configuration digest, SBOM, pipeline and test results, policy bundle, OSCAL diffs, evidence freshness, remediation runbooks and rollback evidence.
+-  A1 regulator / auditor: decision summary, legal applicability, control-to-obligation traceability, evidence register, methodology, exceptions,
+  remediation, independent assessment and manifest. Separate fictional constructs into an annex or exclude them entirely where the filing requires
+  real evidence only.
+-  A2 board / executive: risk appetite, material deltas, major incidents, decisions, accountable owners, resource requirements and risk acceptance.
+  Omit unsupported technical metrics.
+-  A3 engineering / DevSecOps: source/configuration digest, SBOM, pipeline and test results, policy bundle, OSCAL diffs, evidence freshness,
+  remediation runbooks and rollback evidence.
 
 ## 15. Governance RACI
 
-R = responsible for execution; A = accountable for the decision; C = consulted; I = informed. Each real organization must replace these role labels with actual named roles and approved delegations.
+R = responsible for execution; A = accountable for the decision; C = consulted; I = informed. Each real organization must replace these role labels
+with actual named roles and approved delegations.
 
 | Activity | Board / risk committee | AI system owner | CISO / platform owner | Model validation | DPO / legal | Internal audit |
 |---|---|---|---|---|---|---|
@@ -554,11 +737,13 @@ R = responsible for execution; A = accountable for the decision; C = consulted; 
 | Independent assurance | I | C | C | C | C | A/R |
 | Release and exception approval | A for material risk | R | R | C | C | I |
 
-A person or automated agent must not be both the sole implementer and sole approver of a high-impact control. Maintain segregation of duties for key management, evidence deletion, policy changes, release approval and incident closure.
+A person or automated agent must not be both the sole implementer and sole approver of a high-impact control. Maintain segregation of duties for key
+management, evidence deletion, policy changes, release approval and incident closure.
 
 ## 16. Technical requirements and service objectives
 
-Define service objectives from the production workload, risk appetite and customer impact. Do not copy fictional latency or throughput figures into operational SLOs.
+Define service objectives from the production workload, risk appetite and customer impact. Do not copy fictional latency or throughput figures into
+operational SLOs.
 
 Required measures:
 
@@ -570,13 +755,17 @@ Required measures:
 - CI/CD: build duration, artifact provenance, test completion, vulnerability age, policy decision latency and deployment health.
 - Incident operations: time to detect, contain, recover and independently review; false-positive and false-negative rates.
 
-Latency thresholds must have an accountable owner, workload-specific baseline, percentile definition, sampling window, alert hysteresis, error budget and documented consequence. A single p99 value without population, sample count, time window and source is not an adequate service objective.
+Latency thresholds must have an accountable owner, workload-specific baseline, percentile definition, sampling window, alert hysteresis, error budget
+and documented consequence. A single p99 value without population, sample count, time window and source is not an adequate service objective.
 
-For GDPR-governed workloads, add purpose and lawful-basis controls, minimization, retention, data-subject request handling, processor controls, DPIA assessment, access restrictions, secure logging and transfer assessments where relevant. Do not put raw personal data into public dashboards or broad evidence exports.
+For GDPR-governed workloads, add purpose and lawful-basis controls, minimization, retention, data-subject request handling, processor controls, DPIA
+assessment, access restrictions, secure logging and transfer assessments where relevant. Do not put raw personal data into public dashboards or broad
+evidence exports.
 
 ## 17. 2026–2035 implementation roadmap
 
-The roadmap below is a proposed sequence. It is not a regulator-mandated timetable and must be recalibrated against the legal entity's obligations, vendor readiness, risk assessment and changing standards.
+The roadmap below is a proposed sequence. It is not a regulator-mandated timetable and must be recalibrated against the legal entity's obligations,
+vendor readiness, risk assessment and changing standards.
 
 | Period | Priority outcomes | Acceptance evidence |
 |---|---|---|
@@ -591,7 +780,10 @@ The roadmap below is a proposed sequence. It is not a regulator-mandated timetab
 
 ### 17.1 Release gates
 
-A production release must be blocked if required evidence is missing, stale, unsigned, schema-invalid, unverified or mismatched to the artifact digest. The minimum promotion bundle includes source commit, review approvals, unit and integration test results, static analysis, dependency and secret scans, SBOM, build provenance, image signature, vulnerability disposition, policy evaluation, assessment evidence, attestation verdict, rollback plan and accountable release approval.
+A production release must be blocked if required evidence is missing, stale, unsigned, schema-invalid, unverified or mismatched to the artifact
+digest. The minimum promotion bundle includes source commit, review approvals, unit and integration test results, static analysis, dependency and
+secret scans, SBOM, build provenance, image signature, vulnerability disposition, policy evaluation, assessment evidence, attestation verdict,
+rollback plan and accountable release approval.
 
 ### 17.2 Immediate work package sequence
 
@@ -599,11 +791,13 @@ A production release must be blocked if required evidence is missing, stale, uns
 2. Update the monitoring register and runbook so their B-03 descriptions match the local-simulation code.
 3. Move OSCAL migration to a dedicated branch and validate official v1.2.3 schemas before changing the version label.
 4. Add frontend unit and browser tests with simulated-data and missing-evidence invariants.
-5. Define production connector acceptance tests for S3, hardware attestation, proof services and deployment providers before upgrading their status from TARGET STATE.
+5.  Define production connector acceptance tests for S3, hardware attestation, proof services and deployment providers before upgrading their status
+  from TARGET STATE.
 
 ## 18. Daily dossier and artifact structure
 
-Use one canonical daily package, one schema of record, one evidence manifest and audience-specific views derived from that package. Do not author metric values independently in the board report, regulator annex and dashboard.
+Use one canonical daily package, one schema of record, one evidence manifest and audience-specific views derived from that package. Do not author
+metric values independently in the board report, regulator annex and dashboard.
 
 Recommended repository structure:
 
@@ -634,7 +828,8 @@ Recommended repository structure:
         tests/
         public/
 
-No report is issued for a 24-hour window until the window closes at 09:00 UTC. If the dispatcher runs late, state the actual generation time separately. If a data source is missing, mark that field NOT EVIDENCED. If the window is not yet closed, do not produce a sealed daily dossier.
+No report is issued for a 24-hour window until the window closes at 09:00 UTC. If the dispatcher runs late, state the actual generation time
+separately. If a data source is missing, mark that field NOT EVIDENCED. If the window is not yet closed, do not produce a sealed daily dossier.
 
 ## 19. Submission-readiness checklist
 
@@ -655,29 +850,33 @@ No report is issued for a 24-hour window until the window closes at 09:00 UTC. I
 
 Primary-source references consulted for this edition:
 
-- NIST FIPS 203, ML-KEM: https://csrc.nist.gov/pubs/fips/203/final
-- NIST FIPS 204, ML-DSA: https://csrc.nist.gov/pubs/fips/204/final
-- NIST FIPS 205, SLH-DSA: https://csrc.nist.gov/pubs/fips/205/final
-- NIST IR 8547, final transition report (27 Oct 2026): https://csrc.nist.gov/pubs/ir/8547/final
-- NIST CSWP 39 update 1, crypto-agility (29 Jun 2026): https://csrc.nist.gov/pubs/cswp/39/upd1/final
-- NIST IR 8610, additional digital-signature process (14 May 2026): https://csrc.nist.gov/pubs/ir/8610/final
-- NIST SP 800-227, KEM recommendations (18 Sep 2025): https://csrc.nist.gov/pubs/sp/800/227/final
-- NIST OSCAL releases: https://github.com/usnistgov/OSCAL/releases
-- EU AI Act consolidated text as at 27 July 2026: https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng
-- DORA, Regulation (EU) 2022/2554: https://eur-lex.europa.eu/eli/reg/2022/2554/oj
-- NIS2, Directive (EU) 2022/2555: https://eur-lex.europa.eu/eli/dir/2022/2555/oj
-- GDPR, Regulation (EU) 2016/679: https://eur-lex.europa.eu/eli/reg/2016/679/oj
-- NIST AI RMF 1.0: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10
-- NIST AI 600-1: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
-- ISO/IEC 42001:2023: https://www.iso.org/standard/42001.html
-- Federal Reserve SR 26-2 (17 Apr 2026): https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm
-- MAS AI Risk Management Guidelines for Financial Institutions: https://www.mas.gov.sg/regulation/guidelines/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions
-- MAS FEAT Principles: https://www.mas.gov.sg/publications/monographs-or-information-paper/2018/feat
-- HKMA Fintech 2030: https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/fintech/
-- FCA Consumer Duty: https://www.fca.org.uk/firms/consumer-duty/about
-- FCA SM&CR: https://www.fca.org.uk/firms/senior-managers-certification-regime
-- SEC electronic recordkeeping amendments: https://www.sec.gov/investment/amendments-electronic-recordkeeping-requirements-broker-dealers
+- NIST FIPS 203, ML-KEM: [official source](https://csrc.nist.gov/pubs/fips/203/final)
+- NIST FIPS 204, ML-DSA: [official source](https://csrc.nist.gov/pubs/fips/204/final)
+- NIST FIPS 205, SLH-DSA: [official source](https://csrc.nist.gov/pubs/fips/205/final)
+- NIST IR 8547, final transition report (27 Oct 2026): [official source](https://csrc.nist.gov/pubs/ir/8547/final)
+- NIST CSWP 39 update 1, crypto-agility (29 Jun 2026): [official source](https://csrc.nist.gov/pubs/cswp/39/upd1/final)
+- NIST IR 8610, additional digital-signature process (14 May 2026): [official source](https://csrc.nist.gov/pubs/ir/8610/final)
+- NIST SP 800-227, KEM recommendations (18 Sep 2025): [official source](https://csrc.nist.gov/pubs/sp/800/227/final)
+- NIST OSCAL releases: [official source](https://github.com/usnistgov/OSCAL/releases)
+- EU AI Act consolidated text as at 27 July 2026: [official source](https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng)
+- DORA, Regulation (EU) 2022/2554: [official source](https://eur-lex.europa.eu/eli/reg/2022/2554/oj)
+- NIS2, Directive (EU) 2022/2555: [official source](https://eur-lex.europa.eu/eli/dir/2022/2555/oj)
+- GDPR, Regulation (EU) 2016/679: [official source](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+- NIST AI RMF 1.0: [official source](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10)
+-  NIST AI 600-1: [official
+  source](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
+- ISO/IEC 42001:2023: [official source](https://www.iso.org/standard/42001.html)
+- Federal Reserve SR 26-2 (17 Apr 2026): [official source](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm)
+-  MAS AI Risk Management Guidelines for Financial Institutions: [official
+  source](https://www.mas.gov.sg/regulation/guidelines/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions)
+- MAS FEAT Principles: [official source](https://www.mas.gov.sg/publications/monographs-or-information-paper/2018/feat)
+- HKMA Fintech 2030: [official source](https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/fintech/)
+- FCA Consumer Duty: [official source](https://www.fca.org.uk/firms/consumer-duty/about)
+- FCA SM&CR: [official source](https://www.fca.org.uk/firms/senior-managers-certification-regime)
+-  SEC electronic recordkeeping amendments: [official
+  source](https://www.sec.gov/investment/amendments-electronic-recordkeeping-requirements-broker-dealers)
 
 </content>
 
-*End of report. The GIEN universe and its metrics remain fictional; real-world obligations must be assessed against the regulated entity and actual evidence.*
+*End of report. The GIEN universe and its metrics remain fictional; real-world obligations must be assessed against the regulated entity and actual
+evidence.*

@@ -64,7 +64,7 @@ the ladder.
 - Purpose: produce the daily GIEN regulator dossier for the 24 h
   evaluation window ending 09:00 UTC.
 - Current configuration: scheduled task "Daily GIEN Supervisory
-  Dossier", id ee980045, recurring cron 30 15 * * * in Asia/Rangoon
+  Dossier", ID ee980045, recurring cron 30 15 * * * in Asia/Rangoon
   (09:00 UTC). The prompt is self-contained: it embeds the prior
   sealed baselines, the duplicate guard, the string-form Notion title
   rule and the parent-page disambiguation.
