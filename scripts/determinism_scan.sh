@@ -3,7 +3,7 @@
 # Comment-only references are permitted. DETERMINISM_SCAN_DIR is for tests.
 set -eu
 
-ROOT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+ROOT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 SOURCE_DIR=${DETERMINISM_SCAN_DIR:-"$ROOT_DIR/webapp/src"}
 
 if [ ! -d "$SOURCE_DIR" ]; then
