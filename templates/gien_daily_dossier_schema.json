@@ -1,0 +1,290 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/OneFineStarstuff/OneFineStarstuff.github.io/main/templates/gien_daily_dossier_schema.json",
+  "title": "GIEN Daily Supervisory Dossier record schema",
+  "description": "Machine-readable companion schema for the daily 24-hour regulator-ready dossier of the fictional GIEN / Omni-Sentinel / Sentinel v2.4 governance-simulation suite. All produced values are simulated placeholders; no record claims a live measurement. Real regulatory references are cited verbatim for mapping context only. Companion to templates/gien_daily_dossier_template.md (WP-146).",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "dossier_id",
+    "evaluation_window",
+    "data_classification",
+    "alert_level",
+    "indices",
+    "control_domains",
+    "pqc_ledger",
+    "oscal_crosswalk",
+    "digital_twin",
+    "gitops_posture",
+    "readiness",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "dossier_id": {
+      "type": "string",
+      "pattern": "^GIEN-DOSSIER-[0-9]{4}-[0-9]{3,4}$"
+    },
+    "evaluation_window": {
+      "type": "object",
+      "required": ["start", "end"],
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Window open, 09:00 UTC, RFC 3339."
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Window close, 09:00 UTC the next day, RFC 3339."
+        }
+      }
+    },
+    "edition": {
+      "type": "string",
+      "description": "Edition label, for example weekday or weekly aggregation."
+    },
+    "work_package": {
+      "type": "string",
+      "pattern": "^WP-[0-9]{3}$"
+    },
+    "data_classification": {
+      "type": "string",
+      "const": "SIMULATED_PLACEHOLDER_NOT_LIVE"
+    },
+    "alert_level": {
+      "type": "string",
+      "enum": ["GREEN", "EL-1", "ELEVATED", "RED"]
+    },
+    "indices": {
+      "type": "object",
+      "description": "The eleven fictional systemic-risk indices with window value and delta versus the prior sealed window.",
+      "required": [
+        "S_sys",
+        "G-SRI",
+        "C-SRI",
+        "CGR-I",
+        "CCR-I",
+        "G-SRI-VII",
+        "A-SRI",
+        "P-SRI",
+        "p_doom",
+        "p_doom_kernel",
+        "delta_drift"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "S_sys": { "$ref": "#/definitions/index_reading" },
+        "G-SRI": { "$ref": "#/definitions/index_reading" },
+        "C-SRI": { "$ref": "#/definitions/index_reading" },
+        "CGR-I": { "$ref": "#/definitions/index_reading" },
+        "CCR-I": { "$ref": "#/definitions/index_reading" },
+        "G-SRI-VII": { "$ref": "#/definitions/index_reading" },
+        "A-SRI": { "$ref": "#/definitions/index_reading" },
+        "P-SRI": { "$ref": "#/definitions/index_reading" },
+        "p_doom": { "$ref": "#/definitions/index_reading" },
+        "p_doom_kernel": { "$ref": "#/definitions/index_reading" },
+        "delta_drift": { "$ref": "#/definitions/index_reading" }
+      }
+    },
+    "control_domains": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "GIEN control domains 01 through 10 [FICTIONAL].",
+      "items": {
+        "type": "object",
+        "required": ["domain", "status", "owner"],
+        "additionalProperties": false,
+        "properties": {
+          "domain": { "type": "string", "pattern": "^(0[1-9]|10)$" },
+          "area": { "type": "string" },
+          "status": { "$ref": "#/definitions/status" },
+          "owner": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "ztai_02_remediation": {
+      "type": "object",
+      "required": ["closed_windows", "coverage_percent"],
+      "additionalProperties": false,
+      "properties": {
+        "closed_windows": { "type": "integer", "minimum": 0 },
+        "coverage_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "open_items": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "zkml_pipeline": {
+      "type": "object",
+      "required": ["health_percent", "p99_proving_latency_s", "disparate_impact_ratio"],
+      "additionalProperties": false,
+      "properties": {
+        "health_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "p99_proving_latency_s": { "type": "number", "minimum": 0 },
+        "snarkpack_state": { "type": "string" },
+        "stage_build": {
+          "type": "object",
+          "properties": {
+            "stage": { "type": "string", "enum": ["A", "B", "C"] },
+            "day": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "disparate_impact_ratio": {
+          "type": "number",
+          "description": "Fairness reading against the 0.800 fictional fair-lending floor."
+        }
+      }
+    },
+    "pqc_ledger": {
+      "type": "object",
+      "description": "Fictional WORM ledger state over real NIST FIPS 203/204/205 primitives (ML-KEM, ML-DSA, SLH-DSA).",
+      "required": ["fips_references", "ledger_gaps", "frozen_window_root", "parent_root", "object_lock"],
+      "additionalProperties": false,
+      "properties": {
+        "fips_references": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "enum": ["NIST FIPS 203 (ML-KEM)", "NIST FIPS 204 (ML-DSA)", "NIST FIPS 205 (SLH-DSA)"]
+          }
+        },
+        "ledger_gaps": { "type": "integer", "minimum": 0 },
+        "frozen_window_root": { "$ref": "#/definitions/hex_root" },
+        "parent_root": { "$ref": "#/definitions/hex_root" },
+        "object_lock": {
+          "type": "object",
+          "required": ["objects_verified", "objects_total", "mode"],
+          "additionalProperties": false,
+          "properties": {
+            "objects_verified": { "type": "integer", "minimum": 0 },
+            "objects_total": { "type": "integer", "minimum": 0 },
+            "mode": {
+              "type": "string",
+              "description": "Fictional Object Lock mode; retention follows a SEC Rule 17a-4-style schedule applied fictionally.",
+              "enum": ["COMPLIANCE", "GOVERNANCE"]
+            }
+          }
+        }
+      }
+    },
+    "oscal_crosswalk": {
+      "type": "object",
+      "required": ["oscal_version", "revision", "regimes", "delta_vs_prior", "frameworks"],
+      "additionalProperties": false,
+      "properties": {
+        "oscal_version": { "type": "string" },
+        "revision": { "type": "integer", "minimum": 0 },
+        "regimes": { "type": "integer", "minimum": 0 },
+        "delta_vs_prior": { "type": "integer" },
+        "frameworks": {
+          "type": "array",
+          "description": "Illustrative mapping, not legal advice; provenance per entry.",
+          "items": {
+            "type": "object",
+            "required": ["framework", "reference", "provenance", "status"],
+            "additionalProperties": false,
+            "properties": {
+              "framework": { "type": "string" },
+              "reference": {
+                "type": "string",
+                "description": "Official identifier quoted verbatim, for example Regulation (EU) 2024/1689."
+              },
+              "provenance": { "$ref": "#/definitions/provenance" },
+              "control_coverage": { "type": "string" },
+              "status": { "$ref": "#/definitions/status" }
+            }
+          }
+        }
+      }
+    },
+    "digital_twin": {
+      "type": "object",
+      "required": ["replay_id", "checks", "bit_identical_percent"],
+      "additionalProperties": false,
+      "properties": {
+        "replay_id": { "type": "string", "pattern": "^REPLAY-RB-[0-9]{4}-[0-9]{3,4}$" },
+        "checks": { "type": "integer", "minimum": 0 },
+        "bit_identical_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "asa_drift_sigma": { "type": "number" },
+        "kill_switch_heartbeats": {
+          "type": "object",
+          "properties": {
+            "received": { "type": "integer", "minimum": 0 },
+            "expected": { "type": "integer", "minimum": 0 },
+            "median_seconds": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "gitops_posture": {
+      "type": "object",
+      "required": ["checks_passed", "checks_total"],
+      "additionalProperties": false,
+      "properties": {
+        "checks_passed": { "type": "integer", "minimum": 0 },
+        "checks_total": { "type": "integer", "minimum": 0 },
+        "ci_trust_gates_state": { "$ref": "#/definitions/status" }
+      }
+    },
+    "registries": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "transcript_registry": { "type": "integer", "minimum": 0 },
+        "zk_voting": { "type": "string" },
+        "ipv_open": { "type": "integer", "minimum": 0 },
+        "ipv_cumulative": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "readiness": {
+      "type": "object",
+      "required": ["state", "certificate"],
+      "additionalProperties": false,
+      "properties": {
+        "state": { "type": "string", "enum": ["DRAFT", "READY_FOR_TRANSMISSION", "SEALED"] },
+        "certificate": { "type": "string" }
+      }
+    },
+    "provenance": {
+      "type": "string",
+      "const": "SIMULATED",
+      "description": "Record-level provenance; per-entry provenance lives on the crosswalk frameworks."
+    }
+  },
+  "definitions": {
+    "index_reading": {
+      "type": "object",
+      "required": ["value", "delta"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": "number" },
+        "delta": { "type": "number" },
+        "threshold_state": { "$ref": "#/definitions/status" }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["GREEN", "EL-1", "ELEVATED", "RED", "PASS", "DEGRADED"]
+    },
+    "provenance": {
+      "type": "string",
+      "enum": ["SIMULATED", "REAL-CITATION"]
+    },
+    "hex_root": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]{64}$",
+      "description": "0x-prefixed, exactly 64 lowercase hex characters; any other length is a defect."
+    }
+  }
+}

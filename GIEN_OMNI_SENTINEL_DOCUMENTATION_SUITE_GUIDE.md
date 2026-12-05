@@ -313,8 +313,14 @@ clarity, developer usability, and auditability.
   Follow-up: a PQC standards addendum and a consolidated
   regulator-ready report edition that applies this guide.
 - Daily dossier: the canonical format is already in production
-  (dossiers 300 through 338). Follow-up: publish the JSON
-  schema of record and the signed-manifest template (Q5/Q8).
+  (dossiers 300 through 338). The template pack landed with
+  WP-146: templates/gien_daily_dossier_template.md (fill-in
+  template), templates/gien_daily_dossier_schema.json (record
+  schema of record), and
+  templates/gien_daily_dossier_signed_manifest.json (signed
+  manifest template) resolve the Q5/Q8 follow-up. Follow-up:
+  wire the schema into a CI validation step for produced
+  dossiers.
 - Cross-jurisdictional tooling: real-framework mappings live in
   the compliance crosswalk assets; the fictional treaty register
   stays in a separate annex per section 3 rules.
