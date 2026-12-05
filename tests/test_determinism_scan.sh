@@ -2,8 +2,8 @@
 # Regression coverage for comment filtering and executable-code detection.
 set -eu
 
-TEST_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-ROOT_DIR=$(CDPATH= cd -- "$TEST_DIR/.." && pwd)
+TEST_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+ROOT_DIR=$(CDPATH='' cd -- "$TEST_DIR/.." && pwd)
 TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/gien-determinism-test.XXXXXX")
 trap 'rm -rf "$TMP_DIR"' EXIT HUP INT TERM
 
