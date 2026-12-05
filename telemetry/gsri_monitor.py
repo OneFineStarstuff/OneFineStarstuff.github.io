@@ -86,23 +86,17 @@ def main():
             value = float(raw)
         except ValueError:
             print(
-                json.dumps(
-                    {"level": "ERROR", "event": "bad_reading", "reading": item}
-                )
+                json.dumps({"level": "ERROR", "event": "bad_reading", "reading": item})
             )
             return 3
         if not math.isfinite(value):
             print(
-                json.dumps(
-                    {"level": "ERROR", "event": "bad_reading", "reading": item}
-                )
+                json.dumps({"level": "ERROR", "event": "bad_reading", "reading": item})
             )
             return 3
         if key not in specs:
             print(
-                json.dumps(
-                    {"level": "ERROR", "event": "unknown_index", "index": key}
-                )
+                json.dumps({"level": "ERROR", "event": "unknown_index", "index": key})
             )
             return 3
         band = compute_band(specs[key], value)
