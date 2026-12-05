@@ -47,6 +47,9 @@ simulated data.
   template, the executable Draft-07 record schema and the signed-manifest
   template as standalone files, with placeholder tokens and the labeling
   grammar applied.
+- **Dossier schema CI gate** — tools/validate_gien_dossiers.py (WP-150) validates
+  produced dossier records against the WP-146 Draft-07 schema of record; run
+  make gien-dossier-validate, wired into governance-check and Governance Artifacts CI.
 - **PQC standards addendum** — GIEN_PQC_STANDARDS_ADDENDUM.md (WP-151) describes FIPS
   203/204/205, parameter sets, crypto-agility and migration. It distinguishes final NIST
   standards from experimental Falcon/FN-DSA candidates and documents the logger boundary.
