@@ -9,6 +9,7 @@
 | Register of record | OMNI-REG-MON-001 (WP-137) |
 | Suite design | OMNI-DOC-SUITE-001 (WP-141) |
 | Generation questionnaire | GIEN-PEQ-001 (WP-142) |
+| Remediation playbooks | OMNI-DRB-REM-001 (WP-148) |
 | Owner | GIEN Supervisory Automation Cell (fictional) |
 
 > Fictional simulation notice. GIEN, Omni-Sentinel, Sentinel v2.4,
