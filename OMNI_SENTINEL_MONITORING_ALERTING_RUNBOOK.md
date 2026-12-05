@@ -4,7 +4,7 @@
 | --- | --- |
 | Document ID | OMNI-DRB-MON-001 |
 | Work package | WP-145 |
-| Edition | 1.0, 2026-12-05 |
+| Edition | 1.1, 2026-12-06 |
 | Status | NORMATIVE RUNBOOK, CLASS_1, PUBLIC-SIM |
 | Register of record | OMNI-REG-MON-001 (WP-137) |
 | Suite design | OMNI-DOC-SUITE-001 (WP-141) |
@@ -119,17 +119,25 @@ response:
 
 ### A-03 CI trust gates and PR quality loop
 
-- Detect: red check runs on a PR head, or a workflow parse
-  failure on push.
+- Detect: red check runs on a PR head, workflow startup failure,
+  workflow validation failure or job execution failure.
 - Steps:
-  1. Classify: parse failure versus check failure.
-  2. The trust-gates parse failure class is owned by neutral
-     PR #286 (step-name quoting); the EGRC e2e wiring stays
-     gated until it merges.
-  3. Check failures block merge; fixes ship as their own PRs.
-  4. Lint-only repair PRs stay neutral and are never
-     auto-merged.
-- Escalation: a main-branch parse failure is L2 for CI.
+  1. Classify workflow startup failure, workflow parse/validation
+     failure, job execution failure and individual check failure.
+  2. For the 2026-12-05 main-head snapshot, Super Linter run
+     47556172670 failed on Markdownlint and textlint; Sentinel
+     Governance Gates run 47556172699 succeeded; gien-trust-gates
+     run 47556173816 ended in startup_failure with no job records
+     available in the inspected response. Its root cause remains
+     undetermined; do not relabel it as a parse failure.
+  3. Fix exact lint findings and inspect the next workflow run.
+     A successful sibling workflow does not override a failed
+     required check.
+  4. Keep lint-only repair separate from behavior changes. No
+     failed required check may be bypassed to merge.
+- Escalation: a main-branch required-check failure blocks promotion.
+  A repeated startup failure is L2 for the CI workstream until its
+  root cause is identified and an owner records the repair.
 
 ### A-04 Pre-commit and policy-engine bootstrap loop
 
@@ -200,27 +208,41 @@ response shape is the contract.
   fail closed the seal and page on-call.
 - Verification: two clean windows before de-escalation.
 
-### B-02 TEE, RTEE, TPM and vTPM attestation coherence
+### B-02 TEE, RTEE, TPM and vTPM attestation scenario
 
-- Trigger: a transient below 99.6 percent density (L1); a
-  failed PCR_MATCH on any measured boot chain (L2).
-- Actions: quarantine the node, re-attest, recount density.
-- Verification: 52 of 52 enclaves restored at 99.7 percent,
-  zero transients in the follow-up window.
+- Evidence boundary: the 52/52 and 99.7 percent values are
+  simulation placeholders; the repository monitor uses synthetic
+  PCR status and does not verify physical TPM quotes.
+- Trigger in a future production integration: stale or invalid quote,
+  PCR mismatch, revoked attestation identity or untrusted reference.
+- Actions: quarantine the affected node, preserve quote and event
+  log, validate the reference measurement source, remediate through
+  controlled change, then request a fresh nonce-bound quote.
+- Verification: independently validate the signature, freshness,
+  PCR policy and verifier identity before restoring workload access.
 
-### B-03 pqc_worm_logger WORM and S3 Object Lock verification
+### B-03 Local audit logger simulation and future S3 Object Lock integration
 
-- Trigger: hourly sweep finds a root mismatch, a signature
-  block that fails verification, or an Object Lock state
-  change (all L3).
-- Actions: freeze the seal; halt dossier transmission; snapshot
-  the ledger head; compare the chained root against the prior
-  window root; open a key-integrity analysis under CFE-1.0
-  [FICTIONAL]; page on-call.
-- Verification: a signed re-seal from the verified head,
-  requiring college quorum; the vkFMv4 rotation (lever
-  L-Q2027-Q2-01, PROPOSED, inert) stays locked until five of
-  five college quorum.
+- Current implementation: local JSON persistence only. The logger
+  computes a SHA-384 canonical batch digest and a demo HMAC-SHA512
+  tag marked SIMULATED_NOT_PQC. It does not create a Merkle-DAG,
+  write to S3, configure Object Lock or create FIPS PQC signatures.
+- Trigger for the local simulation: a batch write failure, missing
+  file, invalid digest or failed latest-batch verification.
+- Actions for the simulation: preserve the local artifact and log,
+  mark the check failed, stop claiming a successful local integrity
+  check, and run the focused regression tests.
+- Future production trigger: independently verified S3 retention
+  metadata, signature or Merkle-DAG chain mismatch (L3).
+- Future production actions: freeze the seal; halt transmission;
+  preserve the last independently verified head; read back bucket,
+  object version and retention metadata through a separate identity;
+  verify signatures and key status; page incident command.
+- Verification: only an independently re-read cloud object with
+  verified algorithm, signature, chain and retention metadata can
+  support a production ledger claim. The fictional vkFMv4 rotation
+  remains inert until its required approval; it is not a current
+  key-rotation service.
 
 ### B-04 zkML proof pipeline health and liveness
 

@@ -4,7 +4,7 @@
 | --- | --- |
 | Document ID | OMNI-REG-MON-001 |
 | Work package | WP-137 |
-| Edition | 1.0, 2026-12-04 |
+| Edition | 1.1, 2026-12-06 |
 | Status | NORMATIVE REGISTER, CLASS_1, PUBLIC-SIM |
 | Owner | GIEN Supervisory Automation Cell (fictional) |
 | Review cadence | updated by the work package that changes a loop |

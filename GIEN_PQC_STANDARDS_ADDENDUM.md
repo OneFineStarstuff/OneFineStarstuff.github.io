@@ -1,11 +1,10 @@
-GIEN and Omni-Sentinel Post-Quantum Cryptography Standards
-Addendum
+# GIEN and Omni-Sentinel Post-Quantum Cryptography Standards Addendum
 
 | Field | Value |
 | --- | --- |
 | Document ID | OMNI-ADD-PQC-001 |
 | Work package | WP-151 |
-| Edition | 1.0, 2026-12-05 |
+| Edition | 1.1, 2026-12-06 |
 | Status | NORMATIVE ADDENDUM, engineering appendix layer, CLASS_1, PUBLIC-SIM |
 | Suite design | OMNI-DOC-SUITE-001 (WP-141), P3 depth per Q4 |
 | Operator notes | OMNI-DRB-MON-001 (WP-145) section 5 |
@@ -16,7 +15,7 @@ Addendum
 > algorithm choice, root, key and metric attributed to them, are
 > fictional simulated constructs with placeholder values. The
 > standards themselves (NIST FIPS 203/204/205, SP 800-208, NIST
-> IR 8547 draft) are real and are cited for context only. No
+> IR 8547 final) are real and are cited for context only. No
 > endorsement, no legal advice, and no claim of compliance is
 > made or implied.
 
@@ -31,26 +30,29 @@ runbook (section 5) and the vkFMv4 rotation draft under egrc/.
 
 ## 2. Standardization status (REAL-CITATION)
 
-- NIST finalized three post-quantum standards in August 2024:
-  FIPS 203, ML-KEM, a module-lattice key-encapsulation
-  mechanism; FIPS 204, ML-DSA, a module-lattice digital
-  signature scheme; and FIPS 205, SLH-DSA, a stateless
-  hash-based signature scheme based on SPHINCS+. All three
-  derive from the NIST post-quantum cryptography project.
-- A Falcon-derived signature standard (FN-DSA) remains in
-  draft. Additional signature candidates continue through
-  evaluation rounds.
-- SP 800-208 covers stateful hash-based signatures (LMS,
-  XMSS), suitable for firmware and code signing where state
-  management is feasible.
-- NIST transition guidance (IR 8547, draft) sets a direction of
-  deprecating quantum-vulnerable classical algorithms around
-  2030 and disallowing them around 2035. Sector timelines also
-  exist, for example the US CNSA 2.0 suite for national
-  security systems.
+- NIST finalized three post-quantum standards on 13 August 2024:
+  FIPS 203, ML-KEM, a module-lattice key-encapsulation mechanism;
+  FIPS 204, ML-DSA, a module-lattice digital-signature scheme;
+  and FIPS 205, SLH-DSA, a stateless hash-based signature scheme
+  based on SPHINCS+.
+- Falcon-derived FN-DSA is not one of the final FIPS 203, 204 or
+  205 standards. NIST's additional-signature evaluation continues;
+  IR 8610 (14 May 2026) reports on the second round. Do not label
+  Falcon-1024 a final NIST FIPS primitive or production-approved
+  successor without a separately applicable standard and policy.
+- SP 800-208 covers stateful hash-based signatures (LMS and XMSS)
+  for specialized use cases where state management is feasible.
+- NIST IR 8547 reached final status on 27 October 2026. It is the
+  current NIST transition reference. Use its final guidance and
+  relevant sector direction; do not cite the superseded draft as
+  the current publication or treat a draft-era 2030/2035 shorthand
+  as a universal private-sector deadline.
+- NIST CSWP 39 update 1 on crypto-agility is final (29 June 2026).
+  NIST SP 800-227 on key-encapsulation mechanisms is final
+  (18 September 2025). These references should inform inventory,
+  protocol agility, algorithm policy and migration testing.
 
-## 3. Algorithm profiles and parameter sets (REAL-CITATION,
-sizes per the published FIPS specifications)
+## 3. Algorithm profiles and parameter sets (REAL-CITATION)
 
 | Algorithm | Parameter set | Public key | Signature or ciphertext | Character |
 | --- | --- | --- | --- | --- |
@@ -71,11 +73,11 @@ handshakes, certificate chains and log records all grow.
 
 Real best practice (REAL-CITATION): build a cryptographic
 inventory; design for crypto-agility; adopt hybrid key
-establishment (classical plus ML-KEM) during transition; use
-dual or composite signatures where accepted; protect long-lived
-confidentiality first (harvest-now-decrypt-later risk); keep
-stateful schemes out of general use; pin and checksum verify
-implementations.
+establishment where protocol and policy support it; use approved
+signature profiles; protect long-lived confidentiality first;
+manage stateful schemes only where state protection is reliable;
+pin and checksum-verify implementations; and test downgrade,
+interoperability, failover and recovery.
 
 Fictional application to the platform (all [FICTIONAL],
 placeholder schedule):
@@ -89,8 +91,10 @@ placeholder schedule):
 - Wave 3, 2028-2030: hybrid TLS termination on the supervisory
   bus, PQC-capable HSM for root keys, attestation keys bound to
   PQC.
-- Wave 4, 2031-2035: classical-only paths removed, aligned with
-  the IR 8547 draft direction.
+- Wave 4, 2031-2035: proposed internal target to remove classical-
+  only paths where applicable standards, sector direction, risk,
+  vendor support and approved policy require it. This is a
+  program planning horizon, not a universal NIST deadline.
 
 Note: the simulation uses Falcon-1024 before FN-DSA
 finalization; this is fictional early adoption and is labeled
@@ -98,13 +102,25 @@ as such. In a real program, wait for the published standard.
 
 ## 5. Application to the fictional platform (all [FICTIONAL])
 
-- pqc_worm_logger: writes a PQC Merkle-DAG to immutable storage
-  with S3 Object Lock in compliance mode; one frozen root per
-  dossier window, chain-linked to the prior root; roots are
-  0x-prefixed and exactly 64 lowercase hex characters; each
-  window carries one signature block per algorithm. Domain
-  separation binds the window id, the artefact list and the
-  prior root into every signed transcript.
+- Target-state pqc_worm_logger: a proposed PQC Merkle-DAG in
+  immutable storage with S3 Object Lock, one frozen and chain-linked
+  root per dossier window, canonical serialization, domain
+  separation, verifiable inclusion/consistency proofs and
+  independently verified signature blocks.
+- Current repository implementation: pqc_worm_logger.py writes
+  local JSON artifacts only, computes a canonical SHA-384 batch
+  digest (not a Merkle tree), and creates a demo HMAC-SHA512 tag
+  marked SIMULATED_NOT_PQC. It does not connect to S3, configure
+  or verify Object Lock, create a Merkle-DAG, or generate a FIPS
+  PQC signature. The monitor and regression tests explicitly
+  preserve these limitations. Do not describe current local files
+  as production WORM or PQC evidence.
+- Target-state root and signature records must be verified from
+  real implementation outputs and must not be populated from
+  simulation fixtures. SHA-384 digests are 96 hexadecimal
+  characters; do not conflate their length with a 64-hex
+  SHA-256-derived root or assert that a bare digest is a Merkle root.
+
 - Attestation: RTEE/TEE/TPM/vTPM measured-boot chains report
   PCR_MATCH, and the fictional attestation keys are PQC-bound so
   evidence survives a harvest-now-attack-later style audit
@@ -113,10 +129,12 @@ as such. In a real program, wait for the published standard.
   monotonic counters, so a replayed stop or start is rejected;
   the arm/confirm two-step flow is separate from signature
   verification and is never bypassed by it.
-- zkML: the proof systems themselves are not post-quantum;
-  the simulation mitigates by hash-committing statements and
-  sealing commitments into the PQ-signed ledger, so a later
-  quantum adversary cannot forge past commitments.
+- zkML: proof-system security must be assessed separately from
+  ledger signature security. Pairing-based SNARK assumptions
+  are not automatically post-quantum. A PQ signature over a
+  commitment protects the authenticity of that signed record
+  under the signature scheme; it does not make the proof system,
+  witness, source data or statement quantum resistant or true.
 - Google Workspace integrations: export packages carry the
   manifest hash in the description field; watermark coverage is
   verified before transmission.
