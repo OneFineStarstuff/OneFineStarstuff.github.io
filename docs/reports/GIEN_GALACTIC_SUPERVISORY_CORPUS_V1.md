@@ -6,6 +6,12 @@
 
 ---
 
+<title>GIEN Galactic AI Governance Supervisory Corpus: Technical Refinement (2026–2100+)</title>
+<abstract>
+Supervisory artifact of the fictional GIEN governance simulation; the body below carries the full sealed contents, with all simulated metrics and fictional constructs labeled as such.
+</abstract>
+<content>
+
 ## 1. SEALED SUPERVISORY DOSSIER STATUS & MULTI-CENTURY IMPLICATIONS
 
 ### 1.1 Readiness for Federation Councils
@@ -94,3 +100,5 @@ The simulation utilizes recursive proof scenarios to model planetary systemic-ri
 post-biological transition and integrates into the underlying fabric of civilizational infrastructure.
 
 ---
+
+</content>
