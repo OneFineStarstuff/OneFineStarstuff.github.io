@@ -1,0 +1,80 @@
+{
+  "manifest_schema_version": "1.0.0",
+  "manifest_id": "PKG-GIEN-DOSSIER-{{NNNN}}-01",
+  "data_classification": "SIMULATED_PLACEHOLDER_NOT_LIVE",
+  "description": "Signed-manifest template for one 24-hour dossier window of the fictional GIEN / Omni-Sentinel governance-simulation suite. Replace every {{TOKEN}} after the window closes at 09:00 UTC. Hash discipline: SHA-384 digests, 0x-prefixed, exactly 64 lowercase hex; until the pipeline computes a simulated digest, use the all-zero sentinel 0x0000...0000 (full 64 zeros). Retention follows a SEC Rule 17a-4-style schedule applied fictionally; records land in immutable storage with Object Lock in COMPLIANCE mode via the fictional pqc_worm_logger loop. This manifest is a template; it contains no live measurements and asserts no compliance.",
+  "evaluation_window": {
+    "start": "{{YYYY-MM-DD}}T09:00:00Z",
+    "end": "{{YYYY-MM-DD+1}}T09:00:00Z"
+  },
+  "dossier": {
+    "dossier_id": "GIEN-DOSSIER-{{NNNN}}",
+    "record_schema": "templates/gien_daily_dossier_schema.json#1.0.0",
+    "provenance": "SIMULATED"
+  },
+  "chain_linkage": {
+    "parent_dossier_id": "GIEN-DOSSIER-{{NNNN-1}}",
+    "parent_merkle_root": "{{PARENT_ROOT_64HEX}}",
+    "window_merkle_root": "{{MERKLE_ROOT_64HEX}}"
+  },
+  "artefacts": [
+    {
+      "path": "GIEN_Daily_Dossier_{{YYYY-MM-DD}}.md",
+      "sha384": "{{ARTEFACT_DIGEST_64HEX}}",
+      "bytes": "{{NNNNN}}",
+      "provenance": "SIMULATED"
+    },
+    {
+      "path": "giens_daily_dossier_record_{{YYYY-MM-DD}}.json",
+      "sha384": "{{ARTEFACT_DIGEST_64HEX}}",
+      "bytes": "{{NNNNN}}",
+      "provenance": "SIMULATED"
+    }
+  ],
+  "signature_blocks": [
+    {
+      "scheme": "ML-DSA-87",
+      "standard": "NIST FIPS 204",
+      "role": "primary",
+      "signature_digest": "{{SIG_MLDSA_64HEX}}",
+      "provenance": "SIMULATED"
+    },
+    {
+      "scheme": "Falcon-1024",
+      "standard": "preliminary FN-DSA track, see NIST PQC project notes",
+      "role": "high-throughput",
+      "signature_digest": "{{SIG_FALCON_64HEX}}",
+      "provenance": "SIMULATED"
+    },
+    {
+      "scheme": "SLH-DSA-SHA2-128s",
+      "standard": "NIST FIPS 205",
+      "role": "backstop",
+      "signature_digest": "{{SIG_SLHDSA_64HEX}}",
+      "provenance": "SIMULATED"
+    }
+  ],
+  "worm_storage": {
+    "loop": "pqc_worm_logger [FICTIONAL]",
+    "object_lock_mode": "COMPLIANCE",
+    "objects_verified": "{{N}}",
+    "objects_total": "{{N}}",
+    "retention_years": "{{N}}"
+  },
+  "transmission": [
+    {
+      "channel": "Google Drive (docx + PDF)",
+      "destination": "{{folder reference}}",
+      "status": "{{DELIVERED|QUEUED}}"
+    },
+    {
+      "channel": "GitHub",
+      "destination": "{{owner/repository}}, PR from {{branch}} to main",
+      "status": "{{state}}"
+    }
+  ],
+  "issuer": {
+    "identity": "Omni-Sentinel daily pipeline [FICTIONAL]",
+    "signing_time": "{{YYYY-MM-DD}}T{{HH}}:{{MM}}:{{SS}}Z"
+  }
+}
