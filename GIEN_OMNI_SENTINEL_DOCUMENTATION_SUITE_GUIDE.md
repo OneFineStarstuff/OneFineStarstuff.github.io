@@ -310,8 +310,11 @@ clarity, developer usability, and auditability.
   2026-2035 span (Federated_AI_Supervisory_Control_Plane_Blueprint_2026-2035.md,
   GIEN_Platform_Feature_Implementation_Plan_2026-10-28.md, webapp
   design editions, and the PQC rotation draft under egrc/).
-  Follow-up: a PQC standards addendum and a consolidated
-  regulator-ready report edition that applies this guide.
+  The PQC standards addendum and the consolidated
+  regulator-ready report edition landed with WP-147
+  (GIEN_CONSOLIDATED_REGULATOR_REPORT_EDITION_1.md, section 7
+  is the addendum). Follow-up: keep the addendum synchronized
+  with NIST standardization news.
 - Daily dossier: the canonical format is already in production
   (dossiers 300 through 338). Follow-up: publish the JSON
   schema of record and the signed-manifest template (Q5/Q8).
