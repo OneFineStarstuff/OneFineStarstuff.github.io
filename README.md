@@ -31,6 +31,7 @@ simulated data.
   not implement S3 Object Lock, a Merkle-DAG, or a FIPS PQC signature. Regression tests cover
   these simulation semantics.
 - **CI trust and knowledge backbone plan** — GIEN_CI_Trust_Knowledge_Backbone_Compliance_Plan.md
+  - **Edition 2 (WP-153):** GIEN_BACKBONE_PLAN_EDITION2.md adds the validated EUR-Lex source register, the repository gap analysis, six named CI/CD gates with owners, the one-lever-per-quarter rollout, and the constitutional architecture recommendations for the 2026-2035 and 2035-2100+ epochs.
   (WP-137, landed via WP-143) maps evidence gates and implementation work to the EU AI Act and
   DORA. Legal applicability and dates must be checked against current law and the entity's
   jurisdiction.
