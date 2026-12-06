@@ -304,8 +304,9 @@ clarity, developer usability, and auditability.
 
 - Monitoring and alerting runbook: configuration of record is
   OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md (WP-137,
-  OMNI-REG-MON-001). Follow-up: step-by-step remediation
-  playbooks per loop (Q7 R2).
+  OMNI-REG-MON-001). The step-by-step remediation playbooks
+  per loop (Q7 R2) landed with WP-148
+  (OMNI_SENTINEL_REMEDIATION_PLAYBOOKS.md).
 - Roadmap and architecture report: existing assets cover the
   2026-2035 span (Federated_AI_Supervisory_Control_Plane_Blueprint_2026-2035.md,
   GIEN_Platform_Feature_Implementation_Plan_2026-10-28.md, webapp

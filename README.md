@@ -39,6 +39,10 @@ simulated data.
 - **Monitoring runbook** — OMNI_SENTINEL_MONITORING_ALERTING_RUNBOOK.md (WP-145) defines
   detection, triage, containment, remediation, verification and escalation. Its simulation
   playbooks must not be represented as live production monitoring.
+- **Remediation playbooks** — OMNI_SENTINEL_REMEDIATION_PLAYBOOKS.md
+  (OMNI-DRB-REM-001, WP-148) gives every register loop a step-by-step
+  playbook: preconditions, repair sequence, evidence capture, verification
+  and the cross-loop interaction map.
 - **Dossier template pack** — GIEN_DAILY_DOSSIER_TEMPLATE_PACK.md (WP-149) contains the
   Markdown template, JSON schema, manifest template, simulated example and audience guidance.
 - **PQC standards addendum** — GIEN_PQC_STANDARDS_ADDENDUM.md (WP-151) describes FIPS
