@@ -69,7 +69,9 @@ governance-check: governance-test governance-reports-validate governance-reports
 governance-check: governance-test governance-validate governance-validate-json-check
 .PHONY: governance-setup governance-deps-check governance-lint governance-schema-validate governance-artifact-inventory governance-policy-test governance-validator-test governance-evidence-manifest governance-evidence-verify governance-evidence-schema governance-report governance-report-schema governance-check-generated
 governance-check: governance-test governance-reports-validate governance-validate-json-check
-.PHONY: governance-setup governance-deps-check governance-lint governance-validate governance-artifact-inventory governance-policy-test governance-validator-test governance-evidence-manifest governance-evidence-verify governance-evidence-schema governance-report governance-report-schema governance-check-generated
+.PHONY: governance-setup governance-deps-check governance-lint governance-validate governance-artifact-inventory governance-policy-test governance-validator-test governance-evidence-manifest governance-evidence-verify governance-evidence-schema governance-report governance-report-schema governance-check-generated gien-dossier-validate gien-dossier-validate-json gien-dossier-schema-ci
+
+governance-check: gien-dossier-validate
 
 governance-setup:
 	python -m pip install -r docs/schemas/requirements-governance.txt
@@ -121,6 +123,14 @@ governance-report-schema: governance-deps-check
 
 governance-check-generated:
 	python docs/schemas/check_generated_artifacts.py
+
+gien-dossier-validate:
+	python3 tools/validate_gien_dossiers.py
+
+gien-dossier-validate-json:
+	python3 tools/validate_gien_dossiers.py --json
+
+gien-dossier-schema-ci: gien-dossier-validate gien-dossier-validate-json
 PYTHON ?= python3
 
 .PHONY: gov-manifest gov-manifest-check gov-validate gov-validate-json gov-lint gov-dashboard-check gov-selftest gov-selftest-discover gov-suite gov-suite-json gov-suite-report gov-suite-ci gov-clean

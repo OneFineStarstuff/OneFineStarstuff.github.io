@@ -313,8 +313,23 @@ clarity, developer usability, and auditability.
   Follow-up: a PQC standards addendum and a consolidated
   regulator-ready report edition that applies this guide.
 - Daily dossier: the canonical format is already in production
-  (dossiers 300 through 338). Follow-up: publish the JSON
-  schema of record and the signed-manifest template (Q5/Q8).
+  (dossiers 300 through 338). The narrative template pack
+  landed with WP-149
+  (GIEN_DAILY_DOSSIER_TEMPLATE_PACK.md); the machine-readable
+  artifacts land with WP-146:
+  templates/gien_daily_dossier_template.md (fill-in template),
+  templates/gien_daily_dossier_schema.json (executable
+  Draft-07 record schema), and
+  templates/gien_daily_dossier_signed_manifest.json (signed
+  manifest template). Together they resolve the Q5/Q8
+  follow-up. WP-150 wires the schema into CI and the
+  governance-check gate: tools/validate_gien_dossiers.py
+  discovers produced dossier records and validates them against
+  the Draft-07 schema of record (make gien-dossier-validate,
+  wired into governance-check and the Governance Artifacts CI
+  workflow). Follow-up: switch the CI gate to
+  --require-records once the first produced dossier ships a
+  JSON record.
 - Cross-jurisdictional tooling: real-framework mappings live in
   the compliance crosswalk assets; the fictional treaty register
   stays in a separate annex per section 3 rules.
