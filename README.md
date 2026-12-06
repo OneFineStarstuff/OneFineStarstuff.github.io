@@ -41,6 +41,12 @@ simulated data.
   playbooks must not be represented as live production monitoring.
 - **Dossier template pack** — GIEN_DAILY_DOSSIER_TEMPLATE_PACK.md (WP-149) contains the
   Markdown template, JSON schema, manifest template, simulated example and audience guidance.
+- **Consolidated regulator-ready report** —
+  GIEN_CONSOLIDATED_REGULATOR_REPORT_EDITION_1.md (WP-147) is the suite guide's
+  consolidated edition: separation grammar, audience tailoring, posture summary,
+  monitoring loop summary, a simulated dossier worked example, the 2026–2035
+  roadmap, a PQC addendum (FIPS 203/204/205), a traceability matrix and a
+  follow-up register.
 - **PQC standards addendum** — GIEN_PQC_STANDARDS_ADDENDUM.md (WP-151) describes FIPS
   203/204/205, parameter sets, crypto-agility and migration. It distinguishes final NIST
   standards from experimental Falcon/FN-DSA candidates and documents the logger boundary.

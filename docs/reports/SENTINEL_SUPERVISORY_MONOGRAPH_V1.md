@@ -7,6 +7,12 @@
 
 ---
 
+<title>Sentinel AI Governance Suite — Supervisory Monograph v1.0</title>
+<abstract>
+Supervisory artifact of the fictional GIEN governance simulation; the body below carries the full sealed contents, with all simulated metrics and fictional constructs labeled as such.
+</abstract>
+<content>
+
 ## EXECUTIVE SUMMARY: THE PLANETARY OVERSIGHT INFRASTRUCTURE
 
 This **Supervisory Monograph v1.0** represents the consolidated technical and normative baseline for the Sentinel AI
@@ -184,3 +190,5 @@ for supervisory deep-audit.
 - **Timeline**: Phase I/II supervisory engagement complete; Phase III scaling active.
 
 ---
+
+</content>
