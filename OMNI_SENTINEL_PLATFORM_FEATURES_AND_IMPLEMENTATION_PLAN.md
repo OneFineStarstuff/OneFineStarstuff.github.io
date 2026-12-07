@@ -29,7 +29,7 @@ ladder (L0 log, L1 warn, L2 block merge, L3 page operator and freeze). The conso
 
 | Loop | Purpose | Configuration and frequency | Telemetry sources | Post-update behavior and remediation |
 | --- | --- | --- | --- | --- |
-| A-01 dispatcher watch | Ensure the 09:00 UTC dossier dispatch fires | scheduled_tasks ee980045, cron 30 15 ** * Asia/Rangoon | scheduled_tasks status, main HEAD | On miss, the day net delivers; log L1, never fabricate pre-close |
+| A-01 dispatcher watch | Ensure the 09:00 UTC dossier dispatch fires | scheduled_tasks ee980045, cron `30 15 * * * Asia/Rangoon` | scheduled_tasks status, main HEAD | On miss, the day net delivers; log L1, never fabricate pre-close |
 | A-02 safety-net chain | Guarantee one net per window | one-time nets at 11:00 UTC, max 5 active slots | scheduled_tasks.list | Create next net directly when a fire session cannot; completed nets are terminal, never revived |
 | A-03 trust gates | Release-gate CI parses and runs | workflow on main; wiring gated on open PR #286 | Actions runs, workflow YAML | L2 block merge until repaired; quote-parsing lesson recorded |
 | A-04 pre-commit / OPA bootstrap | Policy engine present before gates | bootstrap with pinned OPA; lever L-Q2027-Q1-01 | CI logs, OPA version check | L2 block; retry then fail-closed on checksum mismatch |
