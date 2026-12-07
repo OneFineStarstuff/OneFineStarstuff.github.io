@@ -1,0 +1,80 @@
+name: Sentinel GIEN v2.4 CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/sentinel-gien-v2.4/**'
+      - '.github/workflows/sentinel-gien-v24-ci.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/sentinel-gien-v2.4/**'
+      - '.github/workflows/sentinel-gien-v24-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Set up Node.js
+        uses: actions/setup-node@0b93645e9fea7318ecaed2b359559ac225c90a2b
+        with:
+          node-version: '22.16.0'
+
+      - name: Extract the reviewed source archive
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/sentinel-source"
+          base64 --decode apps/sentinel-gien-v2.4/source-package.zip.b64 > "$RUNNER_TEMP/sentinel-source.zip"
+          unzip -q "$RUNNER_TEMP/sentinel-source.zip" -d "$RUNNER_TEMP/sentinel-source"
+          echo "SENTINEL_APP=$RUNNER_TEMP/sentinel-source/sentinel-gien-v2.4" >> "$GITHUB_ENV"
+
+      - name: Generate dependency lock for CI and expose for review
+        shell: bash
+        run: |
+          cd "$SENTINEL_APP"
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          test -s package-lock.json
+
+      - name: Upload generated lockfile
+        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08
+        with:
+          name: sentinel-gien-v24-package-lock
+          path: ${{ runner.temp }}/sentinel-source/sentinel-gien-v2.4/package-lock.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Install locked dependency graph
+        working-directory: ${{ runner.temp }}/sentinel-source/sentinel-gien-v2.4
+        run: npm ci --no-audit --no-fund
+
+      - name: Run Node regression tests
+        working-directory: ${{ runner.temp }}/sentinel-source/sentinel-gien-v2.4
+        run: npm test
+
+      - name: Run Python monitoring tests
+        working-directory: ${{ runner.temp }}/sentinel-source/sentinel-gien-v2.4
+        run: python3 -m unittest discover -s backend/tests -v
+        env:
+          PYTHONPATH: backend
+
+      - name: Validate telemetry, dossier, and SSP JSON
+        working-directory: ${{ runner.temp }}/sentinel-source/sentinel-gien-v2.4
+        run: |
+          python3 -m json.tool data/daily_telemetry.json > /dev/null
+          python3 -m json.tool dossier/daily_24h_dossier_template.json > /dev/null
+          python3 -m json.tool oscal/sentinel_v2_4_ssp.json > /dev/null
+
+      - name: Type-check and build dashboard
+        working-directory: ${{ runner.temp }}/sentinel-source/sentinel-gien-v2.4
+        run: npm run build
+
+      - name: Verify the monitor reports evidence gaps without actuating controls
+        working-directory: ${{ runner.temp }}/sentinel-source/sentinel-gien-v2.4
+        run: python3 backend/omni_sentinel_daemon.py --once
