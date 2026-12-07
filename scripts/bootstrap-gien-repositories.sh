@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-OWNER="\${GITHUB_OWNER:-OneFineStarstuff}"
-VISIBILITY="\${GIEN_REPO_VISIBILITY:-private}"
-DEFAULT_BRANCH="\${GIEN_DEFAULT_BRANCH:-main}"
-WORK_ROOT="\${GIEN_WORK_ROOT:-\${XDG_CACHE_HOME:-$HOME/.cache}/gien-workspaces}"
+OWNER="${GITHUB_OWNER:-OneFineStarstuff}"
+VISIBILITY="${GIEN_REPO_VISIBILITY:-private}"
+DEFAULT_BRANCH="${GIEN_DEFAULT_BRANCH:-main}"
+WORK_ROOT="${GIEN_WORK_ROOT:-${XDG_CACHE_HOME:-$HOME/.cache}/gien-workspaces}"
 
 case "$VISIBILITY" in
   private|public) ;;
@@ -148,7 +148,7 @@ EOF
   esac
 }
 
-for repo in "\${repo_names[@]}"; do
+for repo in "${repo_names[@]}"; do
   full_name="$OWNER/$repo"
   work_dir="$WORK_ROOT/$repo"
 
