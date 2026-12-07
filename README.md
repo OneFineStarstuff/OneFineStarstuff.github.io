@@ -40,6 +40,13 @@ simulated data.
 - **Monitoring runbook** — OMNI_SENTINEL_MONITORING_ALERTING_RUNBOOK.md (WP-145) defines
   detection, triage, containment, remediation, verification and escalation. Its simulation
   playbooks must not be represented as live production monitoring.
+- **Platform features and implementation plan** — OMNI_SENTINEL_PLATFORM_FEATURES_AND_IMPLEMENTATION_PLAN.md
+  (WP-157, OMNI-PLAN-OSA-001) consolidates the monitoring and alerting task summary with the
+  telemetry-source matrix (G-SRI index family, TEE/TPM PCR_MATCH, pqc_worm_logger verification
+  and its local-simulation boundary), prioritizes dashboard and governance features by domain
+  with an implementation order, and specifies the DORARiskMonitor, ComplianceRegulatoryMatrixPage
+  (OSCAL 1.2.3 path), PromptArchitect, EAIP and reporting build-out with data models,
+  integration guidance and the 2026-2035 roadmap.
 - **Dossier template pack** — GIEN_DAILY_DOSSIER_TEMPLATE_PACK.md (WP-149) contains the
   Markdown template, JSON schema, manifest template, simulated example and audience guidance.
 - **PQC standards addendum** — GIEN_PQC_STANDARDS_ADDENDUM.md (WP-151) describes FIPS
