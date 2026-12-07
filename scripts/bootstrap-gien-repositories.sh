@@ -19,6 +19,10 @@ for command_name in gh git; do
 done
 
 gh auth status >/dev/null
+if ! git config --get user.name >/dev/null || ! git config --get user.email >/dev/null; then
+  echo "Git author identity is not configured. Set git config --global user.name and user.email, then rerun." >&2
+  exit 4
+fi
 mkdir -p "$WORK_ROOT"
 
 repo_names=(
@@ -211,11 +215,6 @@ EOF
 5. Label all synthetic data and simulation outputs explicitly.
 6. Do not describe draft artifacts as production-verified or regulator-approved.
 EOF
-
-  if ! git config --get user.name >/dev/null || ! git config --get user.email >/dev/null; then
-    echo "Git author identity is not configured. Set git config --global user.name and user.email, then rerun." >&2
-    exit 4
-  fi
 
   git -C "$work_dir" add .
   git -C "$work_dir" commit -m "chore: initialize GIEN governance workspace" >/dev/null
