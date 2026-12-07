@@ -1,0 +1,9 @@
+{
+  "name": "gien-validation-tooling",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "ajv": "8.17.1",
+    "yaml": "2.8.1"
+  }
+}
