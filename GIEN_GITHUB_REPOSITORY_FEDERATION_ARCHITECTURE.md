@@ -3,7 +3,7 @@
 **Status date:** 2026-12-07  
 **Account:** OneFineStarstuff  
 **Control repository:** OneFineStarstuff/OneFineStarstuff.github.io  
-**Implementation status:** Architecture and bootstrap utility are being added here; creation of the six dedicated repositories remains an explicit GitHub CLI operation.
+**Implementation status:** Architecture and bootstrap utility are committed here; creation of the six dedicated repositories remains an explicit GitHub CLI operation.
 
 > **Simulation boundary:** GIEN and Omni-Sentinel artifacts, indices, drill results, and telemetry are fictional/simulated unless independently collected and verified. This architecture does not claim regulatory approval, production attestation, or compliance certification.
 
