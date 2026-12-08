@@ -49,6 +49,12 @@ simulated data.
   integration guidance and the 2026-2035 roadmap.
 - **Dossier template pack** — GIEN_DAILY_DOSSIER_TEMPLATE_PACK.md (WP-149) contains the
   Markdown template, JSON schema, manifest template, simulated example and audience guidance.
+- **Dossier template artifacts** — templates/gien_daily_dossier_template.md,
+  gien_daily_dossier_schema.json and gien_daily_dossier_signed_manifest.json
+  (WP-146) are the machine-readable companions to the WP-149 pack: the fill-in
+  template, the executable Draft-07 record schema and the signed-manifest
+  template as standalone files, with placeholder tokens and the labeling
+  grammar applied.
 - **PQC standards addendum** — GIEN_PQC_STANDARDS_ADDENDUM.md (WP-151) describes FIPS
   203/204/205, parameter sets, crypto-agility and migration. It distinguishes final NIST
   standards from experimental Falcon/FN-DSA candidates and documents the logger boundary.
