@@ -3,7 +3,6 @@ import json
 from pathlib import Path
 
 import pytest
-
 import scripts.daily_sentinel_operational_check as checker
 
 
@@ -71,6 +70,7 @@ def valid_attestation() -> dict:
 
 
 def test_check_gsri_warns_when_verification_is_only_asserted() -> None:
+    """Self-reported verification must not be treated as independently verified."""
     result = checker.check_gsri(valid_gsri(), max_age_minutes=30)
     assert result.status == checker.WARN
     assert "not independently verified" in result.summary
@@ -88,6 +88,7 @@ def test_check_gsri_fails_when_unsigned() -> None:
 @pytest.mark.parametrize("field", ["current_value", "threshold"])
 @pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf"), 10**400])
 def test_check_gsri_rejects_nonfinite_values(field: str, value: float) -> None:
+    """Reject values that cannot be compared as finite numbers."""
     evidence = valid_gsri()
     evidence[field] = value
     with pytest.raises(checker.CheckError, match="finite and numeric"):

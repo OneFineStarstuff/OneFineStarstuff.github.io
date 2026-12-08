@@ -2,19 +2,8 @@ name: Governance Artifacts CI
 
 on:
   pull_request:
-    paths:
-      - 'docs/schemas/**'
-      - 'docs/reports/ENTERPRISE_CIVILIZATIONAL_AGI_ASI_BLUEPRINT_2026_2030.md'
-      - 'G_STACK_GOVERNANCE_BLUEPRINT_2026_2030.md'
-      - 'docs/reports/G_STACK_GOVERNANCE_BLUEPRINT_2026_2030.md'
-      - 'gstack_artifacts/**'
-      - 'tests/test_validate_artifacts.py'
-      - 'tests/__init__.py'
-      - '.github/workflows/governance-artifacts-ci.yml'
-      - 'Makefile'
-      - '.yamllint'
   push:
-    branches: [ main, master ]
+    branches: [main, master]
     paths:
       - 'docs/schemas/**'
       - 'docs/reports/ENTERPRISE_CIVILIZATIONAL_AGI_ASI_BLUEPRINT_2026_2030.md'
@@ -48,7 +37,7 @@ jobs:
           pip install -r docs/schemas/requirements-governance.txt
 
       - name: Validate governance YAML/JSON artifacts
-        run: make governance-validate
+        run: make governance-schema-validate
 
       - name: Setup OPA
         uses: open-policy-agent/setup-opa@34a30e8a924d1b03ce2cf7abe97250bbb1f332b5

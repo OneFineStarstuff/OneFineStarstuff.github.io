@@ -1,9 +1,13 @@
+ci:
+  # OPA is provisioned in Governance Artifacts CI; pre-commit.ci has no OPA binary.
+  skip: [governance-policy-test]
+
 repos:
   - repo: local
     hooks:
       - id: governance-report-pack-validate
         name: governance-report-pack-validate
-        entry: make governance-validate
+        entry: make governance-reports-validate
         language: system
         pass_filenames: false
         stages: [pre-commit]
@@ -29,8 +33,9 @@ repos:
     hooks:
       - id: governance-validate
         name: governance-validate
-        entry: make governance-validate
-        language: system
+        entry: make governance-schema-validate
+        language: python
+        additional_dependencies: [pyyaml==6.0.3, jsonschema==4.25.1, yamllint==1.37.1]
         pass_filenames: false
       - id: governance-policy-test
         name: governance-policy-test
@@ -40,12 +45,14 @@ repos:
       - id: governance-validator-test
         name: governance-validator-test
         entry: make governance-validator-test
-        language: system
+        language: python
+        additional_dependencies: [pyyaml==6.0.3, jsonschema==4.25.1, yamllint==1.37.1]
         pass_filenames: false
       - id: governance-evidence-checks
         name: governance-evidence-checks
-        entry: make governance-evidence-manifest && make governance-evidence-verify && make governance-evidence-schema && make governance-report-schema && make governance-check-generated
-        language: system
+        entry: make governance-evidence-manifest governance-evidence-verify governance-evidence-schema governance-report-schema governance-check-generated
+        language: python
+        additional_dependencies: [pyyaml==6.0.3, jsonschema==4.25.1, yamllint==1.37.1]
         pass_filenames: false
   - repo: local
     hooks:

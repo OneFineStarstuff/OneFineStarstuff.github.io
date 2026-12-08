@@ -185,7 +185,9 @@ def check_gsri(evidence: dict[str, Any], max_age_minutes: int) -> CheckResult:
     """Validate Global Systemic Risk Index evidence."""
     timestamp = parse_utc_timestamp(evidence.get("timestamp_utc"), "gsri.timestamp_utc")
     require_fresh(timestamp, max_age_minutes, "gsri.timestamp_utc")
+
     def finite_number(field: str) -> float:
+        """Read a finite numeric value from the evidence."""
         raw = evidence.get(field)
         if not isinstance(raw, (int, float)) or isinstance(raw, bool):
             raise CheckError(f"gsri.{field} must be finite and numeric")
@@ -207,7 +209,9 @@ def check_gsri(evidence: dict[str, Any], max_age_minutes: int) -> CheckResult:
         return CheckResult(
             "gsri_threshold",
             WARN,
-            f"G-SRI {value:.4f} is below threshold {threshold:.4f} under {policy_version}; signature verification is asserted, not independently verified",
+            f"G-SRI {value:.4f} is below threshold {threshold:.4f} under "
+            f"{policy_version}; signature verification is asserted, "
+            "not independently verified",
         )
     if not verification_claimed:
         return CheckResult(
@@ -301,7 +305,9 @@ def check_worm(
     return CheckResult(
         "pqc_worm_logger",
         WARN,
-        f"Evidence asserts {evidence['logger_name']} committed {evidence['object_key']} version {evidence['object_version_id']} with {mode} Object Lock; signature and storage were not independently verified",
+        f"Evidence asserts {evidence['logger_name']} committed "
+        f"{evidence['object_key']} version {evidence['object_version_id']} "
+        f"with {mode} Object Lock; signature and storage were not independently verified",
     )
 
 
@@ -346,7 +352,8 @@ def check_attestation(evidence: dict[str, Any], max_age_minutes: int) -> CheckRe
     return CheckResult(
         "tee_tpm_attestation",
         WARN,
-        f"Evidence asserts PCR_MATCH=TRUE for node {evidence['node_id']} using verifier {evidence['verifier_id']}; quote and signature were not independently verified",
+        f"Evidence asserts PCR_MATCH=TRUE for node {evidence['node_id']} "
+        f"using verifier {evidence['verifier_id']}; quote and signature were not independently verified",
     )
 
 
