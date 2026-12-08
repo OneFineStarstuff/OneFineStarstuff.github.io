@@ -1,6 +1,8 @@
+---
 ci:
-  # OPA is provisioned in Governance Artifacts CI; pre-commit.ci has no OPA binary.
-  skip: [governance-policy-test]
+  # OPA is provisioned in Governance Artifacts CI, not pre-commit.ci.
+  # Keep auto-fix formatters local; legacy corpus cleanup must be staged separately.
+  skip: [governance-policy-test, end-of-file-fixer, trailing-whitespace]
 
 repos:
   - repo: local
