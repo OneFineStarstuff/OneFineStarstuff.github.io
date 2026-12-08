@@ -21,7 +21,8 @@ EVIDENCE_GAPS: list[dict[str, str]] = [
     {
         "id": "GAP-01",
         "control": "PQC WORM ledger",
-        "gap": "S3 Object Lock retention verification is NOT_CONNECTED; no independent write-after-read receipt exists.",
+        "gap": "S3 Object Lock retention verification is NOT_CONNECTED; no independent "
+        "write-after-read receipt exists.",
     },
     {
         "id": "GAP-02",
