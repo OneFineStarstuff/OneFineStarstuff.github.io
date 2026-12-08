@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Set up Python 3.12
-        uses: actions/setup-python@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b
         with:
           python-version: "3.12"
       - name: Install dependencies
@@ -43,7 +43,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
       - name: Set up Node.js
-        uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22.16.0"
 
@@ -57,24 +57,9 @@ jobs:
           unzip -q "$RUNNER_TEMP/sentinel-source.zip" -d "$RUNNER_TEMP/sentinel-source"
           echo "SENTINEL_APP=$RUNNER_TEMP/sentinel-source/sentinel-gien-v2.4" >> "$GITHUB_ENV"
 
-      - name: Generate dependency lock for CI and expose for review
-        shell: bash
-        run: |
-          cd "$SENTINEL_APP"
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          test -s package-lock.json
-
-      - name: Upload generated lockfile
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
-        with:
-          name: sentinel-gien-v24-package-lock
-          path: ${{ runner.temp }}/sentinel-source/sentinel-gien-v2.4/package-lock.json
-          if-no-files-found: error
-          retention-days: 7
-
-      - name: Install locked dependency graph
+      - name: Install dependencies (provisional until reviewed lockfile is committed)
         working-directory: ${{ runner.temp }}/sentinel-source/sentinel-gien-v2.4
-        run: npm ci --no-audit --no-fund
+        run: npm install --ignore-scripts --no-audit --no-fund
 
       - name: Run Node regression tests
         working-directory: ${{ runner.temp }}/sentinel-source/sentinel-gien-v2.4
