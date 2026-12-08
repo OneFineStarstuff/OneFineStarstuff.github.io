@@ -1,0 +1,83 @@
+{
+  "template_id": "GIEN-DOSSIER-TEMPLATE-DAILY-24H",
+  "template_version": "1.0.0",
+  "is_simulated": true,
+  "disclaimer": "FILL-IN TEMPLATE. All fields are placeholders. A completed dossier assembled from this template is a fictional simulation artefact, not an operational or supervisory record.",
+  "instructions": [
+    "Replace every null with the window value under evaluation.",
+    "Keep the fictional-simulation notice until an independently verifiable evidence source exists.",
+    "Do not promote any field to an operational assurance claim without independent review."
+  ],
+  "header": {
+    "dossier_id": null,
+    "edition_label": null,
+    "evaluation_window_start_utc": null,
+    "evaluation_window_end_utc": null,
+    "provenance": null
+  },
+  "dashboard_checklist": {
+    "g_sri_value_and_trend": null,
+    "s_sys_value_and_trend": null,
+    "p_doom_status": null,
+    "delta_drift_status": null,
+    "delta_oscal_status": null,
+    "zkml_health": null,
+    "tee_attestation": null,
+    "domain_board": null,
+    "tla_invariant_suite": null,
+    "registry_and_voting": null,
+    "panel_replay": null
+  },
+  "systemic_risk_telemetry": [
+    {
+      "indicator": null,
+      "value": null,
+      "delta_vs_previous": null
+    }
+  ],
+  "constitutional_verification": {
+    "invariant_suite_rev": null,
+    "invariants_proven": null,
+    "invariants_total": null,
+    "proof_system": null,
+    "notes": null
+  },
+  "control_domains_01_10": {
+    "domain_ids": null,
+    "all_green": null,
+    "consecutive_all_green_windows": null
+  },
+  "zero_trust_attestation": {
+    "rtee_nodes_total": null,
+    "rtee_nodes_coherent": null,
+    "attestation_density_pct": null,
+    "pcr_match_evidence_class": "SIMULATED_UNLESS_INDEPENDENTLY_VERIFIED",
+    "transients": null
+  },
+  "zkml_pipeline": {
+    "success_pct": null,
+    "p99_proving_latency_seconds": null,
+    "disparate_impact_ratio": null,
+    "liveness_status": "NOT_CONNECTED_UNLESS_EVIDENCED"
+  },
+  "pqc_worm_ledger": {
+    "primitive_suite": null,
+    "ledger_gaps": null,
+    "frozen_window_merkle_root": null,
+    "parent_root": null,
+    "object_lock_verification": "NOT_CONNECTED_UNLESS_EVIDENCED"
+  },
+  "oscal_crosswalk": {
+    "catalog_rev": null,
+    "delta_oscal": null,
+    "regimes_evaluated": null
+  },
+  "supervisory_digital_twin": {
+    "panels_replayed": null,
+    "checks_total": null,
+    "replay_bit_identical": null,
+    "replay_reference": null,
+    "drill_executed": null
+  },
+  "recommended_supervisory_actions_24h": []
+}

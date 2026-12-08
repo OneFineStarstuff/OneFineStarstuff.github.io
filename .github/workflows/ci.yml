@@ -47,42 +47,35 @@ jobs:
         with:
           node-version: "22.16.0"
 
-      - name: Verify and extract reviewed source archive
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/sentinel-source"
-          base64 --decode apps/sentinel-gien-v2.4/source-package.zip.b64 > "$RUNNER_TEMP/sentinel-source.zip"
-          echo "Decoded source archive digest:"
-          sha256sum "$RUNNER_TEMP/sentinel-source.zip"
-          unzip -q "$RUNNER_TEMP/sentinel-source.zip" -d "$RUNNER_TEMP/sentinel-source"
-          echo "SENTINEL_APP=$RUNNER_TEMP/sentinel-source/sentinel-gien-v2.4" >> "$GITHUB_ENV"
+      - name: Verify committed source manifest
+        working-directory: apps/sentinel-gien-v2.4
+        run: sha256sum -c MANIFEST.sha256
 
       - name: Install dependencies (provisional until reviewed lockfile is committed)
-        working-directory: ${{ runner.temp }}/sentinel-source/sentinel-gien-v2.4
+        working-directory: apps/sentinel-gien-v2.4
         run: npm install --ignore-scripts --no-audit --no-fund
 
       - name: Run Node regression tests
-        working-directory: ${{ runner.temp }}/sentinel-source/sentinel-gien-v2.4
+        working-directory: apps/sentinel-gien-v2.4
         run: npm test
 
       - name: Run Python monitoring tests
-        working-directory: ${{ runner.temp }}/sentinel-source/sentinel-gien-v2.4
+        working-directory: apps/sentinel-gien-v2.4
         run: python3 -m unittest discover -s backend/tests -v
         env:
           PYTHONPATH: backend
 
       - name: Validate telemetry, dossier, and SSP JSON
-        working-directory: ${{ runner.temp }}/sentinel-source/sentinel-gien-v2.4
+        working-directory: apps/sentinel-gien-v2.4
         run: |
           python3 -m json.tool data/daily_telemetry.json > /dev/null
           python3 -m json.tool dossier/daily_24h_dossier_template.json > /dev/null
           python3 -m json.tool oscal/sentinel_v2_4_ssp.json > /dev/null
 
       - name: Type-check and build dashboard
-        working-directory: ${{ runner.temp }}/sentinel-source/sentinel-gien-v2.4
+        working-directory: apps/sentinel-gien-v2.4
         run: npm run build
 
       - name: Verify monitor reports evidence gaps without actuating controls
-        working-directory: ${{ runner.temp }}/sentinel-source/sentinel-gien-v2.4
+        working-directory: apps/sentinel-gien-v2.4
         run: python3 backend/omni_sentinel_daemon.py --once

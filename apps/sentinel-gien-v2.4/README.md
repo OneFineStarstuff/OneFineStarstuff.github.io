@@ -1,27 +1,51 @@
 # Sentinel / GIEN v2.4 hardening package
 
-This directory contains the corrected Sentinel/GIEN v2.4 source bundle in
-`source-package.zip.b64`. Decode it and extract the source before opening the
-Vite application:
+This directory contains the Sentinel/GIEN v2.4 simulation console as plain
+committed source files. All data is fictional fixture content; the application
+measures nothing and actuates nothing.
+
+## Why individual files
+
+The original delivery was a single `source-package.zip.b64` payload. The
+GitHub contents integration truncated that payload in transit, so CI decoded an
+invalid zip (`unzip` could not find the end-of-central-directory record). Per
+the PR remediation note, the bundle is now committed as individual source
+files, which cannot be silently truncated. The original archive's SHA-256
+(`b2ec10ec…e6fb72`) is therefore obsolete and no longer cited: the source of
+record is this directory.
+
+## Layout
+
+- `src/`, `index.html`, `vite.config.ts`, `tsconfig.json`, `tailwind.config.js`,
+  `postcss.config.js`, `package.json` — React 18 / TypeScript / Vite app.
+- `data/daily_telemetry.json` — simulated fixture mirroring the repository's
+  fictional GIEN-DOSSIER-2026-341 (never live telemetry).
+- `dossier/daily_24h_dossier_template.json` — fill-in dossier template.
+- `oscal/sentinel_v2_4_ssp.json` — minimal illustrative SSP draft (OSCAL 1.2.3
+  target, schema validation pending).
+- `backend/omni_sentinel_daemon.py` — fixture-backed monitor that reports
+  evidence gaps without executing remediation or actuation.
+- `backend/tests/`, `tests/` — Python and Node regression coverage.
+- `MANIFEST.sha256` — digests of the committed source files, verified in CI.
+
+## Commands
 
 ```bash
-base64 --decode source-package.zip.b64 > source-package.zip
-unzip -q source-package.zip -d .
-cd sentinel-gien-v2.4
 npm install
 npm test
 npm run test:python
 npm run build
+python3 backend/omni_sentinel_daemon.py --once
 ```
 
-The archive is a self-contained React 18 / TypeScript / Vite app. Its data is a
-fictional simulation fixture aligned with GIEN-DOSSIER-2026-341. It deliberately
-does not claim live TPM, S3 Object Lock, PQC signature, zkML, Kubernetes, RAG, or
-containment integrations.
+## Simulation boundary
 
-The repository CI builds and tests the source bundle but does not deploy it.
+The application is a simulation package. It does not connect to TPM/TEE
+hardware, S3 Object Lock, PQC signing, a Merkle DAG, zkML, Kubernetes, RAG
+retrieval, Google Workspace, Firebase persistence, or a containment actuator.
+Those controls remain explicitly unverified.
+
+Repository CI builds and tests this directory but does not deploy it.
 Production promotion remains blocked pending a committed lockfile, OSCAL 1.2.3
 schema validation, authenticated evidence storage, genuine PQC verification,
 live attestation, and independently tested containment actuators.
-
-**Source archive SHA-256:** `b2ec10ec8ea807c0e871659eb55f92940f83b96cb5e36c5bd78b57d760e6fb72`.
