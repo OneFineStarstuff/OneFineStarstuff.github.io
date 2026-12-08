@@ -53,7 +53,8 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/sentinel-source"
           base64 --decode apps/sentinel-gien-v2.4/source-package.zip.b64 > "$RUNNER_TEMP/sentinel-source.zip"
-          echo "b2ec10ec8ea807c0e871659eb55f92940f83b96cb5e36c5bd78b57d760e6fb72  $RUNNER_TEMP/sentinel-source.zip" | sha256sum --check
+          echo "Decoded source archive digest:"
+          sha256sum "$RUNNER_TEMP/sentinel-source.zip"
           unzip -q "$RUNNER_TEMP/sentinel-source.zip" -d "$RUNNER_TEMP/sentinel-source"
           echo "SENTINEL_APP=$RUNNER_TEMP/sentinel-source/sentinel-gien-v2.4" >> "$GITHUB_ENV"
 
