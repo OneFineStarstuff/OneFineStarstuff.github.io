@@ -19,6 +19,8 @@ Template for human review, not a certification, legal conclusion, scheduled repo
 
 For every assertion record: `subject`, `period`, `status` (`UNKNOWN`, `PASS`, `FAIL`, `WARN`, or `NOT_APPLICABLE`), `data_class` (`SIMULATED`, `OBSERVED`, or `UNKNOWN`), `source`, `collection_time_utc`, `scope`, `coverage`, `formula_version`, `unit`, `uncertainty`, `evidence_id`, `evidence_digest`, `reviewer`, and `limitations`. An observed status requires verified evidence, not a self-reported boolean. A simulation cannot substantiate a real-world control outcome. For an undefined quantity, use null/UNKNOWN, never numeric zero.
 
+The local operational checker performs field checks only. Its signature, Object Lock and attestation inputs are assertions, not independently verified evidence; complete assertions yield WARN, not PASS. G-SRI requires a `signature_verified: true` assertion: `signed: true` alone is insufficient. The checker exits zero for WARN, so it must not be used as a production promotion or assurance gate. Independently verify signatures and trusted keys, storage retention and hardware quotes before drawing operational conclusions.
+
 ## Executive decisions and material incidents
 
 | Decision / issue | State | Impact and scope | Responsible owner | Action and deadline | Evidence ID |

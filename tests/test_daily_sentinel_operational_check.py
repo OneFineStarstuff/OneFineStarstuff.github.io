@@ -36,7 +36,7 @@ def valid_gsri() -> dict:
         "current_value": 0.41,
         "threshold": 0.7,
         "policy_version": "gsri-risk-appetite-2026.05",
-        "signed": True,
+        "signature_verified": True,
     }
 
 
@@ -70,18 +70,28 @@ def valid_attestation() -> dict:
     }
 
 
-def test_check_gsri_passes_when_signed_and_below_threshold() -> None:
+def test_check_gsri_warns_when_verification_is_only_asserted() -> None:
     result = checker.check_gsri(valid_gsri(), max_age_minutes=30)
-    assert result.status == checker.PASS
-    assert "below threshold" in result.summary
+    assert result.status == checker.WARN
+    assert "not independently verified" in result.summary
 
 
 def test_check_gsri_fails_when_unsigned() -> None:
     evidence = valid_gsri()
-    evidence["signed"] = False
+    evidence["signature_verified"] = False
+    evidence["signed"] = True
     result = checker.check_gsri(evidence, max_age_minutes=30)
     assert result.status == checker.FAIL
-    assert "signature is not verified" in result.summary
+    assert "does not assert signature verification" in result.summary
+
+
+@pytest.mark.parametrize("field", ["current_value", "threshold"])
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf"), 10**400])
+def test_check_gsri_rejects_nonfinite_values(field: str, value: float) -> None:
+    evidence = valid_gsri()
+    evidence[field] = value
+    with pytest.raises(checker.CheckError, match="finite and numeric"):
+        checker.check_gsri(evidence, max_age_minutes=30)
 
 
 def test_check_gsri_fails_when_above_threshold() -> None:
@@ -94,8 +104,8 @@ def test_check_gsri_fails_when_above_threshold() -> None:
 
 def test_check_worm_passes_for_committed_object_lock_batch() -> None:
     result = checker.check_worm(valid_worm(), max_age_minutes=30, max_lag_seconds=900)
-    assert result.status == checker.PASS
-    assert "Object Lock" in result.summary
+    assert result.status == checker.WARN
+    assert "not independently verified" in result.summary
 
 
 def test_check_worm_fails_for_lag_breach() -> None:
@@ -135,8 +145,8 @@ def test_check_worm_fails_when_pqc_signature_not_verified() -> None:
 
 def test_check_attestation_passes_for_pcr_match() -> None:
     result = checker.check_attestation(valid_attestation(), max_age_minutes=30)
-    assert result.status == checker.PASS
-    assert "PCR_MATCH=TRUE" in result.summary
+    assert result.status == checker.WARN
+    assert "not independently verified" in result.summary
 
 
 def test_check_attestation_fails_for_pcr_mismatch() -> None:
@@ -230,8 +240,8 @@ def test_main_continues_after_individual_evidence_error(
     output = capsys.readouterr().out
     assert rc == 1
     assert "gsri_threshold" in output
-    assert "pqc_worm_logger | PASS" in output
-    assert "tee_tpm_attestation | PASS" in output
+    assert "pqc_worm_logger | WARN" in output
+    assert "tee_tpm_attestation | WARN" in output
 
 
 def test_json_output_contains_overall_status_and_results(
