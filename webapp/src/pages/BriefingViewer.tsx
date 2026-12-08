@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ShieldCheck, FileLock, Drill, Scale, GitBranch } from 'lucide-react';
 import { DOSSIER_342 } from '../data/dossier-2026-342';
-import { EVIDENCE_342 } from '../data/evidence-2026-336';
+import { EVIDENCE_342 } from '../data/evidence-2026-342';
 import { validateEvidenceContract } from '../lib/evidence';
 import { EvidenceIndexId, Role } from '../types/gien';
 import BandBadge from '../components/BandBadge';
