@@ -81,4 +81,3 @@
 *   **Message Bar (Bottom):** Let's build the future of safe, sound, and verifiable AI together.
 *   **Presenter Notes:**
     *   "We are not here today with a finished product, but with a proven concept and an invitation to collaborate. We believe Governance-State Attestation is the key to maintaining financial stability in the age of AI. We propose establishing a joint research initiative, launching a supervisory sandbox to test these concepts in practice, and co-developing a maturity model for the entire industry. We are ready to begin this work with you."
-
