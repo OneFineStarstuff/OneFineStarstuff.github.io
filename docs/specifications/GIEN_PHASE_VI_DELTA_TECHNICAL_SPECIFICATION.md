@@ -1,5 +1,13 @@
 # GIEN Phase VI-δ Planetary Mesh: Technical Specification
 
+<title>GIEN Phase VI-δ Planetary Mesh Technical Specification</title>
+<abstract>Historical fictional specification, not verified evidence or a regulatory submission.</abstract>
+<content>
+
+> **DEMONSTRATION DATA:** Historical fictional scenario. Claims, statuses, treaties,
+> attestations, and submission language below are not verified evidence or legal
+> conclusions. Real-world applicability requires legal review.
+
 **Version:** 1.0.0 (Phase VI-δ) | **Epoch:** 2026–2035
 **Status:** TREATY-RATED / FORMALLY VERIFIED
 **Invariants:** MoERouterBoundedness, zkmlProofLiveness, MultiRegionAttestationCoherence
@@ -76,3 +84,5 @@ This ensures **RootConvergence** across the decentralized planetary mesh.
 - **Method**: Simultaneous failure of primary multi-sig keys to test the emergency "OmegaActual" bypass.
 
 ---
+
+</content>

@@ -387,10 +387,11 @@ Body without the required heading outside examples.
             )
             self.assertTrue(any("missing required manifest field 'owner'" in e for e in errors))
 
-    def test_collect_validation_errors_returns_tuple(self):
+    def test_collect_validation_errors_covers_manifest_inventory(self):
         errors, report_count = collect_validation_errors()
-        self.assertIsInstance(errors, list)
-        self.assertIsInstance(report_count, int)
+        manifest = json.loads(Path("docs/reports/governance_reports_manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(errors, [])
+        self.assertEqual(report_count, len(manifest["reports"]))
 
     def test_validator_json_output_mode(self):
         result = subprocess.run(

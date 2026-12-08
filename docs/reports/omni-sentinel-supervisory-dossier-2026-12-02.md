@@ -1,7 +1,10 @@
+# GIEN/Sentinel Supervisory Dossier — 2026-12-02
+
 <title>Navigating the Landscape of AI Safety and Global Governance: GIEN/Sentinel v2.4 Supervisory Dossier</title>
 
 <abstract>
-This evidence-scoped technical briefing describes repository-observed monitoring and CI behavior, the most recent completed 24-hour supervisory window, and a proposed 2026–2035 enterprise implementation roadmap. GIEN, its indices, treaties, scenarios, and dashboard values are fictional unless explicitly identified as real-world law or a standards source. No live Sentinel infrastructure, hardware quotes, S3 Object Lock state, production deployments, proof runs, incident records, or compliance determinations were independently verified. This is a draft for human supervisory and legal review, not a certification or regulatory submission.
+This evidence-scoped technical briefing describes repository-observed monitoring and CI behavior, the most recent completed 24-hour supervisory window, and a proposed 2026–2035 enterprise implementation roadmap. GIEN, its indices, treaties, scenarios, and dashboard values are fictional unless explicitly identified as real-world law or a standards source.
+No live Sentinel infrastructure, hardware quotes, S3 Object Lock state, production deployments, proof runs, incident records, or compliance determinations were independently verified. This is a draft for human supervisory and legal review, not a certification or regulatory submission.
 </abstract>
 
 <content>
@@ -12,13 +15,17 @@ This evidence-scoped technical briefing describes repository-observed monitoring
 - **Repository baseline at review:** `main` commit `709f8bd1e6a89f886ff450cf9d4a7090e86cff3c`. This is a post-window repository snapshot, not a claim that all its content existed during the window. Review was bounded to identified monitor/checker files, relevant workflows, and an in-window GitHub Actions listing capped at 100 runs; it is not an exhaustive audit.
 - **Confidence:** source-code observation and selected GitHub run metadata only. No access was obtained to production observability, Kubernetes, attestation, cloud ledger, incident tracker, or supervisory systems. Missing evidence is **UNKNOWN**, never GREEN or zero.
 - **Highest priority:** do not treat simulated PCR, placeholder PQC/WORM signatures, self-reported verification flags, or old all-green reports as production assurance. A historical report now carries a warning; its body remains historical text, not evidence.
-- **In-window CI:** [trust-gates run 46824844964](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/46824844964) on `fix-looping-tasks` failed with no jobs recorded. Other selected runs for the same branch at 06:28 UTC, including [Sentinel Governance Gates](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/46824852588), returned success. They do not establish production control effectiveness or deployment. [PR #299](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/pull/299) is open, not merged.
-- **Post-window CI observation:** [run 47003973971](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/47003973971) on `main` at 2026-12-03 00:31 UTC failed with zero jobs; failed logs were unavailable. A malformed unquoted colon in a workflow step name was identified and quoted in this change; a future GitHub run is required to confirm cause and full workflow execution. The reproducible-build script currently invokes a root `npm run build`, but no root `package.json` was found; the e2e job's setup/config also requires review. Do not infer that the syntax fix makes all gates pass.
+- **In-window CI:** [trust-gates run 46824844964](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/46824844964) on `fix-looping-tasks` failed with no jobs recorded. Other selected runs for the same branch at 06:28 UTC, including [Sentinel Governance Gates](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/46824852588), returned success.
+  They do not establish production control effectiveness or deployment. [PR #299](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/pull/299) is open, not merged.
+- **Post-window CI observation:** [run 47003973971](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/47003973971) on `main` at 2026-12-03 00:31 UTC failed with zero jobs; failed logs were unavailable. A malformed unquoted colon in a workflow step name was identified and quoted in this change; a future GitHub run is required to confirm cause and full workflow execution.
+  The reproducible-build script currently invokes a root `npm run build`, but no root `package.json` was found; the e2e job's setup/config also requires review. Do not infer that the syntax fix makes all gates pass.
 - **Deployment/audit review:** no in-window production deployment, live audit log, attestation bundle, or ledger verification was available in the reviewed evidence. The absence of a finding is not evidence of absence.
 
 ## 2. Continuously looping and scheduled monitoring inventory
 
 Frequencies in the **Proposed** column are design targets, not currently configured jobs. The repository and GitHub Actions review did not establish a deployed scheduler, owner, on-call integration, or a comprehensive runtime inventory. No monitor is represented here as running in production.
+
+<!-- markdownlint-disable MD013 -->
 
 | Task and purpose | Current repository configuration / source | Proposed cadence and expected behavior after implementation | Remediation and owner |
 | --- | --- | --- | --- |
@@ -35,21 +42,29 @@ Frequencies in the **Proposed** column are design targets, not currently configu
 | GitOps and application availability | No runtime cluster/alert data was accessed. GitHub workflow results reflect CI only. | Proposed continuously watch deploy/rollout, admission denials, version/digest mismatch and 1-min service heartbeat; 5-min SLO windows. | Block promotion or rollback by approved runbook, open external incident and preserve deployment, image/provenance and policy decisions. |
 | Dossier completeness and alert delivery | No active 09:00 scheduler or downstream delivery was verified. | Proposed daily 09:00 UTC aggregation for previous half-open 24h window, with late-data watermark, versioned amendments and explicit UNKNOWN for gaps; alert on missing report/failed delivery. | Notify on-call and supervisory owner, retry idempotently, retain delivery receipts; never publish simulated evidence as factual. |
 
+<!-- markdownlint-enable MD013 -->
+
 Current `monitor.pid` is a file, not proof of a running process. Scheduling in an `artifacts/templates` example is a template, not evidence of a deployed workflow.
 
 ## 3. Systemic-risk and assurance evidence snapshot
 
-All indices `S_sys`, `G-SRI`, `C-SRI`, `CGR-I`, `CCR-I`, `G-SRI-VII`, `A-SRI`, `P-SRI`, `p(doom)`, `p(doom)_kernel`, `Δ_drift`, and `Δ_OSCAL` are **UNKNOWN for this window**: no trustworthy in-window source snapshots were collected. `p(doom)` and all GIEN constructs are fictional scenario variables, not calibrated real-world probabilities. Simulated thresholds are not interchangeable across services. Store each value with source, measurement window, units, model and formula version, coverage, uncertainty, and evidence digest before any comparison.
+All indices `S_sys`, `G-SRI`, `C-SRI`, `CGR-I`, `CCR-I`, `G-SRI-VII`, `A-SRI`, `P-SRI`, `p(doom)`, `p(doom)_kernel`, `Δ_drift`, and `Δ_OSCAL` are **UNKNOWN for this window**: no trustworthy in-window source snapshots were collected. `p(doom)` and all GIEN constructs are fictional scenario variables, not calibrated real-world probabilities. Simulated thresholds are not interchangeable across services.
+Store each value with source, measurement window, units, model and formula version, coverage, uncertainty, and evidence digest before any comparison.
 
-Domains 01–10, GIEN-ZTAI-02 remediation, StaR-MoE stability, fairness, proof success/liveness, RTEE/TEE/TPM/vTPM density and coherence, WORM retention, FIPS algorithm use, ASA containment, digital twin panels 13–15, OSCAL diff, OPA simulation and CFE-1.0/SGR-028 constitutional invariants: **UNKNOWN / NOT VERIFIED**. A catalog, example file, simulated output, or passing unit test is not proof of live deployment or remediation. Capture test inputs, versions, replay seeds, verifier results and owner-approved evidence before reporting outcomes. Treat fictional treaties and phases VI-δ through Ω-GAR separately from law.
+Domains 01–10, GIEN-ZTAI-02 remediation, StaR-MoE stability, fairness, proof success/liveness, RTEE/TEE/TPM/vTPM density and coherence, WORM retention, FIPS algorithm use, ASA containment, digital twin panels 13–15, OSCAL diff, OPA simulation and CFE-1.0/SGR-028 constitutional invariants: **UNKNOWN / NOT VERIFIED**.
+A catalog, example file, simulated output, or passing unit test is not proof of live deployment or remediation. Capture test inputs, versions, replay seeds, verifier results and owner-approved evidence before reporting outcomes. Treat fictional treaties and phases VI-δ through Ω-GAR separately from law.
 
 ## 4. Target architecture and integration boundaries
 
-1. **Experience:** React/TypeScript/Vite dashboards for search, risk time series, fairness heatmaps, provenance, matrix, roadmap and digital twins. D3/Recharts graphs must show units, source, timestamp, confidence, missingness and accessible tables. JSON/jsPDF exports derive from the same signed manifest. A voice command is not authorization; require accessible non-voice controls, human confirmation and server-side permissions. Emergency stop is simulation-only until a separately authorized backend and independent safety review exist.
+1. **Experience:** React/TypeScript/Vite dashboards for search, risk time series, fairness heatmaps, provenance, matrix, roadmap and digital twins. D3/Recharts graphs must show units, source, timestamp, confidence, missingness and accessible tables. JSON/jsPDF exports derive from the same signed manifest.
+   A voice command is not authorization; require accessible non-voice controls, human confirmation and server-side permissions. Emergency stop is simulation-only until a separately authorized backend and independent safety review exist.
 2. **Control plane:** workload/agent identity, least-privilege tool gateway, network and egress isolation, quotas, versioned OPA decisions and human approvals. Safety containment mitigates risk but cannot guarantee AGI/ASI safety.
-3. **RAG knowledge backbone:** source approval, license/purpose/retention, PII/DLP, versioned chunks/embeddings, ACL filtering before retrieval, source-to-claim digests, citation and freshness checks, injection/poisoning tests, abstention, human review, deletion propagation and reproducible evaluations. Monitor corpus/model/retrieval drift separately; protect transcripts and enforce GDPR lawful basis, DPIA, transfers and rights as applicable.
-4. **Evidence plane:** immutable content-addressed evidence with source identity, tenant, collection time, validity, versions, scope, consent/classification, cryptographic verification and replay metadata. OSCAL catalogs, SSPs, assessment-results and POA&Ms are validated against a pinned schema matching the declared version; migration between 1.1.2 and requested 1.2.3 requires compatibility and round-trip tests; [OSCAL v1.2.3](https://github.com/usnistgov/OSCAL/releases/tag/v1.2.3) is an official NIST release. Schema validation is not evidence of control effectiveness.
-5. **Integrity:** replace local simulated logger only after independent architecture and key-custody review. Use real object-version read-back, Object Lock mode and retention inspection, least-privilege cloud identity, legal hold, separate evidence copy, canonical manifest, domain-separated Merkle tree, verified signatures and independent recovery tests. FIPS 203 is ML-KEM for key establishment; FIPS 204 ML-DSA and FIPS 205 SLH-DSA are signature standards. Algorithm labels do not prove validated implementation or compliance.
+3. **RAG knowledge backbone:** source approval, license/purpose/retention, PII/DLP, versioned chunks/embeddings, ACL filtering before retrieval, source-to-claim digests, citation and freshness checks, injection/poisoning tests, abstention, human review, deletion propagation and reproducible evaluations.
+   Monitor corpus/model/retrieval drift separately; protect transcripts and enforce GDPR lawful basis, DPIA, transfers and rights as applicable.
+4. **Evidence plane:** immutable content-addressed evidence with source identity, tenant, collection time, validity, versions, scope, consent/classification, cryptographic verification and replay metadata.
+   OSCAL catalogs, SSPs, assessment-results and POA&Ms are validated against a pinned schema matching the declared version; migration between 1.1.2 and requested 1.2.3 requires compatibility and round-trip tests; [OSCAL v1.2.3](https://github.com/usnistgov/OSCAL/releases/tag/v1.2.3) is an official NIST release. Schema validation is not evidence of control effectiveness.
+5. **Integrity:** replace local simulated logger only after independent architecture and key-custody review. Use real object-version read-back, Object Lock mode and retention inspection, least-privilege cloud identity, legal hold, separate evidence copy, canonical manifest, domain-separated Merkle tree, verified signatures and independent recovery tests.
+   FIPS 203 is ML-KEM for key establishment; FIPS 204 ML-DSA and FIPS 205 SLH-DSA are signature standards. Algorithm labels do not prove validated implementation or compliance.
 6. **zkML:** version circuits and verifier keys, define exactly what is proven, public inputs and trust assumptions, validate independently and track failure/expiry/revocation. ZK does not prove an entire system safe or compliant.
 7. **EAIP:** proposed interoperability profile, not a recognized standard: signed manifests, issuer/audience, scoped delegated capabilities, expiry, revocation, schema negotiation, logging and contractual controls. Test confused-deputy, replay and cross-tenant access.
 8. **Google Workspace:** proposed only; use managed delegated identity, least scopes, domain-wide delegation only where expressly approved, DLP, retention, audit logs, and approval controls. No actual Workspace integration or access was verified.
@@ -64,11 +79,15 @@ The following are implementation requirements, not assertions about the current 
 - **P4 — signatures and SBOM:** keyless image signing via trusted OIDC and Sigstore; generate SPDX/CycloneDX bound to immutable image digest. Kyverno admission verifies trusted signature/identity, provenance and SBOM attestation, denies absent or mismatched evidence, with audited exceptions and outage tests. Merely storing an SBOM is not admission enforcement.
 - **P5 — release controls:** approve materiality classification tied to changed schema, data, model, policy, jurisdiction and impact; freeze calendars in UTC with signed exemptions. Gates use an authorized immutable decision and cannot be changed solely by the change author.
 - **P6 — incident recovery:** break-glass links to a verified external incident, requester plus independent approver, scoped expiring permissions, reason, auditable decisions, rollback and post-incident review; practice failure, expiry and dual-control tests.
-- **P7 — independent assurance:** per-deployment bundle uses a versioned canonicalization spec, sorted unique relative paths, file hashes and lengths, explicit domain-separated leaf/node hashes, deterministic Merkle tree with documented odd-leaf rule, algorithm identifier and test vectors. Exclude bundle root/signature/anchor receipts from the hashed payload to avoid self-reference. Sign root and manifest, then anchor identical root to Rekor and a separately administered internal WORM ledger; retain both receipts and timestamps externally. Offline verifier checks paths/traversal, byte digests, root, signatures, identities, provenance/SBOM subjects, policy decisions and receipts against independently distributed trust roots; distinguish unverified, unavailable, expired and failed. Reconstruct and tamper-test by a third party.
+- **P7 — independent assurance:** per-deployment bundle uses a versioned canonicalization spec, sorted unique relative paths, file hashes and lengths, explicit domain-separated leaf/node hashes, deterministic Merkle tree with documented odd-leaf rule, algorithm identifier and test vectors.
+  Exclude bundle root/signature/anchor receipts from the hashed payload to avoid self-reference. Sign root and manifest, then anchor identical root to Rekor and a separately administered internal WORM ledger; retain both receipts and timestamps externally.
+  Offline verifier checks paths/traversal, byte digests, root, signatures, identities, provenance/SBOM subjects, policy decisions and receipts against independently distributed trust roots; distinguish unverified, unavailable, expired and failed. Reconstruct and tamper-test by a third party.
 
 ## 6. Regulatory mapping and timelines
 
 Mappings are candidate evidence aids, not legal opinions or proof of compliance; determine entity, role, use case and effective law with counsel.
+
+<!-- markdownlint-disable MD013 -->
 
 | Regime | Candidate evidence and scope |
 | --- | --- |
@@ -87,7 +106,11 @@ Mappings are candidate evidence aids, not legal opinions or proof of compliance;
 | ANSM | Determine whether French medical products or related activity and relevant ANSM guidance actually apply; never imply general endorsement. |
 | Fictional treaty namespace | Interstellar AI Governance Accord, Galactic Treaty Framework, CFE-1.0, SGR-028 and GIEN phases are scenario-only. Never combine with statutory compliance percentages. |
 
-Primary references: [AI Act original](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng); [AI Act amendment](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng); [European Commission AI Act overview](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai); [DORA](https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng); [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework); [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1); [NIST OSCAL](https://pages.nist.gov/OSCAL/); [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final), [204](https://csrc.nist.gov/pubs/fips/204/final), [205](https://csrc.nist.gov/pubs/fips/205/final). Legal text should be rechecked at submission, including consolidated amendments and national implementation.
+<!-- markdownlint-enable MD013 -->
+
+Primary references: [AI Act original](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng); [AI Act amendment](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng); [European Commission AI Act overview](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai); [DORA](https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng);
+[NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework); [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1); [NIST OSCAL](https://pages.nist.gov/OSCAL/); [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final), [204](https://csrc.nist.gov/pubs/fips/204/final), [205](https://csrc.nist.gov/pubs/fips/205/final).
+Legal text should be rechecked at submission, including consolidated amendments and national implementation.
 
 ## 7. Roadmap and acceptance
 

@@ -1,3 +1,5 @@
+# Daily Supervisory Dossier Template
+
 <title>Navigating the Landscape of AI Safety and Global Governance — Daily Supervisory Dossier Template</title>
 
 <abstract>
@@ -13,13 +15,16 @@ Template for human review, not a certification, legal conclusion, scheduled repo
 - As-of instant: `[PLACEHOLDER UTC]`; latest completed window is `[09:00 UTC on the prior date, 09:00 UTC on the report date)`. If generated before 09:00 UTC, use the preceding completed cutoff. Record collection time separately from event time and indicate late-arrival watermark and amendment history.
 - Classification, retention, legal hold, manifest ID, source inventory and evidence access: `[PLACEHOLDER]`. Delivery, digital signatures, WORM retention and regulatory acceptance are unverified until supported by independent evidence.
 
-**Board/executive brief:** decisions and rationale; risk appetite exceptions; material changes, residual risk, owner and due date. **Regulator annex:** scope, legal applicability, control/requirement/evidence mapping, independent testing and material gaps. **Engineering appendix:** detailed telemetry, trust boundaries, runbooks, provenance, change sets, tests and reproducible evidence references. All layers reference the same immutable evidence identifiers.
+**Board/executive brief:** decisions and rationale; risk appetite exceptions; material changes, residual risk, owner and due date. **Regulator annex:** scope, legal applicability, control/requirement/evidence mapping, independent testing and material gaps.
+**Engineering appendix:** detailed telemetry, trust boundaries, runbooks, provenance, change sets, tests and reproducible evidence references. All layers reference the same immutable evidence identifiers.
 
 ## Field-level evidence contract
 
-For every assertion record: `subject`, `period`, `status` (`UNKNOWN`, `PASS`, `FAIL`, `WARN`, or `NOT_APPLICABLE`), `data_class` (`SIMULATED`, `OBSERVED`, or `UNKNOWN`), `source`, `collection_time_utc`, `scope`, `coverage`, `formula_version`, `unit`, `uncertainty`, `evidence_id`, `evidence_digest`, `reviewer`, and `limitations`. An observed status requires verified evidence, not a self-reported boolean. A simulation cannot substantiate a real-world control outcome. For an undefined quantity, use null/UNKNOWN, never numeric zero.
+For every assertion record: `subject`, `period`, `status` (`UNKNOWN`, `PASS`, `FAIL`, `WARN`, or `NOT_APPLICABLE`), `data_class` (`SIMULATED`, `OBSERVED`, or `UNKNOWN`), `source`, `collection_time_utc`, `scope`, `coverage`, `formula_version`, `unit`, `uncertainty`, `evidence_id`, `evidence_digest`, `reviewer`, and `limitations`.
+An observed status requires verified evidence, not a self-reported boolean. A simulation cannot substantiate a real-world control outcome. For an undefined quantity, use null/UNKNOWN, never numeric zero.
 
-The local operational checker performs field checks only. Its signature, Object Lock and attestation inputs are assertions, not independently verified evidence; complete assertions yield WARN, not PASS. G-SRI requires a `signature_verified: true` assertion: `signed: true` alone is insufficient. The checker exits zero for WARN, so it must not be used as a production promotion or assurance gate. Independently verify signatures and trusted keys, storage retention and hardware quotes before drawing operational conclusions.
+The local operational checker performs field checks only. Its signature, Object Lock and attestation inputs are assertions, not independently verified evidence; complete assertions yield WARN, not PASS. G-SRI requires a `signature_verified: true` assertion: `signed: true` alone is insufficient.
+The checker exits zero for WARN, so it must not be used as a production promotion or assurance gate. Independently verify signatures and trusted keys, storage retention and hardware quotes before drawing operational conclusions.
 
 ## Executive decisions and material incidents
 
@@ -93,6 +98,7 @@ Do not place fictional treaties, indices, or control IDs in the legal-requiremen
 
 ## Packaging and retention
 
-Maintain versioned structured records and a human-readable summary generated from the same reviewed data. An approved manifest should identify files, schema versions, hashes, signer, independent verifier results, retention class and storage reference; custody and retrieval controls require real independent validation. A hash or signature is not itself WORM. Maintain amendments, access logs, legal holds, encryption/key rotation and tested retrieval; retention duration must be determined by applicable law and the records owner, not invented here. PDF/Word can aid review but should not replace structured records or evidence.
+Maintain versioned structured records and a human-readable summary generated from the same reviewed data. An approved manifest should identify files, schema versions, hashes, signer, independent verifier results, retention class and storage reference; custody and retrieval controls require real independent validation.
+A hash or signature is not itself WORM. Maintain amendments, access logs, legal holds, encryption/key rotation and tested retrieval; retention duration must be determined by applicable law and the records owner, not invented here. PDF/Word can aid review but should not replace structured records or evidence.
 
 </content>

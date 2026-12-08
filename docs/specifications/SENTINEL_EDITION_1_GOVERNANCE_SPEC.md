@@ -1,5 +1,13 @@
 # Sentinel AI Governance Suite — Edition 1 Governance Architecture Specification
 
+<title>Sentinel Edition 1 Governance Architecture Specification</title>
+<abstract>Historical fictional specification, not verified evidence or a regulatory submission.</abstract>
+<content>
+
+> **DEMONSTRATION DATA:** Historical fictional scenario. Claims, statuses, treaties,
+> attestations, and submission language below are not verified evidence or legal
+> conclusions. Real-world applicability requires legal review.
+
 **Version:** 1.0.0 (Edition 1) | **Epoch:** 2026–2035
 **Status:** ARCHIVAL BASELINE / REGULATOR-READY
 **Frameworks:** SCP v3.0, Omni-Sentinel Mesh v4.0, SAF v1.0, OSCAL 1.1.2
@@ -163,3 +171,5 @@ extensible to successor editions that address planetary-scale compute distributi
 governance civilization framework** is architecturally supported via the SIP v3.0 protocol.
 
 ---
+
+</content>
