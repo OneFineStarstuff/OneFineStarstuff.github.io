@@ -15,6 +15,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Determinism scanner regression tests and source scan (A1)
         run: |
+          python -m pip install --disable-pip-version-check pytest
           python -m pytest -q tests/test_determinism_scan.py
           chmod +x scripts/determinism_scan.sh
           ./scripts/determinism_scan.sh
