@@ -11,7 +11,8 @@ cd "$APP_DIR"
 cleanup() {
   rm -rf dist-a dist-b dist
 }
-trap cleanup EXIT HUP INT TERM
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
 cleanup
 
 npm install --no-fund --no-audit
@@ -21,11 +22,10 @@ npm run build
 mv dist dist-b
 
 hashlist() {
-  find "$1" -type f -print0 \
-    | LC_ALL=C sort -z \
-    | xargs -0 sha256sum \
-    | sha256sum \
-    | awk '{print $1}'
+  (
+    cd "$1"
+    find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum
+  ) | sha256sum | awk '{print $1}'
 }
 
 A=$(hashlist dist-a)
