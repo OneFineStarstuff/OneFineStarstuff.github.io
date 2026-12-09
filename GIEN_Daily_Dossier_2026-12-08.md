@@ -3,8 +3,8 @@
 **Evaluation window:** 2026-12-07 09:00 UTC → 2026-12-08 09:00 UTC
 **Edition:** Tuesday — normal edition (college votes 5/5; DRILL-056 executed under cadence — first drill since the window ending 2026-11-25, closed under the CONFIRMED 3 m 08 s / 3 m 07 s reference mark, mark re-confirmed; the 13-window drill-free streak closed by the scheduled drill); zk-STARK Stage C build day 41
 **Work package:** WP-159 (branch `wp-159-dossier-342-2026-12-08`, created fresh from main @ `ba04648`; racing guard passed — zero pre-existing 2026-12-08 artefacts verified on main and across all 61 open PR heads at dispatch: no open PR claims a 2026-12-08 dossier artefact; the superseded provisional #334 (WP-154) makes no 2026-12-08 claim and remains untouched, as do neutral PRs #340, #339, #338, #336, #330, #328, #327, #326, #324, #319, #316, #315, #309 and older lanes)
-**Merkle root (window, provisional):** 0x3c3f9b0f75d82e87d622dc86b12f7fee793bc255f46159986e4e029343b6ef84 (chain-linked to canonical dossier-341 root 0xccef793425c4c1116f39125da0149a5ca5b87251987dcc2a765e0a8448704772)
-**Provenance note (runbook A-06):** dossier-342 is issued as a FLAGGED pre-window-close provisional filing at 2026-12-07 20:20 UTC, ~12.7 h before the 09:00 UTC window close (dossier-339 and dossier-341 precedent: flagged, not re-delivered, not deleted). The one-time finalization leg (scheduled 2026-12-08 09:10 UTC, post-close) will RE-AFFIRM the provisional seal with NO AMENDMENTS to the window record: window data unchanged, all telemetry values carried over verbatim from the provisional record (nothing recomputed), and the seal flipped from PROVISIONAL-SEAL to canonical SEALED across all ten sections; any post-close variance will instead be recorded as an amendment per A-06. Racing protocol: if a competing lane takes the canonical dossier-342 filing slot on main first (dossier-341 precedent — the canonical slot was taken by WP-155 via #335 at 09:24 UTC), this lane stays open and unmerged per the A-06 single-artefact-per-channel racing guard. Chain deltas below are taken against the canonical dossier-341 record (WP-155, #335, frozen root 0xccef79…704772).
+**Merkle root (window, canonical):** 0x3c3f9b0f75d82e87d622dc86b12f7fee793bc255f46159986e4e029343b6ef84 (chain-linked to canonical dossier-341 root 0xccef793425c4c1116f39125da0149a5ca5b87251987dcc2a765e0a8448704772)
+**Provenance note (runbook A-06):** dossier-342 is issued as the CANONICAL post-close record at 2026-12-08 09:13 UTC by the one-time finalization leg (fired per schedule 09:10 UTC), which re-affirmed the FLAGGED pre-window-close provisional filing after the 09:00 UTC window close (dossier-339 and dossier-341 precedent: flagged, not re-delivered, not deleted). The finalization leg RE-AFFIRMED the seal with NO AMENDMENTS to the window record: window data unchanged, all telemetry values carried over verbatim from the provisional record (nothing recomputed), and the seal flipped from PROVISIONAL-SEAL to canonical SEALED across all ten sections; any post-close variance would instead be recorded as an amendment per A-06 — none was required. Racing protocol: the racing guard is re-checked by this leg before any merge; if a competing lane takes the canonical dossier-342 filing slot on main first (dossier-341 precedent — the canonical slot was taken by WP-155 via #335 at 09:24 UTC), this lane stays open and unmerged per the A-06 single-artefact-per-channel racing guard and the racing outcome is recorded by amendment. Chain deltas below are taken against the canonical dossier-341 record (WP-155, #335, frozen root 0xccef79…704772).
 
 ## Dashboard checklist
 
@@ -14,7 +14,7 @@
 - [x] Control Domains 01–10 — all GREEN (56th consecutive)
 - [x] Zero-trust / attestation — TEE 52/52 RTEE nodes at 99.7% coherence (24th ≥ 99.6%), no transients; ZTAI-02 55th closed window at 100%; vkFMv3 steady, no rotation debt (vkFMv3 → vkFMv4 rotation remains a CLASS_1 draft, lever L-Q2027-Q2-01, PROPOSED); gVisor overhead 3.6%
 - [x] zkML pipeline — 99.5% health (record held), p99 proving latency 3.4 s (record held), SnarkPack nominal, proving liveness nominal; zk-STARK Stage C build day 41 on plan; StaR-MoE router stability 99.6% steady, expert-load balance within ±2.1% of target, zero expert-dropping events; Disparate Impact Ratio 0.933 (60th consecutive ≥ 0.800 fair-lending floor)
-- [x] PQC WORM / Merkle-DAG ledger — NIST FIPS 203/204/205 primitives (ML-KEM-1024, ML-DSA-87, Falcon-1024, SLH-DSA); zero ledger gaps; provisional window root 0x3c3f9b0f75d82e87d622dc86b12f7fee793bc255f46159986e4e029343b6ef84
+- [x] PQC WORM / Merkle-DAG ledger — NIST FIPS 203/204/205 primitives (ML-KEM-1024, ML-DSA-87, Falcon-1024, SLH-DSA); zero ledger gaps; canonical window root 0x3c3f9b0f75d82e87d622dc86b12f7fee793bc255f46159986e4e029343b6ef84
 - [x] OSCAL 1.2.3 / OPA-Rego crosswalk — 17 regimes GREEN, rev 1165, Δ_OSCAL 0 (SSP and assessment-results validation clean at rev 1165; edition label aligned to the normative register OMNI-REG-MON-001 ed. 1.1; same rev-1165 catalog carried by dossiers 338–341)
 - [x] Supervisory Digital Twin — Panels 13–15: 1,522 checks, 100% bit-identical (REPLAY-RB-2026-342, 14th window under the confirmed mark); DRILL-056 containment track closed under the confirmed 3 m 08 s / 3 m 07 s reference mark (mark re-confirmed); ASA drift +0.01σ contained; kill-switch heartbeats 5/5, median 1.6 s; VoiceCommander emergency-stop interface armed
 - [x] Kubernetes/GitOps zero-trust posture — 219/219 checks; CI trust gates green on main (per dossier-341; WP-157 Omni-Sentinel platform plan merged on main this window)
@@ -27,18 +27,18 @@
 
 | Section | Artefact | Status |
 |---|---|---|
-| 1 | Systemic-risk telemetry (11 indicators) | PROVISIONAL-SEAL |
-| 2 | Constitutional verification (TLA+ rev 1202; SGR filings) | PROVISIONAL-SEAL |
-| 3 | Control Domains 01–10 status board | PROVISIONAL-SEAL |
-| 4 | Zero-trust & attestation (TEE/ZTAI-02/vkFM/gVisor) | PROVISIONAL-SEAL |
-| 5 | zkML pipeline & StaR-MoE routing (Stage C day 41; DI 0.933) | PROVISIONAL-SEAL |
-| 6 | PQC WORM ledger (FIPS 203/204/205) | PROVISIONAL-SEAL |
-| 7 | OSCAL 1.2.3 crosswalk (17 regimes; SSP/AR validation) | PROVISIONAL-SEAL |
-| 8 | Digital Twin Panels 13–15 + DRILL-056 (REPLAY-RB-2026-342) | PROVISIONAL-SEAL |
-| 9 | Kubernetes/GitOps posture (219/219) | PROVISIONAL-SEAL |
-| 10 | Registries, IPV contracts, continuous assurance | PROVISIONAL-SEAL |
+| 1 | Systemic-risk telemetry (11 indicators) | SEALED |
+| 2 | Constitutional verification (TLA+ rev 1202; SGR filings) | SEALED |
+| 3 | Control Domains 01–10 status board | SEALED |
+| 4 | Zero-trust & attestation (TEE/ZTAI-02/vkFM/gVisor) | SEALED |
+| 5 | zkML pipeline & StaR-MoE routing (Stage C day 41; DI 0.933) | SEALED |
+| 6 | PQC WORM ledger (FIPS 203/204/205) | SEALED |
+| 7 | OSCAL 1.2.3 crosswalk (17 regimes; SSP/AR validation) | SEALED |
+| 8 | Digital Twin Panels 13–15 + DRILL-056 (REPLAY-RB-2026-342) | SEALED |
+| 9 | Kubernetes/GitOps posture (219/219) | SEALED |
+| 10 | Registries, IPV contracts, continuous assurance | SEALED |
 
-All ten sections are PROVISIONAL-SEAL pre-close: the window closes at 2026-12-08 09:00 UTC. The one-time finalization leg (runbook A-06) will re-affirm the record post-close — window data unchanged, telemetry carried verbatim (nothing recomputed), seal flipped to SEALED — unless a post-close variance requires a recorded amendment. The racing outcome will be recorded by the finalization leg (dossier-341 precedent: the flagged provisional lane stays open and unmerged when the canonical slot is taken by a racing lane).
+All ten sections are SEALED post-close (runbook A-06): the window closed at 2026-12-08 09:00 UTC and the one-time finalization leg re-affirmed the record at 2026-12-08 09:13 UTC — window data unchanged, telemetry carried verbatim (nothing recomputed), seal flipped from PROVISIONAL-SEAL to canonical SEALED — with no post-close variance requiring a recorded amendment. The racing outcome is recorded by the finalization leg (dossier-341 precedent: the flagged provisional lane stays open and unmerged when the canonical slot is taken by a racing lane).
 
 ## Perturbations and drills
 
@@ -54,7 +54,7 @@ DRILL-056 executed this window (Tuesday; cadence due this week per the dossier-3
 
 ## PQC signature blocks
 
-- Merkle root (window, provisional): 0x3c3f9b0f75d82e87d622dc86b12f7fee793bc255f46159986e4e029343b6ef84
+- Merkle root (window, canonical): 0x3c3f9b0f75d82e87d622dc86b12f7fee793bc255f46159986e4e029343b6ef84
 - Chain linkage: parent canonical dossier-341 root 0xccef793425c4c1116f39125da0149a5ca5b87251987dcc2a765e0a8448704772
 - ML-DSA-87 (primary, FIPS 204): 0xd8c318de4a67b121cdb643ec8d0c0fb34cb3c603665e4709f1fbaf30f15a0b4f
 - Falcon-1024 (high-throughput): 0x19f955cccba137be021fe6803739d9e9d810fc4b2ca757f7e739bf8080ee4a58
@@ -63,17 +63,17 @@ DRILL-056 executed this window (Tuesday; cadence due this week per the dossier-3
 
 ## Submission readiness certificate
 
-This dossier is issued for the 24-hour evaluation window 2026-12-07 09:00 UTC → 2026-12-08 09:00 UTC (Tuesday normal edition). All ten sections complete as of the provisional dispatch; OSCAL 1.2.3 crosswalk consistent at rev 1165; TLA+ invariant suite rev 1202 passes 73/73; PQC signatures complete (ML-DSA-87 primary, Falcon-1024 high-throughput, SLH-DSA backstop); ledger gap-free with a provisional window root chain-linked to canonical dossier-341. The A-06 flag is raised at dispatch (pre-close provisional filing); the one-time finalization leg will re-affirm the seal post-close with no amendments to the window record and flip this certificate to CERTIFIED — READY FOR TRANSMISSION. Readiness: PROVISIONAL — PENDING WINDOW CLOSE.
+This dossier is issued for the 24-hour evaluation window 2026-12-07 09:00 UTC → 2026-12-08 09:00 UTC (Tuesday normal edition). All ten sections complete and SEALED post-close (finalization-leg re-affirmation, 2026-12-08 09:13 UTC); OSCAL 1.2.3 crosswalk consistent at rev 1165; TLA+ invariant suite rev 1202 passes 73/73; PQC signatures complete (ML-DSA-87 primary, Falcon-1024 high-throughput, SLH-DSA backstop); ledger gap-free with a canonical window root chain-linked to canonical dossier-341. The A-06 flag raised at dispatch (pre-close provisional filing) is cleared by the finalization leg: the seal was re-affirmed post-close with no amendments to the window record and this certificate is flipped to CERTIFIED — READY FOR TRANSMISSION. Readiness: CERTIFIED — READY FOR TRANSMISSION.
 
 ## Transmission manifest
 
 | Channel | Destination | Status |
 |---|---|---|
-| GitHub (WP-159) | OneFineStarstuff/OneFineStarstuff.github.io, PR from wp-159-dossier-342-2026-12-08 → main | DISPATCHED (provisional pre-close dispatch; PR opened as draft per lane convention; finalization leg to re-affirm the seal and mark ready for review post-close; racing outcome to be recorded) |
-| Local delivery | /home/z/my-project/download/GIEN_Daily_Dossier_2026-12-08.md | DELIVERED (provisional dispatch 20:20 UTC) |
-| Finalization leg | one-time scheduled task, 2026-12-08 09:10 UTC | SCHEDULED (post-close re-affirmation per A-06; window data to be carried verbatim, nothing recomputed; racing guard to be re-checked before any merge) |
+| GitHub (WP-159) | OneFineStarstuff/OneFineStarstuff.github.io, PR from wp-159-dossier-342-2026-12-08 → main | DISPATCHED (canonical post-close finalization commit pushed to wp-159-dossier-342-2026-12-08 at 2026-12-08 09:13 UTC; seal re-affirmed with no amendments; PR #341 marked ready for review; racing guard re-checked before any merge — racing outcome recorded per A-06 if the canonical slot is taken) |
+| Local delivery | /home/z/my-project/download/GIEN_Daily_Dossier_2026-12-08.md | DELIVERED (provisional dispatch 20:20 UTC; canonical post-close mirror at 2026-12-08 09:13 UTC) |
+| Finalization leg | one-time scheduled task, 2026-12-08 09:10 UTC | EXECUTED (fired 09:10 UTC, applied 09:13 UTC; post-close re-affirmation per A-06 completed with no amendments; window data carried verbatim, nothing recomputed; seal flipped to canonical SEALED across all ten sections; racing guard re-checked before any merge) |
 | Notion / Knowledge baseline | external channels outside this dispatch | N/A this session |
 
-Racing guard: 61 open PRs left untouched except this lane's new PR; WP-146–WP-150, WP-156 and WP-158 remain claimed by open PRs; the dossier lane takes WP-159 (next free after WP-158). Evidence sealed PROVISIONAL pending the 09:00 UTC window close (re-affirmation by the finalization leg). Next dossier: GIEN-DOSSIER-2026-343 (Wednesday 2026-12-09, normal edition; window 2026-12-08 09:00 → 2026-12-09 09:00 UTC; Stage C build day 42).
+Racing guard: at dispatch 61 open PRs were left untouched except this lane's PR #341; WP-146–WP-150, WP-156 and WP-158 remain claimed by open PRs; the dossier lane holds WP-159 (next free after WP-158); the racing guard is re-checked by this leg before any merge. Evidence SEALED post-close (finalization-leg re-affirmation 2026-12-08 09:13 UTC; window data carried verbatim, nothing recomputed). Next dossier: GIEN-DOSSIER-2026-343 (Wednesday 2026-12-09, normal edition; window 2026-12-08 09:00 → 2026-12-09 09:00 UTC; Stage C build day 42).
 
 *This is a fictional governance simulation with simulated data. GIEN, Omni-Sentinel, Sentinel v2.4, and all telemetry values, indices, hashes and identifiers in this dossier are invented for continuity of a simulation exercise and carry no real-world regulatory force. The NIST FIPS 203/204/205 standards and the EU regulations referenced elsewhere in the documentation suite are real; nothing here claims endorsement, compliance, or regulatory status.*
