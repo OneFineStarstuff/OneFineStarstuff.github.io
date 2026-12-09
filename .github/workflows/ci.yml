@@ -34,3 +34,48 @@ jobs:
           else
             echo "No root tests directory."
           fi
+
+  sentinel-v24:
+    name: Sentinel GIEN v2.4 validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.16.0"
+
+      - name: Verify committed source manifest
+        working-directory: apps/sentinel-gien-v2.4
+        run: sha256sum -c MANIFEST.sha256
+
+      - name: Install dependencies (provisional until reviewed lockfile is committed)
+        working-directory: apps/sentinel-gien-v2.4
+        run: npm install --ignore-scripts --no-audit --no-fund
+
+      - name: Run Node regression tests
+        working-directory: apps/sentinel-gien-v2.4
+        run: npm test
+
+      - name: Run Python monitoring tests
+        working-directory: apps/sentinel-gien-v2.4
+        run: python3 -m unittest discover -s backend/tests -v
+        env:
+          PYTHONPATH: backend
+
+      - name: Validate telemetry, dossier, and SSP JSON
+        working-directory: apps/sentinel-gien-v2.4
+        run: |
+          python3 -m json.tool data/daily_telemetry.json > /dev/null
+          python3 -m json.tool dossier/daily_24h_dossier_template.json > /dev/null
+          python3 -m json.tool oscal/sentinel_v2_4_ssp.json > /dev/null
+
+      - name: Type-check and build dashboard
+        working-directory: apps/sentinel-gien-v2.4
+        run: npm run build
+
+      - name: Verify monitor reports evidence gaps without actuating controls
+        working-directory: apps/sentinel-gien-v2.4
+        run: python3 backend/omni_sentinel_daemon.py --once

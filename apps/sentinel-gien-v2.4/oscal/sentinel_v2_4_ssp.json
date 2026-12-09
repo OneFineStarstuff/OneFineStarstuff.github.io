@@ -1,0 +1,60 @@
+{
+  "system-security-plan": {
+    "uuid": "b7c1d3a2-0000-4000-8000-simulated0001",
+    "metadata": {
+      "title": "Sentinel / GIEN v2.4 System Security Plan (ILLUSTRATIVE DRAFT)",
+      "last-modified": "2026-12-08T00:00:00.000-00:00",
+      "version": "0.1.0",
+      "oscal-version": "1.2.3",
+      "remarks": "ILLUSTRATIVE DRAFT ONLY. This document is a fictional simulation artefact. It has not been validated against the OSCAL 1.2.3 JSON schema and makes no compliance claim.",
+      "parties": [
+        {
+          "uuid": "b7c1d3a2-0000-4000-8000-simulated0002",
+          "type": "organization",
+          "name": "Fictional GIEN Governance Simulation",
+          "remarks": "Simulated authoring organization; no real entity."
+        }
+      ]
+    },
+    "import-profile": {
+      "href": "./MISSING-PROFILE-NOT-CONNECTED.json",
+      "remarks": "No OSCAL profile is bundled or validated. Placeholder reference only."
+    },
+    "system-characteristics": {
+      "system-ids": [
+        {
+          "id": "sentinel-gien-v2.4-simulation",
+          "identifier-type": "fictional"
+        }
+      ],
+      "system-name": "Sentinel / GIEN v2.4 Simulation Console",
+      "description": "Fictional React dashboard over fixture JSON data. No live telemetry, attestation, cryptographic verification or actuation capability exists.",
+      "security-sensitivity-level": "simulated-low",
+      "status": {
+        "state": "operational",
+        "remarks": "SIMULATED status label; the application renders fixture data only."
+      }
+    },
+    "control-implementation": {
+      "description": "Fixture-backed illustrative control statements. Every statement is simulated and independently unverified.",
+      "implemented-requirements": [
+        {
+          "uuid": "b7c1d3a2-0000-4000-8000-simulated0101",
+          "description": "SIMULATED: display systemic-risk fixture values with explicit fictional-simulation labelling."
+        },
+        {
+          "uuid": "b7c1d3a2-0000-4000-8000-simulated0102",
+          "description": "SIMULATED: render attestation and zkML fixture counters without representing them as live evidence."
+        },
+        {
+          "uuid": "b7c1d3a2-0000-4000-8000-simulated0103",
+          "description": "SIMULATED: record local, unsigned audit events with no remote persistence or WORM assurance."
+        },
+        {
+          "uuid": "b7c1d3a2-0000-4000-8000-simulated0104",
+          "description": "SIMULATED: keep every containment control disconnected; no actuator path exists."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "platform": "Sentinel / GIEN v2.4",
+  "environment": "SIMULATION",
+  "is_simulated": true,
+  "disclaimer": "SIMULATED — PLACEHOLDER VALUES ONLY — NOT LIVE MEASUREMENTS",
+  "source": {
+    "kind": "REPOSITORY_SIMULATION_FIXTURE",
+    "reference": "GIEN-DOSSIER-2026-341",
+    "window_start_utc": "2026-12-06T09:00:00Z",
+    "window_end_utc": "2026-12-07T09:00:00Z",
+    "note": "Values mirror the repository's canonical fictional dossier 341. They are not telemetry from a live system."
+  },
+  "indices": {
+    "s_sys": 0.156,
+    "g_sri": 23.9,
+    "c_sri": 14.3,
+    "cgr_i": 17.3,
+    "ccr_i": 15.9,
+    "g_sri_vii": 26.5,
+    "a_sri": 17.5,
+    "p_sri": 12.8,
+    "p_doom": 0.0005,
+    "p_doom_kernel": 0.0005,
+    "delta_drift": 0.0,
+    "delta_oscal": 0
+  },
+  "zkml": {
+    "proof_success_pct": 99.5,
+    "proof_p99_seconds": 3.4,
+    "disparate_impact_ratio": 0.933,
+    "liveness_status": "NOT_CONNECTED",
+    "source_status": "SIMULATED"
+  },
+  "attestation": {
+    "node_count": 52,
+    "coherent_node_count": 52,
+    "density_pct": 99.7,
+    "pcr_match_result": "SIMULATED_TRUE",
+    "source_status": "SIMULATED"
+  },
+  "pqc_ledger": {
+    "local_logger_status": "LOCAL_SIMULATION_ONLY",
+    "object_lock_verification": "NOT_CONNECTED",
+    "merkle_dag_status": "NOT_IMPLEMENTED",
+    "signature_status": "NOT_IMPLEMENTED",
+    "source_status": "SIMULATED"
+  },
+  "starmoe": {
+    "source_status": "NOT_CONNECTED",
+    "coherence": null
+  },
+  "rag": {
+    "source_status": "NOT_CONNECTED",
+    "grounded_citation_rate_pct": null
+  },
+  "deployment": {
+    "source_status": "NOT_VERIFIED",
+    "note": "This fixture does not establish a Firebase, Vercel, or Kubernetes deployment state."
+  }
+}
