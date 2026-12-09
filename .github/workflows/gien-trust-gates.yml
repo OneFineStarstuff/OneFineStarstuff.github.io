@@ -13,15 +13,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Determinism scan (Math.random ban, A1 companion)
+      - name: Determinism scanner regression tests and source scan (A1)
         run: |
+          python -m pytest -q tests/test_determinism_scan.py
           chmod +x scripts/determinism_scan.sh
           ./scripts/determinism_scan.sh
   crosswalk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Validate compliance crosswalk (B7)
+      - name: Validate compliance crosswalk (B7, JSON Schema Draft 2020-12)
         run: |
           npm install --no-save yaml@^2 ajv@^8
           node scripts/validate_crosswalk.mjs
@@ -32,10 +33,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
-      - name: OSCAL drift diff vs base (exit 2 keeps the gate red)
+      - name: OSCAL drift diff from the main-branch crosswalk (A7)
         run: |
+          npm install --no-save yaml@^2
           git fetch origin main
-          node scripts/oscal_diff.mjs --base origin/main
+          git show origin/main:compliance/crosswalk.yaml > /tmp/gien-crosswalk-base.yaml
+          node scripts/crosswalk_snapshot.mjs /tmp/gien-crosswalk-base.yaml > /tmp/gien-oscal-base.json
+          node scripts/crosswalk_snapshot.mjs compliance/crosswalk.yaml > /tmp/gien-oscal-head.json
+          node --test tests/test_crosswalk_snapshot.mjs
+          node scripts/oscal_diff.mjs /tmp/gien-oscal-base.json /tmp/gien-oscal-head.json
   reproducible-build:
     runs-on: ubuntu-latest
     steps:
@@ -48,8 +54,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Install webapp deps and Playwright
+      - name: Install webapp dependencies and pinned Playwright
         run: |
-          cd webapp && npm install && npx playwright install --with-deps
+          cd webapp && npm install --no-fund --no-audit
+          cd ../tests/e2e && npm install --no-fund --no-audit
+          npx playwright install --with-deps chromium
       - name: Watermark and p(doom) trust invariants (A2, A3)
-        run: npx playwright test tests/e2e/watermark.spec.ts tests/e2e/pdoom.spec.ts
+        working-directory: tests/e2e
+        run: npx playwright test --config playwright.config.ts watermark.spec.ts pdoom.spec.ts
