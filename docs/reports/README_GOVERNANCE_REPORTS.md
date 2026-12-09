@@ -11,6 +11,7 @@ This folder includes a multi-audience governance documentation pack:
 - `GIEN_GALACTIC_SUPERVISORY_CORPUS_V1.md` (galactic supervisory corpus)
 - `GIEN_PHASE_VI_DELTA_PLANETARY_GOVERNANCE_DOSSIER.md` (planetary governance dossier)
 - `SENTINEL_SUPERVISORY_MONOGRAPH_V1.md` (supervisory monograph)
+- `NAVIGATING_AI_SAFETY_GLOBAL_GOVERNANCE_SENTINEL_V24.md` (unified three-layer multi-audience report, Sentinel/GIEN v2.4 Edition 2)
 - `../specifications/GIEN_PHASE_VI_DELTA_TECHNICAL_SPECIFICATION.md` (Phase VI-δ technical specification)
 - `../specifications/SENTINEL_EDITION_1_GOVERNANCE_SPEC.md` (Edition 1 governance specification)
 - `governance_reports_manifest.json` (machine-readable report inventory)

@@ -59,6 +59,11 @@ REPORT_RULES = {
         "## 1. GOVERNANCE PRINCIPLES & CONSTITUTIONAL INVARIANTS",
         "## 2. FORMAL GOVERNANCE AUTHORITY MODEL, TRUST BOUNDARIES & LIFECYCLE",
     ],
+
+    "docs/reports/NAVIGATING_AI_SAFETY_GLOBAL_GOVERNANCE_SENTINEL_V24.md": [
+        "## 2. Regulator Evidence Layer — Article-Level Traceability and OSCAL Validation",
+        "## 7. Engineering and DevSecOps Appendix — Reference Implementation Plan (React/TypeScript/Vite + Firebase)",
+    ],
 }
 
 REQUIRED_TAGS = (
