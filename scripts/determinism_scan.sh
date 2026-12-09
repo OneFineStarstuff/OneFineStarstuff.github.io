@@ -5,7 +5,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 
-SOURCE_ROOT="\${1:-webapp/src}"
+SOURCE_ROOT="${1:-webapp/src}"
 if [ ! -d "$SOURCE_ROOT" ]; then
   echo "NODETERMINISM: source directory not found: $SOURCE_ROOT" >&2
   exit 2
