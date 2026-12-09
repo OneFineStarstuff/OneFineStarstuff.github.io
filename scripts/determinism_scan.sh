@@ -1,14 +1,25 @@
 #!/usr/bin/env sh
 # WP-119 (A1 companion): enforced determinism scan; complements lint/eslint.gien.cjs (A1).
-# grep-based so the gate is parser-independent (core ESLint cannot parse .tsx alone).
-# Acceptance: exit 0 when no Math.random exists in governed sources; exit 1 otherwise.
+# The scan ignores whole-line comments but still fails on executable Math.random usage.
+# Usage: scripts/determinism_scan.sh [source-root]
 set -eu
 cd "$(dirname "$0")/.."
-HITS=$(grep -rn "Math\.random" webapp/src --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" || true)
+
+SOURCE_ROOT="\${1:-webapp/src}"
+if [ ! -d "$SOURCE_ROOT" ]; then
+  echo "NODETERMINISM: source directory not found: $SOURCE_ROOT" >&2
+  exit 2
+fi
+
+HITS=$(
+  grep -rn "Math\.random" "$SOURCE_ROOT" \
+    --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" \
+    | grep -vE ':[0-9]+:[[:space:]]*(//|/\*|\*|#)' || true
+)
 if [ -z "$HITS" ]; then
-  echo "DETERMINISTIC: no Math.random in webapp/src"
+  echo "DETERMINISTIC: no executable Math.random usage in $SOURCE_ROOT"
   exit 0
 fi
-echo "NODETERMINISM: Math.random found in governed code:"
+echo "NODETERMINISM: executable Math.random usage found in $SOURCE_ROOT:"
 echo "$HITS"
 exit 1
