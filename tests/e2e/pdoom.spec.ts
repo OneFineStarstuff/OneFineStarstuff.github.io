@@ -9,7 +9,8 @@ test('rendered p(doom) sits inside its bands.json GREEN threshold', async ({ pag
   const bands = JSON.parse(readFileSync(resolve(here, '../../webapp/src/data/bands.json'), 'utf-8'));
   const greenBelow: number = bands.lowerIsBetter['p(doom)'].greenBelow;
   expect(greenBelow, 'bands.json must define a greenBelow threshold for p(doom)').toBeTruthy();
-  await page.goto('/');
+  // p(doom) is rendered in the Daily Brief telemetry table, not the summary dashboard.
+  await page.goto('/briefing');
   const panel = page.getByText(/p\(doom\)/i).first();
   await expect(panel).toBeVisible();
   const body = await page.locator('body').innerText();
