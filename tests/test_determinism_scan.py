@@ -20,8 +20,13 @@ def test_scanner_ignores_comment_only_mentions(tmp_path: Path) -> None:
     source_root = tmp_path / "src"
     source_root.mkdir()
     (source_root / "comment.ts").write_text(
-        "// Math.random is prohibited in executable code\\n"
-        "/** Do not use Math.random in this module. */\\n",
+        "\n".join(
+            [
+                "// Math.random is prohibited in executable code",
+                "/** Do not use Math.random in this module. */",
+            ]
+        )
+        + "\n",
         encoding="utf-8",
     )
 
@@ -35,7 +40,7 @@ def test_scanner_rejects_executable_math_random(tmp_path: Path) -> None:
     source_root = tmp_path / "src"
     source_root.mkdir()
     (source_root / "unsafe.ts").write_text(
-        "export const value = Math.random();\\n", encoding="utf-8"
+        "export const value = Math.random();\n", encoding="utf-8"
     )
 
     result = run_scanner(source_root)
