@@ -4,8 +4,8 @@
       "command": "npx",
       "args": [
         "-y",
-        "firebase-tools@latest",
-        "experimental:mcp",
+        "firebase-tools@15.38.1",
+        "mcp",
         "--only",
         "auth,firestore"
       ]
