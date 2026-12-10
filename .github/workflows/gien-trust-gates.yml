@@ -51,6 +51,7 @@ jobs:
       - name: "Reproducible build gate (A4; prints REPRODUCIBLE: <hash> or exits 1)"
         run: |
           npm ci --prefix webapp
+          node --test webapp/test/export.test.mjs
           sh scripts/reproducible-build.sh
   e2e:
     runs-on: ubuntu-latest
