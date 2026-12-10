@@ -12,6 +12,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from typing import Any
 from unittest import mock
 from unittest.mock import patch
 
@@ -20,8 +21,9 @@ DUMMY_HASH = hashlib.sha256(DUMMY_CONTENT.encode("utf-8")).hexdigest()
 
 MODULE_PATH = Path(__file__).with_name("generate_artifact_manifest.py")
 spec = importlib.util.spec_from_file_location("generate_artifact_manifest", MODULE_PATH)
-gm = importlib.util.module_from_spec(spec)
-assert spec and spec.loader
+if spec is None or spec.loader is None:
+    raise ImportError(f"Cannot load module from {MODULE_PATH}")
+gm: Any = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gm)
 
 

@@ -22,7 +22,7 @@ export default function Dashboard({ role }: Props) {
         <div className="rounded-lg border border-green-300 dark:border-green-700 p-4">
           <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Attestation</p>
           <p className="text-2xl font-bold font-mono">TEE 52/52</p>
-          <p className="text-sm text-slate-600 dark:text-slate-300">99.7% density (record held; 18th window >= 99.6%); ZTAI-02 49th closed window at 100%.</p>
+          <p className="text-sm text-slate-600 dark:text-slate-300">99.7% density (record held; 18th window {'>= 99.6%'}); ZTAI-02 49th closed window at 100%.</p>
         </div>
         <div className="rounded-lg border border-green-300 dark:border-green-700 p-4">
           <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">zkML pipeline</p>

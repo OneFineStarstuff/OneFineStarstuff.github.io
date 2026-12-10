@@ -307,7 +307,8 @@ def check_worm(
         WARN,
         f"Evidence asserts {evidence['logger_name']} committed "
         f"{evidence['object_key']} version {evidence['object_version_id']} "
-        f"with {mode} Object Lock; signature and storage were not independently verified",
+        f"with {mode} Object Lock; signature and storage were not "
+        "independently verified",
     )
 
 
@@ -353,7 +354,8 @@ def check_attestation(evidence: dict[str, Any], max_age_minutes: int) -> CheckRe
         "tee_tpm_attestation",
         WARN,
         f"Evidence asserts PCR_MATCH=TRUE for node {evidence['node_id']} "
-        f"using verifier {evidence['verifier_id']}; quote and signature were not independently verified",
+        f"using verifier {evidence['verifier_id']}; quote and signature were "
+        "not independently verified",
     )
 
 

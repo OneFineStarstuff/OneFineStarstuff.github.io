@@ -1,24 +1,21 @@
 #!/usr/bin/env sh
-# A4 (WP-114): reproducible build gate.
-# Acceptance: prints "REPRODUCIBLE: <sha256-of-hashlist>" and exits 0; exits 1 otherwise.
+# A4 (WP-114): compare paths and bytes from two clean webapp builds in one environment.
 set -eu
 cd "$(dirname "$0")/.."
-for f in dist-a dist-b dist; do rm -rf "$f"; done
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/gien-build.XXXXXXXX")
+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
 
-npm run build
-mv dist dist-a
-npm run build
-mv dist dist-b
+npm --prefix webapp run build -- --outDir "$tmp/a"
+npm --prefix webapp run build -- --outDir "$tmp/b"
 
 hashlist() {
-  find "$1" -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | awk '{print $1}' | sha256sum | awk '{print $1}'
+  (cd "$1" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | awk '{print $1}')
 }
 
-A=$(hashlist dist-a)
-B=$(hashlist dist-b)
+A=$(hashlist "$tmp/a")
+B=$(hashlist "$tmp/b")
 if [ "$A" = "$B" ]; then
-  echo "REPRODUCIBLE: $A"
-  rm -rf dist-a dist-b
+  echo "REPRODUCIBLE: $A (same environment and dependencies)"
   exit 0
 fi
 echo "NON_REPRODUCIBLE: $A vs $B (fix bundler nondeterminism; do not weaken the gate)."

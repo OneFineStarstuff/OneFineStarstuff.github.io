@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Validate compliance crosswalk (B7)
         run: |
-          npm install --no-save yaml@^2 ajv@^8
+          npm ci
           node scripts/validate_crosswalk.mjs
   oscal-diff:
     if: github.event_name == 'pull_request'
@@ -34,24 +34,29 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
-      - name: OSCAL drift diff vs base (exit 2 keeps the gate red)
+      - name: OSCAL crosswalk drift diff vs base (exit 2 keeps the gate red)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          git fetch origin main
-          node scripts/oscal_diff.mjs --base origin/main
+          npm ci
+          node --test tests/test_oscal_diff.mjs
+          node scripts/oscal_diff.mjs --base "$BASE_SHA"
   reproducible-build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: "Reproducible build gate (A4; prints REPRODUCIBLE: <hash> or exits 1)"
         run: |
-          chmod +x scripts/reproducible-build.sh
-          ./scripts/reproducible-build.sh
+          npm ci --prefix webapp
+          sh scripts/reproducible-build.sh
   e2e:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Install webapp deps and Playwright
         run: |
-          cd webapp && npm install && npx playwright install --with-deps
+          npm ci
+          npm ci --prefix webapp
+          npx playwright install --with-deps chromium
       - name: Watermark and p(doom) trust invariants (A2, A3)
-        run: npx playwright test tests/e2e/watermark.spec.ts tests/e2e/pdoom.spec.ts
+        run: npx playwright test --config tests/e2e/playwright.config.ts

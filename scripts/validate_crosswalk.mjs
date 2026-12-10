@@ -4,7 +4,7 @@
 // Exit codes: 0 valid; 1 schema violation; 2 missing deps.
 import { readFileSync } from 'node:fs';
 import YAML from 'yaml';
-import Ajv from 'ajv';
+import Ajv from 'ajv/dist/2020.js';
 
 const doc = YAML.parse(readFileSync('compliance/crosswalk.yaml', 'utf-8'));
 const schema = JSON.parse(readFileSync('schemas/crosswalk.schema.json', 'utf-8'));

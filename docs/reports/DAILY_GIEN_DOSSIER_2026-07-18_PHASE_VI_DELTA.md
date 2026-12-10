@@ -196,7 +196,7 @@ Prioritize measurable containment, value-learning auditability, scalable oversig
 ## 9. Sealed dossier status
 
 **Status:** Prepared for internal supervisory review.
-**Seal package:** dossier markdown, companion control profile, release gate policy, containment invariant specification, G-SRI proof circuit, supervisory brief schema, signed evidence manifest, and PR/commit provenance.
+**Seal package:** dossier Markdown, companion control profile, release gate policy, containment invariant specification, G-SRI proof circuit, supervisory brief schema, signed evidence manifest, and PR/commit provenance.
 **Open conditions:** independent validation signature, regulator verifier endpoint penetration test, cross-border data-transfer legal review, ZK ceremony governance approval, and board risk appetite refresh.
 **Review protocol:** board risk committee reviews residual risk and funding; CISO/CTO attest control operability; model risk signs SR 11-7 validation sufficiency; legal maps jurisdictional disclosure and recourse obligations; regulators receive read-only verifier and observer-node access during sandbox windows.
 **Next daily actions:** refresh evidence manifest, rerun DevSecOps gates, execute one Red Dawn scenario, update G-SRI trend, and prepare supervisory query responses for any changed Tier 2/3 systems.
