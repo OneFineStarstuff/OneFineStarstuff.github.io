@@ -22,7 +22,7 @@ test('snapshot diff detects changes and rejects missing regimes', (t) => {
   writeFileSync(next, JSON.stringify({ ...snapshot, regimes: { ...snapshot.regimes, DORA: ['DORA-02'] } }));
   const drift = run();
   assert.equal(drift.status, 2);
-  assert.match(drift.stdout, /Delta_OSCAL DORA: \+1 \/ -1\n  \+ DORA-02\n  - DORA-01/);
+  assert.match(drift.stdout, /Delta_OSCAL DORA: \+1 \/ -1\n {2}\+ DORA-02\n {2}- DORA-01/);
   assert.equal(run('--allow').status, 0);
   writeFileSync(next, JSON.stringify({ rev: '1165', regimes: {} }));
   const invalid = run();
