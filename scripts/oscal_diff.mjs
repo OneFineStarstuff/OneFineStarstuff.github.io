@@ -13,11 +13,12 @@ const focus = ['EU AI Act', 'DORA'];
 const args = process.argv.slice(2);
 const allow = args.includes('--allow');
 
+/** Validate the crosswalk schema before extracting the two scoped control inventories. */
 function crosswalkSnapshot(text) {
   const doc = YAML.parse(text);
   const schema = JSON.parse(readFileSync('schemas/crosswalk.schema.json', 'utf8'));
   const validate = new Ajv({ allErrors: true }).compile(schema);
-  if (!validate(doc)) throw new Error('invalid crosswalk: ' + JSON.stringify(validate.errors));
+  if (!validate(doc)) throw new Error(`invalid crosswalk: ${JSON.stringify(validate.errors)}`);
   const regimes = {};
   for (const name of focus) {
     const matches = doc.regimes.filter((regime) => regime.name === name);
@@ -29,6 +30,7 @@ function crosswalkSnapshot(text) {
   return { rev: doc.catalog_rev, regimes };
 }
 
+/** Reject snapshots that cannot be compared without silently omitting scoped controls. */
 function validateSnapshot(snapshot) {
   if (!snapshot || typeof snapshot.rev !== 'string' || !snapshot.regimes) {
     throw new Error('snapshot must include a revision and regimes');
@@ -42,34 +44,41 @@ function validateSnapshot(snapshot) {
   return snapshot;
 }
 
-try {
-  let prev;
-  let next;
+/** Restrict git comparisons to immutable commit IDs and validate both input snapshots. */
+function readSnapshots() {
   if (args[0] === '--base' && args.length === 2 && /^[a-f0-9]{40}$/.test(args[1])) {
     const base = execFileSync('git', ['show', `${args[1]}:compliance/crosswalk.yaml`], { encoding: 'utf8' });
-    prev = crosswalkSnapshot(base);
-    next = crosswalkSnapshot(readFileSync('compliance/crosswalk.yaml', 'utf8'));
-    console.log('Comparing crosswalk control IDs only; this is not a full operational OSCAL catalog diff.');
-  } else if ((args.length === 2 || (args.length === 3 && args[2] === '--allow')) && !args[0].startsWith('--')) {
-    prev = validateSnapshot(JSON.parse(readFileSync(args[0], 'utf8')));
-    next = validateSnapshot(JSON.parse(readFileSync(args[1], 'utf8')));
-  } else {
-    throw new Error('usage: oscal_diff.mjs <prev.json> <next.json> [--allow] | --base <commit SHA>');
+    const previous = crosswalkSnapshot(base);
+    const next = crosswalkSnapshot(readFileSync('compliance/crosswalk.yaml', 'utf8'));
+    process.stdout.write('Comparing crosswalk control IDs only; this is not a full operational OSCAL catalog diff.\n');
+    return [previous, next];
   }
+  if ((args.length === 2 || (args.length === 3 && args[2] === '--allow')) && !args[0].startsWith('--')) {
+    return [
+      validateSnapshot(JSON.parse(readFileSync(args[0], 'utf8'))),
+      validateSnapshot(JSON.parse(readFileSync(args[1], 'utf8')))
+    ];
+  }
+  throw new Error('usage: oscal_diff.mjs <prev.json> <next.json> [--allow] | --base <commit SHA>');
+}
+
+try {
+  const [previous, next] = readSnapshots();
   let drift = 0;
   for (const regime of focus) {
-    const a = new Set(prev.regimes[regime]);
-    const b = new Set(next.regimes[regime]);
-    const added = [...b].filter((id) => !a.has(id));
-    const removed = [...a].filter((id) => !b.has(id));
+    const previousIds = new Set(previous.regimes[regime]);
+    const nextIds = new Set(next.regimes[regime]);
+    const added = [...nextIds].filter((id) => !previousIds.has(id));
+    const removed = [...previousIds].filter((id) => !nextIds.has(id));
     if (added.length || removed.length) drift++;
-    console.log('Delta_OSCAL ' + regime + ': +' + added.length + ' / -' + removed.length);
-    added.forEach((id) => console.log('  + ' + id));
-    removed.forEach((id) => console.log('  - ' + id));
+    process.stdout.write(`Delta_OSCAL ${regime}: +${added.length} / -${removed.length}\n`);
+    added.forEach((id) => process.stdout.write(`  + ${id}\n`));
+    removed.forEach((id) => process.stdout.write(`  - ${id}\n`));
   }
-  console.log('Delta_OSCAL: rev ' + prev.rev + ' -> ' + next.rev + ' (' + (prev.rev !== next.rev ? 'changed' : 'unchanged') + '), drift regimes: ' + drift);
+  const revisionStatus = previous.rev !== next.rev ? 'changed' : 'unchanged';
+  process.stdout.write(`Delta_OSCAL: rev ${previous.rev} -> ${next.rev} (${revisionStatus}), drift regimes: ${drift}\n`);
   process.exitCode = drift && !allow ? 2 : 0;
 } catch (error) {
-  console.error('OSCAL diff error:', error.message);
+  process.stderr.write(`OSCAL diff error: ${error.message}\n`);
   process.exitCode = 3;
 }
