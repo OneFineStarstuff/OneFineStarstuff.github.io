@@ -1,24 +1,36 @@
 #!/usr/bin/env sh
-# A4 (WP-114): reproducible build gate.
+# A4 (WP-114): same-run build consistency for the supervisory webapp.
+# There is no root package. The governed UI is webapp/.
 # Acceptance: prints "REPRODUCIBLE: <sha256-of-hashlist>" and exits 0; exits 1 otherwise.
+# This checks two outputs from one job. It is not a cross-machine reproducible-build attestation.
 set -eu
 cd "$(dirname "$0")/.."
-for f in dist-a dist-b dist; do rm -rf "$f"; done
 
-npm run build
-mv dist dist-a
-npm run build
-mv dist dist-b
+if [ ! -f webapp/package.json ]; then
+  echo "BUILD CONFIG ERROR: webapp/package.json is missing" >&2
+  exit 2
+fi
+
+npm install --prefix webapp --no-audit --no-fund
+rm -rf webapp/dist-a webapp/dist-b webapp/dist
+(cd webapp && npx tsc --noEmit)
+
+build_once() {
+  (cd webapp && npx vite build --outDir "$1" --emptyOutDir)
+}
+
+build_once dist-a
+build_once dist-b
 
 hashlist() {
   find "$1" -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | awk '{print $1}' | sha256sum | awk '{print $1}'
 }
 
-A=$(hashlist dist-a)
-B=$(hashlist dist-b)
+A=$(hashlist webapp/dist-a)
+B=$(hashlist webapp/dist-b)
+rm -rf webapp/dist-a webapp/dist-b
 if [ "$A" = "$B" ]; then
   echo "REPRODUCIBLE: $A"
-  rm -rf dist-a dist-b
   exit 0
 fi
 echo "NON_REPRODUCIBLE: $A vs $B (fix bundler nondeterminism; do not weaken the gate)."

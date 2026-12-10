@@ -7,8 +7,8 @@ import { dirname, resolve } from 'node:path';
 test('rendered p(doom) sits inside its bands.json GREEN threshold', async ({ page }) => {
   const here = dirname(fileURLToPath(import.meta.url));
   const bands = JSON.parse(readFileSync(resolve(here, '../../webapp/src/data/bands.json'), 'utf-8'));
-  const greenBelow: number = bands.lowerIsBetter['p(doom)'].greenBelow;
-  expect(greenBelow, 'bands.json must define a greenBelow threshold for p(doom)').toBeTruthy();
+  const greenBelow: number = bands.lowerIsBetter.p_doom_pct.greenBelow;
+  expect(greenBelow, 'bands.json must define a greenBelow threshold for p_doom_pct').toBeTruthy();
   await page.goto('/');
   const panel = page.getByText(/p\(doom\)/i).first();
   await expect(panel).toBeVisible();
