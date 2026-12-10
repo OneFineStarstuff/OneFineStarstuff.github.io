@@ -3,6 +3,7 @@
 // Install once: npm i -D yaml ajv
 // Exit codes: 0 valid; 1 schema violation; 2 missing deps.
 import { readFileSync } from 'node:fs';
+import process from 'node:process';
 import YAML from 'yaml';
 import Ajv from 'ajv/dist/2020.js';
 

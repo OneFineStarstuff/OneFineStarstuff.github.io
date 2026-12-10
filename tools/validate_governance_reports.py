@@ -35,30 +35,41 @@ REPORT_RULES = {
     "docs/reports/DAILY_GIEN_DEVSECOPS_DOSSIER_V2.4.md": [
         "## OVERSIGHT INTELLIGENCE BRIEF (OIB)",
         "## SECTION 1 — OPERATIONAL VERIFICATION & CONTROL VALIDATION (10 DOMAINS)",
+        "## SECTION 4 — MULTI-JURISDICTIONAL REGULATORY ALIGNMENT MATRIX",
     ],
     "docs/specifications/SENTINEL_EDITION_1_GOVERNANCE_SPEC.md": [
         "## 1. GOVERNANCE PRINCIPLES & CONSTITUTIONAL INVARIANTS",
+        "## 2. FORMAL GOVERNANCE AUTHORITY MODEL, TRUST BOUNDARIES & LIFECYCLE",
         "## 4. CRYPTOGRAPHIC TRUST & EVIDENCE MODELS",
     ],
     "docs/reports/GIEN_PHASE_VI_DELTA_PLANETARY_GOVERNANCE_DOSSIER.md": [
         "## 1. DAILY GIEN DEVSECOPS OPERATIONAL VERIFICATION & SUPERVISORY STATUS",
+        "## 2. PLANETARY AUTOMATION ROADMAP: PHASE VI-δ TREATY-GOVERNED MESH",
         "## 4. PHASE VI-δ SUPERVISORY SUBMISSION PACKAGE",
     ],
     "docs/specifications/GIEN_PHASE_VI_DELTA_TECHNICAL_SPECIFICATION.md": [
         "## 1. RECURSIVE SNARKPACK ARCHITECTURE",
+        "## 2. CONSTITUTIONAL INVARIANT SPECIFICATIONS (TLA+)",
         "## 4. ADVERSARIAL STRESS TEST DEFINITIONS",
     ],
     "docs/reports/SENTINEL_SUPERVISORY_MONOGRAPH_V1.md": [
         "## EXECUTIVE SUMMARY: THE PLANETARY OVERSIGHT INFRASTRUCTURE",
+        "## SECTION 1 — GIEN OPERATIONAL VERIFICATION & DASHBOARD",
         "## SECTION 5 — REGULATORY & SUPERVISORY ALIGNMENT ANNEX",
     ],
     "docs/reports/GIEN_GALACTIC_SUPERVISORY_CORPUS_V1.md": [
         "## 1. SEALED SUPERVISORY DOSSIER STATUS & MULTI-CENTURY IMPLICATIONS",
+        "## 4. DAILY GIEN DEVSECOPS & OPERATIONAL VERIFICATION (2026–2035)",
         "## 6. STRATEGIC PATH EVALUATION: THE ROAD TO PHASE IX",
     ],
     "docs/reports/DAILY_GIEN_DOSSIER_2026-07-18_PHASE_VI_DELTA.md": [
         "## 1. Daily supervisory operating verdict",
+        "## 5. Regulatory crosswalk summary",
         "## 6. DevSecOps operational verification checklist",
+    ],
+    "docs/reports/NAVIGATING_AI_SAFETY_GLOBAL_GOVERNANCE_SENTINEL_V24.md": [
+        "## 2. Regulator Evidence Layer — Article-Level Traceability and OSCAL Validation",
+        "## 7. Engineering and DevSecOps Appendix — Reference Implementation Plan (React/TypeScript/Vite + Firebase)",
     ],
 }
 
@@ -226,9 +237,11 @@ def validate_manifest(
     root_required = {"version", "report_pack", "reports"}
     item_required = {"path", "audience", "required"}
     if schema_path is not None and schema_path.exists():
-        schema_root_required, schema_item_required, schema_errors = (
-            _schema_required_sets(schema_path)
-        )
+        (
+            schema_root_required,
+            schema_item_required,
+            schema_errors,
+        ) = _schema_required_sets(schema_path)
         errors.extend(schema_errors)
         if schema_root_required:
             root_required = schema_root_required

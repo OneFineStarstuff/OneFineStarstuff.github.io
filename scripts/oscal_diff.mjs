@@ -5,6 +5,7 @@
 // Exit codes: 0 no drift; 2 drift without --allow; 3 invalid input.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import process from 'node:process';
 import YAML from 'yaml';
 import Ajv from 'ajv/dist/2020.js';
 

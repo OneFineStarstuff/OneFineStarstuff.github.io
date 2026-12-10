@@ -13,6 +13,7 @@ This folder includes a multi-audience governance documentation pack:
 - `SENTINEL_SUPERVISORY_MONOGRAPH_V1.md` (historical fictional monograph)
 - `GIEN_GALACTIC_SUPERVISORY_CORPUS_V1.md` (historical fictional corpus)
 - `DAILY_GIEN_DOSSIER_2026-07-18_PHASE_VI_DELTA.md` (historical fictional dossier)
+- `NAVIGATING_AI_SAFETY_GLOBAL_GOVERNANCE_SENTINEL_V24.md` (multi-audience report, Sentinel/GIEN v2.4 Edition 2)
 - `governance_reports_manifest.json` (machine-readable report inventory)
 - `../schemas/governance_reports_manifest.schema.json` (manifest reference schema)
 

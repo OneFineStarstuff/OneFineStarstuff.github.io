@@ -52,7 +52,7 @@ formal acceptance decision.
 Evaluate with OPA (pinned via the fail-closed quorum path, see the WP-119
 `opa-pin-proposal` workflow and lever L-Q2027-Q1-01):
 
-```
+```text
 opa eval -d egrc/policies -i transition-input.json 'data.ecrc.single_lever'
 ```
 
@@ -93,8 +93,7 @@ session 2027-03-29 to 2027-03-31, decision published 2027-03-31.
 This package ships the register, the classification manifest, and the Rego
 encodings only. Wiring the policies into the CI trust-gate workflow is a
 separate lever (warn-then-enforce, CLASS_2) so that this PR keeps the one-WP-
-per-PR discipline and touches no workflow YAML until the quoting fix in PR
-#286 lands. The quarterly compendium template shipped in WP-131
+per-PR discipline and touches no workflow YAML until the quoting fix in PR #286 lands. The quarterly compendium template shipped in WP-131
 (`compendium-template.md`) and the vkFMv3-to-vkFMv4 rotation draft in WP-136
 (`drafts/vkfm-v4-rotation-draft.md`, CLASS_1, inert). Remaining follow-ups:
 e2e wiring, export-path watermark coverage, crosswalk v2, and the OPA

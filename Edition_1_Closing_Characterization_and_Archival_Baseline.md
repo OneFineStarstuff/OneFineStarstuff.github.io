@@ -1,9 +1,9 @@
 # Edition 1: Closing Characterization and Archival Baseline
 
-**Document ID:** SEC-ED1-ARCHIVAL-2026-07-08  
-**Status:** Final Archival Record  
-**Authority Domain:** Edition Governance  
-**Scope:** Sentinel AI Governance Suite - Edition 1  
+**Document ID:** SEC-ED1-ARCHIVAL-2026-07-08
+**Status:** Final Archival Record
+**Authority Domain:** Edition Governance
+**Scope:** Sentinel AI Governance Suite - Edition 1
 
 ---
 
@@ -48,7 +48,7 @@ The Edition 1 baseline is measured against seven dimensions of stability to ensu
 
 ## 5. Final Publication Baseline and Archival Record
 
-Edition 1 is hereby transitioned to the status of a **Stable Baseline Artifact**. 
+Edition 1 is hereby transitioned to the status of a **Stable Baseline Artifact**.
 
 *   **Editorial Freeze:** The Archival Record is subject to an absolute freeze. Semantic discoveries made during the execution of VA-001 or subsequent exercises (e.g., an S1 Semantic Gap) shall not result in a "patch" or "errata" to the Edition 1 core. Such findings are recorded in the evidence corpus as requirements for Edition 2.
 *   **Archival Integrity:** The state of the specification is bound to the Global Merkle Root, ensuring that any unauthorized deviation from the frozen text is cryptographically detectable.

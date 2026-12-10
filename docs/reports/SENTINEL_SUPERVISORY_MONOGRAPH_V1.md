@@ -13,6 +13,8 @@
 **Frameworks:** SCP v3.0, Omni-Sentinel Mesh v4.0, SIP v3.0, ICGC-GASO
 **Classification:** G-SIFI MASTER DOSSIER / TREATY-GRADE EVIDENCE
 
+**Historical description:** Supervisory monograph v1.0 for the Sentinel AI Governance Suite, covering the planetary oversight infrastructure, GIEN operational verification and dashboarding, digital twin replay protocols, Phase II multi-region Terraform governance, autonomous supervisory agent containment, and regulatory and supervisory alignment for G-SIFI master-dossier evidence.
+
 ---
 
 ## EXECUTIVE SUMMARY: THE PLANETARY OVERSIGHT INFRASTRUCTURE
