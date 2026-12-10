@@ -42,7 +42,7 @@ Frequencies in the **Proposed** column are design targets, not currently configu
 | GitOps and application availability | No runtime cluster/alert data was accessed. GitHub workflow results reflect CI only. | Proposed continuously watch deploy/rollout, admission denials, version/digest mismatch and 1-min service heartbeat; 5-min SLO windows. | Block promotion or rollback by approved runbook, open external incident and preserve deployment, image/provenance and policy decisions. |
 | Dossier completeness and alert delivery | No active 09:00 scheduler or downstream delivery was verified. | Proposed daily 09:00 UTC aggregation for previous half-open 24h window, with late-data watermark, versioned amendments and explicit UNKNOWN for gaps; alert on missing report/failed delivery. | Notify on-call and supervisory owner, retry idempotently, retain delivery receipts; never publish simulated evidence as factual. |
 
-<!-- markdownlint-enable MD013 -->
+<!-- markdownlint-restore -->
 
 Current `monitor.pid` is a file, not proof of a running process. Scheduling in an `artifacts/templates` example is a template, not evidence of a deployed workflow.
 
@@ -106,7 +106,7 @@ Mappings are candidate evidence aids, not legal opinions or proof of compliance;
 | ANSM | Determine whether French medical products or related activity and relevant ANSM guidance actually apply; never imply general endorsement. |
 | Fictional treaty namespace | Interstellar AI Governance Accord, Galactic Treaty Framework, CFE-1.0, SGR-028 and GIEN phases are scenario-only. Never combine with statutory compliance percentages. |
 
-<!-- markdownlint-enable MD013 -->
+<!-- markdownlint-restore -->
 
 Primary references: [AI Act original](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng); [AI Act amendment](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng); [European Commission AI Act overview](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai); [DORA](https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng);
 [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework); [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1); [NIST OSCAL](https://pages.nist.gov/OSCAL/); [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final), [204](https://csrc.nist.gov/pubs/fips/204/final), [205](https://csrc.nist.gov/pubs/fips/205/final).

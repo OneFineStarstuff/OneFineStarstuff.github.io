@@ -86,7 +86,11 @@ def test_check_gsri_fails_when_unsigned() -> None:
 
 
 @pytest.mark.parametrize("field", ["current_value", "threshold"])
-@pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf"), 10**400])
+@pytest.mark.parametrize(
+    "value",
+    [float("nan"), float("inf"), float("-inf"), 10**400],
+    ids=["nan", "positive-infinity", "negative-infinity", "overflow"],
+)
 def test_check_gsri_rejects_nonfinite_values(field: str, value: float) -> None:
     """Reject values that cannot be compared as finite numbers."""
     evidence = valid_gsri()

@@ -135,7 +135,7 @@ Status column semantics: CROSSWALK means the simulated crosswalk maps platform c
 
 ### 2.4 Retention mappings
 
-The simulated evidence plane maps retention duties to a SEC Rule 17a-4 style immutable-storage pattern: each daily dossier window is sealed once, its root is chain-linked to the previous window, and the sealed package (markdown, PDF-equivalent export, Notion closing summary, knowledge baseline) is retained in write-once storage with compliance-mode retention. The real SEC rule requirements (retention periods, audit-trail attestation) are cited as the pattern source; the platform implementation is simulated. Evidence quote age is bounded (12 simulated hours at seal against a 19-hour bound) and the freshness loop (OS-TASK-05) fails closed on violations. Retention classes: daily dossiers (7 simulated years), assessment results (5), CBOM and key ceremonies (10), drill and replay records (3). All classes are fictional placeholders for the simulation storage design.
+The simulated evidence plane maps retention duties to a SEC Rule 17a-4 style immutable-storage pattern: each daily dossier window is sealed once, its root is chain-linked to the previous window, and the sealed package (Markdown, PDF-equivalent export, Notion closing summary, knowledge baseline) is retained in write-once storage with compliance-mode retention. The real SEC rule requirements (retention periods, audit-trail attestation) are cited as the pattern source; the platform implementation is simulated. Evidence quote age is bounded (12 simulated hours at seal against a 19-hour bound) and the freshness loop (OS-TASK-05) fails closed on violations. Retention classes: daily dossiers (7 simulated years), assessment results (5), CBOM and key ceremonies (10), drill and replay records (3). All classes are fictional placeholders for the simulation storage design.
 
 ### 2.5 Honesty model
 
@@ -158,7 +158,7 @@ The suite uses a three-depth model aligned with the three layers of this report.
 
 ### 3.2 Full-stack reference suite
 
-The full-stack reference suite binds the documents to a runnable system: a React/TypeScript/Vite supervisory web application (webapp/), a Python monitoring and evidence plane (omni_sentinel_24h_monitor.py, pqc_worm_logger.py, telemetry/), a compliance-as-code plane (compliance/ with OPA-Rego promotion gates, OSCAL crosswalk and schema validators in tools/), and CI trust gates (.github workflows, Makefile governance targets). Section 7 specifies the Firebase-era target state. The suite rule: every user-visible surface renders a classification banner and a fictional-simulation disclaimer, and every export inherits the role-gated progressive disclosure of the sealed corpus.
+The full-stack reference suite binds the documents to a runnable system: a React/TypeScript/Vite supervisory web application (webapp/), a Python monitoring and evidence plane (omni_sentinel_24h_monitor.py, pqc_worm_logger.py, telemetry/), a compliance-as-code plane (compliance/ with OPA-Rego promotion gates, OSCAL crosswalk and schema validators in tools/), and CI trust gates (GitHub workflows under `.github/`, Makefile governance targets). Section 7 specifies the Firebase-era target state. The suite rule: every user-visible surface renders a classification banner and a fictional-simulation disclaimer, and every export inherits the role-gated progressive disclosure of the sealed corpus.
 
 ## 4. Omni-Sentinel 6-loop monitoring and alerting runbook (OS-TASK-01 through OS-TASK-06)
 

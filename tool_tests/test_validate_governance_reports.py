@@ -109,16 +109,14 @@ class ValidateGovernanceReportsTests(unittest.TestCase):
     def test_validate_file_ignores_wrapper_tags_inside_fenced_code_blocks(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             path = Path(tmpdir) / "doc.md"
-            path.write_text(
-                VALID_DOC + """
+            example = """
 ```xml
 <title>Example Regulator Template</title>
 <abstract>Example abstract.</abstract>
 <content>Example content.</content>
 ```
-""",
-                encoding="utf-8",
-            )
+"""
+            path.write_text(VALID_DOC + example, encoding="utf-8")
             errors = governance_reports.validate_file(path, ["## Required Heading"])
             self.assertEqual(errors, [])
 

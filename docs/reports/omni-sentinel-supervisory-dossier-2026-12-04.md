@@ -51,7 +51,7 @@ neither register independently proves current scheduler or cloud state. Verify t
 | Policy, RAG, proof, model routing and GitOps | No live execution or delivery was independently established. A simulated SCP loop sleeps 0.5 s; CI gates are event-triggered rather than a runtime polling loop. | Event-driven decisions plus 1-min heartbeat and 5-min rollups; triage policy failures, injection/staleness, proof failures, route degradation or deployment drift with named owners and human escalation. |
 | Daily dossier and delivery | Register describes proposed or externally configured 09:00 and safety-net jobs, but this review did not independently inspect scheduling or delivery services. | Daily 09:00 UTC half-open window with late-data amendments; delivery receipt, idempotent retry and missing-report alert. Incident notification operates separately and immediately. |
 
-<!-- markdownlint-enable MD013 -->
+<!-- markdownlint-restore -->
 
 The proposed actions are design targets, not verified operations. Owner, actual alert cadence, paging destination, acknowledgment timeout, deduplication, incident severity and escalation authority must be approved before production use.
 
@@ -67,7 +67,7 @@ The proposed actions are design targets, not verified operations. Owner, actual 
 | GDPR and NIS2 | Determine controller/processor, jurisdiction, security and incident obligations and DORA overlap with counsel. | Assess lawful basis, retention, rights/deletion, DPIA where required, cross-border transfer and supply-chain risk. |
 | NIST AI RMF/AI 600-1; ISO/IEC 42001; Basel III/IV; SR 11-7/SR 26-2; FCRA/ECOA; MAS/HKMA FEAT; FCA SMCR/Consumer Duty; HKMA Fintech 2030 AI²; SEC 17a-4; ANSM | Determine entity and use-case applicability; distinguish guidance, standards, legal rules and authorities. | Maintain independently reviewed role-specific mapping and evidence; do not imply certification, regulatory endorsement, applicability or control effectiveness. |
 
-<!-- markdownlint-enable MD013 -->
+<!-- markdownlint-restore -->
 
 ## Architecture, PQC and prioritized implementation
 
