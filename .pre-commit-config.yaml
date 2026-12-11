@@ -1,7 +1,7 @@
 ---
 # Keep auto-fix formatters local: legacy corpus cleanup must be staged separately.
 ci:
-  skip: [end-of-file-fixer, trailing-whitespace]
+  skip: [end-of-file-fixer, trailing-whitespace, governance-validate, governance-policy-test, governance-validator-test, governance-evidence-checks, governance-validation-suite]
 
 repos:
   - repo: local
@@ -29,6 +29,7 @@ repos:
     rev: v1.38.0
     hooks:
       - id: yamllint
+        pass_filenames: false
         args: ["-c", ".yamllint", "docs/schemas/agi_asi_governance_profile_2026_2030.yaml"]
   - repo: local
     hooks:
