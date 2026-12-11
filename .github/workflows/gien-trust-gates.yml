@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4
         with:
           node-version: "22"
+      - name: Test OSCAL drift comparison
+        run: node --test scripts/oscal_diff.test.mjs
       - name: Validate compliance crosswalk (B7, draft 2020-12)
         run: |
           npm install --no-save --no-package-lock --no-audit --no-fund yaml@2 ajv@8
@@ -52,7 +54,7 @@ jobs:
       - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4
         with:
           node-version: "22"
-      - name: "Same-run webapp build consistency (A4; prints REPRODUCIBLE: <hash> or exits 1)"
+      - name: "Same-run webapp build consistency (A4; prints SAME-RUN-CONSISTENT: <hash> or exits 1)"
         run: sh scripts/reproducible-build.sh
   e2e:
     runs-on: ubuntu-latest
@@ -68,3 +70,49 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Watermark and p(doom) trust invariants (A2, A3)
         run: npx playwright test tests/e2e/watermark.spec.ts tests/e2e/pdoom.spec.ts --config tests/e2e/playwright.config.ts
+
+  release-gate:
+    name: release-gate
+    if: always()
+    needs:
+      - determinism
+      - crosswalk
+      - oscal-diff
+      - reproducible-build
+      - e2e
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every applicable trust check to pass
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DETERMINISM_RESULT: ${{ needs.determinism.result }}
+          CROSSWALK_RESULT: ${{ needs.crosswalk.result }}
+          OSCAL_RESULT: ${{ needs.oscal-diff.result }}
+          BUILD_RESULT: ${{ needs.reproducible-build.result }}
+          E2E_RESULT: ${{ needs.e2e.result }}
+        run: |
+          set -eu
+          failed=0
+          check_result() {
+            name="$1"
+            result="$2"
+            allow_skipped="$3"
+            if [ "$result" = "success" ]; then
+              echo "PASS: $name"
+            elif [ "$result" = "skipped" ] && [ "$allow_skipped" = "yes" ]; then
+              echo "SKIP: $name (not applicable to this event)"
+            else
+              echo "FAIL: $name returned $result"
+              failed=1
+            fi
+          }
+          check_result determinism "$DETERMINISM_RESULT" no
+          check_result crosswalk "$CROSSWALK_RESULT" no
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            check_result oscal-diff "$OSCAL_RESULT" no
+          else
+            check_result oscal-diff "$OSCAL_RESULT" yes
+          fi
+          check_result reproducible-build "$BUILD_RESULT" no
+          check_result e2e "$E2E_RESULT" no
+          exit "$failed"
