@@ -41,14 +41,14 @@ class GenerateArtifactManifestTests(unittest.TestCase):
         gm.EXTERNAL_FILES = ["REPORT.md"]
         (self.artifacts / "validation").mkdir(parents=True, exist_ok=True)
         (self.artifacts / "validation" / "selftest_tmp.py").write_text(
-            "print('ok')\\n",
+            "print('ok')\n",
             encoding="utf-8",
         )
         (self.artifacts / "control_mapping_matrix.csv").write_text(
-            "h\\n",
+            "h\n",
             encoding="utf-8",
         )
-        (self.tmp_root / "REPORT.md").write_text("report\\n", encoding="utf-8")
+        (self.tmp_root / "REPORT.md").write_text("report\n", encoding="utf-8")
 
     def tearDown(self) -> None:
         gm.ROOT = self.original_root
@@ -81,8 +81,8 @@ class GenerateArtifactManifestTests(unittest.TestCase):
         class _Result:
             returncode = 0
             stdout = (
-                "governance_blueprint/validation/selftest_run_validation_suite.py\\n"
-                "../bad.py\\n"
+                "governance_blueprint/validation/selftest_run_validation_suite.py\n"
+                "../bad.py\n"
             )
 
         with mock.patch.object(gm.subprocess, "run", return_value=_Result()):
@@ -138,7 +138,7 @@ class GenerateArtifactManifestTests(unittest.TestCase):
         self.assertNotEqual(manifest["generated_utc"], "2000-01-01T00:00:00Z")
         self.assertRegex(
             manifest["generated_utc"],
-            r"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+            r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$",
         )
 
 
