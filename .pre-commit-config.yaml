@@ -8,7 +8,7 @@ repos:
     hooks:
       - id: governance-report-pack-validate
         name: governance-report-pack-validate
-        entry: make governance-validate
+        entry: make governance-reports-validate
         language: system
         pass_filenames: false
         stages: [pre-commit]
