@@ -80,6 +80,7 @@ class GenerateArtifactManifestTests(unittest.TestCase):
     def test_default_files_prefers_git_tracked_selftests_when_available(self) -> None:
         class _Result:
             """Provide a controlled result for the mocked git command."""
+
             returncode = 0
             stdout = (
                 "governance_blueprint/validation/selftest_run_validation_suite.py\n"
@@ -102,9 +103,11 @@ class GenerateArtifactManifestTests(unittest.TestCase):
         manifest["version"] = "0.0.1"
         gm.MANIFEST_PATH.write_text(json.dumps(manifest), encoding="utf-8")
 
-        with mock.patch("sys.argv", ["generate_artifact_manifest.py", "--check"]):
-            with redirect_stdout(io.StringIO()):
-                result = gm.main()
+        with (
+            mock.patch("sys.argv", ["generate_artifact_manifest.py", "--check"]),
+            redirect_stdout(io.StringIO()),
+        ):
+            result = gm.main()
         self.assertEqual(result, 1)
 
     def test_check_fails_on_invalid_generated_timestamp_shape(self) -> None:
@@ -112,9 +115,11 @@ class GenerateArtifactManifestTests(unittest.TestCase):
         manifest["generated_utc"] = "2026/01/01 00:00:00"
         gm.MANIFEST_PATH.write_text(json.dumps(manifest), encoding="utf-8")
 
-        with mock.patch("sys.argv", ["generate_artifact_manifest.py", "--check"]):
-            with redirect_stdout(io.StringIO()):
-                result = gm.main()
+        with (
+            mock.patch("sys.argv", ["generate_artifact_manifest.py", "--check"]),
+            redirect_stdout(io.StringIO()),
+        ):
+            result = gm.main()
         self.assertEqual(result, 1)
 
     def test_stamp_now_writes_fresh_timestamp(self) -> None:
@@ -131,8 +136,9 @@ class GenerateArtifactManifestTests(unittest.TestCase):
             encoding="utf-8",
         )
 
-        with mock.patch("sys.argv", ["generate_artifact_manifest.py", "--stamp-now"]), redirect_stdout(
-            io.StringIO()
+        with (
+            mock.patch("sys.argv", ["generate_artifact_manifest.py", "--stamp-now"]),
+            redirect_stdout(io.StringIO()),
         ):
             result = gm.main()
 
