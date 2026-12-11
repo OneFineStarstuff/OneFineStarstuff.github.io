@@ -8,7 +8,7 @@ import YAML from 'yaml';
 
 const [src, dest] = process.argv.slice(2);
 if (!src || !dest) {
-  console.error('usage: node scripts/crosswalk_snapshot.mjs <crosswalk.yaml> <out.json>');
+  process.stderr.write('usage: node scripts/crosswalk_snapshot.mjs <crosswalk.yaml> <out.json>\n');
   process.exit(3);
 }
 
@@ -19,6 +19,6 @@ for (const regime of doc.regimes ?? []) {
 }
 
 writeFileSync(dest, JSON.stringify({ rev: String(doc.catalog_rev), regimes }));
-console.log(
-  'SNAPSHOT ' + dest + ' rev ' + doc.catalog_rev + ' regimes ' + Object.keys(regimes).length
+process.stdout.write(
+  `SNAPSHOT ${dest} rev ${doc.catalog_rev} regimes ${Object.keys(regimes).length}\n`,
 );
