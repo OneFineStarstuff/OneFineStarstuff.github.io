@@ -79,6 +79,7 @@ class GenerateArtifactManifestTests(unittest.TestCase):
 
     def test_default_files_prefers_git_tracked_selftests_when_available(self) -> None:
         class _Result:
+            """Provide a controlled result for the mocked git command."""
             returncode = 0
             stdout = (
                 "governance_blueprint/validation/selftest_run_validation_suite.py\n"
@@ -117,6 +118,7 @@ class GenerateArtifactManifestTests(unittest.TestCase):
         self.assertEqual(result, 1)
 
     def test_stamp_now_writes_fresh_timestamp(self) -> None:
+        """Verify that --stamp-now replaces the stored generation timestamp."""
         gm.MANIFEST_PATH.write_text(
             json.dumps(
                 {
@@ -129,9 +131,10 @@ class GenerateArtifactManifestTests(unittest.TestCase):
             encoding="utf-8",
         )
 
-        with mock.patch("sys.argv", ["generate_artifact_manifest.py", "--stamp-now"]):
-            with redirect_stdout(io.StringIO()):
-                result = gm.main()
+        with mock.patch("sys.argv", ["generate_artifact_manifest.py", "--stamp-now"]), redirect_stdout(
+            io.StringIO()
+        ):
+            result = gm.main()
 
         self.assertEqual(result, 0)
         manifest = json.loads(gm.MANIFEST_PATH.read_text(encoding="utf-8"))
