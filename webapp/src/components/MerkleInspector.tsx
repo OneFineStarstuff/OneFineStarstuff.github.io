@@ -3,6 +3,7 @@ import { GitBranch, CheckCircle2, AlertTriangle, Loader2 } from 'lucide-react';
 import { DOSSIER_318 } from '../data/dossier-2026-318';
 import { EVIDENCE_318 } from '../data/evidence-2026-318';
 import { recomputeMerkleRoot, sha384Hex } from '../lib/evidence';
+import { EvidenceIndexId } from '../types/gien';
 
 interface Result {
   leafCount: number;
@@ -20,7 +21,7 @@ export default function MerkleInspector() {
   async function run() {
     setStatus('running');
     try {
-      const ids = Object.keys(EVIDENCE_318).sort();
+      const ids = (Object.keys(EVIDENCE_318) as EvidenceIndexId[]).sort();
       const leaves = await Promise.all(ids.map((id) => sha384Hex(JSON.stringify(EVIDENCE_318[id]))));
       const { root, levels } = await recomputeMerkleRoot(leaves);
       const sealed = DOSSIER_318.merkleRoot;

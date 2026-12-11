@@ -1,30 +1,143 @@
 #!/usr/bin/env node
-// A7 (WP-114): Delta_OSCAL diff between two operational-catalog snapshots.
+// Compare all regime/control IDs in two OSCAL crosswalk snapshots.
 // Usage: node scripts/oscal_diff.mjs prev.json next.json [--allow]
-// Snapshot shape: { rev: '1165', regimes: { 'EU AI Act': ['EUAI-01'], 'DORA': ['DORA-01'] } }
-// Exit codes: 0 no drift; 2 drift without --allow; 3 usage error.
+// Exit codes: 0 unchanged/approved; 2 unapproved control drift; 3 invalid input.
 import { readFileSync } from 'node:fs';
-import process from 'node:process';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
-const [prevPath, nextPath] = process.argv.slice(2, 4);
-const allow = process.argv.includes('--allow');
-if (!prevPath || !nextPath) {
-  console.error('usage: node scripts/oscal_diff.mjs <prev.json> <next.json> [--allow]');
-  process.exit(3);
+/**
+ * Assert that a parsed snapshot component is a non-array object.
+ * @param {unknown} value Value to validate.
+ * @param {string} label Component name used in the diagnostic.
+ */
+function assertObject(value, label) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    throw new TypeError(`${label} must be an object`);
+  }
 }
-const prev = JSON.parse(readFileSync(prevPath, 'utf-8'));
-const next = JSON.parse(readFileSync(nextPath, 'utf-8'));
-const focus = ['EU AI Act', 'DORA'];
-let drift = 0;
-for (const regime of focus) {
-  const a = new Set(prev.regimes?.[regime] ?? []);
-  const b = new Set(next.regimes?.[regime] ?? []);
-  const added = [...b].filter((x) => !a.has(x));
-  const removed = [...a].filter((x) => !b.has(x));
-  if (added.length || removed.length) drift++;
-  console.log('Delta_OSCAL ' + regime + ': +' + added.length + ' / -' + removed.length);
-  added.forEach((c) => console.log('  + ' + c));
-  removed.forEach((c) => console.log('  - ' + c));
+
+/**
+ * Normalize a regime's control records to unique, sorted identifiers.
+ * @param {unknown} controls Control list from the snapshot.
+ * @param {string} regimeName Name of the containing regime.
+ * @returns {string[]} Sorted control identifiers.
+ */
+function normalizeControlIds(controls, regimeName) {
+  if (!Array.isArray(controls)) {
+    throw new TypeError(`controls must be an array for regime: ${regimeName}`);
+  }
+  const ids = controls.map((control) => {
+    if (typeof control === 'string') return control.trim();
+    if (control && typeof control === 'object' && !Array.isArray(control)) {
+      return typeof control.id === 'string' ? control.id.trim() : '';
+    }
+    return '';
+  });
+  if (ids.some((id) => id.length === 0)) {
+    throw new TypeError(`every control must have a non-empty string ID for regime: ${regimeName}`);
+  }
+  if (new Set(ids).size !== ids.length) {
+    throw new TypeError(`duplicate control IDs found for regime: ${regimeName}`);
+  }
+  return ids.sort();
 }
-console.log('Delta_OSCAL: rev ' + prev.rev + ' -> ' + next.rev + ' (' + (prev.rev !== next.rev ? 'changed' : 'unchanged') + '), drift regimes: ' + drift);
-process.exit(drift && !allow ? 2 : 0);
+
+/**
+ * Validate and deterministically normalize an OSCAL snapshot.
+ * @param {unknown} document Snapshot object from JSON.
+ * @returns {{revision: string, regimes: Record<string, string[]>}} Normalized snapshot.
+ */
+export function normalizeSnapshot(document) {
+  assertObject(document, 'snapshot');
+  const revision = document.rev ?? document.revision ?? document.catalog_rev;
+  if ((typeof revision !== 'string' && typeof revision !== 'number') || String(revision).trim() === '') {
+    throw new TypeError('snapshot must include a non-empty revision or catalog_rev');
+  }
+
+  assertObject(document.regimes, 'regimes');
+  const normalized = {};
+  for (const [name, controls] of Object.entries(document.regimes)) {
+    if (name.trim() === '') throw new TypeError('regime names cannot be empty');
+    normalized[name] = normalizeControlIds(controls, name);
+  }
+  if (Object.keys(normalized).length === 0) {
+    throw new TypeError('snapshot must contain at least one regime');
+  }
+  const sortedRegimes = Object.fromEntries(
+    Object.entries(normalized).sort(([left], [right]) => left.localeCompare(right)),
+  );
+  return { revision: String(revision), regimes: sortedRegimes };
+}
+
+/**
+ * Compute added and removed control IDs across every regime in two snapshots.
+ * @param {unknown} previousInput Previous snapshot.
+ * @param {unknown} nextInput Candidate snapshot.
+ * @returns {{previousRevision: string, nextRevision: string, changedRegimes: Array<{regime: string, added: string[], removed: string[]}>}} Drift summary.
+ */
+export function diffSnapshots(previousInput, nextInput) {
+  const previous = normalizeSnapshot(previousInput);
+  const next = normalizeSnapshot(nextInput);
+  const names = [...new Set([
+    ...Object.keys(previous.regimes),
+    ...Object.keys(next.regimes),
+  ])].sort((left, right) => left.localeCompare(right));
+  const changedRegimes = [];
+  for (const regime of names) {
+    const before = new Set(previous.regimes[regime] ?? []);
+    const after = new Set(next.regimes[regime] ?? []);
+    const added = [...after].filter((id) => !before.has(id)).sort();
+    const removed = [...before].filter((id) => !after.has(id)).sort();
+    if (added.length > 0 || removed.length > 0) {
+      changedRegimes.push({ regime, added, removed });
+    }
+  }
+  return {
+    previousRevision: previous.revision,
+    nextRevision: next.revision,
+    changedRegimes,
+  };
+}
+
+/**
+ * Parse CLI arguments, print OSCAL drift, and set the documented exit code.
+ * @returns {void}
+ */
+function main() {
+  const args = process.argv.slice(2);
+  const allow = args.includes('--allow');
+  const paths = args.filter((arg) => arg !== '--allow');
+  if (paths.length !== 2 || args.some((arg) => arg.startsWith('--') && arg !== '--allow')) {
+    process.stderr.write('usage: node scripts/oscal_diff.mjs <prev.json> <next.json> [--allow]\n');
+    process.exitCode = 3;
+    return;
+  }
+  try {
+    const previous = JSON.parse(readFileSync(paths[0], 'utf8'));
+    const next = JSON.parse(readFileSync(paths[1], 'utf8'));
+    const result = diffSnapshots(previous, next);
+    process.stdout.write(`Delta_OSCAL revision: ${result.previousRevision} -> ${result.nextRevision}\n`);
+    for (const change of result.changedRegimes) {
+      process.stdout.write(`Delta_OSCAL ${change.regime}: +${change.added.length} / -${change.removed.length}\n`);
+      change.added.forEach((id) => process.stdout.write(`  + ${id}\n`));
+      change.removed.forEach((id) => process.stdout.write(`  - ${id}\n`));
+    }
+    if (result.changedRegimes.length > 0 && !allow) {
+      process.stderr.write('OSCAL control drift detected; maintainer review and oscal-drift-approved label are required.\n');
+      process.exitCode = 2;
+      return;
+    }
+    process.stdout.write(result.changedRegimes.length > 0
+      ? 'OSCAL CONTROL DRIFT EXPLICITLY APPROVED\n'
+      : 'OSCAL CONTROL SET UNCHANGED\n');
+    process.exitCode = 0;
+  } catch (error) {
+    process.stderr.write(`OSCAL diff failed: ${error instanceof Error ? error.message : String(error)}\n`);
+    process.exitCode = 3;
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  main();
+}
