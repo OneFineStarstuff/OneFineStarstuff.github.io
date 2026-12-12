@@ -228,7 +228,7 @@ Sequencing rationale: P1–P2 remove silent interface risk first; P3–P4 establ
 | # | Credibility failure | Why audits fail | Mitigation in this design |
 |---|---|---|---|
 | 1 | Self-attested evidence (the pipeline grades its own homework) | The verifier shares a trust root with the system under review | The harness (Section 5) is external, hermetic, and pinned; provenance is signed by a builder identity outside pipeline control |
-| 2 | Tags instead of digests | A mutable tag can change between build, audit, and rollback | Digest-only references end to end; Kyverno rejects unpinned references |
+| 2 | Tags instead of digests | A mutable tag can change between build, audit, and rollback | Digest-only references end-to-end; Kyverno rejects unpinned references |
 | 3 | SBOM generated but never enforced | Theater compliance — a document nobody gates on | Admission-time attestation verification plus a CVE gate with expiring signed waivers |
 | 4 | can-i-deploy bypassed or retried until unknown | Compatibility theater | The promotion gate consumes the broker verdict; unknown is a fail; the broker transaction ID is bundle evidence |
 | 5 | Long-lived signing keys in CI secrets | A single point of catastrophic compromise | Keyless OIDC signing (C4); auditors treat pipeline-held keys as a finding |
