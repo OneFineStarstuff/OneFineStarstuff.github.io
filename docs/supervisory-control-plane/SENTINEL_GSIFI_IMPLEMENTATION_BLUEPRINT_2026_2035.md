@@ -1,7 +1,7 @@
 # Sentinel GSIFI AI Governance Stack Implementation Blueprint (2026-2035)
 
-**Version:** v2.4 / Omni-Sentinel Mesh v4.0 / Unified Supervisory Control Plane v3.0  
-**Audience:** G-SIFIs, Fortune 500 financial institutions, regulators, internal audit, model risk, cloud security, and DevSecOps teams  
+**Version:** v2.4 / Omni-Sentinel Mesh v4.0 / Unified Supervisory Control Plane v3.0
+**Audience:** G-SIFIs, Fortune 500 financial institutions, regulators, internal audit, model risk, cloud security, and DevSecOps teams
 **Status:** Implementation blueprint and packaging guide; not legal, supervisory, or investment advice
 
 ## 1. Executive implementation thesis
@@ -186,14 +186,14 @@ For policy modules, zk circuits, evidence anchoring contracts, and supervisory a
 2. Require static analysis, property tests, fuzzing, formal assertions, and independent review for critical modules.
 3. Separate author, reviewer, signer, deployer, and break-glass roles.
 4. Record every policy and contract deployment as WORM evidence with source digest, build digest, test results, reviewer IDs, and approval record.
-5. Use time locks for non-emergency changes and pre-defined emergency restrictions for incident response.
+5. Use time locks for non-emergency changes and predefined emergency restrictions for incident response.
 
 ## 13. 24-hour monitoring and integrity checks
 
-**Every 15 minutes:** policy-bundle freshness, telemetry lag, failed OPA decisions, enclave-attestation expiry, Kafka consumer lag, and HSM health.  
-**Hourly:** Merkle root generation, topic offset reconciliation, containment heartbeat review, model drift triage, and SIEM correlation.  
-**Daily:** WORM retention verification, regulator API synthetic checks, evidence-bundle completeness, G-SRI recalculation, backup restore probe, dead-man's switch drill sample, and stale-exception review.  
-**Weekly:** TLA+ model regression, OPA policy coverage, red-team scenario replay, supply-chain vulnerability review, and key-rotation readiness.  
+**Every 15 minutes:** policy-bundle freshness, telemetry lag, failed OPA decisions, enclave-attestation expiry, Kafka consumer lag, and HSM health.
+**Hourly:** Merkle root generation, topic offset reconciliation, containment heartbeat review, model drift triage, and SIEM correlation.
+**Daily:** WORM retention verification, regulator API synthetic checks, evidence-bundle completeness, G-SRI recalculation, backup restore probe, dead-man's switch drill sample, and stale-exception review.
+**Weekly:** TLA+ model regression, OPA policy coverage, red-team scenario replay, supply-chain vulnerability review, and key-rotation readiness.
 **Monthly:** board dashboard attestation, internal audit sample, regulator sandbox replay, cross-region failover exercise, and incident-notification tabletop.
 
 ## 14. zkML and zk-SNARK transition-validity circuits
