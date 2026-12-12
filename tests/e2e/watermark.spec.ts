@@ -8,7 +8,7 @@ test.describe('watermark invariants', () => {
     test('route ' + route + ' carries the classification banner and disclaimer', async ({ page }) => {
       await page.goto(route);
       await expect(page.getByText('TOP SECRET // SUPERVISORY EYES ONLY')).toBeVisible();
-      await expect(page.getByText(/fictional/i)).toBeVisible();
+      await expect(page.getByText(/fictional/i).first()).toBeVisible();
     });
   }
 });
