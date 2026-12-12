@@ -7,7 +7,7 @@
 
 ---
 
-### **Slide 1: Title Slide**
+## **Slide 1: Title Slide**
 
 **Supervisory Control Plane**
 **Second Monthly Checkpoint: Live Fire Exercise Review**
@@ -16,7 +16,7 @@
 
 ---
 
-### **Slide 2: Agenda & Objectives**
+## **Slide 2: Agenda & Objectives**
 
 **(Lead: Head of AI Governance)**
 
@@ -29,7 +29,7 @@
 
 ---
 
-### **Slide 3: Recap: The Live Fire Exercise Plan**
+## **Slide 3: Recap: The Live Fire Exercise Plan**
 
 *   **Goal:** Prove the system handles an imperfect situation perfectly.
 *   **The Anomaly:** A misconfigured pricing model expert (`expert-GMM-p7-c`) was pushed to production.
@@ -42,7 +42,7 @@
 
 ---
 
-### **Slide 4: Event Timeline: T-Plus 60 Seconds**
+## **Slide 4: Event Timeline: T-Plus 60 Seconds**
 
 **(Graphic: A simple timeline showing a spike and recovery)**
 
@@ -57,7 +57,7 @@
 
 ---
 
-### **Slide 5: The Supervisory View: What the Dashboard Showed**
+## **Slide 5: The Supervisory View: What the Dashboard Showed**
 
 **(Graphic: A simplified mockup of the SCP Dashboard with one component glowing red)**
 
@@ -75,7 +75,7 @@
 
 ---
 
-### **Slide 6: The Evidence Trail: From Alert to Proof**
+## **Slide 6: The Evidence Trail: From Alert to Proof**
 
 **This is how you know it happened.**
 
@@ -102,7 +102,7 @@
 
 ---
 
-### **Slide 7: Return to Green**
+## **Slide 7: Return to Green**
 
 *   **T+1h:** On-call engineers, using the evidence from the SCP, identify the misconfigured model expert.
 *   **T+1h 15m:** A rollback is initiated. The faulty expert is removed from the production environment.
@@ -113,7 +113,7 @@
 
 ---
 
-### **Slide 8: Discussion & Next Steps**
+## **Slide 8: Discussion & Next Steps**
 
 *   **Open Floor for Questions on the Live Fire Exercise**
 

@@ -21,7 +21,7 @@ Two major milestones have been achieved: the SCP has surpassed **1,000 hours of 
 
 ## 3. ZK-Fairness Attestation Summary
 
-The weekly automated fairness attestation is a core achievement of this pilot. 
+The weekly automated fairness attestation is a core achievement of this pilot.
 
 *   **Circuit Used:** `DemographicParity-v1.2`
 *   **Fairness Metric:** The ratio of positive outcomes for a protected group must be within `[0.98, 1.02]` of the base group.
