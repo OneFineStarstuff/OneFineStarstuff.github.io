@@ -1,9 +1,9 @@
 # Sentinel AI Governance Suite: Technical Specification (Monograph v3.0)
 
-**Publication ID:** SAM-v3.0-2026-06-27  
-**Status:** Normative Specification  
-**Edition:** 1.0  
-**Audience:** Regulatory Bodies, SupTech Architects, AI Governance Officers, Cryptographic Assurance Engineers  
+**Publication ID:** SAM-v3.0-2026-06-27
+**Status:** Normative Specification
+**Edition:** 1.0
+**Audience:** Regulatory Bodies, SupTech Architects, AI Governance Officers, Cryptographic Assurance Engineers
 
 ---
 
