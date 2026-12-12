@@ -6,9 +6,9 @@
 
 ---
 
-### **1. Objective**
+## **1. Objective**
 
-This document outlines the plan for a series of low-level, simulated stress tests to be conducted within the Supervisory Control Plane (SCP) sandbox during the upcoming monthly cycle. 
+This document outlines the plan for a series of low-level, simulated stress tests to be conducted within the Supervisory Control Plane (SCP) sandbox during the upcoming monthly cycle.
 
 The primary objective is to move beyond validating the system's stability under normal operating conditions and begin generating evidence of its **resilience** under specific failure scenarios. This aligns with our journey towards higher levels of assurance, as defined in our Governance Integrity Maturity Model (GIMM).
 
