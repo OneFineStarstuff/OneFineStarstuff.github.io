@@ -4,6 +4,12 @@
 **Classification:** TREATY-CRITICAL / REGULATOR-READY (SR 26-2 / EU AI Act Annex IV / ICGC-GASO)
 **Authority:** SCP v3.0 | Omni-Sentinel Mesh v4.0 | Phase VI-δ Treaty Governance
 
+<title>GIEN Phase VI-δ Planetary Governance Mesh and Sentinel AI Governance Stack Dossier</title>
+<abstract>
+Phase VI-δ planetary governance dossier consolidating daily GIEN DevSecOps operational verification and supervisory status, the treaty-governed planetary automation roadmap, core treaty-grade protocols and recursion architecture, the Phase VI-δ supervisory submission package, and supervisory arc closure with archival integration through 2035.
+</abstract>
+<content>
+
 ---
 
 ## 1. DAILY GIEN DEVSECOPS OPERATIONAL VERIFICATION & SUPERVISORY STATUS
@@ -113,3 +119,5 @@ ensures that the global governance civilization architecture is resilient to adv
 providing permanent oversight through 2035.
 
 ---
+
+</content>
