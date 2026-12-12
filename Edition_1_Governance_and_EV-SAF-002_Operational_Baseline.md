@@ -3,7 +3,7 @@
 ## 1. Edition 1 Governance State & Architectural Closure
 
 ### 1.1 Design Completion and Baseline Freezing
-The transition from design-time development to the **Frozen Edition 1 Baseline** is governed by the *Design Completion Principle*. A specification is declared "Edition 1" only when its semantic kernel is architecturally closed, meaning all normative definitions, identifier families, and constitutional invariants are finalized and immutable. 
+The transition from design-time development to the **Frozen Edition 1 Baseline** is governed by the *Design Completion Principle*. A specification is declared "Edition 1" only when its semantic kernel is architecturally closed, meaning all normative definitions, identifier families, and constitutional invariants are finalized and immutable.
 
 ### 1.2 The Three-Layer Governance Model
 Edition 1 operates across three distinct semantic layers to ensure the separation of concerns:
