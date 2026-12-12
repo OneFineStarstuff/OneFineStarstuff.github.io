@@ -69,7 +69,7 @@ governance-check: governance-test governance-reports-validate governance-reports
 governance-check: governance-test governance-validate governance-validate-json-check
 .PHONY: governance-setup governance-deps-check governance-lint governance-schema-validate governance-artifact-inventory governance-policy-test governance-validator-test governance-evidence-manifest governance-evidence-verify governance-evidence-schema governance-report governance-report-schema governance-check-generated
 governance-check: governance-test governance-reports-validate governance-validate-json-check
-.PHONY: governance-setup governance-deps-check governance-lint governance-validate governance-artifact-inventory governance-policy-test governance-validator-test governance-evidence-manifest governance-evidence-verify governance-evidence-schema governance-report governance-report-schema governance-check-generated
+.PHONY: governance-setup governance-deps-check governance-lint governance-validate governance-artifact-inventory governance-policy-test governance-validator-test governance-evidence-manifest governance-evidence-verify governance-evidence-schema governance-report governance-report-schema governance-check-generated governance-evidence-checks
 
 governance-setup:
 	python -m pip install -r docs/schemas/requirements-governance.txt
@@ -123,6 +123,13 @@ governance-report-schema: governance-deps-check
 
 governance-check-generated:
 	python docs/schemas/check_generated_artifacts.py
+
+governance-evidence-checks:
+	$(MAKE) governance-evidence-manifest
+	$(MAKE) governance-evidence-verify
+	$(MAKE) governance-evidence-schema
+	$(MAKE) governance-report-schema
+	$(MAKE) governance-check-generated
 PYTHON ?= python3
 
 .PHONY: gov-manifest gov-manifest-check gov-validate gov-validate-json gov-lint gov-dashboard-check gov-selftest gov-selftest-discover gov-suite gov-suite-json gov-suite-report gov-suite-ci gov-clean
