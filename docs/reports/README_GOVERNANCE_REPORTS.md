@@ -13,6 +13,7 @@ This folder includes a multi-audience governance documentation pack:
 - `SENTINEL_SUPERVISORY_MONOGRAPH_V1.md` (supervisory monograph)
 - `NAVIGATING_AI_SAFETY_GLOBAL_GOVERNANCE_SENTINEL_V24.md` (unified three-layer multi-audience report, Sentinel/GIEN v2.4 Edition 2)
 - `SENTINEL_AI_GOVERNANCE_PLATFORM_MASTER_BLUEPRINT_2026_2035.md` (master blueprint and reference architecture 2026-2035, Sentinel/GIEN v2.4)
+- `SENTINEL_AI_GOVERNANCE_PLATFORM_MASTER_BLUEPRINT_2026_2035_EDITION_2.md` (master blueprint Edition 2, deep component contracts and refreshed baselines, Sentinel/GIEN v2.4)
 - `../specifications/GIEN_PHASE_VI_DELTA_TECHNICAL_SPECIFICATION.md` (Phase VI-δ technical specification)
 - `../specifications/SENTINEL_EDITION_1_GOVERNANCE_SPEC.md` (Edition 1 governance specification)
 - `governance_reports_manifest.json` (machine-readable report inventory)
