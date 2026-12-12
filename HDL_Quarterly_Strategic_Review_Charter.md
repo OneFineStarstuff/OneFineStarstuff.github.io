@@ -6,13 +6,13 @@
 
 ## 1. Mission & Purpose
 
-The mission of the HDL Quarterly Strategic Review (QSR) is to provide a recurring, high-level forum for the GIEN Operating Committee to assess the effectiveness of the Hydra Defense Layer and the overall security posture of the Governance Incident Exchange Network. 
+The mission of the HDL Quarterly Strategic Review (QSR) is to provide a recurring, high-level forum for the GIEN Operating Committee to assess the effectiveness of the Hydra Defense Layer and the overall security posture of the Governance Incident Exchange Network.
 
 While the `HDL_Monthly_Performance_Report` focuses on tactical, operational health, the QSR is a strategic exercise. Its purpose is to move beyond immediate threats and analyze longer-term trends, sophisticated adversary evolution, and the strategic allocation of resources for the GIEN's defense.
 
 ## 2. Scope & Objectives
 
-Each QSR will be a half-day, in-person meeting of the full GIEN Operating Committee and invited national security liaisons. 
+Each QSR will be a half-day, in-person meeting of the full GIEN Operating Committee and invited national security liaisons.
 
 **Key Objectives:**
 

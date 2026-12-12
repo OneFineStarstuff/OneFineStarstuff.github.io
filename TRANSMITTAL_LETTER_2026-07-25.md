@@ -1,3 +1,5 @@
+# Transmittal Letter — 2026-07-25
+
 **TO**: GIEN Supervisory College, Multi-Jurisdictional Regulatory Council
 **FROM**: Office of the CEO, Omni-Sentinel Governance Mesh
 **DATE**: 2026-07-25
