@@ -1,3 +1,5 @@
+# Navigating the Landscape of AI Safety and Global Governance — Governance Webapp Implementation Blueprint (2026–2035)
+
 <title>Navigating the Landscape of AI Safety and Global Governance</title>
 
 <abstract>
@@ -6,7 +8,7 @@ Implementation blueprint for the fictional GIEN Phase VI-δ and Omni-Sentinel AI
 
 <content>
 
-# Executive summary
+## Executive summary
 
 Build the product as an **evidence-management and supervisory decision-support system**, not as a source of regulatory approval. Each finding must answer: what system is in scope, which control applies, what evidence supports the result, who reviewed it, what remains unresolved, and what action is authorized.
 
@@ -165,9 +167,11 @@ AAP-1, CFE-1.0, Protocol SGR-028 and GIEN constitutional constructs are project-
 
 Submission packages should include: tagged report XML; manifest with paths, media types, source statuses, digests, timestamps and schema/tool versions; conformant OSCAL artefacts where required; claim-to-evidence index; exceptions/remediation; validation results; human sign-off; and limitations/unavailable evidence. Required wrapper:
 
-    <title>GIEN Supervisory Technical Dossier — [system / reporting window]</title>
-    <abstract>Scope, window, evidence status, material risks, limits and approvals.</abstract>
-    <content>Inventory, applicability, controls, tests, lineage, incidents, exceptions, remediation and sign-offs.</content>
+```text
+<title>GIEN Supervisory Technical Dossier — [system / reporting window]</title>
+<abstract>Scope, window, evidence status, material risks, limits and approvals.</abstract>
+<content>Inventory, applicability, controls, tests, lineage, incidents, exceptions, remediation and sign-offs.</content>
+```
 
 ## 9. Cross-jurisdictional mapping
 
@@ -243,11 +247,11 @@ Record actual actor and decision, not just the displayed role. Where roles overl
 
 CI gates: TypeScript strict build/lint/tests; route smoke and accessibility; deterministic metric/threshold/freshness/UTC tests; prompt injection, RAG access, citation and output-schema tests; positive/negative Rego tests; pinned OSCAL/JSON Schema validation; export authorization/redaction/CSV formula-injection tests; VoiceCommander denial/ambiguity tests; emergency-stop persistence/idempotency/timeout drills; privacy deletion/retention tests; dependency/SBOM/CodeQL/secret/container scans; and evidence-manifest integrity.
 
-**Phase 0:** map current routes/dependencies/sources, label fixtures, define metrics, fix workflow YAML and add evidence schemas.  
-**Phase 1:** secure application shell, OIDC, typed APIs, accessible dashboard and AlertHistory.  
-**Phase 2:** RAG lineage, applicability data model, OSCAL/OPA checks and versioned dossiers.  
-**Phase 3:** metric method registry, freshness/uncertainty, Digital Twin replay and backend stop controller in non-production.  
-**Phase 4:** CCaaS privacy/legal review, redaction/retention/rights and offline workflow-recommendation evaluation.  
+**Phase 0:** map current routes/dependencies/sources, label fixtures, define metrics, fix workflow YAML and add evidence schemas.
+**Phase 1:** secure application shell, OIDC, typed APIs, accessible dashboard and AlertHistory.
+**Phase 2:** RAG lineage, applicability data model, OSCAL/OPA checks and versioned dossiers.
+**Phase 3:** metric method registry, freshness/uncertainty, Digital Twin replay and backend stop controller in non-production.
+**Phase 4:** CCaaS privacy/legal review, redaction/retention/rights and offline workflow-recommendation evaluation.
 **Phase 5:** threat model, penetration test, independent control review, resilience drills, restore/key-rotation tests and management review.
 
 A workflow state of startup_failure with no jobs/logs must be distinguished from a test failure; it indicates a workflow-startup/infrastructure outcome pending separate diagnosis.
