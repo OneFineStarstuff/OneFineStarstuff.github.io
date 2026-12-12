@@ -17,11 +17,11 @@ This result provides a high degree of mathematical assurance in the correctness 
 ## 2. Model Checking Configuration
 
 *   **Specification:** `SIP_v3_Formal_Specification.tla` (with `TwoPhaseCommit` process)
-*   **Invariants Checked:** 
+*   **Invariants Checked:**
     *   `TypeInv`: **PASSED**
     *   `RootConvergence`: **PASSED**
     *   `NoSilentDivergence`: **PASSED**
-*   **Liveness Properties Checked:** 
+*   **Liveness Properties Checked:**
     *   `EventuallyRootConvergence`: **PASSED**
 *   **Parameters:** Exhaustive model check, 3 institutions, 2 roots, with simulated message loss.
 

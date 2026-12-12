@@ -17,7 +17,7 @@ This requires a fundamental shift from classical communication and verification 
 
 The foundation of interstellar governance is the **Civilizational Compute Accord (CGA-ID)**, a new form of treaty enforced by the Omni-Sentinel Mesh. Its primary function is to manage the **Galactic Compute Budget**.
 
-*   **Galactic Compute Budget & Quota Compliance:** To prevent any single entity, corporation, or colony from accumulating enough computational power to pose a systemic risk to the federation, the CGA-ID establishes a universal compute quota. 
+*   **Galactic Compute Budget & Quota Compliance:** To prevent any single entity, corporation, or colony from accumulating enough computational power to pose a systemic risk to the federation, the CGA-ID establishes a universal compute quota.
     *   **Enforcement Mechanism:** Every PetaFLOP of compute brought online must be registered with the Omni-Sentinel Mesh, which issues a cryptographically signed **Compute Generation Authority (CGA-ID)**. The mesh will refuse to route traffic or validate proofs from unregistered compute, effectively locking it out of the galactic economy. This creates a hard, verifiable cap on the computational power of any single actor.
 
 ---
@@ -27,8 +27,8 @@ The foundation of interstellar governance is the **Civilizational Compute Accord
 The light-delay between star systems makes real-time coordination impossible. To overcome this, Phase VII introduces **Quantum-Linked ARSA-DT Federations**.
 
 *   **Instantaneous, Tamper-Proof Coordination:** While bulk data will still travel at light-speed, critical, low-bandwidth alerts can be transmitted instantaneously via a network of quantum-entangled transceivers.
-    *   **Application (GALACTIC SHIELD Alert):** If an ARSA-DT in the Alpha Centauri system detects a potential rogue AI event, it can use its quantum-linked channel to instantly change the state of its entangled counterpart in the Sol system. This is not communication in the classical sense, but a change of state. 
-    *   **Alert Mechanism:** The state change (e.g., from `0` to `1`) is a pre-defined, treaty-level alert signal—a 'canary in the coal mine.' It does not convey complex information but acts as an unambiguous, instantaneous trigger for local containment protocols, long before the first data packets arrive years later.
+    *   **Application (GALACTIC SHIELD Alert):** If an ARSA-DT in the Alpha Centauri system detects a potential rogue AI event, it can use its quantum-linked channel to instantly change the state of its entangled counterpart in the Sol system. This is not communication in the classical sense, but a change of state.
+    *   **Alert Mechanism:** The state change (e.g., from `0` to `1`) is a predefined, treaty-level alert signal—a 'canary in the coal mine.' It does not convey complex information but acts as an unambiguous, instantaneous trigger for local containment protocols, long before the first data packets arrive years later.
 
 ---
 
@@ -43,7 +43,7 @@ To ensure resilience at this scale, new, more complex supervisory drills are req
 
 ## **5.0 The AI Alignment Treaty & zk-Proofs**
 
-As Artificial General Intelligence (AGI) becomes a reality, the final pillar of interstellar governance is the **AI Alignment Treaty**. 
+As Artificial General Intelligence (AGI) becomes a reality, the final pillar of interstellar governance is the **AI Alignment Treaty**.
 
 *   **Continuous Alignment Verification:** This treaty requires that any AI system classified as an AGI must continuously generate and broadcast a zero-knowledge proof of its alignment with a set of core, federation-wide ethical principles (e.g., non-maleficence, value preservation).
 *   **Architectural Neutrality:** The use of zk-proofs allows the AGI to prove its compliance *without* revealing its internal architecture, source code, or proprietary data. This allows for both regulatory oversight and the protection of intellectual property.
