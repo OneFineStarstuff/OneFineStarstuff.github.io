@@ -9,8 +9,8 @@ simulated data.
 ## What lives here
 
 - **Daily supervisory dossiers** — one canonical package per completed 09:00 UTC window.
-  Latest closed-window file: [GIEN_Daily_Dossier_2026-12-05.md](GIEN_Daily_Dossier_2026-12-05.md).
-  Repository/CI reconciliation: [GIEN_Daily_Dossier_2026-12-05_R1.md](GIEN_Daily_Dossier_2026-12-05_R1.md).
+  Latest closed-window file: [GIEN_Daily_Dossier_2026-12-11.md](GIEN_Daily_Dossier_2026-12-11.md) (GIEN-DOSSIER-2026-345).
+  Historical repository/CI reconciliation: [GIEN_Daily_Dossier_2026-12-05_R1.md](GIEN_Daily_Dossier_2026-12-05_R1.md); this reconciliation applies to the 2026-12-05 dossier only.
 - **Governance dashboard prototype** — gien-platform/ is a React 18, TypeScript and Vite
   application for the fictional supervisory simulation. CI builds the app and smoke-tests
   Vite; this does not establish a live supervisory system or regulatory certification.
@@ -18,9 +18,9 @@ simulated data.
 - **Governance artifacts** — OSCAL 1.1.2 catalogs, OPA/Rego release gates, TLA+ containment
   specs, Circom G-SRI circuits and a local PQC/WORM simulation logger. Production cloud
   retention and PQC signing are not implemented by that logger.
-- **Architecture and implementation guidance** — see the 2026–2035 master report
-  [GIEN_SENTINEL_V24_UNIFIED_GOVERNANCE_ARCHITECTURE_2026_2035.md](GIEN_SENTINEL_V24_UNIFIED_GOVERNANCE_ARCHITECTURE_2026_2035.md),
-  along with the engineering roadmap and dashboard design documents.
+- **Architecture and implementation guidance** — the current 2026–2035 master blueprint is
+  [SENTINEL_AI_GOVERNANCE_PLATFORM_MASTER_BLUEPRINT_2026_2035.md](docs/reports/SENTINEL_AI_GOVERNANCE_PLATFORM_MASTER_BLUEPRINT_2026_2035.md)
+  (OMNI-REP-BLUEPRINT-001, WP-168); it complements the earlier detailed architecture and dashboard design documents.
 - **Continuous monitoring register** — OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md
   (WP-137) catalogs looping monitoring and alerting tasks, cadence, telemetry sources,
   post-update behavior and remediation ladders.
@@ -60,8 +60,7 @@ simulated data.
 
 ## Delivery convention
 
-Work ships as numbered work packages (`WP-nnn`) via PRs from the `genspark_ai_developer` branch into `main`; the prior day's PR is merged before the
-next dispatch. Daily dossiers are additionally exported to Drive (docx + PDF) with a Notion closing summary.
+Work ships as numbered work packages (`WP-nnn`) through reviewable PRs targeting `main`. Task-specific working branches identify each change; merge order follows documented dependencies, review readiness, required checks, and the evidence boundary. Daily dossiers are additionally exported to Drive (docx + PDF) with a Notion closing summary.
 
 ## Compliance crosswalk
 

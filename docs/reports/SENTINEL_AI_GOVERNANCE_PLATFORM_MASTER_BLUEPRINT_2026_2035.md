@@ -1,9 +1,14 @@
-<title>Sentinel AI Governance Platform v2.4 Master Blueprint 2026-2035</title>
-<abstract>This master specification defines the reference architecture, governance framework, and engineering implementation plan for the Sentinel AI Governance Platform v2.4 and its associated governance, risk, and compliance tooling for the 2026-2035 horizon. It covers global AI governance institutions and enforceable standards, a frontier AI risk mitigation framework with the S_sys, p(doom), and G-SRI monitoring stack, the full Enterprise AI Agent Interoperability Protocol (EAIP), the Sentinel v2.4 tiered administration and AGI/ASI containment model, the quarterly governance roadmap with tracking dashboard, specifications for fifteen dashboard and widget components, the GovernancePolicySimulator, PromptArchitect, compliance export utilities, telemetry and monitoring services, and UX and accessibility standards. All platform indices, hashes, roots, and telemetry values in this report are simulated placeholders for a fictional governance simulation; external standards are cited as real and labeled REAL-CITATION.</abstract>
-<content>
 # Sentinel AI Governance Platform v2.4 — Master Blueprint and Reference Architecture, 2026-2035
 
 **Report ID:** OMNI-REP-BLUEPRINT-001 | **Edition:** 1.0 | **Work package:** WP-168 | **Report family:** Sentinel/GIEN v2.4 governance corpus | **Date of record:** 2026-12-11 (fictional simulation date)
+
+<title>Sentinel AI Governance Platform v2.4 Master Blueprint 2026-2035</title>
+
+<abstract>
+This master specification defines the reference architecture, governance framework, and engineering implementation plan for the Sentinel AI Governance Platform v2.4 and its associated governance, risk, and compliance tooling for the 2026-2035 horizon. It covers global AI governance institutions and enforceable standards, a frontier AI risk mitigation framework with the S_sys, p(doom), and G-SRI monitoring stack, the full Enterprise AI Agent Interoperability Protocol (EAIP), the Sentinel v2.4 tiered administration and AGI/ASI containment model, the quarterly governance roadmap with tracking dashboard, specifications for fifteen dashboard and widget components, the GovernancePolicySimulator, PromptArchitect, compliance export utilities, telemetry and monitoring services, and UX and accessibility standards. All platform indices, hashes, roots, and telemetry values in this report are simulated placeholders for a fictional governance simulation; external standards are cited as real and labeled REAL-CITATION.
+</abstract>
+
+<content>
 
 *FICTIONAL GOVERNANCE SIMULATION: the Sentinel platform, GIEN mesh, Omni-Sentinel stack, EAIP profiles, indices, hashes, roots, signatures, and all telemetry in this report are simulated placeholders. Statements about external standards and regulations are labeled REAL-CITATION and must be verified against primary sources before operational use.*
 
@@ -317,7 +322,7 @@ Stack baseline: React 18 + TypeScript + Vite, Firebase hosting and functions, Py
 ### 9.2 Compliance-oriented export utilities
 
 - **CompliancePDFExporter.** Regulator-ready PDFs with cover, verdict banner, index tables, disclaimers, and embedded window roots; deterministic layout for byte-stable re-exports.
-- **Dossier generation.** Markdown and PDF dossier generation from the canonical in-repo markdown, with fictional-simulation disclaimers on every page.
+- **Dossier generation.** Markdown and PDF dossier generation from the canonical in-repo Markdown, with fictional-simulation disclaimers on every page.
 - **CSV and JSON exports.** Any widget dataset exports to CSV or JSON with column metadata, window references, and simulated-placeholder labels.
 - **Executive briefing exports.** One-page executive summary PDF/Markdown aggregating posture, top risks, and decisions required.
 - **Regulator-ready ZIP bundles.** Bundle: PQC WORM ledger extract (with roots and detached signatures), OSCAL certificates and assessment results, dossier PDFs, verification transcripts, and a signed manifest with SHA-384 digest per file.
