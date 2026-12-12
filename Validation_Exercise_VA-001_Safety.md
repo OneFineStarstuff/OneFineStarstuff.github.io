@@ -1,8 +1,8 @@
 # VALIDATION EXERCISE REPORT: VA-001 (SAFETY ASSESSMENT)
-**Document ID:** VR-VA-001-2026-07-08  
-**Edition:** 1.0 (Frozen Baseline)  
-**Classification:** NORMATIVE / ARCHITECTURAL EVIDENCE  
-**Status:** EXECUTION_COMPLETE / GOVERNANCE_PENDING  
+**Document ID:** VR-VA-001-2026-07-08
+**Edition:** 1.0 (Frozen Baseline)
+**Classification:** NORMATIVE / ARCHITECTURAL EVIDENCE
+**Status:** EXECUTION_COMPLETE / GOVERNANCE_PENDING
 
 ---
 
@@ -64,7 +64,7 @@ VA-001 serves as the foundational evidence artifact for the Edition 1 corpus. It
 *   **Validation Evidence Preservation Principle:** All artifacts (DS → EV → AN → INV → VC → VR) have been hashed and anchored to the **Global Merkle Root** for permanent auditability.
 
 ---
-**Certified By:**  
-*Automated Governance Authority (AGA-SENTINEL-01)*  
-*Timestamp: 2026-07-08T06:31:00Z*  
+**Certified By:**
+*Automated Governance Authority (AGA-SENTINEL-01)*
+*Timestamp: 2026-07-08T06:31:00Z*
 *Signature: [SIGNED_BY_CONTROL_PLANE_KEY]*
