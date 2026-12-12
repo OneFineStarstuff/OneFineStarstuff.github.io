@@ -1,25 +1,38 @@
 #!/usr/bin/env sh
-# A4 (WP-114): reproducible build gate.
-# Acceptance: prints "REPRODUCIBLE: <sha256-of-hashlist>" and exits 0; exits 1 otherwise.
+# A4 (WP-114): reproducible webapp build gate.
+# Builds the governed webapp twice from one dependency installation and compares outputs.
+# Acceptance: prints "REPRODUCIBLE: <sha256>" and exits 0; exits 1 otherwise.
 set -eu
-cd "$(dirname "$0")/.."
-for f in dist-a dist-b dist; do rm -rf "$f"; done
 
+REPO_ROOT="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
+APP_DIR="$REPO_ROOT/webapp"
+cd "$APP_DIR"
+
+cleanup() {
+  rm -rf dist-a dist-b dist
+}
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+cleanup
+
+npm install --no-fund --no-audit
 npm run build
 mv dist dist-a
 npm run build
 mv dist dist-b
 
 hashlist() {
-  find "$1" -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | awk '{print $1}' | sha256sum | awk '{print $1}'
+  (
+    cd "$1"
+    find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum
+  ) | sha256sum | awk '{print $1}'
 }
 
 A=$(hashlist dist-a)
 B=$(hashlist dist-b)
 if [ "$A" = "$B" ]; then
   echo "REPRODUCIBLE: $A"
-  rm -rf dist-a dist-b
   exit 0
 fi
-echo "NON_REPRODUCIBLE: $A vs $B (fix bundler nondeterminism; do not weaken the gate)."
+echo "NON_REPRODUCIBLE: $A vs $B (fix bundler nondeterminism; do not weaken the gate)." >&2
 exit 1

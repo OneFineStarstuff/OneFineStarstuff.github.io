@@ -37,10 +37,11 @@ the bundle builds from compliance/, and its checksum is printed for the CI job s
 unverified or unpinned bundle fails the job.
 
 ## A7: Delta_OSCAL diff for EU AI Act and DORA
-Drop-in: scripts/oscal_diff.mjs.
-Acceptance: snapshot the operational catalog twice; the script prints per-regime delta lines
-(+/- controls, rev change) for EU AI Act and DORA, exits 0 with no drift and 2 on unexpected
-drift, feeding the daily dossier Delta_OSCAL field.
+Drop-in: scripts/crosswalk_snapshot.mjs + scripts/oscal_diff.mjs.
+Acceptance: convert the base-branch and pull-request `compliance/crosswalk.yaml` files to
+deterministic JSON snapshots (catalog revision plus sorted EU AI Act and DORA control IDs).
+The diff script prints per-regime deltas, exits 0 with no drift and 2 on unexpected drift,
+feeding the daily dossier Delta_OSCAL field.
 
 ## B7: knowledge backbone
 Drop-in: GLOSSARY.md, CONSTITUTION.md, compliance/crosswalk.yaml, schemas/crosswalk.schema.json,
