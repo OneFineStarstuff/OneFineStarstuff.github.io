@@ -18,7 +18,7 @@ This framework document (GIEN-ASPE-FRAMEWORK-2026-001) is the design-and-complia
 | **Registration Date** | 2026-07-20 (UTC) · registered alongside GIEN-DOSSIER-2026-201 (consolidation day 1) |
 | **Governing instrument (design)** | **Planetary Governance Compact PGC-2028-001** ▽ (ratification target 2028; treaty round 2026-Q4 is the on-ramp) |
 | **Lineage** | Sentinel v2.4 · Omni-Sentinel v4.0 · SCP v3.0 · GIEN Phase VI-δ · Edition 1 `ED1-SPEC-2026-001` · CFE-1.0 · Charter (GIEN-DOSSIER-2026-200 §9) · Covenant phase ladder (GIEN-DOSSIER-2026-201 §8) |
-| **Verification anchor (2026 bindings)** | Runnable assurance suite **19/19 PASS** at repo head `14e8ebb6` (`bash governance_artifacts/run_runnable_assurance.sh`) |
+| **Verification anchor (2026 bindings)** | Runnable assurance suite **19/19 PASS** at repository head `14e8ebb6` (`bash governance_artifacts/run_runnable_assurance.sh`) |
 | **Document root anchor** | `0x537a7f2162f16afb172db39afc8634d63f431aa24397ebf929a616dbd4a80e75` |
 | **Status** | **REGISTERED — FORWARD-DESIGN ARTEFACT OF RECORD** (Book 5 covenant register candidate, artefact class LXXII+) |
 
@@ -26,7 +26,7 @@ This framework document (GIEN-ASPE-FRAMEWORK-2026-001) is the design-and-complia
 
 ---
 
-# SECTION 1 — GIEN PLANETARY GOVERNANCE & SUPERVISORY ATTESTATION ARCHITECTURE
+## SECTION 1 — GIEN PLANETARY GOVERNANCE & SUPERVISORY ATTESTATION ARCHITECTURE
 
 ### 1.1 The Compact and the mandate boundary ▽
 
@@ -53,7 +53,7 @@ The attestation lattice generalizes today's daily-seal discipline into a planeta
 
 ---
 
-# SECTION 2 — CRYPTOGRAPHIC LINEAGE & CONTINUITY: FALCON-1024 (2026) → BLS (2028) → LBLS-2040 → LBLS-2068
+## SECTION 2 — CRYPTOGRAPHIC LINEAGE & CONTINUITY: FALCON-1024 (2026) → BLS (2028) → LBLS-2040 → LBLS-2068
 
 ### 2.1 The lineage table
 
@@ -79,7 +79,7 @@ Lineage anchor: `0x5cd72fba3dfd8213f98bb316a71889dbbc6ff929d444b14ef8ef6f56148a8
 
 ---
 
-# SECTION 3 — C-SRI DESIGN, G-SRI AGGREGATION CIRCUITS & SDT INTEGRATION
+## SECTION 3 — C-SRI DESIGN, G-SRI AGGREGATION CIRCUITS & SDT INTEGRATION
 
 ### 3.1 C-SRI — civilizational systemic-risk index ▽ (operational seed: G-SRI ◇/⚙)
 
@@ -109,7 +109,7 @@ The SDT ingests C-SRI streams as first-class replay objects: (i) every C-SRI pub
 
 ---
 
-# SECTION 4 — CONSTITUTIONAL-GRADE DECADAL REVIEW STRUCTURE, 2038–2078 ▽
+## SECTION 4 — CONSTITUTIONAL-GRADE DECADAL REVIEW STRUCTURE, 2038–2078 ▽
 
 ### 4.1 The review as constitutional instrument
 
@@ -137,7 +137,7 @@ Each decadal review is a treaty-convened constitutional proceeding — not an op
 
 ---
 
-# SECTION 5 — PHASE VI-δ STAGE 2 PARTIAL-AUTOMATION OVERSIGHT REGIME, 2080–2082 ▽
+## SECTION 5 — PHASE VI-δ STAGE 2 PARTIAL-AUTOMATION OVERSIGHT REGIME, 2080–2082 ▽
 
 ### 5.1 Stage ladder and Stage 2 definition
 
@@ -181,7 +181,7 @@ FARA anchor: `0x14fb36c53ab3addd060728a25c7b58c086233a80f41ed05a0794009a6deb253a
 
 ---
 
-# SECTION 6 — REGISTRATION, CERTIFICATION & DOCUMENT REGISTER
+## SECTION 6 — REGISTRATION, CERTIFICATION & DOCUMENT REGISTER
 
 ### 6.1 Analysis summary — why this design is supervisable
 

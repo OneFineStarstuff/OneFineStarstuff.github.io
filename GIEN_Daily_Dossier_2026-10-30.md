@@ -14,7 +14,7 @@
 **Artefacts Sealed This Cycle:** 26
 
 > **Fictional simulation notice.** This dossier is a governance-simulation artefact produced for the fictional GIEN planetary governance mesh. All indices, drills, filings, and signatures are simulated data.
-
+>
 > **Continuity reconciliation notice.** The evaluation windows ending 2026-10-28 and 2026-10-29 (dossiers 301 and 302) were not dispatched on any delivery channel. Telemetry, sealing, and attestation pipelines ran continuously throughout; this edition reconciles three windows of continuity from the GIEN-DOSSIER-2026-300 sealed record, and all deltas below are reported against that record.
 
 ---

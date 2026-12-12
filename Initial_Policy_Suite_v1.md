@@ -20,7 +20,7 @@ These policies will be triggered based on real-time data received from the GAI-S
 
 **Rego Code:**
 
-'''rego
+```rego
 package scp.governance.model
 
 default decision = "ALLOW"
@@ -29,7 +29,7 @@ default decision = "ALLOW"
 decision = "HALT" {
     input.telemetry.model_drift_score > 0.8
 }
-'''
+```
 
 ### Policy 2: Log Warning on Elevated Latency
 
@@ -39,7 +39,7 @@ decision = "HALT" {
 
 **Rego Code:**
 
-'''rego
+```rego
 package scp.governance.performance
 
 default decision = "LOG_NORMAL"
@@ -48,7 +48,7 @@ default decision = "LOG_NORMAL"
 decision = "LOG_WARNING" {
     input.telemetry.p99_latency_ms > 200
 }
-'''
+```
 
 ### Policy 3: Forbid Unattested Model Interaction
 
@@ -58,7 +58,7 @@ decision = "LOG_WARNING" {
 
 **Rego Code:**
 
-'''rego
+```rego
 package scp.governance.security
 
 default decision = "DENY"
@@ -67,7 +67,7 @@ default decision = "DENY"
 decision = "ALLOW" {
     input.enclave.attestation.status == "VALID"
 }
-'''
+```
 
 ## 3. Implementation and Next Steps
 
