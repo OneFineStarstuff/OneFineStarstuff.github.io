@@ -1,6 +1,6 @@
 /**
  * GIEN ESLint trust rules (A1, WP-114). Merge into your existing config, or run standalone:
- *   npx eslint --no-eslintrc -c lint/eslint.gien.cjs "webapp/src/**/*.{ts,tsx}"
+ *   npx eslint --no-eslintrc -c lint/eslint.gien.cjs "webapp/src" --ext .ts,.tsx
  */
 module.exports = {
   rules: {
