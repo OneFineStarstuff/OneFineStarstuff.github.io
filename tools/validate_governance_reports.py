@@ -68,7 +68,6 @@ REPORT_RULES = {
         "## 4. Enterprise AI Agent Interoperability Protocol (EAIP) — Full Specification",
         "## 7. Dashboard and Widget Specifications — UX and Visualization Architecture",
     ],
-
     "docs/reports/SENTINEL_AI_GOVERNANCE_PLATFORM_MASTER_BLUEPRINT_2026_2035_EDITION_2.md": [
         "## 2. Delta Register — Changes from Edition 1 and Refreshed Baselines",
         "## 4. Deep Component Specifications — Interface Contracts and Data Models",
