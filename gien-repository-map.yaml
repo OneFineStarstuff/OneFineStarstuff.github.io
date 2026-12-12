@@ -1,0 +1,83 @@
+schema_version: "1.0"
+status_date: "2026-12-07"
+account: OneFineStarstuff
+control_repository: OneFineStarstuff/OneFineStarstuff.github.io
+portfolio_status: "architecture_committed; repositories_not_yet_created"
+default_visibility: private
+default_branch: main
+simulation_boundary:
+  gien_and_omni_sentinel: fictional_simulation
+  telemetry_default_class: SIMULATED
+  production_verified_requires: "source connection plus validated provenance and verification"
+
+repositories:
+  - name: gien-oscal-profiles
+    purpose: "OSCAL catalogs, tailored profiles, assessment plans, and validation"
+    directories: [catalogs, profiles, assessment-plans, validation]
+    upstream: [usnistgov/OSCAL, usnistgov/oscal-content]
+    existing_account_references:
+      - OneFineStarstuff/OSCAL
+      - OneFineStarstuff/oscal-content
+
+  - name: gien-policy-bundles
+    purpose: "Versioned OPA/Rego and Kyverno policies with tests"
+    directories: [opa, kyverno, tests]
+    upstream: [open-policy-agent/opa, kyverno/kyverno, kyverno/policies, sigstore/policy-controller]
+    existing_account_references:
+      - OneFineStarstuff/opa
+      - OneFineStarstuff/kyverno
+      - OneFineStarstuff/policies
+      - OneFineStarstuff/policy-controller
+
+  - name: gien-evidence-ledger
+    purpose: "Attestations, signatures, provenance, and verification records"
+    directories: [attestations, signatures, provenance, verification]
+    upstream: [sigstore/cosign, in-toto/attestation, slsa-framework/slsa]
+    existing_account_references:
+      - OneFineStarstuff/cosign
+      - OneFineStarstuff/attestation
+      - OneFineStarstuff/slsa
+
+  - name: gien-observability
+    purpose: "OpenTelemetry pipelines, dashboards, telemetry schemas, and alerts"
+    directories: [otel, dashboards, telemetry, alerts]
+    upstream: [open-telemetry/opentelemetry-collector, grafana/grafana]
+    existing_account_references:
+      - OneFineStarstuff/opentelemetry-collector
+      - OneFineStarstuff/grafana
+
+  - name: gien-ai-evaluation
+    purpose: "Prompt evaluation, drift testing, red-team suites, and result schemas"
+    directories: [prompt-evaluations, drift-tests, red-team-tests, evaluation-results]
+    upstream: [promptfoo/promptfoo, evidentlyai/evidently, microsoft/responsible-ai-toolbox]
+    existing_account_references:
+      - OneFineStarstuff/promptfoo
+      - OneFineStarstuff/evidently
+      - OneFineStarstuff/responsible-ai-toolbox
+
+  - name: gien-devsecops
+    purpose: "GitHub Actions, security scanning, SBOM, and release gates"
+    directories: [github-actions, security-scanning, sbom, release-gates]
+    upstream:
+      - ossf/scorecard
+      - google/osv-scanner
+      - aquasecurity/trivy
+      - CycloneDX/cdxgen
+      - renovatebot/renovate
+      - actions/dependency-review-action
+    existing_account_references:
+      - OneFineStarstuff/scorecard
+      - OneFineStarstuff/osv-scanner
+      - OneFineStarstuff/trivy
+      - OneFineStarstuff/cdxgen
+      - OneFineStarstuff/renovate
+      - OneFineStarstuff/dependency-review-action
+
+shared_controls:
+  - "Private by default; public visibility requires data-classification review"
+  - "No private keys, tokens, credentials, or raw confidential telemetry in Git"
+  - "Pull requests and required status checks for protected releases"
+  - "Third-party GitHub Actions pinned to reviewed full commit SHAs"
+  - "SBOM, provenance, signature verification, and vulnerability review for releases"
+  - "Evidence labels distinguish SIMULATED, TEST, and PRODUCTION_VERIFIED"
+  - "Every metric records source, unit, freshness, collection time, and owner"
