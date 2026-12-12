@@ -63,3 +63,25 @@ test('rejects duplicate controls, blank IDs, and missing revisions', () => {
   assert.throws(() => normalizeSnapshot({ rev: '1', regimes: { DORA: [' '] } }), /non-empty string ID/);
   assert.throws(() => normalizeSnapshot({ regimes: { DORA: ['DORA-01'] } }), /revision/);
 });
+
+test('preserves reserved JavaScript property names as regime identifiers and normalizes revision whitespace', () => {
+  const input = JSON.parse('{"rev":" 1165 ","regimes":{"__proto__":["PROTO-01"],"constructor":["CTOR-01"]}}');
+  assert.deepEqual(normalizeSnapshot(input), {
+    revision: '1165',
+    regimes: Object.fromEntries([
+      ['__proto__', ['PROTO-01']],
+      ['constructor', ['CTOR-01']],
+    ]),
+  });
+});
+
+test('trims regime names and rejects collisions after normalization', () => {
+  assert.deepEqual(normalizeSnapshot({ rev: '1', regimes: { ' DORA ': ['DORA-01'] } }), {
+    revision: '1',
+    regimes: { DORA: ['DORA-01'] },
+  });
+  assert.throws(
+    () => normalizeSnapshot({ rev: '1', regimes: { DORA: ['DORA-01'], ' DORA ': ['DORA-02'] } }),
+    /duplicate regime names after trimming/,
+  );
+});
