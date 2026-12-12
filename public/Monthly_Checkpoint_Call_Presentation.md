@@ -7,16 +7,16 @@
 
 ---
 
-### **Slide 1: Title Slide**
+## **Slide 1: Title Slide**
 
 **Supervisory Control Plane**
 **First Monthly Checkpoint**
 
 *July 2026 Sandbox Operations Review*
 
---- 
+---
 
-### **Slide 2: Agenda & Objectives**
+## **Slide 2: Agenda & Objectives**
 
 **(Lead: Head of AI Governance)**
 
@@ -28,7 +28,7 @@
 
 ---
 
-### **Slide 3: The Journey to Verifiable Outcomes**
+## **Slide 3: The Journey to Verifiable Outcomes**
 
 **(Graphic: Horizontal timeline, as per Executive_Presentation_Governance_Attestation.md)**
 
@@ -42,7 +42,7 @@
 
 ---
 
-### **Slide 4: Executive Summary: The Punchline Up Front**
+## **Slide 4: Executive Summary: The Punchline Up Front**
 
 **Overall Status: GREEN**
 
@@ -55,13 +55,13 @@
 
 ---
 
-### **Slide 5: Governance Uptime: The 'Heartbeat' of Compliance**
+## **Slide 5: Governance Uptime: The 'Heartbeat' of Compliance**
 
 **Metric:** Successful Governance-State Attestations
 
 **(Big number display)**
 
-# 44,640 / 44,640
+## 44,640 / 44,640
 
 **(100% Success)**
 
@@ -72,7 +72,7 @@
 
 ---
 
-### **Slide 6: Constitutional Adherence: The Rules Are Being Followed**
+## **Slide 6: Constitutional Adherence: The Rules Are Being Followed**
 
 **Metric:** Adherence to the 8 Core GIES Invariants
 
@@ -88,13 +88,13 @@
 
 ---
 
-### **Slide 7: Live Governance in Action: Not Just Theory**
+## **Slide 7: Live Governance in Action: Not Just Theory**
 
 **Metric:** Automated Policy Decisions in July
 
 **(Big number display)**
 
-# 1,215,312
+## 1,215,312
 
 *   That's over 1.2 million times the system actively enforced a governance policy on the live AI model.
 *   Each decision generated a corresponding `PolicyDecisionLog-v1` evidence object, written to the immutable log.
@@ -103,7 +103,7 @@
 
 ---
 
-### **Slide 8: Systemic Risk: A Flat Line is a Good Thing**
+## **Slide 8: Systemic Risk: A Flat Line is a Good Thing**
 
 **Metric:** Global Systemic Risk Index (G-SRI)
 
@@ -117,7 +117,7 @@
 
 ---
 
-### **Slide 9: Discussion & Next Steps**
+## **Slide 9: Discussion & Next Steps**
 
 *   **Open Floor for Questions**
 

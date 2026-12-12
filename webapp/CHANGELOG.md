@@ -1,5 +1,28 @@
 # Changelog
 
+## WP-161 - Dashboard, briefing, and evidence fixture upgrade to dossier-2026-342 (2026-12-08)
+
+- New sealed fixture src/data/dossier-2026-342.ts transcribed exactly from GIEN-DOSSIER-2026-342 (WP-160, PR #342, merged 2026-12-08 09:11:39Z): frozen root 0x978e5a41cb47219f5ae7f244cfe08f176f347be4a47a6b36f5773006e66a8e51, PQC signature blocks, 13 index tiles, the dossier-342 domain board, drills, and regimes.
+- New src/data/evidence-2026-342.ts: 12 WP-096-contract evidence payloads from the sealed dossier-342 values, carrying inline series for G-SRI (24.2 -> 23.8), S_sys (0.159 -> 0.155), and p(doom) (0.05% HELD at the kernel floor) across the GIEN-DOSSIER-2026-338 -> -342 daily closes; the dossier-339 point in each series comes from the flagged pre-window-close provisional filing (WP-144, runbook A-06 flag, chain-continuity deltas per dossier-340) and is labeled as such in the series notes; honesty model unchanged (root_recomputable: false in every payload; the QUOTE tile stays outside the drawer contract).
+- Dashboard stat cards updated to the dossier-342 values (G-SRI 23.8 new epoch low; TEE record held at 99.7% with the 24th window >= 99.6% and ZTAI-02 at its 55th closed window; zkML record held at 99.5% with p99 3.4 s, DI 0.934, Stage C day 41); BriefingViewer upgraded to the dossier-2026-342 lineage; About page and README data-lineage sections updated; dossier-2026-336 retained as archive.
+- Fictional-simulation labeling preserved on every view and export.
+
+
+## WP-134 - Dashboard, briefing, and evidence fixture upgrade to dossier-2026-336 (2026-12-02)
+
+- New sealed fixture src/data/dossier-2026-336.ts transcribed exactly from GIEN-DOSSIER-2026-336 (WP-133, PR #301, merged 2026-12-02 09:03:11Z): frozen root 0x7c3f19a8d2e64b05af18c97e3d05f4b26a81c9d0e47b3f62a58d9016ef43b7c2, PQC signature blocks, 13 index tiles, the dossier-336 domain board, drills, and regimes.
+- New src/data/evidence-2026-336.ts: 12 WP-096-contract evidence payloads from the sealed dossier-336 values, carrying inline series for G-SRI (24.8 -> 24.4), S_sys (0.165 -> 0.161), and p(doom) (0.10% -> 0.06%) across the GIEN-DOSSIER-2026-332 -> -336 daily closes; honesty model unchanged (root_recomputable: false in every payload; the QUOTE tile stays outside the drawer contract).
+- Dashboard stat cards updated to the dossier-336 values (G-SRI 24.4 new epoch low; TEE record held at 99.7% with the 18th window >= 99.6% and ZTAI-02 at its 49th closed window; zkML record held at 99.5% with p99 3.4 s, DI 0.928, Stage C day 35); BriefingViewer upgraded to the dossier-2026-336 lineage; About page and README data-lineage sections updated; dossier-2026-330 retained as archive.
+- Fictional-simulation labeling preserved on every view and export.
+
+
+## WP-121 - Dashboard, briefing, and evidence fixture upgrade to dossier-2026-330 (2026-11-26)
+
+- New sealed fixture src/data/dossier-2026-330.ts transcribed exactly from GIEN-DOSSIER-2026-330 (WP-125, PR #284, merged 0e19dad2): frozen root 0x92d702ceea2725eada1d0f6650e53826ffb2d59a078db209288c717664234237, PQC signature blocks, 13 index tiles, the dossier-330 domain board, drills, and regimes.
+- New src/data/evidence-2026-330.ts: 12 WP-096-contract evidence payloads from the sealed dossier-330 values, now carrying inline series for G-SRI (25.4 -> 25.0), S_sys (0.171 -> 0.167), and p(doom) (0.16% -> 0.12%) across the GIEN-DOSSIER-2026-326 -> -330 daily closes; honesty model unchanged (root_recomputable: false in every payload; the QUOTE tile stays outside the drawer contract).
+- Dashboard stat cards updated to the dossier-330 values (G-SRI 25.0 new epoch low; TEE record held at 99.7% with the 12th window >= 99.6% and ZTAI-02 at its 43rd closed window; zkML record held at 99.5% with p99 3.4 s, DI 0.922, Stage C day 29); BriefingViewer upgraded to the dossier-2026-330 lineage; About page and README data-lineage sections updated; dossier-2026-324 retained as archive.
+- Fictional-simulation labeling preserved on every view and export.
+
 ## WP-117 - Evidence and briefing fixture upgrade to dossier-2026-324 (2026-11-21)
 
 - New sealed fixture src/data/dossier-2026-324.ts transcribed exactly from GIEN-DOSSIER-2026-324 (WP-115, PR #272, merged 48324b0a): frozen root 0xb7c6fce7cc0211907580213782bd12bcd913f2da0e1876f3aba3858f4a30f3bd, PQC signature blocks, 13 index tiles, the dossier-324 domain board, drills, and regimes; first rendering of the dossier-324 domain names (Constitutional Attestation, Containment Envelope, Compute Governance, Evidence & Sealing, Identity & Keys, Model Provenance, Data & Retrieval Integrity, Cross-Border Custody, Market Conduct & Fairness, Long-Horizon Stewardship).
@@ -35,7 +58,7 @@
 ## WP-106 - Phase 2 M2 (2026-11-14)
 
 - Evidence drawers on every systemic-risk index tile, payloads conforming to the WP-096 evidence-drawer JSON Schema (webapp/phase1/evidence-drawer.schema.json); in-app contract validation with honest PASS/deviation reporting.
-- Evidence payloads for the 12 contract indices from the sealed GIEN-DOSSIER-2026-318 values; the evidence quote age tile intentionally has no drawer (its index id is outside the WP-096 enum).
+- Evidence payloads for the 12 contract indices from the sealed GIEN-DOSSIER-2026-318 values; the evidence quote age tile intentionally has no drawer (its index ID is outside the WP-096 enum).
 - Merkle inspector: in-browser SHA-384 leaf recomputation and binary-tree root derivation, with an honest verdict - the static fixture carries the sealed archive root but not the WORM leaf set, so the root comparison reports MISMATCH-by-design until ledger access exists (verification.root_recomputable = false in every payload).
 - Fixture upgraded to GIEN-DOSSIER-2026-318 (WP-104, PR #258, merged 1cce4695); dossier-2026-316 retained as archive.
 - Role-based progressive disclosure preserved: drawer digests unsealed only for the Governance Engineer role; Escape-to-close and aria labeling on the drawer.
