@@ -59,10 +59,14 @@ REPORT_RULES = {
         "## 1. GOVERNANCE PRINCIPLES & CONSTITUTIONAL INVARIANTS",
         "## 2. FORMAL GOVERNANCE AUTHORITY MODEL, TRUST BOUNDARIES & LIFECYCLE",
     ],
-
     "docs/reports/NAVIGATING_AI_SAFETY_GLOBAL_GOVERNANCE_SENTINEL_V24.md": [
         "## 2. Regulator Evidence Layer — Article-Level Traceability and OSCAL Validation",
         "## 7. Engineering and DevSecOps Appendix — Reference Implementation Plan (React/TypeScript/Vite + Firebase)",
+    ],
+    "docs/reports/SENTINEL_AI_GOVERNANCE_PLATFORM_MASTER_BLUEPRINT_2026_2035.md": [
+        "## 2. Global AI Governance and Safety — Institutional Architecture and Enforceable Standards",
+        "## 4. Enterprise AI Agent Interoperability Protocol (EAIP) — Full Specification",
+        "## 7. Dashboard and Widget Specifications — UX and Visualization Architecture",
     ],
 }
 
