@@ -4,6 +4,7 @@
 // Snapshot shape: { rev: '1165', regimes: { 'EU AI Act': ['EUAI-01'], 'DORA': ['DORA-01'] } }
 // Exit codes: 0 no drift; 2 drift without --allow; 3 usage error.
 import { readFileSync } from 'node:fs';
+import process from 'node:process';
 
 const [prevPath, nextPath] = process.argv.slice(2, 4);
 const allow = process.argv.includes('--allow');

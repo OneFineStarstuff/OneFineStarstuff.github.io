@@ -197,7 +197,7 @@ export interface DeployReplayRow {
 
 const T0 = '2026-11-02T09:00:00Z';
 const WINDOW = 'W-2026-11-02-306';
-export const API_CONTRACT_HASH = '0x7f3a9c2e6b8d1f4a7c2e5b9d3f6a8c1e4b7d2f5a9c3e6b1d8f4a2c7e5b3d9f1a';
+export const CONTRACT_HASH = '0x7f3a9c2e6b8d1f4a7c2e5b9d3f6a8c1e4b7d2f5a9c3e6b1d8f4a2c7e5b3d9f1a';
 
 export const BASE_BUILD_SPECS: BuildSpec[] = [
   { build_id: 'BLD-306-01', environment: 'dev', component: 'client', version: '3.0.7' },
@@ -239,19 +239,19 @@ export function replayDeployFixtures(): { allPass: boolean; rows: DeployReplayRo
   rows.push({ scenario: 'Legacy queueing contrast — 12 builds, no scale-out', band: e3.band, verdict: e3.verdict, eventAction: 'deploy.discipline.violation', eventSeverity: 'RED', expected: '4 builds queued · VIOLATION detected by the discipline check', pass: e3.band === 'RED' && e3.verdict === 'VIOLATION' && d3.queue_depth === 4 && d3.queue_wait_p99_s === 360 });
 
   // 4. Patch skew — auto-sync aligns the pair within the window.
-  const p4: VersionPair = { window_id: WINDOW, ts: T0, environment: 'staging', client_version: '3.0.6', server_version: '3.0.1', client_contract_hash: API_CONTRACT_HASH, server_contract_hash: API_CONTRACT_HASH };
+  const p4: VersionPair = { window_id: WINDOW, ts: T0, environment: 'staging', client_version: '3.0.6', server_version: '3.0.1', client_contract_hash: CONTRACT_HASH, server_contract_hash: CONTRACT_HASH };
   const e4 = evaluateVersionSync(p4);
   const ev4 = buildAutoSyncEvent(WINDOW, T0, e4);
   rows.push({ scenario: 'Patch skew 3.0.6 client vs 3.0.1 server', band: e4.band, verdict: e4.action === 'auto-sync-align' ? 'ALIGN' : 'BLOCK', eventAction: ev4.action, eventSeverity: ev4.severity, expected: 'AMBER · auto-sync aligns patch to lockstep within the window', pass: e4.band === 'AMBER' && e4.action === 'auto-sync-align' && ev4.severity === 'AMBER' });
 
   // 5. Minor drift — incompatible pair blocked and rolled back.
-  const p5: VersionPair = { window_id: WINDOW, ts: T0, environment: 'canary', client_version: '3.0.6', server_version: '3.1.0', client_contract_hash: API_CONTRACT_HASH, server_contract_hash: API_CONTRACT_HASH };
+  const p5: VersionPair = { window_id: WINDOW, ts: T0, environment: 'canary', client_version: '3.0.6', server_version: '3.1.0', client_contract_hash: CONTRACT_HASH, server_contract_hash: CONTRACT_HASH };
   const e5 = evaluateVersionSync(p5);
   const ev5 = buildMismatchBlockedEvent(WINDOW, T0, e5);
   rows.push({ scenario: 'Minor drift 3.0.6 client vs 3.1.0 server', band: e5.band, verdict: 'BLOCK', eventAction: ev5.action, eventSeverity: ev5.severity, expected: 'RED · rollback-block prevents the deployment conflict', pass: e5.band === 'RED' && e5.action === 'rollback-block' && ev5.severity === 'RED' });
 
   // 6. Contract-hash mismatch — blocked even with identical semver.
-  const p6: VersionPair = { window_id: WINDOW, ts: T0, environment: 'prod-spa', client_version: '3.0.6', server_version: '3.0.6', client_contract_hash: API_CONTRACT_HASH, server_contract_hash: '0x1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b' };
+  const p6: VersionPair = { window_id: WINDOW, ts: T0, environment: 'prod-spa', client_version: '3.0.6', server_version: '3.0.6', client_contract_hash: CONTRACT_HASH, server_contract_hash: '0x1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b' };
   const e6 = evaluateVersionSync(p6);
   const ev6 = buildMismatchBlockedEvent(WINDOW, T0, e6);
   rows.push({ scenario: 'API contract-hash mismatch at identical versions', band: e6.band, verdict: 'BLOCK', eventAction: ev6.action, eventSeverity: ev6.severity, expected: 'RED · rollback-block on contract hash mismatch (semver alone is not enough)', pass: e6.band === 'RED' && e6.action === 'rollback-block' && ev6.severity === 'RED' });
