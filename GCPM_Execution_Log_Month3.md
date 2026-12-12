@@ -7,7 +7,7 @@
 
 ---
 
-### **Summary**
+## **Summary**
 
 This log contains the immutable, chronologically-ordered record of the successful execution of the governance lifecycle test (`GITO:GCPM-STP-M3-202312`). The system detected a proposed change to a core fairness invariant, automatically verified its semantic integrity, and securely deployed it to the live operational environment. The entire process was completed in under one minute with zero human intervention post-approval, successfully demonstrating end-to-end automated governance.
 
@@ -17,7 +17,7 @@ This log contains the immutable, chronologically-ordered record of the successfu
 
 ### **Execution Log: The "Golden Path"**
 
-```
+```text
 [11:00:00Z] GIT_MONITOR: User 'g.authority@institution.com' approved and merged PR #481 to GIDD main branch.
 [11:00:00Z] GIT_MONITOR: Commit hash: 8a7f...c3e1. Change detected.
 

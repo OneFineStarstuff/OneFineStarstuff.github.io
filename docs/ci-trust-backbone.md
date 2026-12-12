@@ -5,7 +5,7 @@ fictional governance simulation scaffold; the honesty and determinism rules are 
 
 ## A1: ESLint no-math-random rule
 Drop-in: lint/eslint.gien.cjs + webapp/src/lib/random.ts.
-Acceptance: npx eslint --no-eslintrc -c lint/eslint.gien.cjs "webapp/src/**/*.{ts,tsx}" flags every
+Acceptance: npx ESLint --no-eslintrc -c lint/eslint.gien.cjs "webapp/src/**/*.{ts,tsx}" flags every
 Math.random occurrence; after migration, zero Math.random usages remain in webapp/src.
 
 ## A2: watermark Playwright invariant
@@ -47,7 +47,7 @@ Drop-in: GLOSSARY.md, CONSTITUTION.md, compliance/crosswalk.yaml, schemas/crossw
 scripts/validate_crosswalk.mjs.
 Acceptance: npm i -D yaml ajv, then node scripts/validate_crosswalk.mjs exits 0 on the valid
 crosswalk; CI runs it on every compliance/ change; GLOSSARY.md and CONSTITUTION.md are published
-at repo root and cited from the dossier footer sources.
+at repository root and cited from the dossier footer sources.
 
 ## Sequencing
 A1 + A5 first (immediate lint/a11y signal), A2 + A3 next (npm i -D @playwright/test), A4 + A6 as CI
