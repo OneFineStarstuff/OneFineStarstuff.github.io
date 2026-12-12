@@ -58,7 +58,7 @@ graph TD
     subgraph Reporting-Layer
         CRL[RM-CPR-CRL-1.0]
     end
-    
+
     subgraph Implementation
         RVI[RM-CPR-RVI-1.0<br/>(Registry Software)]
     end
@@ -68,11 +68,11 @@ graph TD
     CPR --> TVC
     CPR --> EXCH
     CTS & TVC --> CRL
-    
+
     RVI -- is validated by --> CTS
     RVI -- is stress-tested by --> TVC
     CTS -- generates --> Report(CRL Object)
     TVC -- generates --> Report
-    
+
     Report --> CERT[RM-CPR-CERT-1.0<br/><b>(Certificate)</b>]
 ```
