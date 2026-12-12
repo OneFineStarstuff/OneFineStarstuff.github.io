@@ -61,6 +61,11 @@
       "path": "docs/reports/NAVIGATING_AI_SAFETY_GLOBAL_GOVERNANCE_SENTINEL_V24.md",
       "audience": "multi-audience",
       "required": true
+    },
+    {
+      "path": "docs/reports/SENTINEL_AI_GOVERNANCE_PLATFORM_MASTER_BLUEPRINT_2026_2035.md",
+      "audience": "multi-audience",
+      "required": true
     }
   ]
 }
