@@ -11,7 +11,9 @@ Omni-Sentinel Cognitive Execution Environment:
 * TEE/TPM attestation evidence, including PCR_MATCH
 
 The command exits non-zero whenever a required check is RED. Optional dashboard
-reachability can be skipped for offline evidence-pack validation.
+reachability can be skipped for offline evidence-pack validation. Evidence fields
+are untrusted assertions: this checker does not verify signatures, cloud retention,
+or hardware quotes. Passing field checks are WARN, never operational assurance.
 """
 
 from __future__ import annotations
@@ -19,6 +21,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 import ssl
 import sys
 import urllib.error
@@ -182,29 +185,39 @@ def check_gsri(evidence: dict[str, Any], max_age_minutes: int) -> CheckResult:
     """Validate Global Systemic Risk Index evidence."""
     timestamp = parse_utc_timestamp(evidence.get("timestamp_utc"), "gsri.timestamp_utc")
     require_fresh(timestamp, max_age_minutes, "gsri.timestamp_utc")
-    value = evidence.get("current_value")
-    threshold = evidence.get("threshold")
-    if not isinstance(value, (int, float)) or isinstance(value, bool):
-        raise CheckError("gsri.current_value must be numeric")
-    if not isinstance(threshold, (int, float)) or isinstance(threshold, bool):
-        raise CheckError("gsri.threshold must be numeric")
+
+    def finite_number(field: str) -> float:
+        """Read a finite numeric value from the evidence."""
+        raw = evidence.get(field)
+        if not isinstance(raw, (int, float)) or isinstance(raw, bool):
+            raise CheckError(f"gsri.{field} must be finite and numeric")
+        try:
+            number = float(raw)
+        except OverflowError as exc:
+            raise CheckError(f"gsri.{field} must be finite and numeric") from exc
+        if not math.isfinite(number):
+            raise CheckError(f"gsri.{field} must be finite and numeric")
+        return number
+
+    value = finite_number("current_value")
+    threshold = finite_number("threshold")
     policy_version = evidence.get("policy_version")
     if not isinstance(policy_version, str) or not policy_version.strip():
         raise CheckError("gsri.policy_version must be a non-empty string")
-    signed = (
-        evidence.get("signed") is True or evidence.get("signature_verified") is True
-    )
-    if value < threshold and signed:
+    verification_claimed = evidence.get("signature_verified") is True
+    if value < threshold and verification_claimed:
         return CheckResult(
             "gsri_threshold",
-            PASS,
-            f"G-SRI {value:.4f} is below threshold {threshold:.4f} under {policy_version}",
+            WARN,
+            f"G-SRI {value:.4f} is below threshold {threshold:.4f} under "
+            f"{policy_version}; signature verification is asserted, "
+            "not independently verified",
         )
-    if not signed:
+    if not verification_claimed:
         return CheckResult(
             "gsri_threshold",
             FAIL,
-            "G-SRI evidence signature is not verified",
+            "G-SRI evidence does not assert signature verification",
             "Regenerate the G-SRI bundle with signer identity, policy version, and WORM pointer.",
         )
     return CheckResult(
@@ -291,8 +304,11 @@ def check_worm(
         )
     return CheckResult(
         "pqc_worm_logger",
-        PASS,
-        f"{evidence['logger_name']} committed {evidence['object_key']} version {evidence['object_version_id']} with {mode} Object Lock",
+        WARN,
+        f"Evidence asserts {evidence['logger_name']} committed "
+        f"{evidence['object_key']} version {evidence['object_version_id']} "
+        f"with {mode} Object Lock; signature and storage were not "
+        "independently verified",
     )
 
 
@@ -336,8 +352,10 @@ def check_attestation(evidence: dict[str, Any], max_age_minutes: int) -> CheckRe
         )
     return CheckResult(
         "tee_tpm_attestation",
-        PASS,
-        f"PCR_MATCH=TRUE for node {evidence['node_id']} using verifier {evidence['verifier_id']}",
+        WARN,
+        f"Evidence asserts PCR_MATCH=TRUE for node {evidence['node_id']} "
+        f"using verifier {evidence['verifier_id']}; quote and signature were "
+        "not independently verified",
     )
 
 

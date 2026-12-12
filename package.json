@@ -1,0 +1,9 @@
+{
+  "name": "gien-repository-ci",
+  "private": true,
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "ajv": "^8.20.0",
+    "yaml": "^2.9.1"
+  }
+}

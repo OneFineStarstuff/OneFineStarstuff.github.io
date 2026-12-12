@@ -1,15 +1,19 @@
 # Sentinel AI Governance Suite — Supervisory Monograph v1.0
 
+<title>Sentinel AI Governance Suite — Supervisory Monograph v1.0</title>
+<abstract>
+Historical fictional monograph, not verified evidence or a regulatory submission. Supervisory monograph v1.0 for the Sentinel AI Governance Suite, covering the planetary oversight infrastructure, GIEN operational verification and dashboarding, digital twin replay protocols, Phase II multi-region Terraform governance, autonomous supervisory agent containment, and regulatory and supervisory alignment for G-SIFI master-dossier evidence.
+</abstract>
+<content>
+
+> **DEMONSTRATION DATA:** Historical fictional scenario. Claims, statuses, treaties,
+> attestations, and submission language below are not verified evidence or legal
+> conclusions. Real-world applicability requires legal review.
+
 **Version:** 1.0.0 | **Governance Epoch:** 2026–2035
 **Status:** SEALED / REGULATOR-READY
 **Frameworks:** SCP v3.0, Omni-Sentinel Mesh v4.0, SIP v3.0, ICGC-GASO
 **Classification:** G-SIFI MASTER DOSSIER / TREATY-GRADE EVIDENCE
-
-<title>Sentinel AI Governance Suite — Supervisory Monograph v1.0</title>
-<abstract>
-Supervisory monograph v1.0 for the Sentinel AI Governance Suite, covering the planetary oversight infrastructure, GIEN operational verification and dashboarding, digital twin replay protocols, Phase II multi-region Terraform governance, autonomous supervisory agent containment, and regulatory and supervisory alignment for G-SIFI master-dossier evidence.
-</abstract>
-<content>
 
 ---
 

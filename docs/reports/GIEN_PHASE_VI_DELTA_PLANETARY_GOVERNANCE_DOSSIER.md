@@ -1,14 +1,18 @@
 # GIEN Phase VI-δ Planetary Governance Mesh & Sentinel AI Governance Stack Dossier
 
+<title>GIEN Phase VI-δ Planetary Governance Dossier</title>
+<abstract>Historical fictional scenario, not verified evidence or a regulatory submission.</abstract>
+<content>
+
+> **DEMONSTRATION DATA:** Historical fictional scenario. Claims, statuses, treaties,
+> attestations, and submission language below are not verified evidence or legal
+> conclusions. Real-world applicability requires legal review.
+
 **Version:** 1.0.0 (Phase VI-δ) | **Date:** 2026-06-30 | **Epoch:** 2026–2035
 **Classification:** TREATY-CRITICAL / REGULATOR-READY (SR 26-2 / EU AI Act Annex IV / ICGC-GASO)
 **Authority:** SCP v3.0 | Omni-Sentinel Mesh v4.0 | Phase VI-δ Treaty Governance
 
-<title>GIEN Phase VI-δ Planetary Governance Mesh and Sentinel AI Governance Stack Dossier</title>
-<abstract>
-Phase VI-δ planetary governance dossier consolidating daily GIEN DevSecOps operational verification and supervisory status, the treaty-governed planetary automation roadmap, core treaty-grade protocols and recursion architecture, the Phase VI-δ supervisory submission package, and supervisory arc closure with archival integration through 2035.
-</abstract>
-<content>
+**Historical description:** Phase VI-δ planetary governance dossier consolidating daily GIEN DevSecOps operational verification and supervisory status, the treaty-governed planetary automation roadmap, core treaty-grade protocols and recursion architecture, the Phase VI-δ supervisory submission package, and supervisory arc closure with archival integration through 2035.
 
 ---
 

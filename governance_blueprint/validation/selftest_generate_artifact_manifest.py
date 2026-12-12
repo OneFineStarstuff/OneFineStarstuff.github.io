@@ -5,34 +5,25 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import io
 import json
 import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
-import io
 from pathlib import Path
+from typing import Any
+from unittest import mock
 from unittest.mock import patch
 
 DUMMY_CONTENT = "x"
 DUMMY_HASH = hashlib.sha256(DUMMY_CONTENT.encode("utf-8")).hexdigest()
-"""Unit tests for generate_artifact_manifest.py."""
-
-from __future__ import annotations
-
-import importlib.util
-import io
-import json
-import tempfile
-import unittest
-from contextlib import redirect_stdout
-from unittest import mock
-from pathlib import Path
 
 MODULE_PATH = Path(__file__).with_name("generate_artifact_manifest.py")
 spec = importlib.util.spec_from_file_location("generate_artifact_manifest", MODULE_PATH)
-gm = importlib.util.module_from_spec(spec)
-assert spec and spec.loader
+if spec is None or spec.loader is None:
+    raise ImportError(f"Cannot load module from {MODULE_PATH}")
+gm: Any = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gm)
 
 
@@ -49,23 +40,26 @@ class GenerateManifestTests(unittest.TestCase):
 
             old_artifacts = gm.ARTIFACTS
             old_manifest_path = gm.MANIFEST_PATH
-            old_default_files = gm.DEFAULT_FILES
             gm.MANIFEST_PATH = manifest_path
             gm.ARTIFACTS = artifacts_dir
-            gm.DEFAULT_FILES = ["dummy.txt"]
             try:
-                with patch.object(sys, "argv", ["generate_artifact_manifest.py", "--check"]):
+                with (
+                    patch.object(gm, "_default_files", return_value=["dummy.txt"]),
+                    patch.object(gm, "EXTERNAL_FILES", []),
+                    patch.object(
+                        sys, "argv", ["generate_artifact_manifest.py", "--check"]
+                    ),
+                ):
                     with redirect_stdout(io.StringIO()):
                         return gm.main()
             finally:
                 gm.ARTIFACTS = old_artifacts
                 gm.MANIFEST_PATH = old_manifest_path
-                gm.DEFAULT_FILES = old_default_files
 
     def test_build_manifest_has_expected_metadata(self) -> None:
         manifest = gm.build_manifest(preserve_timestamp=True)
         self.assertEqual(manifest["package"], "enterprise_agi_asi_governance_blueprint")
-        self.assertEqual(manifest["version"], "1.4.0")
+        self.assertEqual(manifest["version"], "1.4.5")
         self.assertIn("artifacts", manifest)
 
     def test_check_fails_on_version_mismatch(self) -> None:
@@ -75,6 +69,7 @@ class GenerateManifestTests(unittest.TestCase):
                 "version": "0.0.0",
                 "generated_utc": "2026-01-01T00:00:00Z",
                 "artifacts": {"dummy.txt": DUMMY_HASH},
+                "external_artifacts": {},
             }
         )
         self.assertEqual(rc, 1)
@@ -83,9 +78,10 @@ class GenerateManifestTests(unittest.TestCase):
         rc = self._run_check_with_manifest(
             {
                 "package": "wrong_package_name",
-                "version": "1.4.0",
+                "version": "1.4.5",
                 "generated_utc": "2026-01-01T00:00:00Z",
                 "artifacts": {"dummy.txt": DUMMY_HASH},
+                "external_artifacts": {},
             }
         )
         self.assertEqual(rc, 1)
@@ -94,9 +90,10 @@ class GenerateManifestTests(unittest.TestCase):
         rc = self._run_check_with_manifest(
             {
                 "package": "enterprise_agi_asi_governance_blueprint",
-                "version": "1.4.0",
+                "version": "1.4.5",
                 "generated_utc": "2026-01-01T00:00:00Z",
                 "artifacts": {"dummy.txt": DUMMY_HASH},
+                "external_artifacts": {},
             }
         )
         self.assertEqual(rc, 0)
@@ -112,7 +109,7 @@ class GenerateManifestTests(unittest.TestCase):
                 json.dumps(
                     {
                         "package": "enterprise_agi_asi_governance_blueprint",
-                        "version": "1.4.0",
+                        "version": "1.4.5",
                         "generated_utc": "2000-01-01T00:00:00Z",
                         "artifacts": {},
                     }
@@ -122,22 +119,30 @@ class GenerateManifestTests(unittest.TestCase):
 
             old_artifacts = gm.ARTIFACTS
             old_manifest_path = gm.MANIFEST_PATH
-            old_default_files = gm.DEFAULT_FILES
             gm.ARTIFACTS = artifacts_dir
             gm.MANIFEST_PATH = manifest_path
-            gm.DEFAULT_FILES = ["dummy.txt"]
             try:
-                with patch.object(sys, "argv", ["generate_artifact_manifest.py", "--stamp-now"]):
+                with (
+                    patch.object(gm, "_default_files", return_value=["dummy.txt"]),
+                    patch.object(gm, "EXTERNAL_FILES", []),
+                    patch.object(
+                        sys, "argv", ["generate_artifact_manifest.py", "--stamp-now"]
+                    ),
+                ):
                     with redirect_stdout(io.StringIO()):
                         rc = gm.main()
                 self.assertEqual(rc, 0)
                 generated = json.loads(manifest_path.read_text(encoding="utf-8"))
                 self.assertNotEqual(generated["generated_utc"], "2000-01-01T00:00:00Z")
-                self.assertRegex(generated["generated_utc"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+                self.assertRegex(
+                    generated["generated_utc"],
+                    r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$",
+                )
             finally:
                 gm.ARTIFACTS = old_artifacts
                 gm.MANIFEST_PATH = old_manifest_path
-                gm.DEFAULT_FILES = old_default_files
+
+
 class GenerateArtifactManifestTests(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
@@ -157,9 +162,13 @@ class GenerateArtifactManifestTests(unittest.TestCase):
         gm.BASE_DEFAULT_FILES = ["control_mapping_matrix.csv"]
         gm.EXTERNAL_FILES = ["REPORT.md"]
         (self.artifacts / "validation").mkdir(parents=True, exist_ok=True)
-        (self.artifacts / "validation" / "selftest_tmp.py").write_text("print('ok')\n", encoding="utf-8")
+        (self.artifacts / "validation" / "selftest_tmp.py").write_text(
+            "print('ok')\n", encoding="utf-8"
+        )
 
-        (self.artifacts / "control_mapping_matrix.csv").write_text("h\n", encoding="utf-8")
+        (self.artifacts / "control_mapping_matrix.csv").write_text(
+            "h\n", encoding="utf-8"
+        )
         (self.tmp_root / "REPORT.md").write_text("report\n", encoding="utf-8")
 
     def tearDown(self) -> None:
@@ -182,7 +191,10 @@ class GenerateArtifactManifestTests(unittest.TestCase):
         self.assertIn("REPORT.md", manifest["external_artifacts"])
 
     def test_default_files_are_deduplicated(self) -> None:
-        gm.BASE_DEFAULT_FILES = ["control_mapping_matrix.csv", "validation/selftest_tmp.py"]
+        gm.BASE_DEFAULT_FILES = [
+            "control_mapping_matrix.csv",
+            "validation/selftest_tmp.py",
+        ]
         files = gm._default_files()
         self.assertEqual(len(files), len(set(files)))
 
@@ -200,7 +212,11 @@ class GenerateArtifactManifestTests(unittest.TestCase):
         self.assertFalse(any(".." in f for f in files))
 
     def test_default_files_falls_back_when_git_invocation_fails(self) -> None:
-        with mock.patch.object(gm.subprocess, "run", side_effect=gm.subprocess.TimeoutExpired(cmd="git", timeout=10)):
+        with mock.patch.object(
+            gm.subprocess,
+            "run",
+            side_effect=gm.subprocess.TimeoutExpired(cmd="git", timeout=10),
+        ):
             files = gm._default_files()
         self.assertIn("validation/selftest_tmp.py", files)
 

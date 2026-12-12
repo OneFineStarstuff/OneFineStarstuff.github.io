@@ -66,18 +66,22 @@ export function buildComplianceDataset(role: Role): ExportDataset {
 }
 
 export function buildDrillsDataset(role: Role): ExportDataset {
-  const columns = ['Drill', 'Date', 'Mode', 'Outcome', 'Convergence', 'Target', 'Replay determinism', 'Band', 'Note'];
-  const rows = DRILLS.map((d) => [
-    d.id + ' ' + d.name,
-    d.date,
-    d.mode,
-    d.outcome,
-    d.convergence || '-',
-    d.target,
-    d.replayDeterminism,
-    d.band,
-    d.note
-  ]);
+  const columns = role === 'supervisor'
+    ? ['Drill ID', 'Outcome', 'Band']
+    : ['Drill', 'Date', 'Mode', 'Outcome', 'Convergence', 'Target', 'Replay determinism', 'Band', 'Note'];
+  const rows = DRILLS.map((d) => role === 'supervisor'
+    ? [d.id, d.outcome, d.band]
+    : [
+        d.id + ' ' + d.name,
+        d.date,
+        d.mode,
+        d.outcome,
+        d.convergence || '-',
+        d.target,
+        d.replayDeterminism,
+        d.band,
+        d.note
+      ]);
   return {
     name: 'gien-drills-2026-320',
     title: 'GIEN Supervisory Digital Twin - Drills Register',

@@ -92,7 +92,7 @@ export default function ExportMenu({ role, dataset }: Props) {
             {role === 'supervisor'
               ? 'Supervisor export: bands and outcomes only.'
               : 'Full notes included for this role.'}{' '}
-            Simulated data; exports are renderings, not evidence.
+            Simulated data; exports are renderings, not evidence. Role selection controls presentation, not access to data.
           </p>
         </div>
       )}

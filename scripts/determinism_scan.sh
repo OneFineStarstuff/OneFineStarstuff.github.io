@@ -4,11 +4,15 @@
 # Acceptance: exit 0 when no Math.random exists in governed sources; exit 1 otherwise.
 set -eu
 cd "$(dirname "$0")/.."
-HITS=$(grep -rn "Math\.random" webapp/src --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" || true)
-if [ -z "$HITS" ]; then
-  echo "DETERMINISTIC: no Math.random in webapp/src"
-  exit 0
+if HITS=$(grep -rn "Math\.random" webapp/src --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx"); then
+  echo "NODETERMINISM: Math.random found in governed code:"
+  echo "$HITS"
+  exit 1
+else
+  status=$?
+  if [ "$status" -ne 1 ]; then
+    echo "ERROR: determinism scan could not inspect webapp/src" >&2
+    exit "$status"
+  fi
 fi
-echo "NODETERMINISM: Math.random found in governed code:"
-echo "$HITS"
-exit 1
+echo "DETERMINISTIC: no Math.random in webapp/src"
