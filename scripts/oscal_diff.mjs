@@ -18,6 +18,16 @@ function assertObject(value, label) {
 }
 
 /**
+ * Compare strings by UTF-16 code units for locale-independent output ordering.
+ * @param {string} left First string.
+ * @param {string} right Second string.
+ * @returns {-1|0|1} Stable lexical comparison result.
+ */
+function compareStrings(left, right) {
+  return left < right ? -1 : left > right ? 1 : 0;
+}
+
+/**
  * Normalize a regime's control records to unique, sorted identifiers.
  * @param {unknown} controls Control list from the snapshot.
  * @param {string} regimeName Name of the containing regime.
@@ -51,23 +61,32 @@ function normalizeControlIds(controls, regimeName) {
 export function normalizeSnapshot(document) {
   assertObject(document, 'snapshot');
   const revision = document.rev ?? document.revision ?? document.catalog_rev;
-  if ((typeof revision !== 'string' && typeof revision !== 'number') || String(revision).trim() === '') {
+  if (typeof revision !== 'string' && typeof revision !== 'number') {
+    throw new TypeError('snapshot must include a non-empty revision or catalog_rev');
+  }
+  const normalizedRevision = String(revision).trim();
+  if (normalizedRevision === '') {
     throw new TypeError('snapshot must include a non-empty revision or catalog_rev');
   }
 
   assertObject(document.regimes, 'regimes');
-  const normalized = {};
-  for (const [name, controls] of Object.entries(document.regimes)) {
-    if (name.trim() === '') throw new TypeError('regime names cannot be empty');
+  // A null-prototype object safely stores identifiers such as "__proto__".
+  const normalized = Object.create(null);
+  for (const [rawName, controls] of Object.entries(document.regimes)) {
+    const name = rawName.trim();
+    if (name === '') throw new TypeError('regime names cannot be empty');
+    if (Object.hasOwn(normalized, name)) {
+      throw new TypeError(`duplicate regime names after trimming: ${name}`);
+    }
     normalized[name] = normalizeControlIds(controls, name);
   }
   if (Object.keys(normalized).length === 0) {
     throw new TypeError('snapshot must contain at least one regime');
   }
   const sortedRegimes = Object.fromEntries(
-    Object.entries(normalized).sort(([left], [right]) => left.localeCompare(right)),
+    Object.entries(normalized).sort(([left], [right]) => compareStrings(left, right)),
   );
-  return { revision: String(revision), regimes: sortedRegimes };
+  return { revision: normalizedRevision, regimes: sortedRegimes };
 }
 
 /**
@@ -82,7 +101,7 @@ export function diffSnapshots(previousInput, nextInput) {
   const names = [...new Set([
     ...Object.keys(previous.regimes),
     ...Object.keys(next.regimes),
-  ])].sort((left, right) => left.localeCompare(right));
+  ])].sort(compareStrings);
   const changedRegimes = [];
   for (const regime of names) {
     const before = new Set(previous.regimes[regime] ?? []);
