@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Landmark, ShieldCheck } from 'lucide-react';
-import { DOSSIER_318 } from '../data/dossier-2026-318';
+import { ArrowRight, Landmark, ShieldCheck, Scale, Activity } from 'lucide-react';
+import { DOSSIER_342 } from '../data/dossier-2026-342';
 import { Role } from '../types/gien';
 
 interface Props { role: Role; }
 
 export default function Dashboard({ role }: Props) {
-  const d = DOSSIER_318;
+  const d = DOSSIER_342;
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Executive Summary — GIEN Supervisory Console</h1>
+      <h1 className="text-2xl font-bold">Executive Summary - GIEN Supervisory Console</h1>
       <p className="text-sm text-slate-600 dark:text-slate-300">
         Rendering layer over the daily dossier corpus. Current fixture: {d.dossierId} ({d.window}).
       </p>
@@ -17,22 +17,28 @@ export default function Dashboard({ role }: Props) {
         <div className="rounded-lg border border-green-300 dark:border-green-700 p-4">
           <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Systemic risk</p>
           <p className="text-2xl font-bold font-mono">G-SRI {d.indices[1].value}</p>
-          <p className="text-sm text-slate-600 dark:text-slate-300">New epoch low; 31st improving window of the last 32; lowest weekly close of Epoch I.</p>
+          <p className="text-sm text-slate-600 dark:text-slate-300">New epoch low; 54th improving window of the last 55.</p>
         </div>
         <div className="rounded-lg border border-green-300 dark:border-green-700 p-4">
           <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Attestation</p>
           <p className="text-2xl font-bold font-mono">TEE 52/52</p>
-          <p className="text-sm text-slate-600 dark:text-slate-300">99.6% density (record held); ZTAI-02 31st closed window at 100%.</p>
+          <p className="text-sm text-slate-600 dark:text-slate-300">99.7% density (record held; 24th window at or above 99.6%); ZTAI-02 55th closed window at 100%.</p>
         </div>
         <div className="rounded-lg border border-green-300 dark:border-green-700 p-4">
           <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">zkML pipeline</p>
-          <p className="text-2xl font-bold font-mono">98.9%</p>
-          <p className="text-sm text-slate-600 dark:text-slate-300">Record; p99 4.0 s; DI 0.910 (floor 0.800); Stage C day 17.</p>
+          <p className="text-2xl font-bold font-mono">99.5%</p>
+          <p className="text-sm text-slate-600 dark:text-slate-300">Record held; p99 3.4 s; DI 0.934 (floor 0.800); Stage C day 41.</p>
         </div>
       </div>
-      <div className="flex gap-4">
+      <div className="flex flex-wrap gap-4">
         <Link to="/briefing" className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-medium">
           Open the daily brief <ArrowRight size={16} />
+        </Link>
+        <Link to="/compliance" className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-slate-300 dark:border-slate-600 text-sm font-medium">
+          <Scale size={16} /> Compliance matrix (17 regimes)
+        </Link>
+        <Link to="/drills" className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-slate-300 dark:border-slate-600 text-sm font-medium">
+          <Activity size={16} /> Drills register
         </Link>
         <span className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-slate-300 dark:border-slate-600 text-sm">
           <ShieldCheck size={16} /> {d.continuityProtocols}
@@ -44,7 +50,8 @@ export default function Dashboard({ role }: Props) {
       {role === 'educational' && (
         <p className="text-sm text-slate-600 dark:text-slate-300">
           Learning path: start with the daily brief, then open an evidence drawer on any index to see how it
-          maps to control domains and a sealed artefact, and run the Merkle inspector.
+          maps to control domains and a sealed artefact, run the Merkle inspector, and browse the compliance
+          matrix and drills register.
         </p>
       )}
     </div>
