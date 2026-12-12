@@ -10,6 +10,12 @@
 **Status:** ARCHIVAL BASELINE / REGULATOR-READY
 **Frameworks:** SCP v3.0, Omni-Sentinel Mesh v4.0, SAF v1.0, OSCAL 1.1.2
 
+<title>Sentinel AI Governance Suite — Edition 1 Governance Architecture Specification</title>
+<abstract>
+Edition 1 governance architecture specification for the Sentinel AI Governance Suite, covering governance principles and constitutional invariants, the formal governance authority model with trust boundaries and lifecycle, identifier family and semantic domain design, cryptographic trust and evidence models, execution meta-model and governance automation, and SAF safety validation.
+</abstract>
+<content>
+
 ---
 
 ## 1. GOVERNANCE PRINCIPLES & CONSTITUTIONAL INVARIANTS

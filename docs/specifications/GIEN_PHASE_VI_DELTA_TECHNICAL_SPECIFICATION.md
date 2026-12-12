@@ -10,6 +10,12 @@
 **Status:** TREATY-RATED / FORMALLY VERIFIED
 **Invariants:** MoERouterBoundedness, zkmlProofLiveness, MultiRegionAttestationCoherence
 
+<title>GIEN Phase VI-δ Planetary Mesh: Technical Specification</title>
+<abstract>
+Technical specification for the GIEN Phase VI-δ planetary mesh, defining the recursive SnarkPack architecture, TLA+ constitutional invariant specifications, formal treaty-grade gate definitions, and adversarial stress test definitions supporting formally verified, treaty-rated governance through the 2026–2035 epoch.
+</abstract>
+<content>
+
 ---
 
 ## 1. RECURSIVE SNARKPACK ARCHITECTURE
