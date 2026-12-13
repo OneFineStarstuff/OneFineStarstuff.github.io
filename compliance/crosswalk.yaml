@@ -1,36 +1,93 @@
-# GIEN compliance crosswalk skeleton (B7, WP-114).
-# Validated by schemas/crosswalk.schema.json via scripts/validate_crosswalk.mjs.
-# Fictional governance simulation scaffold: entries are illustrative.
-version: 0.1.0
+# GIEN compliance crosswalk scaffold (B7, WP-114).
+# This is a demonstration map, not a legal applicability opinion or evidence of compliance.
+version: 0.2.0
 catalog_rev: '1165'
+scope_note: >
+  Demonstration-only control hypotheses. No deployment scope, legal applicability,
+  control operation, evidence artifact, or regulator acceptance has been verified.
+  Assign an accountable legal/compliance owner and complete the review metadata
+  before using any mapping for a real system.
 regimes:
   - id: eu-ai-act
     name: EU AI Act
     real: true
-    fiction_note: null
+    applicability_note: >
+      Classify the system under the amended Regulation, determine provider/deployer
+      roles and jurisdiction, and apply each provision-specific date. Chapter III,
+      Sections 1-3 apply from 2027-12-02 for Article 6(2)/Annex III systems and
+      2028-08-02 for Article 6(1)/Annex I systems; other provisions have separate dates.
+    source:
+      title: Regulation (EU) 2024/1689, as amended by Regulation (EU) 2026/1744
+      urls:
+        - https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+        - https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+      version: Consolidated legal text checked 2026-12-13
+      retrieved_at: '2026-12-13'
+      provisions: Articles 6, 9-15, 17-27, 50 and 113; Annexes I, III and IV, as applicable
+    review:
+      status: scope-review-required
+      owner: Legal/compliance owner (deployment-specific; unassigned in this demo)
+      due_date: '2027-03-13'
+      rationale: Applicability depends on system classification, actor, use, product legislation and effective date.
     controls:
       - id: EUAI-01
-        title: Technical documentation (Annex IV)
-        oscal: oscal-ccd-11.1
-        opa: enforced
-        evidence: artefact-digest-required
+        title: Technical documentation planning
+        oscal: oscal-unmapped
+        opa: advisory
+        evidence: demonstration-only; no verified evidence artifact
+        source_provision: Article 11 and Annex IV, when applicable
+        rationale: A documentation workflow may support an operator's evidence process.
+        limitation: A template or generated file does not establish conformity or satisfy all Annex IV elements.
   - id: dora
-    name: DORA
+    name: Digital Operational Resilience Act
     real: true
-    fiction_note: null
+    applicability_note: >
+      Determine whether the entity is within Article 2, any exclusions or simplified
+      regime apply, and identify competent authority and current delegated acts.
+    source:
+      title: Regulation (EU) 2022/2554 and Commission Delegated Regulation (EU) 2025/301
+      urls:
+        - https://eur-lex.europa.eu/eli/reg/2022/2554/oj
+        - https://eur-lex.europa.eu/eli/reg_del/2025/301/oj
+      version: Legal texts checked 2026-12-13
+      retrieved_at: '2026-12-13'
+      provisions: Articles 5-16, 17-23, 24-27, 28-44 and 45; Delegated Regulation 2025/301 Article 5
+    review:
+      status: scope-review-required
+      owner: Legal/compliance owner (deployment-specific; unassigned in this demo)
+      due_date: '2027-03-13'
+      rationale: Financial-entity scope, classification, reporting thresholds and exceptions must be assessed.
     controls:
       - id: DORA-01
-        title: ICT incident reporting hooks
-        oscal: oscal-ir-04
-        opa: enforced
-        evidence: artefact-digest-required
+        title: Major ICT incident reporting workflow
+        oscal: oscal-unmapped
+        opa: advisory
+        evidence: demonstration-only; no verified evidence artifact
+        source_provision: Regulation 2022/2554 Articles 17-23; Delegated Regulation 2025/301 Article 5
+        rationale: A workflow may help capture classification and reporting milestones for a covered entity.
+        limitation: The workflow is not a competent-authority submission and must implement applicable conditions, exceptions and entity-specific rules.
   - id: interstellar-accord
     name: Interstellar AI Governance Accord
     real: false
+    applicability_note: Fictional instrument for the GIEN governance simulation only.
+    source:
+      title: Fictional simulation artifact
+      urls: []
+      version: Fictional; no legal source
+      retrieved_at: '2026-12-13'
+      provisions: None
+    review:
+      status: simulation-only
+      owner: Product governance owner (demo)
+      due_date: '2027-03-13'
+      rationale: This entry is fictional and must not be represented as a treaty or law.
     fiction_note: Fictional treaty instrument of the simulation.
     controls:
       - id: IAGA-01
         title: College shadow-replay acknowledgement
-        oscal: oscal-ca-02
+        oscal: oscal-unmapped
         opa: advisory
         evidence: simulated
+        source_provision: None
+        rationale: Demonstrates a fictional workflow in the simulation.
+        limitation: No legal force, operational enforcement or external evidence.

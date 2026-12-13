@@ -1,26 +1,27 @@
-# SCP Compliance Mapping Matrix
+# Supervisory Control Plane — Legal and Standards Crosswalk
 
-This document maps the Unified AI Supervisory Control Plane (SCP) architectural components to key regulatory requirements across EU AI Act, Basel SR 11-7, and DORA.
+**Review date:** 2026-12-13  
+**Status:** Research aid only; no entity- or deployment-specific legal applicability review has been completed.
 
-| SCP Component | Capability | EU AI Act (Art. 11, 12, 53) | Basel SR 11-7 / SR 26-2 | DORA (ICT Resilience) |
-| :--- | :--- | :--- | :--- | :--- |
-| **SCP Core + GSM** | Formally verified model state transitions. | **Art. 12:** Automatic logging of events. | **SR 11-7:** Model lifecycle governance & change control. | **Art. 6:** ICT Risk Management Framework. |
-| **ZK Prover Pipeline** | Privacy-preserving compliance proofs. | **Art. 11:** Technical documentation for high-risk systems. | **SR 11-7:** Independent validation of model logic. | **Art. 17:** ICT Incident-related reporting. |
-| **PQC-WORM Audit Plane** | Indelible, post-quantum audit trail. | **Art. 12:** Traceability and forensic accountability. | **SR 26-2:** Operational risk management & evidence integrity. | **Art. 12:** Backup policies & recovery procedures. |
-| **GIEN / SIP v3.0** | Federated risk gossip and collective defense. | **Art. 53:** GPAI coordination and information sharing. | **SR 26-2:** Third-party risk & systemic contagion monitoring. | **Art. 31:** Information sharing arrangements. |
-| **Regulator Verifier Node** | Independent verification without data access. | **Annex IV:** Regulator access to documentation and logs. | **SR 11-7:** External audit and supervisory review support. | **Art. 24:** Digital operational resilience testing. |
-| **OmegaActual Kill-Switch** | Hardware-rooted autonomous containment. | **Art. 14:** Human oversight and technical override. | **SR 26-2:** Incident response & rapid containment. | **Art. 11:** Response and recovery planning. |
+This crosswalk describes possible evidence relationships between architecture controls and authoritative instruments. It does not show that the SCP is deployed, that any mapped control operates effectively, that an organization is compliant, or that a regulator has accepted a submission. Each proposed mapping must be reviewed for the actual entity, system, use, jurisdiction, role, source version, effective date and evidence before use.
 
-## Detailed Mapping Notes
+| Instrument and source | Relevant provisions | Possible relationship to SCP capability | Applicability and limitation |
+|---|---|---|---|
+| [EU AI Act, Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj), as amended by [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj) | Article 11 and Annex IV (technical documentation); Article 12 (record-keeping/logs); Article 14 (human oversight); Article 53 (GPAI-provider obligations) | Documentation workflows, event records, human-review controls and source-linked logs may support specified duties when those duties apply. | First classify the system and identify provider/deployer roles. Article 53 is not a general information-sharing duty. Chapter III, Sections 1–3 have amended application dates: 2027-12-02 for Article 6(2)/Annex III systems and 2028-08-02 for Article 6(1)/Annex I systems; other provisions have separate dates. A WORM ledger or verifier node alone does not establish conformity. |
+| [SR 26-2, Revised Guidance on Model Risk Management](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm) | Guidance on model-risk governance, validation and risk-based practices | Inventory, validation, monitoring and change records may support a covered institution’s model-risk process. | Issued 2026-04-17; supersedes SR 11-7 and SR 21-8. The Federal Reserve says it is expected to be most relevant to regulated banking organizations over $30 billion in assets. Determine the applicable agency, institution and model scope; do not use SR 11-7 as current Federal Reserve guidance. |
+| [DORA, Regulation (EU) 2022/2554](https://eur-lex.europa.eu/eli/reg/2022/2554/oj) and [Delegated Regulation (EU) 2025/301](https://eur-lex.europa.eu/eli/reg_del/2025/301/oj) | DORA Articles 5–16 (ICT risk), 17–23 (incident management/reporting), 24–27 (resilience testing), 28–44 (ICT third-party risk), 45 (information-sharing); 2025/301 Article 5 (reporting time limits) | Incident records, recovery tests, third-party registers and information-sharing workflows may support a covered entity’s control environment. | Determine Article 2 entity scope, exclusions, classification criteria, competent authority, holidays and applicable exceptions. For major incidents, 2025/301 sets initial, intermediate and final-report limits, but the workflow is not a regulatory filing and not every AI incident is DORA-reportable. |
+| [NIST AI RMF 1.0](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf) and [NIST AI 600-1](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) | GOVERN, MAP, MEASURE and MANAGE; Generative AI Profile | A versioned crosswalk can organize risk-management activities and evidence against selected outcomes. | Voluntary frameworks, not statutes or certifications. A mapped control is not proof that a NIST outcome is achieved. |
+| [17 CFR 240.17a-4, eCFR](https://www.ecfr.gov/current/title-17/chapter-II/part-240/section-240.17a-4) | Broker-dealer record preservation; paragraph (f) electronic-recordkeeping alternatives | A record system may support preservation, audit-trail, access and production duties for in-scope records. | Applies to specified entities and records with different retention periods. Paragraph (f) permits either the specified audit-trail approach or non-rewriteable, non-erasable storage. A Merkle root, object-lock setting or “zero ledger gaps” assertion alone does not prove compliance. |
+| [GDPR, Regulation (EU) 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj) | Articles 5–6, 9, 25, 28, 32–35 and Chapter V, as relevant | Data-protection controls may support accountable processing and security. | Determine roles, purpose, lawful basis, special-category conditions, data-subject rights, transfers and national law. Redaction or privacy-enhancing technology does not itself establish a lawful basis or compliance. |
 
-### EU AI Act Alignment
-- **Art. 12 (Logging):** The PQC-WORM Audit Plane ensures that all Decision Traces are indelible and searchable by regulators via the Verifier Node.
-- **GPAI Obligations:** SIP v3.0 enables the required transparency for systemic-risk GPAI models without leaking proprietary weights.
+## Crosswalk controls and evidence limits
 
-### Basel SR 11-7 / SR 26-2 Alignment
-- **Independent Validation:** ZK proofs allow third-party auditors to verify that the model's "inner loop" logic (e.g., fairness constraints) matches the approved specification.
-- **Model Risk Governance:** The GSM transition logic ensures that no model can be promoted to "PROD" without a verified ZK proof of compliance.
+- Replace statements that a component “ensures,” “satisfies” or “is compliant” with a claim tied to a specific source provision, control owner, test procedure, result, evidence reference, limitations and review date.
+- Treat formal methods, zero-knowledge proofs, TEE attestations, WORM retention and cryptographic hashes as bounded evidence about their stated inputs and procedures—not as substitutes for legal interpretation, source-data validity, complete control operation or independent assurance.
+- DORA major-incident reporting timelines must be derived from the current instrument and entity context. The 2025/301 schedule is not a universal AI-incident clock.
+- NIST AI RMF and ISO/IEC 42001 are standards/frameworks; neither is itself a statute. Certification, if pursued, requires its own scoped audit and competent certification body.
+- Any sample controls, statuses, thresholds, votes, signatures, hashes, proofs or telemetry shown in the GIEN/Sentinel interface are demonstration data unless a named verification method and retained evidence establish otherwise.
 
-### DORA (Digital Operational Resilience Act)
-- **ICT Resilience:** The TEE-based SCP Core provides a high-availability, tamper-proof command-and-control system for critical financial AI functions.
-- **Incident Reporting:** The Merkle log provides a cryptographically verifiable timeline for root-cause analysis during mandatory ICT incident reporting.
+## References and review ownership
+
+Sources above were checked on 2026-12-13. Before a real deployment or filing, assign an accountable legal/compliance reviewer, record the applicable jurisdiction and source version, and set a review date for every control-level mapping. Local implementation, national transposition, amendments, delegated acts, regulator guidance and contractual terms may change applicability.

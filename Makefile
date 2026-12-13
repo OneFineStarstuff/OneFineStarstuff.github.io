@@ -49,7 +49,7 @@ lint-gsifi-governance:
 	npx --yes markdownlint-cli@0.39.0 --config docs/reports/.markdownlint.json docs/reports/GSIFI_AGI_ASI_GOVERNANCE_BLUEPRINT_2026_2030.md docs/reports/GSIFI_GOVERNANCE_ARTIFACTS_RUNBOOK.md
 
 check-gsifi-governance: validate-gsifi-governance validate-gsifi-governance-module test-gsifi-governance lint-gsifi-governance
-.PHONY: governance-test governance-reports-validate governance-reports-validate-json governance-reports-validate-json-check governance-check
+.PHONY: governance-test governance-reports-validate governance-reports-validate-json governance-reports-validate-json-check governance-check governance-check-inner governance-setup
 
 governance-test:
 	python3 -m unittest discover tool_tests
@@ -64,11 +64,19 @@ governance-reports-validate-json-check:
 	python3 tools/validate_governance_reports.py --json > /tmp/governance_validation.json
 	python3 -c 'import json; p=json.load(open("/tmp/governance_validation.json", "r", encoding="utf-8")); assert p.get("status")=="passed", f"Validator JSON status not passed: {p}"; print("Validator JSON status is passed.")'
 
-governance-check: governance-test governance-reports-validate governance-reports-validate-json-check governance-validate
-.PHONY: governance-setup governance-deps-check governance-lint governance-schema-validate governance-validate governance-artifact-inventory governance-policy-test governance-validator-test governance-evidence-manifest governance-evidence-verify governance-evidence-schema governance-report governance-report-schema governance-check-generated governance-evidence-checks
+UV ?= uv
+GOVERNANCE_VENV ?= .venv
+
+# Create one isolated environment for the aggregate governance checks.
+governance-check:
+	PATH="$(CURDIR)/$(GOVERNANCE_VENV)/bin:$$PATH" $(MAKE) --no-print-directory governance-check-inner
+
+governance-check-inner: governance-test governance-reports-validate governance-reports-validate-json-check governance-validate
 
 governance-setup:
-	python -m pip install -r docs/schemas/requirements-governance.txt
+	$(UV) venv $(GOVERNANCE_VENV)
+	$(UV) pip install --python $(GOVERNANCE_VENV)/bin/python -r requirements-governance-checks.txt
+
 
 governance-deps-check:
 	python docs/schemas/check_dependencies.py

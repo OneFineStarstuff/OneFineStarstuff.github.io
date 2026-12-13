@@ -25,25 +25,35 @@ deny[msg] {
     msg := sprintf("ANSM-R2: off-label claim detected: %v", [claim.text])
 }
 
-# Deny missing mandatory safety information on consumer-facing material.
+# Demonstration-only check: the actual required particulars depend on the
+# product, audience, medium and applicable French advertising rules.
 deny[msg] {
-    material.audience == "consumer"
+    material.safety_information_required == true
     not material.mandatory_safety_information
-    msg := "ANSM-R3: consumer-facing material lacks mandatory safety information"
+    msg := "ANSM-R3: configured material category lacks required safety information"
 }
 
-# Deny unredacted HCP personal data (GDPR minimisation).
+# Demonstration-only privacy checks. Redaction is not treated as a universal
+# GDPR requirement; the policy asks for documented purpose/basis and minimization.
 deny[msg] {
     some r in material.references
     r.contains_hcp_personal_data
-    not r.redacted
-    msg := sprintf("ANSM-R4: unredacted HCP personal data in reference %v", [r.id])
+    not r.purpose_and_basis_documented
+    msg := sprintf("ANSM-R4: purpose and processing basis not documented for reference %v", [r.id])
 }
 
-# Deny unpublished transparency metadata (EU AI Act transparency alignment).
 deny[msg] {
-    not material.ai_assistance_disclosed
-    msg := "ANSM-R5: AI assistance in material preparation not disclosed"
+    some r in material.references
+    r.contains_hcp_personal_data
+    not r.data_minimized
+    msg := sprintf("ANSM-R4: minimization review missing for reference %v", [r.id])
+}
+
+# Internal demo policy only. This is not a general EU AI Act duty to disclose
+# AI assistance used to prepare promotional material.
+deny[msg] {
+    not material.ai_use_review_recorded
+    msg := "ANSM-R5: internal AI-use review metadata missing"
 }
 
 allow {

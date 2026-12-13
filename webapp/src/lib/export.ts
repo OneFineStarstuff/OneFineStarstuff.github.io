@@ -3,26 +3,20 @@
  * CSV and JSON are produced natively; PDF uses jsPDF, lazy-loaded so the core
  * bundle keeps working without it.
  *
- * Honesty model: exports are renderings of the sealed dossier corpus and carry
- * the fictional-simulation disclaimer plus the sealed Merkle root reference.
- * They are NOT evidence: every conformance claim in a regulator-ready export
- * must link an artefact digest (WP-096 evidence contract).
+ * Exports are demonstration renderings, not regulatory filings or evidence of
+ * control operation. Keep the simulation disclaimer attached to every format.
  *
- * Role-gating: supervisor exports carry bands and outcomes only; engineer and
- * educational exports add the full notes from the sealed corpus.
+ * Role-gating: supervisor drill exports carry bands and outcomes only; engineer
+ * and educational exports add the demonstration notes.
  */
-import { REGIMES, CATALOG_REV } from '../data/regimes';
+import { REGIMES } from '../data/regimes';
 import { DRILLS } from '../data/drills';
 import { Role } from '../types/gien';
 
 export const EXPORT_DISCLAIMER =
-  'Fictional governance simulation. GIEN, Omni-Sentinel and all indices, drills, filings, ' +
-  'signatures and Merkle roots shown are simulated artefacts and do not describe real systems. ' +
-  'Rendering of the sealed dossier corpus; not itself evidence.';
-
-/** Sealed corpus provenance for the compliance matrix and drills register (WP-108 data). */
-const SOURCE_DOSSIER = 'GIEN-DOSSIER-2026-320';
-const SOURCE_MERKLE_ROOT = '0x8f2c41d7a96e3b50c4d8f1a6e2b97c05d3e84a61f7b20c9d5e1a3846b0c7f29d';
+  'DEMONSTRATION DATA. GIEN, Omni-Sentinel, all indices, drills, filings, signatures and ' +
+  'cryptographic references are simulated. This export is not legal advice, evidence of control ' +
+  'operation, a compliance determination, a certification or a regulator filing/acceptance.';
 
 export interface ExportDataset {
   /** File stem without extension, e.g. gien-compliance-2026-320. */
@@ -41,24 +35,34 @@ function roleNote(role: Role): string {
 }
 
 export function buildComplianceDataset(role: Role): ExportDataset {
-  const columns = ['Regime', 'Kind', 'OSCAL 1.1.2', 'OPA-Rego', 'Band', 'Note'];
+  const columns = [
+    'Instrument', 'Classification', 'Primary source', 'Source URL(s)', 'Source version',
+    'Provisions', 'Applicability note', 'Mapping status', 'Policy status',
+    'Source reviewed', 'Review due', 'Review owner', 'Mapping rationale'
+  ];
   const rows = REGIMES.map((r) => [
     r.name,
     r.kind,
-    r.oscal,
-    r.opa,
-    r.band,
-    role === 'supervisor' ? r.band + ' - bands and outcomes only' : r.note
+    r.sourceTitle,
+    r.sourceUrls.join(' | ') || 'No external source claimed',
+    r.sourceVersion,
+    r.provisions,
+    r.scopeNote,
+    r.mappingStatus,
+    r.policyStatus,
+    r.reviewedAt,
+    r.reviewDue,
+    r.mappingOwner,
+    role === 'supervisor' ? 'Supervisor view: use source and applicability fields; legal review remains required.' : r.mappingRationale
   ]);
   return {
-    name: 'gien-compliance-2026-320',
-    title: 'GIEN Compliance Matrix - ' + REGIMES.length + ' regimes (OSCAL 1.1.2 / OPA-Rego)',
+    name: 'gien-compliance-reference-2026-12-13',
+    title: 'GIEN Compliance Reference - ' + REGIMES.length + ' illustrative entries',
     columns,
     rows,
     meta: {
-      'Catalog rev': CATALOG_REV,
-      'Sealed corpus': SOURCE_DOSSIER + ' (compliance matrix and drills register)',
-      'Sealed Merkle root': SOURCE_MERKLE_ROOT,
+      'Data status': 'DEMONSTRATION DATA; no legal applicability or control effectiveness is asserted',
+      'Source review date': '2026-12-13',
       'Export role': roleNote(role)
     },
     disclaimer: EXPORT_DISCLAIMER
@@ -84,8 +88,8 @@ export function buildDrillsDataset(role: Role): ExportDataset {
     columns,
     rows,
     meta: {
-      'Sealed corpus': SOURCE_DOSSIER + ' (compliance matrix and drills register)',
-      'Sealed Merkle root': SOURCE_MERKLE_ROOT,
+      'Data status': 'DEMONSTRATION DATA; no verified drill execution is asserted',
+      'Dataset reference': 'GIEN drill fixtures (simulation-only)',
       'Export role': roleNote(role)
     },
     disclaimer: EXPORT_DISCLAIMER
@@ -160,7 +164,7 @@ export async function downloadPdf(ds: ExportDataset): Promise<void> {
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(12);
-  doc.text('TOP SECRET // SUPERVISORY EYES ONLY', pw / 2, y, { align: 'center' });
+  doc.text('DEMONSTRATION DATA // NOT A REGULATORY FILING', pw / 2, y, { align: 'center' });
   y += 20;
   doc.setFontSize(14);
   doc.text(ds.title, margin, y, { maxWidth: usable });
