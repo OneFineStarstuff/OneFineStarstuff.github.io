@@ -1,14 +1,18 @@
 # GIEN Phase VI-δ Planetary Mesh: Technical Specification
 
+<title>GIEN Phase VI-δ Planetary Mesh Technical Specification</title>
+<abstract>Historical fictional specification, not verified evidence or a regulatory submission.</abstract>
+<content>
+
+> **DEMONSTRATION DATA:** Historical fictional scenario. Claims, statuses, treaties,
+> attestations, and submission language below are not verified evidence or legal
+> conclusions. Real-world applicability requires legal review.
+
 **Version:** 1.0.0 (Phase VI-δ) | **Epoch:** 2026–2035
 **Status:** TREATY-RATED / FORMALLY VERIFIED
 **Invariants:** MoERouterBoundedness, zkmlProofLiveness, MultiRegionAttestationCoherence
 
-<title>GIEN Phase VI-δ Planetary Mesh: Technical Specification</title>
-<abstract>
-Technical specification for the GIEN Phase VI-δ planetary mesh, defining the recursive SnarkPack architecture, TLA+ constitutional invariant specifications, formal treaty-grade gate definitions, and adversarial stress test definitions supporting formally verified, treaty-rated governance through the 2026–2035 epoch.
-</abstract>
-<content>
+**Historical description:** Technical specification for the GIEN Phase VI-δ planetary mesh, defining the recursive SnarkPack architecture, TLA+ constitutional invariant specifications, formal treaty-grade gate definitions, and adversarial stress test definitions supporting formally verified, treaty-rated governance through the 2026–2035 epoch.
 
 ---
 

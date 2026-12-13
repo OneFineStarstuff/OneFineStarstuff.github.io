@@ -8,7 +8,7 @@ interface Props {
 
 /**
  * A5 (WP-114): accessible sparkline. No animation (motion safety), no
- * Math.random (A1), role="img" with a full text summary for screen readers.
+ * unseeded randomness (A1), role="img" with a full text summary for screen readers.
  */
 export default function Sparkline({ label, values, unit = '' }: Props) {
   const titleId = useId();

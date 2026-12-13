@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-/** A3 (WP-114): p(doom) renders inside its GREEN band from bands.json, never hardcoded here. */
+/** A3 (WP-114): compare the rendered ensemble percentage to the shared simulated threshold. */
 test('rendered p(doom) sits inside its bands.json GREEN threshold', async ({ page }) => {
   const bands = JSON.parse(readFileSync(resolve(process.cwd(), 'webapp/src/data/bands.json'), 'utf-8'));
   const greenBelow: number = bands.lowerIsBetter.p_doom_pct.greenBelow;

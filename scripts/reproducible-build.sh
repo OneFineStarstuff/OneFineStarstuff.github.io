@@ -23,7 +23,7 @@ build_once dist-a
 build_once dist-b
 
 hashlist() {
-  find "$1" -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | awk '{print $1}' | sha256sum | awk '{print $1}'
+  (cd "$1" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | awk '{print $1}')
 }
 
 A=$(hashlist webapp/dist-a)
