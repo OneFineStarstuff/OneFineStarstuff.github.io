@@ -42,6 +42,9 @@ jobs:
       - name: Install Python deps
         run: pip install pyyaml jsonschema dilithium-py pytest
 
+      - name: Install locked Solidity dependencies
+        run: npm ci --prefix governance_blueprint/contracts
+
       - name: Install OPA
         run: |
           curl -sSL -o /usr/local/bin/opa https://openpolicyagent.org/downloads/v0.70.0/opa_linux_amd64_static
