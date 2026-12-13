@@ -1,5 +1,13 @@
 # Changelog
 
+
+## WP-176 - Export watermark coverage and provenance refresh (2026-12-13)
+
+- Export provenance refreshed to the sealed dossier-2026-346 fixture: src/lib/export.ts now derives the sealed corpus ID and the frozen Merkle root from src/data/dossier-2026-346.ts instead of the stale WP-108-era dossier-2026-320 constants, and the export stems and titles follow the same lineage (gien-compliance-2026-346 / gien-drills-2026-346).
+- CSV watermark gap closed: toCsv now appends the full sealed-corpus metadata block (sealed corpus, frozen Merkle root, export role) and the fictional-simulation disclaimer after the data rows, every field through the existing formula-injection guard. JSON already carried both; PDF carried the disclaimer.
+- PDF per-page watermark added: every page of the regulator-style PDF now carries a light diagonal SIMULATED DATA - NOT EVIDENCE watermark under the existing end-of-document disclaimer, so a single page can never be mistaken for evidence on its own.
+- Fictional-simulation labeling preserved on every view and export.
+
 ## WP-172 - Dashboard, briefing, and evidence fixture upgrade to dossier-2026-346 (2026-12-12)
 
 - New sealed fixture src/data/dossier-2026-346.ts transcribed from GIEN-DOSSIER-2026-346 (WP-169, PR #360, merged 2026-12-12 09:53:45Z): frozen root 0xdb4afde61955ed18327b1838f15e908a7a3b6afefb3c7b1339712e046e9d2732, PQC signature blocks, 13 index tiles, the console domain board with dossier-346 notes, drills, and regimes.
