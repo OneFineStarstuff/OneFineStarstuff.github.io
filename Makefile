@@ -64,18 +64,18 @@ governance-reports-validate-json-check:
 	python3 tools/validate_governance_reports.py --json > /tmp/governance_validation.json
 	python3 -c 'import json; p=json.load(open("/tmp/governance_validation.json", "r", encoding="utf-8")); assert p.get("status")=="passed", f"Validator JSON status not passed: {p}"; print("Validator JSON status is passed.")'
 
-UV ?= uv
+PYTHON ?= python3
 GOVERNANCE_VENV ?= .venv
 
-# Create one isolated environment for the aggregate governance checks.
-governance-check:
+# Provision one isolated environment before running the aggregate checks.
+governance-check: governance-setup
 	PATH="$(CURDIR)/$(GOVERNANCE_VENV)/bin:$$PATH" $(MAKE) --no-print-directory governance-check-inner
 
 governance-check-inner: governance-test governance-reports-validate governance-reports-validate-json-check governance-validate
 
 governance-setup:
-	$(UV) venv $(GOVERNANCE_VENV)
-	$(UV) pip install --python $(GOVERNANCE_VENV)/bin/python -r requirements-governance-checks.txt
+	$(PYTHON) -m venv $(GOVERNANCE_VENV)
+	$(GOVERNANCE_VENV)/bin/python -m pip install -r requirements-governance-checks.txt
 
 
 governance-deps-check:

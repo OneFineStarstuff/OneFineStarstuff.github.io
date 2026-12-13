@@ -12,6 +12,62 @@ default allow := false
 
 material := input.material
 
+# Reject incomplete or malformed inputs so missing fields cannot pass by omission.
+deny[msg] {
+    not is_object(input.material)
+    msg := "ANSM: material must be a JSON object"
+}
+
+deny[msg] {
+    is_object(material)
+    not is_array(material.claims)
+    msg := "ANSM: material.claims must be an array"
+}
+
+deny[msg] {
+    is_object(material)
+    not is_array(material.references)
+    msg := "ANSM: material.references must be an array"
+}
+
+deny[msg] {
+    is_object(material)
+    not is_boolean(material.safety_information_required)
+    msg := "ANSM: material.safety_information_required must be a boolean"
+}
+
+deny[msg] {
+    is_object(material)
+    not is_boolean(material.ai_use_review_recorded)
+    msg := "ANSM: material.ai_use_review_recorded must be a boolean"
+}
+
+deny[msg] {
+    some claim in material.claims
+    not is_boolean(claim.in_approved_scope)
+    msg := "ANSM: each claim must include a boolean in_approved_scope value"
+}
+
+deny[msg] {
+    some r in material.references
+    not is_boolean(r.contains_hcp_personal_data)
+    msg := "ANSM: each reference must state whether it contains HCP personal data"
+}
+
+deny[msg] {
+    some r in material.references
+    r.contains_hcp_personal_data
+    not is_boolean(r.purpose_and_basis_documented)
+    msg := sprintf("ANSM-R4: purpose/basis review missing for reference %v", [r.id])
+}
+
+deny[msg] {
+    some r in material.references
+    r.contains_hcp_personal_data
+    not is_boolean(r.data_minimized)
+    msg := sprintf("ANSM-R4: minimization review missing for reference %v", [r.id])
+}
+
 # Deny unless the submission carries a substantiation evidence digest.
 deny[msg] {
     not material.substantiation_digest

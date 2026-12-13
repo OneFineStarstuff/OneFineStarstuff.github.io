@@ -1,5 +1,5 @@
 /**
- * M4 (WP-110): regulator-ready export utilities for the GIEN supervisory console.
+ * M4 (WP-110): demonstration export utilities for the GIEN supervisory console.
  * CSV and JSON are produced natively; PDF uses jsPDF, lazy-loaded so the core
  * bundle keeps working without it.
  *
