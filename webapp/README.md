@@ -21,6 +21,7 @@ React 18 + TypeScript, Vite, Tailwind CSS, React Router, Lucide React, Web Crypt
 - **WP-134 (delivered):** briefing, evidence, and Dashboard fixtures upgraded to the sealed dossier-2026-336 lineage; evidence payloads now embed the inline G-SRI/S_sys/p(doom) daily-close series (GIEN-DOSSIER-2026-332 -> -336); honesty model unchanged, dossier-2026-330 retained as archive.
 - **WP-161 (delivered):** briefing, evidence, and Dashboard fixtures upgraded to the sealed dossier-2026-342 lineage; evidence payloads now embed the inline G-SRI/S_sys/p(doom) daily-close series (GIEN-DOSSIER-2026-338 -> -342, with the dossier-339 point labeled as the flagged pre-window-close provisional filing per runbook A-06); honesty model unchanged, dossier-2026-336 retained as archive.
 - **WP-172 (delivered):** briefing, evidence, and Dashboard fixtures upgraded to the sealed dossier-2026-346 weekly-aggregation lineage; the inline series now runs GIEN-DOSSIER-2026-338 -> -346, with closes 340 through 346 taken from the sealed weekly aggregation; honesty model unchanged, dossier-2026-342 retained as archive.
+- **WP-176 (delivered):** export watermark coverage and provenance refresh in src/lib/export.ts: the sealed-corpus ID and frozen Merkle root now derive from the dossier-2026-346 fixture (replacing the stale dossier-2026-320 constants), CSV exports carry the full metadata block plus the fictional-simulation disclaimer, and every PDF page carries a diagonal SIMULATED DATA - NOT EVIDENCE watermark.
 - **WP-116:** ANSM profile promoted advisory -> enforced in the compliance matrix (PROMO-R11 college adjudication, 2026-11-19, 5/5, zero denies); Dashboard fixture upgraded to dossier-2026-321 (dossier-2026-318 retained as archive); drills register updated (R-2026-321 executed/CONTAINED; DRILL-055 Cobalt-Trellis planned, freeze vote 2026-11-21, live week of 2026-11-23).
 
 ## Run
@@ -31,7 +32,7 @@ React 18 + TypeScript, Vite, Tailwind CSS, React Router, Lucide React, Web Crypt
 
 ## Exports (M4)
 
-The compliance matrix and drills register pages carry an Export menu (PDF / CSV / JSON). Every export is a rendering of the sealed dossier corpus, carries the sealed Merkle root and the fictional-simulation disclaimer, and is not itself evidence. Supervisor exports contain bands and outcomes only; engineer and educational exports add the full notes, mirroring the on-screen role gating. CSV fields with formula-injection prefixes (=, +, -, @, tab) are guarded.
+The compliance matrix and drills register pages carry an Export menu (PDF / CSV / JSON). Every export is a rendering of the sealed dossier corpus, carries the sealed Merkle root and the fictional-simulation disclaimer, and is not itself evidence. Supervisor exports contain bands and outcomes only; engineer and educational exports add the full notes, mirroring the on-screen role gating. CSV fields with formula-injection prefixes (=, +, -, @, tab) are guarded. PDF pages carry a light diagonal per-page SIMULATED DATA - NOT EVIDENCE watermark (WP-176).
 
 ## Promotion gates (M4)
 
