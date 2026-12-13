@@ -3,6 +3,11 @@
  * CSV and JSON are produced natively; PDF uses jsPDF, lazy-loaded so the core
  * bundle keeps working without it.
  *
+ * WP-176: watermark coverage and provenance refresh. Exports now derive the
+ * sealed corpus ID and frozen Merkle root from the dossier-2026-346 fixture,
+ * CSV carries the full metadata block plus the disclaimer, and every PDF page
+ * carries a diagonal SIMULATED DATA - NOT EVIDENCE watermark.
+ *
  * Honesty model: exports are renderings of the sealed dossier corpus and carry
  * the fictional-simulation disclaimer plus the sealed Merkle root reference.
  * They are NOT evidence: every conformance claim in a regulator-ready export
@@ -13,6 +18,7 @@
  */
 import { REGIMES, CATALOG_REV } from '../data/regimes';
 import { DRILLS } from '../data/drills';
+import { DOSSIER_346 } from '../data/dossier-2026-346';
 import { Role } from '../types/gien';
 
 export const EXPORT_DISCLAIMER =
@@ -20,12 +26,15 @@ export const EXPORT_DISCLAIMER =
   'signatures and Merkle roots shown are simulated artefacts and do not describe real systems. ' +
   'Rendering of the sealed dossier corpus; not itself evidence.';
 
-/** Sealed corpus provenance for the compliance matrix and drills register (WP-108 data). */
-const SOURCE_DOSSIER = 'GIEN-DOSSIER-2026-320';
-const SOURCE_MERKLE_ROOT = '0x8f2c41d7a96e3b50c4d8f1a6e2b97c05d3e84a61f7b20c9d5e1a3846b0c7f29d';
+/** Per-page PDF watermark text (WP-176). */
+export const PDF_WATERMARK = 'SIMULATED DATA - NOT EVIDENCE';
+
+/** Sealed corpus provenance, sourced from the sealed dossier-2026-346 fixture (WP-176). */
+const SOURCE_DOSSIER = DOSSIER_346.dossierId;
+const SOURCE_MERKLE_ROOT = DOSSIER_346.merkleRoot;
 
 export interface ExportDataset {
-  /** File stem without extension, e.g. gien-compliance-2026-320. */
+  /** File stem without extension, e.g. gien-compliance-2026-346. */
   name: string;
   title: string;
   columns: string[];
@@ -51,7 +60,7 @@ export function buildComplianceDataset(role: Role): ExportDataset {
     role === 'supervisor' ? r.band + ' - bands and outcomes only' : r.note
   ]);
   return {
-    name: 'gien-compliance-2026-320',
+    name: 'gien-compliance-2026-346',
     title: 'GIEN Compliance Matrix - ' + REGIMES.length + ' regimes (OSCAL 1.1.2 / OPA-Rego)',
     columns,
     rows,
@@ -79,7 +88,7 @@ export function buildDrillsDataset(role: Role): ExportDataset {
     d.note
   ]);
   return {
-    name: 'gien-drills-2026-320',
+    name: 'gien-drills-2026-346',
     title: 'GIEN Supervisory Digital Twin - Drills Register',
     columns,
     rows,
@@ -102,6 +111,13 @@ function csvField(v: string): string {
 export function toCsv(ds: ExportDataset): string {
   const lines = [ds.columns.map(csvField).join(',')];
   for (const row of ds.rows) lines.push(row.map(csvField).join(','));
+  // WP-176: provenance and the disclaimer travel with the CSV too, so a CSV
+  // fragment extracted from the file still carries its simulated-data label.
+  lines.push('');
+  Object.keys(ds.meta).forEach((k) => {
+    lines.push([csvField(k), csvField(ds.meta[k])].join(','));
+  });
+  lines.push([csvField('Disclaimer'), csvField(ds.disclaimer)].join(','));
   return lines.join('\r\n') + '\r\n';
 }
 
@@ -141,7 +157,11 @@ export function downloadBlob(filename: string, mime: string, content: string): v
   URL.revokeObjectURL(url);
 }
 
-/** Regulator-style PDF via lazy-loaded jsPDF: banner, metadata, wrapped table, disclaimer. */
+/**
+ * Regulator-style PDF via lazy-loaded jsPDF: banner, metadata, wrapped table,
+ * disclaimer, plus a light diagonal per-page watermark (WP-176) so a single
+ * page torn out of the document can never pass as evidence on its own.
+ */
 export async function downloadPdf(ds: ExportDataset): Promise<void> {
   const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
@@ -211,6 +231,16 @@ export async function downloadPdf(ds: ExportDataset): Promise<void> {
     doc.text(ln, margin, y);
     y += 11;
   });
+
+  // WP-176: per-page diagonal watermark, drawn last so it sits under nothing.
+  const pages = doc.getNumberOfPages();
+  for (let p = 1; p <= pages; p++) {
+    doc.setPage(p);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(36);
+    doc.setTextColor(215);
+    doc.text(PDF_WATERMARK, pw / 2, ph / 2 + 80, { angle: 45, align: 'center' });
+  }
 
   doc.save(ds.name + '.pdf');
 }
