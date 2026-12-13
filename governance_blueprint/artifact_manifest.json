@@ -13,15 +13,15 @@
     "regulatory_playbook_mapping_2026_2035.csv": "4b7fe3dd0ba9d7371d1e7df30c9611f0cf346bc9f9680def62f144b575f9605d",
     "validation/validate_artifacts.py": "ac533ba7c4f7a1343d6c53f1f7a8496eb6a040053bf16e2cf7e78f47584e103e",
     "validation/selftest_validate_artifacts.py": "fba29645b2b8e6b851aac1c85079ec8ce387653441486b5a38db101ba685862d",
-    "validation/selftest_generate_artifact_manifest.py": "5014624d23c6b1026cda4be839dac2456e1e84e99ae2fe615ccd671a8bed2ca9",
+    "validation/selftest_generate_artifact_manifest.py": "7ca83abdfc3f80aab87cb4b6c061d231af3ae6cf60735533f328ed9f665d8cde",
     "rollout_plan_2026_2030.yaml": "2d735de1f810f23828f9798154ac5dfe50460b4e583909ea8b677dfeafb26061",
     "opa/release_gate.rego": "3a8b5e3a4c90e78bfd5f9dee1f4ca4927d198238aa18679e4a78aa94623d453c",
     "opa/systemic_risk_guardrails.rego": "5eb9d5f7061aa0f03194d505c8eb3347cbac00138ff3ce28ec1b71bee5382ab7",
     "validation/generate_artifact_manifest.py": "661132e08d8de47f733e31c4aa60ac9c9d0f9f9927b6272c707f44454565eba7",
-    "validation/run_validation_suite.py": "ecbafa3d556fd799bca7a5e19d3acc0f157c40a1d53bb2feb773c0a21ee66899",
+    "validation/run_validation_suite.py": "7a2a5ef9819315d8b8b3136c9d6a4f39681c9fe4c149d3c5a80e01084f728b46",
     "validation/lint_python_sources.py": "52b36b1427679624fd9778dc93cb7b318b4c882930e78c0947a37d5185dafae9",
     "validation/validate_dashboard_links.py": "e854e2c61ac6e31f880fce8e28c6ed95856d13a85fdfdbcf124df74925b1461a",
-    "validation/selftest_run_validation_suite.py": "a635de637ef8589f9c097eb082b6e44addb0fb11ed53d5c1d99e2e9312094c4b"
+    "validation/selftest_run_validation_suite.py": "1d9201b9a6afad04786a6c9cad813124b218c038326dabe606a4facd5aca0c17"
   },
   "external_artifacts": {
     "REGULATOR_READY_AGI_ASI_TECHNICAL_REPORT_2026_2030.md": "b590161a765704a9d320dcfa1fae2f8285bc816fc56cf25062e11c3f27bcdbee"

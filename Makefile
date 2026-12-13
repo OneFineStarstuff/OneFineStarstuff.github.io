@@ -50,7 +50,6 @@ lint-gsifi-governance:
 
 check-gsifi-governance: validate-gsifi-governance validate-gsifi-governance-module test-gsifi-governance lint-gsifi-governance
 .PHONY: governance-test governance-reports-validate governance-reports-validate-json governance-reports-validate-json-check governance-check
-.PHONY: governance-test governance-reports-validate governance-validate-json governance-validate-json-check governance-check
 
 governance-test:
 	python3 -m unittest discover tool_tests
@@ -65,11 +64,8 @@ governance-reports-validate-json-check:
 	python3 tools/validate_governance_reports.py --json > /tmp/governance_validation.json
 	python3 -c 'import json; p=json.load(open("/tmp/governance_validation.json", "r", encoding="utf-8")); assert p.get("status")=="passed", f"Validator JSON status not passed: {p}"; print("Validator JSON status is passed.")'
 
-governance-check: governance-test governance-reports-validate governance-reports-validate-json-check
-governance-check: governance-test governance-validate governance-validate-json-check
-.PHONY: governance-setup governance-deps-check governance-lint governance-schema-validate governance-artifact-inventory governance-policy-test governance-validator-test governance-evidence-manifest governance-evidence-verify governance-evidence-schema governance-report governance-report-schema governance-check-generated
-governance-check: governance-test governance-reports-validate governance-validate-json-check
-.PHONY: governance-setup governance-deps-check governance-lint governance-validate governance-artifact-inventory governance-policy-test governance-validator-test governance-evidence-manifest governance-evidence-verify governance-evidence-schema governance-report governance-report-schema governance-check-generated governance-evidence-checks
+governance-check: governance-test governance-reports-validate governance-reports-validate-json-check governance-validate
+.PHONY: governance-setup governance-deps-check governance-lint governance-schema-validate governance-validate governance-artifact-inventory governance-policy-test governance-validator-test governance-evidence-manifest governance-evidence-verify governance-evidence-schema governance-report governance-report-schema governance-check-generated governance-evidence-checks
 
 governance-setup:
 	python -m pip install -r docs/schemas/requirements-governance.txt
@@ -80,6 +76,8 @@ governance-deps-check:
 governance-lint:
 	yamllint -c .yamllint docs/schemas/agi_asi_governance_profile_2026_2030.yaml
 	python -m json.tool docs/schemas/compliance_control_mapping.json > /dev/null
+
+governance-validate: governance-schema-validate
 
 governance-schema-validate: governance-deps-check governance-lint
 	python docs/schemas/governance_artifacts_validation.py

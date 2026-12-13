@@ -1,10 +1,8 @@
 name: gien-trust-gates
 
-# WP-119 (CI trust gate wiring, wave P0 of the EU AI Act / DORA compliance plan).
-# Wakes the dormant WP-114 backbone: determinism scan, crosswalk validation,
-# OSCAL drift diff, reproducible build, e2e trust invariants.
-# Action pinning: tags are used here; the neutral PR #218 lane owns pinning every
-# action to an immutable SHA before production use. Simulated governance artefact.
+# WP-119 wired the WP-114 backbone. WP-163 pins every action to a full commit
+# SHA. The organization policy rejects floating tags before any job is created
+# (startup_failure). Checkout and setup-node use the SHAs already trusted on main.
 on: [push, pull_request]
 permissions:
   contents: read
@@ -12,44 +10,109 @@ jobs:
   determinism:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Determinism scan (Math.random ban, A1 companion)
-        run: |
-          chmod +x scripts/determinism_scan.sh
-          ./scripts/determinism_scan.sh
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Determinism scan (executable Math.random ban, A1 companion)
+        run: sh scripts/determinism_scan.sh
   crosswalk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Validate compliance crosswalk (B7)
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4
+        with:
+          node-version: "22"
+      - name: Test OSCAL drift comparison
+        run: node --test scripts/oscal_diff.test.mjs
+      - name: Validate compliance crosswalk (B7, draft 2020-12)
         run: |
-          npm install --no-save yaml@^2 ajv@^8
+          npm install --no-save --no-package-lock --no-audit --no-fund yaml@2 ajv@8
           node scripts/validate_crosswalk.mjs
   oscal-diff:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
+      - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4
+        with:
+          node-version: "22"
       - name: OSCAL drift diff vs base (exit 2 keeps the gate red)
+        env:
+          BASE_REF: ${{ github.base_ref }}
         run: |
-          git fetch origin main
-          node scripts/oscal_diff.mjs --base origin/main
+          set -eu
+          npm install --no-save --no-package-lock --no-audit --no-fund yaml@2
+          git fetch --no-tags origin "$BASE_REF"
+          git show "origin/${BASE_REF}:compliance/crosswalk.yaml" > "$RUNNER_TEMP/base-crosswalk.yaml"
+          node scripts/crosswalk_snapshot.mjs "$RUNNER_TEMP/base-crosswalk.yaml" "$RUNNER_TEMP/prev.json"
+          node scripts/crosswalk_snapshot.mjs compliance/crosswalk.yaml "$RUNNER_TEMP/next.json"
+          node scripts/oscal_diff.mjs "$RUNNER_TEMP/prev.json" "$RUNNER_TEMP/next.json"
   reproducible-build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: "Reproducible build gate (A4; prints REPRODUCIBLE: <hash> or exits 1)"
-        run: |
-          chmod +x scripts/reproducible-build.sh
-          ./scripts/reproducible-build.sh
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4
+        with:
+          node-version: "22"
+      - name: "Same-run webapp build consistency (A4; prints SAME-RUN-CONSISTENT: <hash> or exits 1)"
+        run: sh scripts/reproducible-build.sh
   e2e:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Install webapp deps and Playwright
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4
+        with:
+          node-version: "22"
+      - name: Install webapp dependencies and Playwright
         run: |
-          cd webapp && npm install && npx playwright install --with-deps
+          npm install --prefix webapp --no-audit --no-fund
+          npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test@1.49.1
+          npx playwright install --with-deps chromium
       - name: Watermark and p(doom) trust invariants (A2, A3)
-        run: npx playwright test tests/e2e/watermark.spec.ts tests/e2e/pdoom.spec.ts
+        run: npx playwright test tests/e2e/watermark.spec.ts tests/e2e/pdoom.spec.ts --config tests/e2e/playwright.config.ts
+
+  release-gate:
+    name: release-gate
+    if: always()
+    needs:
+      - determinism
+      - crosswalk
+      - oscal-diff
+      - reproducible-build
+      - e2e
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every applicable trust check to pass
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DETERMINISM_RESULT: ${{ needs.determinism.result }}
+          CROSSWALK_RESULT: ${{ needs.crosswalk.result }}
+          OSCAL_RESULT: ${{ needs.oscal-diff.result }}
+          BUILD_RESULT: ${{ needs.reproducible-build.result }}
+          E2E_RESULT: ${{ needs.e2e.result }}
+        run: |
+          set -eu
+          failed=0
+          check_result() {
+            name="$1"
+            result="$2"
+            allow_skipped="$3"
+            if [ "$result" = "success" ]; then
+              echo "PASS: $name"
+            elif [ "$result" = "skipped" ] && [ "$allow_skipped" = "yes" ]; then
+              echo "SKIP: $name (not applicable to this event)"
+            else
+              echo "FAIL: $name returned $result"
+              failed=1
+            fi
+          }
+          check_result determinism "$DETERMINISM_RESULT" no
+          check_result crosswalk "$CROSSWALK_RESULT" no
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            check_result oscal-diff "$OSCAL_RESULT" no
+          else
+            check_result oscal-diff "$OSCAL_RESULT" yes
+          fi
+          check_result reproducible-build "$BUILD_RESULT" no
+          check_result e2e "$E2E_RESULT" no
+          exit "$failed"
