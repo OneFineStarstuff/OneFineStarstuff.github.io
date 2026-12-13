@@ -11,7 +11,7 @@ if [ ! -f webapp/package.json ]; then
   exit 2
 fi
 
-npm install --prefix webapp --no-audit --no-fund
+npm ci --prefix webapp
 rm -rf webapp/dist-a webapp/dist-b webapp/dist
 (cd webapp && npx tsc --noEmit)
 
