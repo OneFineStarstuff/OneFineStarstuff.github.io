@@ -231,7 +231,7 @@ Five production-grade reference architectures and their associated trust/complia
 
 ### 3.2 Trust/Compliance Stack Components
 
-```
+```text
 ┌──────────────────────────────────────────────────────────────────┐
 │  TRUST / COMPLIANCE STACK                                        │
 ├──────────────────────────────────────────────────────────────────┤
@@ -394,7 +394,7 @@ Specialised governance for G-SIFIs and financial institutions covering the Finan
 
 ### 5.3 Credit Scoring AI — Fairness Architecture
 
-```
+```text
 Credit Application → Pre-processing (PII removal, proxy detection)
     → Model Inference (XGBoost / Neural Net)
     → Fairness Gate (DI ≥ 0.80, SHAP explanations)
@@ -822,7 +822,7 @@ Integration of Sentinel AI Governance Platform v2.4, Enterprise AI Agent Interop
 
 ### 10.1 Integrated Platform Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────┐
 │                    ENTERPRISE AI GOVERNANCE PLATFORM                 │
 ├──────────────┬──────────────┬──────────────┬───────────────────────┤

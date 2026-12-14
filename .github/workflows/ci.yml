@@ -1,3 +1,4 @@
+---
 name: Python CI
 
 on:
@@ -34,5 +35,5 @@ jobs:
           else
             echo "No root tests directory."
           fi
-      - name: Validate source-controlled EU AI Act application dates
+      - name: Validate EU AI Act timeline registry
         run: python3 scripts/validate_eu_ai_act_timeline.py --check

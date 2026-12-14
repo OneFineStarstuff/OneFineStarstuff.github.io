@@ -1,17 +1,22 @@
-import sys
+import importlib.util
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-
-from scripts.validate_eu_ai_act_timeline import (
-    BEGIN_MARKER,
-    END_MARKER,
-    load_registry,
-    render_block,
-    validate_marked_block,
+VALIDATOR_PATH = ROOT / "scripts" / "validate_eu_ai_act_timeline.py"
+SPEC = importlib.util.spec_from_file_location(
+    "validate_eu_ai_act_timeline", VALIDATOR_PATH
 )
+if SPEC is None or SPEC.loader is None:
+    raise ImportError(f"Cannot load timeline validator from {VALIDATOR_PATH}")
+VALIDATOR = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(VALIDATOR)
+
+BEGIN_MARKER = VALIDATOR.BEGIN_MARKER
+END_MARKER = VALIDATOR.END_MARKER
+load_registry = VALIDATOR.load_registry
+render_block = VALIDATOR.render_block
+validate_marked_block = VALIDATOR.validate_marked_block
 
 
 class EuAiActTimelineTests(unittest.TestCase):
@@ -43,7 +48,7 @@ class EuAiActTimelineTests(unittest.TestCase):
 
     def test_marked_block_validation_rejects_stale_content(self):
         expected = render_block(self.registry)
-        valid_document = f"Intro\\n{expected}\\nRemainder\\n"
+        valid_document = f"Intro\n{expected}\nRemainder\n"
         self.assertEqual(
             validate_marked_block(valid_document, expected, "fixture.md"),
             [],
@@ -58,15 +63,19 @@ class EuAiActTimelineTests(unittest.TestCase):
         expected = render_block(self.registry)
         missing_errors = validate_marked_block("no block", expected, "fixture.md")
         self.assertTrue(
-            any("expected exactly one generated milestone block" in error
-                for error in missing_errors)
+            any(
+                "expected exactly one generated milestone block" in error
+                for error in missing_errors
+            )
         )
         duplicate_errors = validate_marked_block(
-            f"{expected}\\n{expected}", expected, "fixture.md"
+            f"{expected}\n{expected}", expected, "fixture.md"
         )
         self.assertTrue(
-            any("expected exactly one generated milestone block" in error
-                for error in duplicate_errors)
+            any(
+                "expected exactly one generated milestone block" in error
+                for error in duplicate_errors
+            )
         )
 
 

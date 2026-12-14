@@ -76,7 +76,9 @@ def load_registry(path: Path) -> dict[str, Any]:
     }
     missing = required_ids - ids
     if missing:
-        raise ValueError(f"registry is missing required milestone ids: {sorted(missing)}")
+        raise ValueError(
+            f"registry is missing required milestone ids: {sorted(missing)}"
+        )
     return payload
 
 
@@ -133,7 +135,9 @@ def validate_marked_block(text: str, expected_block: str, path: str) -> list[str
     try:
         end = text.index(END_MARKER, start) + len(END_MARKER)
     except ValueError:
-        return [f"{path}: generated milestone end marker appears before its start marker"]
+        return [
+            f"{path}: generated milestone end marker appears before its start marker"
+        ]
     observed = text[start:end]
     if observed != expected_block:
         return [f"{path}: generated milestone block is stale"]
@@ -163,7 +167,9 @@ def validate_repository(root: Path = ROOT) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
-    parser.add_argument("--check", action="store_true", help="check registry/document synchronization")
+    parser.add_argument(
+        "--check", action="store_true", help="check registry/document synchronization"
+    )
     args = parser.parse_args()
 
     errors = validate_repository(args.root.resolve())
@@ -172,7 +178,9 @@ def main() -> int:
             print(f"FAIL: {error}")
         return 1
 
-    print("PASS: EU AI Act legal milestone registry and canonical plan blocks are synchronized.")
+    print(
+        "PASS: EU AI Act legal milestone registry and canonical plan blocks are synchronized."
+    )
     return 0
 
 
