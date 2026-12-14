@@ -35,6 +35,19 @@ jobs:
           else
             echo "No root tests directory."
           fi
-      - name: Validate EU AI Act timeline registry
-        run: >-
-          python3 scripts/validate_eu_ai_act_timeline.py --check
+
+  eu-ai-act-timeline:
+    name: EU AI Act timeline validation
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Set up Python 3.12
+        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b
+        with:
+          python-version: "3.12"
+      - name: Validate source-controlled application dates
+        run: python3 scripts/validate_eu_ai_act_timeline.py --check
+      - name: Test EU AI Act timeline registry
+        run: python3 -m unittest discover -s tests -p test_eu_ai_act_timeline.py -v
