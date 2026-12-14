@@ -6,9 +6,9 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
-let server;
-let exports;
-let drills;
+let server = null;
+let exports = null;
+let drills = null;
 
 before(async () => {
   server = await createServer({
@@ -62,22 +62,29 @@ test('supervisor PDF renders the restricted dataset', async () => {
   }
 });
 
-for (const role of ['engineer', 'educational']) {
-  test(`${role} drill exports retain full details`, () => {
-    const dataset = exports.buildDrillsDataset(role);
-    assert.deepEqual(dataset.columns, ['Drill', 'Date', 'Mode', 'Outcome', 'Convergence', 'Target', 'Replay determinism', 'Band', 'Note']);
-    assert.deepEqual(dataset.rows, drills.map((drill) => [
-      `${drill.id} ${drill.name}`,
-      drill.date,
-      drill.mode,
-      drill.outcome,
-      drill.convergence || '-',
-      drill.target,
-      drill.replayDeterminism,
-      drill.band,
-      drill.note
-    ]));
-    assert.equal(JSON.parse(exports.toJson(dataset)).records[0].Note, drills[0].note);
-    assert.ok(exports.toCsv(dataset).includes(drills[0].note));
-  });
+/** Assert that a non-supervisor role retains the full drill export details. */
+function assertFullDrillExport(role) {
+  const dataset = exports.buildDrillsDataset(role);
+  assert.deepEqual(dataset.columns, ['Drill', 'Date', 'Mode', 'Outcome', 'Convergence', 'Target', 'Replay determinism', 'Band', 'Note']);
+  assert.deepEqual(dataset.rows, drills.map((drill) => [
+    `${drill.id} ${drill.name}`,
+    drill.date,
+    drill.mode,
+    drill.outcome,
+    drill.convergence || '-',
+    drill.target,
+    drill.replayDeterminism,
+    drill.band,
+    drill.note
+  ]));
+  assert.equal(JSON.parse(exports.toJson(dataset)).records[0].Note, drills[0].note);
+  assert.ok(exports.toCsv(dataset).includes(drills[0].note));
 }
+
+test('engineer drill exports retain full details', () => {
+  assertFullDrillExport('engineer');
+});
+
+test('educational drill exports retain full details', () => {
+  assertFullDrillExport('educational');
+});

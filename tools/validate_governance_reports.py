@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Validate governance report artifacts for required XML-like wrappers and section anchors."""
+"""Validate governance report artifacts for required XML-like wrappers and
+section anchors.
+"""
 
 from __future__ import annotations
 
@@ -68,11 +70,20 @@ REPORT_RULES = {
         "## 6. DevSecOps operational verification checklist",
     ],
     "docs/reports/NAVIGATING_AI_SAFETY_GLOBAL_GOVERNANCE_SENTINEL_V24.md": [
-        "## 2. Regulator Evidence Layer — Article-Level Traceability and OSCAL Validation",
-        "## 7. Engineering and DevSecOps Appendix — Reference Implementation Plan (React/TypeScript/Vite + Firebase)",
+        (
+            "## 2. Regulator Evidence Layer — Article-Level Traceability and OSCAL "
+            "Validation"
+        ),
+        (
+            "## 7. Engineering and DevSecOps Appendix — Reference Implementation "
+            "Plan (React/TypeScript/Vite + Firebase)"
+        ),
     ],
     "docs/reports/SENTINEL_AI_GOVERNANCE_PLATFORM_MASTER_BLUEPRINT_2026_2035.md": [
-        "## 2. Global AI Governance and Safety — Institutional Architecture and Enforceable Standards",
+        (
+            "## 2. Global AI Governance and Safety — Institutional Architecture "
+            "and Enforceable Standards"
+        ),
         (
             "## 4. Enterprise AI Agent Interoperability Protocol (EAIP) — "
             "Full Specification"
@@ -243,94 +254,128 @@ def _schema_required_sets(schema_path: Path) -> tuple[set[str], set[str], list[s
     return root_required, item_required, errors
 
 
-def validate_manifest(
-    path: Path, report_paths: list[str], schema_path: Path | None = None
-) -> list[str]:
-    errors: list[str] = []
-    if not path.exists():
-        return [f"missing file: {path}"]
-
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
-        return [f"{path}: invalid JSON ({exc})"]
-
-    if not isinstance(data, dict):
-        return [f"{path}: manifest root must be an object"]
-
+def _manifest_requirements(
+    schema_path: Path | None,
+) -> tuple[set[str], set[str], list[str]]:
+    """Resolve required manifest fields, using the schema when it is available."""
     root_required = {"version", "report_pack", "reports"}
     item_required = {"path", "audience", "required"}
+    errors: list[str] = []
     if schema_path is not None and schema_path.exists():
-        (
-            schema_root_required,
-            schema_item_required,
-            schema_errors,
-        ) = _schema_required_sets(schema_path)
+        schema_root, schema_item, schema_errors = _schema_required_sets(schema_path)
         errors.extend(schema_errors)
-        if schema_root_required:
-            root_required = schema_root_required
-        if schema_item_required:
-            item_required = schema_item_required
+        if schema_root:
+            root_required = schema_root
+        if schema_item:
+            item_required = schema_item
+    return root_required, item_required, errors
 
-    for field in sorted(root_required):
+
+def _validate_manifest_fields(
+    path: Path, data: dict, required_fields: set[str]
+) -> list[str]:
+    """Check required root fields and the manifest's non-empty string fields."""
+    errors: list[str] = []
+    for field in sorted(required_fields):
         if field not in data:
             errors.append(f"{path}: missing required manifest field '{field}'")
+    for field in ("version", "report_pack"):
+        value = data.get(field)
+        if field in required_fields and (
+            not isinstance(value, str) or not value.strip()
+        ):
+            errors.append(f"{path}: '{field}' must be a non-empty string")
+    return errors
 
-    version = data.get("version")
-    if "version" in root_required and (
-        not isinstance(version, str) or not version.strip()
-    ):
-        errors.append(f"{path}: 'version' must be a non-empty string")
 
-    report_pack = data.get("report_pack")
-    if "report_pack" in root_required and (
-        not isinstance(report_pack, str) or not report_pack.strip()
-    ):
-        errors.append(f"{path}: 'report_pack' must be a non-empty string")
+def _validate_manifest_entry(
+    path: Path, index: int, report: object, required_fields: set[str]
+) -> tuple[list[str], str | None]:
+    """Validate one manifest entry and return its declared report path."""
+    errors: list[str] = []
+    if not isinstance(report, dict):
+        return [f"{path}: reports[{index}] must be an object"], None
+    for field in sorted(required_fields):
+        if field not in report:
+            errors.append(
+                f"{path}: reports[{index}] missing required field '{field}'"
+            )
 
-    reports = data.get("reports")
-    if not isinstance(reports, list):
-        return [f"{path}: 'reports' must be a list"]
+    report_path = report.get("path")
+    if not isinstance(report_path, str):
+        errors.append(f"{path}: reports[{index}].path must be a string")
+        manifest_path = None
+    else:
+        manifest_path = report_path
+        if not (ROOT / report_path).exists():
+            errors.append(
+                f"{path}: reports[{index}].path does not exist ({report_path})"
+            )
+    if not isinstance(report.get("audience"), str):
+        errors.append(f"{path}: reports[{index}].audience must be a string")
+    if not isinstance(report.get("required"), bool):
+        errors.append(f"{path}: reports[{index}].required must be a boolean")
+    return errors, manifest_path
 
+
+def _validate_manifest_entries(
+    path: Path, reports: list, required_fields: set[str]
+) -> tuple[list[str], set[str]]:
+    """Validate every manifest report entry and collect its string path."""
+    errors: list[str] = []
     manifest_paths: set[str] = set()
-    for idx, report in enumerate(reports):
-        if not isinstance(report, dict):
-            errors.append(f"{path}: reports[{idx}] must be an object")
-            continue
-        for field in sorted(item_required):
-            if field not in report:
-                errors.append(
-                    f"{path}: reports[{idx}] missing required field '{field}'"
-                )
+    for index, report in enumerate(reports):
+        entry_errors, manifest_path = _validate_manifest_entry(
+            path, index, report, required_fields
+        )
+        errors.extend(entry_errors)
+        if manifest_path is not None:
+            manifest_paths.add(manifest_path)
+    return errors, manifest_paths
 
-        report_path = report.get("path")
-        audience = report.get("audience")
-        required = report.get("required")
-        if not isinstance(report_path, str):
-            errors.append(f"{path}: reports[{idx}].path must be a string")
-        else:
-            manifest_paths.add(report_path)
-            abs_report_path = ROOT / report_path
-            if not abs_report_path.exists():
-                errors.append(
-                    f"{path}: reports[{idx}].path does not exist ({report_path})"
-                )
-        if not isinstance(audience, str):
-            errors.append(f"{path}: reports[{idx}].audience must be a string")
-        if not isinstance(required, bool):
-            errors.append(f"{path}: reports[{idx}].required must be a boolean")
 
+def _validate_manifest_path_sets(
+    path: Path, report_paths: list[str], manifest_paths: set[str]
+) -> list[str]:
+    """Report missing or unexpected report paths relative to the source inventory."""
+    errors: list[str] = []
     missing = set(report_paths) - manifest_paths
     if missing:
         errors.append(f"{path}: missing report entries {sorted(missing)}")
     unexpected = manifest_paths - set(report_paths)
     if unexpected:
         errors.append(f"{path}: unexpected report entries {sorted(unexpected)}")
+    return errors
 
+
+def validate_manifest(
+    path: Path, report_paths: list[str], schema_path: Path | None = None
+) -> list[str]:
+    """Validate manifest JSON, its required fields, and its report inventory."""
+    if not path.exists():
+        return [f"missing file: {path}"]
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return [f"{path}: invalid JSON ({exc})"]
+    if not isinstance(data, dict):
+        return [f"{path}: manifest root must be an object"]
+
+    root_required, item_required, errors = _manifest_requirements(schema_path)
+    errors.extend(_validate_manifest_fields(path, data, root_required))
+    reports = data.get("reports")
+    if not isinstance(reports, list):
+        return [f"{path}: 'reports' must be a list"]
+    entry_errors, manifest_paths = _validate_manifest_entries(
+        path, reports, item_required
+    )
+    errors.extend(entry_errors)
+    errors.extend(_validate_manifest_path_sets(path, report_paths, manifest_paths))
     return errors
 
 
 def validate_manifest_schema(path: Path) -> list[str]:
+    """Check the JSON schema's declared root and report-entry requirements."""
     errors: list[str] = []
     if not path.exists():
         return [f"missing file: {path}"]
@@ -351,7 +396,8 @@ def validate_manifest_schema(path: Path) -> list[str]:
     missing_root_required = expected_root_required - set(required)
     if missing_root_required:
         errors.append(
-            f"{path}: schema missing root required fields {sorted(missing_root_required)}"
+            f"{path}: schema missing root required fields "
+            f"{sorted(missing_root_required)}"
         )
 
     props = schema.get("properties")
@@ -374,13 +420,15 @@ def validate_manifest_schema(path: Path) -> list[str]:
     missing_item_required = expected_item_required - set(item_required)
     if missing_item_required:
         errors.append(
-            f"{path}: schema missing report item required fields {sorted(missing_item_required)}"
+            f"{path}: schema missing report item required fields "
+            f"{sorted(missing_item_required)}"
         )
 
     return errors
 
 
 def collect_validation_errors() -> tuple[list[str], int]:
+    """Run the report, index, manifest, and schema checks and count reports."""
     all_errors: list[str] = []
     report_count = 0
     for rel_path, headings in REPORT_RULES.items():
@@ -397,6 +445,7 @@ def collect_validation_errors() -> tuple[list[str], int]:
 
 
 def main() -> int:
+    """Parse CLI options, run report validation, and print the selected output."""
     parser = argparse.ArgumentParser(
         description="Validate governance report pack artifacts."
     )
@@ -441,7 +490,8 @@ def main() -> int:
     else:
         print("Governance report validation passed.")
         print(
-            f"Validated {report_count} report files, 1 report index README, 1 manifest, and 1 schema."
+            f"Validated {report_count} report files, 1 report index README, "
+            "1 manifest, and 1 schema."
         )
     return 0
 

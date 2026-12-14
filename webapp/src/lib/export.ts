@@ -120,11 +120,11 @@ export function toCsv(ds: ExportDataset): string {
 /** Serialize the dataset to its versioned JSON representation. */
 export function toJson(ds: ExportDataset): string {
   const records = ds.rows.map((row) => {
-    const o: Record<string, string> = {};
-    ds.columns.forEach((c, i) => {
-      o[c] = row[i];
+    const record: Record<string, string> = {};
+    ds.columns.forEach((column, index) => {
+      record[column] = row[index];
     });
-    return o;
+    return record;
   });
   const json = JSON.stringify(
     {
@@ -145,12 +145,12 @@ export function toJson(ds: ExportDataset): string {
 export function downloadBlob(filename: string, mime: string, content: string): void {
   const blob = new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  const downloadAnchor = document.createElement('a');
+  downloadAnchor.href = url;
+  downloadAnchor.download = filename;
+  document.body.appendChild(downloadAnchor);
+  downloadAnchor.click();
+  downloadAnchor.remove();
   URL.revokeObjectURL(url);
 }
 
@@ -164,8 +164,9 @@ export async function downloadPdf(ds: ExportDataset): Promise<void> {
   const usable = pw - 2 * margin;
   let y = margin;
 
-  const ensure = (h: number) => {
-    if (y + h > ph - margin) {
+  /** Add a new page whenever the requested content would exceed the margin. */
+  const ensure = (requiredHeight: number) => {
+    if (y + requiredHeight > ph - margin) {
       doc.addPage();
       y = margin;
     }
@@ -195,6 +196,7 @@ export async function downloadPdf(ds: ExportDataset): Promise<void> {
   const total = capped.reduce((a, b) => a + b, 0);
   const widths = capped.map((w) => (w / total) * usable);
 
+  /** Draw a wrapped table row and keep subsequent rows within page bounds. */
   const drawRow = (cells: string[], bold: boolean) => {
     doc.setFont('courier', bold ? 'bold' : 'normal');
     doc.setFontSize(8);
