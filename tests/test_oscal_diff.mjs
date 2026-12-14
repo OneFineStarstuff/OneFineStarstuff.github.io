@@ -14,6 +14,7 @@ test('snapshot diff detects changes and rejects missing regimes', (t) => {
   const prev = join(dir, 'prev.json');
   const next = join(dir, 'next.json');
   writeFileSync(prev, JSON.stringify(snapshot));
+  /** Run the diff CLI against the temporary snapshots and supplied flags. */
   const run = (...args) => spawnSync(process.execPath, [script, prev, next, ...args], { encoding: 'utf8' });
   writeFileSync(next, JSON.stringify(snapshot));
   const unchanged = run();

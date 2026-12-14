@@ -7,11 +7,11 @@ import { DOSSIER_346 } from './dossier-2026-346';
 // declares root_recomputable: false. The evidence quote age tile has no drawer:
 // its index id is outside the WP-096 contract enum.
 const ROOT = DOSSIER_346.merkleRoot;
-const D = DOSSIER_346.dossierId;
+const DOSSIER_ID = DOSSIER_346.dossierId;
 
 const ARTIFACT = {
   type: 'sealed-dossier-corpus',
-  dossier_id: D,
+  dossier_id: DOSSIER_ID,
   digest: ROOT,
   merkle_root: ROOT,
   path: 'GIEN_Daily_Dossier_2026-12-12.md'
@@ -23,6 +23,7 @@ const VERIFICATION = {
   notes: 'Static fixture: leaf-level recomputation only. The WORM leaf set is not exposed in the daily corpus, so the sealed root cannot be recomputed in-browser; the Merkle inspector reports this honestly.'
 };
 
+/** Build a typed demonstration evidence record linked to the sealed dossier. */
 function ev(
   id: EvidenceIndexId,
   name: string,
@@ -36,7 +37,14 @@ function ev(
 ): EvidencePayload {
   return {
     index: { id, name, semantics },
-    current: { value, unit, band: 'GREEN', delta_24h: delta, window_id: D, epoch_trend: trend },
+    current: {
+      value,
+      unit,
+      band: 'GREEN',
+      delta_24h: delta,
+      window_id: DOSSIER_ID,
+      epoch_trend: trend
+    },
     ...(series ? { series } : {}),
     controls: controls.map((c) => ({ ...c, layer: 'simulation' as const })),
     artifacts: [ARTIFACT],
@@ -92,7 +100,10 @@ export const EVIDENCE_346: Record<EvidenceIndexId, EvidencePayload> = {
   p_doom: ev('p_doom', 'Ensemble p(doom)', 'Ensemble estimate of catastrophic-outcome probability from the SDT scenario library.', 0.05, '%', 0, 'HELD at the 0.05% kernel floor (floor reached in dossier-337; no further decrement claimed).', [
     { control_id: 'CD-02', regimes: [R_NIST] },
     { control_id: 'CD-10', regimes: ['Galactic Treaty Framework'] }
-  ], { inline: [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05], notes: SERIES_NOTE + ' p(doom) is HELD at the 0.05% kernel floor across the whole series (floor reached in dossier-337).' }),
+  ], {
+    inline: [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
+    notes: `${SERIES_NOTE} p(doom) is HELD at the 0.05% kernel floor across the whole series (floor reached in dossier-337).`
+  }),
   p_doom_kernel: ev('p_doom_kernel', 'Kernel density p(doom)', 'Kernel-density estimate of catastrophic-outcome probability.', 0.05, '%', 0, 'Kernel floor steady.', [
     { control_id: 'CD-02', regimes: [R_NIST] },
     { control_id: 'CD-10', regimes: ['Galactic Treaty Framework'] }

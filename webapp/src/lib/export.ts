@@ -28,12 +28,14 @@ export interface ExportDataset {
   disclaimer: string;
 }
 
+/** Describe which demonstration details the export includes for the selected role. */
 function roleNote(role: Role): string {
   if (role === 'supervisor') return 'bands and outcomes only';
   if (role === 'engineer') return 'full notes (Governance Engineer)';
   return 'full notes (Educational)';
 }
 
+/** Build the role-scoped demonstration compliance reference dataset. */
 export function buildComplianceDataset(role: Role): ExportDataset {
   const columns = [
     'Instrument', 'Classification', 'Primary source', 'Source URL(s)', 'Source version',

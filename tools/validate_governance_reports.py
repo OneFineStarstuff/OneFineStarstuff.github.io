@@ -73,12 +73,21 @@ REPORT_RULES = {
     ],
     "docs/reports/SENTINEL_AI_GOVERNANCE_PLATFORM_MASTER_BLUEPRINT_2026_2035.md": [
         "## 2. Global AI Governance and Safety — Institutional Architecture and Enforceable Standards",
-        "## 4. Enterprise AI Agent Interoperability Protocol (EAIP) — Full Specification",
+        (
+            "## 4. Enterprise AI Agent Interoperability Protocol (EAIP) — "
+            "Full Specification"
+        ),
         "## 7. Dashboard and Widget Specifications — UX and Visualization Architecture",
     ],
-    "docs/reports/SENTINEL_AI_GOVERNANCE_PLATFORM_MASTER_BLUEPRINT_2026_2035_EDITION_2.md": [
+    (
+        "docs/reports/SENTINEL_AI_GOVERNANCE_PLATFORM_MASTER_BLUEPRINT_2026_2035_"
+        "EDITION_2.md"
+    ): [
         "## 2. Delta Register — Changes from Edition 1 and Refreshed Baselines",
-        "## 4. Deep Component Specifications — Interface Contracts and Data Models",
+        (
+            "## 4. Deep Component Specifications — Interface Contracts and Data "
+            "Models"
+        ),
         "## 7. Extended Widget Contracts — Component APIs and Interaction Model",
     ],
 }
@@ -136,6 +145,7 @@ def markdown_without_fenced_code_blocks(text: str) -> str:
 
 
 def validate_file(path: Path, required_headings: list[str]) -> list[str]:
+    """Check one report for required wrappers and section headings."""
     errors: list[str] = []
     if not path.exists():
         return [f"missing file: {path}"]
@@ -172,6 +182,7 @@ def validate_file(path: Path, required_headings: list[str]) -> list[str]:
 
 
 def validate_readme_index(path: Path, report_paths: list[str]) -> list[str]:
+    """Ensure the report index links every expected report and validation resource."""
     errors: list[str] = []
     if not path.exists():
         return [f"missing file: {path}"]
@@ -188,7 +199,8 @@ def validate_readme_index(path: Path, report_paths: list[str]) -> list[str]:
         )
     if "governance_reports_manifest.schema.json" not in text:
         errors.append(
-            f"{path}: missing schema reference 'governance_reports_manifest.schema.json'"
+            f"{path}: missing schema reference "
+            "'governance_reports_manifest.schema.json'"
         )
 
     if "python3 -m unittest discover tool_tests" not in text:
@@ -197,13 +209,15 @@ def validate_readme_index(path: Path, report_paths: list[str]) -> list[str]:
         errors.append(f"{path}: missing validator command in validation instructions")
     if "make governance-check" not in text:
         errors.append(
-            f"{path}: missing make command 'make governance-check' in validation instructions"
+            f"{path}: missing make command 'make governance-check' "
+            "in validation instructions"
         )
 
     return errors
 
 
 def _schema_required_sets(schema_path: Path) -> tuple[set[str], set[str], list[str]]:
+    """Read required root and report-item fields from a JSON schema."""
     errors: list[str] = []
     try:
         schema = json.loads(schema_path.read_text(encoding="utf-8"))

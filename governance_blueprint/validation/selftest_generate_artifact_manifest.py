@@ -99,17 +99,24 @@ class GenerateArtifactManifestTests(unittest.TestCase):
                 "../bad.py\n"
             )
 
-        with mock.patch.object(gm.subprocess, "run", return_value=_Result()):
-            files = gm._default_files()
+        with (
+            mock.patch.object(gm.subprocess, "run", return_value=_Result()),
+            mock.patch.object(gm, "sha256_of", return_value="test-digest"),
+        ):
+            manifest = gm.build_manifest(preserve_timestamp=False)
+        files = manifest["artifacts"]
         self.assertIn("validation/selftest_run_validation_suite.py", files)
         self.assertFalse(any(".." in file_path for file_path in files))
 
     def test_default_files_falls_back_when_git_invocation_fails(self) -> None:
         """Fall back to configured self-tests if Git times out."""
         timeout = gm.subprocess.TimeoutExpired(cmd="git", timeout=10)
-        with mock.patch.object(gm.subprocess, "run", side_effect=timeout):
-            files = gm._default_files()
-        self.assertIn("validation/selftest_tmp.py", files)
+        with (
+            mock.patch.object(gm.subprocess, "run", side_effect=timeout),
+            mock.patch.object(gm, "sha256_of", return_value="test-digest"),
+        ):
+            manifest = gm.build_manifest(preserve_timestamp=False)
+        self.assertIn("validation/selftest_tmp.py", manifest["artifacts"])
 
     def test_check_fails_when_manifest_payload_differs(self) -> None:
         """Fail check mode when a stored manifest field changes."""
