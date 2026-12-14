@@ -1,5 +1,13 @@
 # Changelog
 
+## WP-179 - Dashboard, briefing, evidence, and export provenance upgrade to dossier-2026-348 (2026-12-14)
+
+- New sealed fixture src/data/dossier-2026-348.ts transcribed from GIEN-DOSSIER-2026-348 (WP-178, PR #371, merged 2026-12-14 11:04:37Z): frozen root 0x08bf1cc28a840eedeb6e3fec5bde5ae3ef1aa964b91407ec9ee33d083429f970, PQC signature blocks, 13 index tiles, the console domain board with dossier-348 notes, drills, and regimes.
+- New src/data/evidence-2026-348.ts: 12 WP-096-contract evidence payloads from the sealed dossier-348 values. Inline G-SRI runs 24.2 -> 23.2 and S_sys runs 0.159 -> 0.149 across GIEN-DOSSIER-2026-338 -> -348. p(doom) stays 0.05% HELD at the kernel floor. Closes 347 and 348 are the sealed light-cycle and Monday editions, not interpolations. The dossier-339 point remains the flagged pre-window-close provisional filing (WP-144, runbook A-06 flag). Honesty model unchanged (root_recomputable: false; the QUOTE tile stays outside the drawer contract).
+- Dashboard stat cards updated to the dossier-348 values (G-SRI 23.2 new epoch low; TEE record held at 99.7% with the 30th window at or above 99.6% and ZTAI-02 at its 61st closed window; zkML record held at 99.5% with p99 3.4 s, DI 0.939, Stage C day 47). BriefingViewer and export provenance (gien-compliance-2026-348 / gien-drills-2026-348) follow the same sealed root. dossier-2026-346 retained as archive.
+- Fictional-simulation labeling preserved on every view and export.
+
+
 
 ## WP-176 - Export watermark coverage and provenance refresh (2026-12-13)
 
