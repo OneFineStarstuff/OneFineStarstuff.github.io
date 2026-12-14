@@ -59,7 +59,7 @@ export function buildComplianceDataset(role: Role): ExportDataset {
   ]);
   return {
     name: 'gien-compliance-reference-2026-12-13',
-    title: 'GIEN Compliance Reference - ' + REGIMES.length + ' illustrative entries',
+    title: `GIEN Compliance Reference - ${REGIMES.length} illustrative entries`,
     columns,
     rows,
     meta: {
@@ -71,6 +71,7 @@ export function buildComplianceDataset(role: Role): ExportDataset {
   };
 }
 
+/** Build the role-scoped demonstration digital-twin drill dataset. */
 export function buildDrillsDataset(role: Role): ExportDataset {
   const columns = role === 'supervisor'
     ? ['Drill ID', 'Outcome', 'Band']
@@ -78,7 +79,7 @@ export function buildDrillsDataset(role: Role): ExportDataset {
   const rows = DRILLS.map((d) => role === 'supervisor'
     ? [d.id, d.outcome, d.band]
     : [
-        d.id + ' ' + d.name,
+        `${d.id} ${d.name}`,
         d.date,
         d.mode,
         d.outcome,
@@ -103,18 +104,20 @@ export function buildDrillsDataset(role: Role): ExportDataset {
 }
 
 /** CSV field with formula-injection guard (=, +, -, @, tab prefixes get a leading quote). */
-function csvField(v: string): string {
-  const s = String(v);
-  const guarded = /^[=+\-@\t]/.test(s) ? "'" + s : s;
-  return /[",\n]/.test(guarded) ? '"' + guarded.replace(/"/g, '""') + '"' : guarded;
+function csvField(field: string): string {
+  const value = String(field);
+  const guarded = /^[=+\-@\t]/.test(value) ? `'${value}` : value;
+  return /[",\n]/.test(guarded) ? `"${guarded.replace(/"/g, '""')}"` : guarded;
 }
 
+/** Serialize the dataset to CSV, escaping cells and guarding formula prefixes. */
 export function toCsv(ds: ExportDataset): string {
   const lines = [ds.columns.map(csvField).join(',')];
   for (const row of ds.rows) lines.push(row.map(csvField).join(','));
-  return lines.join('\r\n') + '\r\n';
+  return `${lines.join('\r\n')}\r\n`;
 }
 
+/** Serialize the dataset to its versioned JSON representation. */
 export function toJson(ds: ExportDataset): string {
   const records = ds.rows.map((row) => {
     const o: Record<string, string> = {};
@@ -123,22 +126,22 @@ export function toJson(ds: ExportDataset): string {
     });
     return o;
   });
-  return (
-    JSON.stringify(
-      {
-        export: ds.name,
-        title: ds.title,
-        meta: ds.meta,
-        columns: ds.columns,
-        records,
-        disclaimer: ds.disclaimer
-      },
-      null,
-      2
-    ) + '\n'
+  const json = JSON.stringify(
+    {
+      export: ds.name,
+      title: ds.title,
+      meta: ds.meta,
+      columns: ds.columns,
+      records,
+      disclaimer: ds.disclaimer
+    },
+    null,
+    2
   );
+  return `${json}\n`;
 }
 
+/** Trigger a browser download for a text export. */
 export function downloadBlob(filename: string, mime: string, content: string): void {
   const blob = new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
@@ -178,9 +181,9 @@ export async function downloadPdf(ds: ExportDataset): Promise<void> {
 
   doc.setFont('courier', 'normal');
   doc.setFontSize(9);
-  Object.keys(ds.meta).forEach((k) => {
+  Object.keys(ds.meta).forEach((metadataKey) => {
     ensure(12);
-    doc.text(k + ': ' + ds.meta[k], margin, y, { maxWidth: usable });
+    doc.text(`${metadataKey}: ${ds.meta[metadataKey]}`, margin, y, { maxWidth: usable });
     y += 12;
   });
   y += 6;
@@ -222,5 +225,5 @@ export async function downloadPdf(ds: ExportDataset): Promise<void> {
     y += 11;
   });
 
-  doc.save(ds.name + '.pdf');
+  doc.save(`${ds.name}.pdf`);
 }
