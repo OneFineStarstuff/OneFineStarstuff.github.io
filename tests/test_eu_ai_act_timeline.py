@@ -45,7 +45,9 @@ class EuAiActTimelineTests(unittest.TestCase):
         # Equal-date milestones must retain the registry's explicit order.
         self.assertLess(
             block.index("Specified amended Article 5 provisions apply"),
-            block.index("Transition for certain pre-existing synthetic-content systems"),
+            block.index(
+                "Transition for certain pre-existing synthetic-content systems"
+            ),
         )
         self.assertIn("not the application date for every high-risk obligation", block)
         self.assertIn(BEGIN_MARKER, block)
