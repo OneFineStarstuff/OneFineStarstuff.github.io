@@ -8,6 +8,11 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import YAML from 'yaml';
 
+/**
+ * Creates a deterministic OSCAL-compatible snapshot keyed by stable regime identifiers.
+ * @param {object} doc Parsed crosswalk document.
+ * @returns {{rev: string, regimes: Record<string, string[]>}} Snapshot revision and controls.
+ */
 export function createCrosswalkSnapshot(doc) {
   const regimes = Object.create(null);
   for (const regime of doc.regimes ?? []) {
@@ -25,6 +30,7 @@ export function createCrosswalkSnapshot(doc) {
   return { rev: String(doc.catalog_rev), regimes };
 }
 
+/** Reads the YAML crosswalk and writes its stable JSON snapshot to the requested path. */
 function main() {
   const [src, dest] = process.argv.slice(2);
   if (!src || !dest) {

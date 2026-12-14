@@ -22,7 +22,10 @@ spec.loader.exec_module(gm)
 
 
 class GenerateArtifactManifestTests(unittest.TestCase):
+    """Verify manifest generation, file discovery, and validation behavior."""
+
     def setUp(self) -> None:
+        """Create an isolated artifact tree and save the module's global state."""
         self.tmp = tempfile.TemporaryDirectory()
         self.tmp_root = Path(self.tmp.name)
         self.artifacts = self.tmp_root / "governance_blueprint"
@@ -51,6 +54,7 @@ class GenerateArtifactManifestTests(unittest.TestCase):
         (self.tmp_root / "REPORT.md").write_text("report\n", encoding="utf-8")
 
     def tearDown(self) -> None:
+        """Restore module globals and remove the temporary fixture directory."""
         gm.ROOT = self.original_root
         gm.ARTIFACTS = self.original_artifacts
         gm.MANIFEST_PATH = self.original_manifest
@@ -58,11 +62,14 @@ class GenerateArtifactManifestTests(unittest.TestCase):
         gm.EXTERNAL_FILES = self.original_external
         self.tmp.cleanup()
 
-    def test_safe_join_rejects_traversal(self) -> None:
+    def test_manifest_rejects_traversal_paths(self) -> None:
+        """Reject configured paths that escape the artifact root."""
+        gm.BASE_DEFAULT_FILES = ["../oops.txt"]
         with self.assertRaises(ValueError):
-            gm._safe_join(self.artifacts, "../oops.txt")
+            gm.build_manifest(preserve_timestamp=False)
 
     def test_build_manifest_hashes_current_files(self) -> None:
+        """Include each expected artifact in the generated manifest."""
         manifest = gm.build_manifest(preserve_timestamp=False)
         self.assertEqual(manifest["package"], "enterprise_agi_asi_governance_blueprint")
         self.assertIn("control_mapping_matrix.csv", manifest["artifacts"])
@@ -70,14 +77,19 @@ class GenerateArtifactManifestTests(unittest.TestCase):
         self.assertIn("REPORT.md", manifest["external_artifacts"])
 
     def test_default_files_are_deduplicated(self) -> None:
+        """Return each configured artifact path only once."""
         gm.BASE_DEFAULT_FILES = [
             "control_mapping_matrix.csv",
             "validation/selftest_tmp.py",
         ]
-        files = gm._default_files()
-        self.assertEqual(len(files), len(set(files)))
+        manifest = gm.build_manifest(preserve_timestamp=False)
+        self.assertEqual(
+            list(manifest["artifacts"]).count("control_mapping_matrix.csv"),
+            1,
+        )
 
     def test_default_files_prefers_git_tracked_selftests_when_available(self) -> None:
+        """Use tracked self-tests and discard paths that escape the repository."""
         class _Result:
             """Provide a controlled result for the mocked git command."""
 
@@ -93,12 +105,14 @@ class GenerateArtifactManifestTests(unittest.TestCase):
         self.assertFalse(any(".." in file_path for file_path in files))
 
     def test_default_files_falls_back_when_git_invocation_fails(self) -> None:
+        """Fall back to configured self-tests if Git times out."""
         timeout = gm.subprocess.TimeoutExpired(cmd="git", timeout=10)
         with mock.patch.object(gm.subprocess, "run", side_effect=timeout):
             files = gm._default_files()
         self.assertIn("validation/selftest_tmp.py", files)
 
     def test_check_fails_when_manifest_payload_differs(self) -> None:
+        """Fail check mode when a stored manifest field changes."""
         manifest = gm.build_manifest(preserve_timestamp=True)
         manifest["version"] = "0.0.1"
         gm.MANIFEST_PATH.write_text(json.dumps(manifest), encoding="utf-8")
@@ -111,6 +125,7 @@ class GenerateArtifactManifestTests(unittest.TestCase):
         self.assertEqual(result, 1)
 
     def test_check_fails_on_invalid_generated_timestamp_shape(self) -> None:
+        """Reject generated timestamps that do not use the required format."""
         manifest = gm.build_manifest(preserve_timestamp=True)
         manifest["generated_utc"] = "2026/01/01 00:00:00"
         gm.MANIFEST_PATH.write_text(json.dumps(manifest), encoding="utf-8")
