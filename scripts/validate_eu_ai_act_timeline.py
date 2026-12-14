@@ -89,10 +89,8 @@ def _display_date(iso_date: str) -> str:
 
 def render_block(registry: dict[str, Any]) -> str:
     """Render the same dated legal summary for each canonical implementation plan."""
-    milestones = sorted(
-        registry["milestones"],
-        key=lambda item: (item["date"], item["id"]),
-    )
+    # Python's stable sort preserves source order for same-date milestones.
+    milestones = sorted(registry["milestones"], key=lambda item: item["date"])
     lines = [
         BEGIN_MARKER,
         "**Amended EU AI Act application-date matrix (source-controlled):**",

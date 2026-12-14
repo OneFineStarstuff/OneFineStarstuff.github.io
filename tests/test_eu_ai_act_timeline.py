@@ -42,6 +42,11 @@ class EuAiActTimelineTests(unittest.TestCase):
         block = render_block(self.registry)
         self.assertIn("| 2 December 2027 |", block)
         self.assertIn("| 2 August 2028 |", block)
+        # Equal-date milestones must retain the registry's explicit order.
+        self.assertLess(
+            block.index("Specified amended Article 5 provisions apply"),
+            block.index("Transition for certain pre-existing synthetic-content systems"),
+        )
         self.assertIn("not the application date for every high-risk obligation", block)
         self.assertIn(BEGIN_MARKER, block)
         self.assertIn(END_MARKER, block)
