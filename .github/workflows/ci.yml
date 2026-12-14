@@ -34,3 +34,5 @@ jobs:
           else
             echo "No root tests directory."
           fi
+      - name: Validate source-controlled EU AI Act application dates
+        run: python3 scripts/validate_eu_ai_act_timeline.py --check
