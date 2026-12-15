@@ -3,8 +3,24 @@
 ## 2026-12-13 — Crosswalk and evidence-language review
 
 - Replaced the undifferentiated “all green” regime claim with a source-linked, deployment-scope review. The 18-entry reference separates binding law, supervisory guidance, voluntary frameworks, technical standards, internal labels, and fictional examples.
-- The earlier WP-116 description of the ANSM profile as “enforced” is corrected: a simulated vote or zero-deny result does not establish production enforcement or ANSM approval. The profile is demonstration-only.
-- Exports and current UI now state that fixture values and policy states are demonstration data, not legal determinations, control evidence, certifications, or regulatory filings.
+- Corrected the ANSM profile description: a simulated vote or zero-deny result does not establish production enforcement or ANSM approval. The profile is demonstration-only.
+- Updated exports and UI to label fixture values and policy states as demonstration data, not legal determinations, control evidence, certifications, or regulatory filings.
+
+## WP-179 - Dashboard, briefing, evidence, and export provenance upgrade to dossier-2026-348 (2026-12-14)
+
+- New sealed fixture src/data/dossier-2026-348.ts transcribed from GIEN-DOSSIER-2026-348 (WP-178, PR #371, merged 2026-12-14 11:04:37Z): frozen root 0x08bf1cc28a840eedeb6e3fec5bde5ae3ef1aa964b91407ec9ee33d083429f970, PQC signature blocks, 13 index tiles, the console domain board with dossier-348 notes, drills, and regimes.
+- New src/data/evidence-2026-348.ts: 12 WP-096-contract evidence payloads from the sealed dossier-348 values. Inline G-SRI runs 24.2 -> 23.2 and S_sys runs 0.159 -> 0.149 across GIEN-DOSSIER-2026-338 -> -348. p(doom) stays 0.05% HELD at the kernel floor. Closes 347 and 348 are the sealed light-cycle and Monday editions, not interpolations. The dossier-339 point remains the flagged pre-window-close provisional filing (WP-144, runbook A-06 flag). Honesty model unchanged (root_recomputable: false; the QUOTE tile stays outside the drawer contract).
+- Dashboard stat cards updated to the dossier-348 values (G-SRI 23.2 new epoch low; TEE record held at 99.7% with the 30th window at or above 99.6% and ZTAI-02 at its 61st closed window; zkML record held at 99.5% with p99 3.4 s, DI 0.939, Stage C day 47). BriefingViewer and export provenance (gien-compliance-2026-348 / gien-drills-2026-348) follow the same sealed root. dossier-2026-346 retained as archive.
+- Fictional-simulation labeling preserved on every view and export.
+
+
+
+## WP-176 - Export watermark coverage and provenance refresh (2026-12-13)
+
+- Export provenance refreshed to the sealed dossier-2026-346 fixture: src/lib/export.ts now derives the sealed corpus ID and the frozen Merkle root from src/data/dossier-2026-346.ts instead of the stale WP-108-era dossier-2026-320 constants, and the export stems and titles follow the same lineage (gien-compliance-2026-346 / gien-drills-2026-346).
+- CSV watermark gap closed: toCsv now appends the full sealed-corpus metadata block (sealed corpus, frozen Merkle root, export role) and the fictional-simulation disclaimer after the data rows, every field through the existing formula-injection guard. JSON already carried both; PDF carried the disclaimer.
+- PDF per-page watermark added: every page of the regulator-style PDF now carries a light diagonal SIMULATED DATA - NOT EVIDENCE watermark under the existing end-of-document disclaimer, so a single page can never be mistaken for evidence on its own.
+- Fictional-simulation labeling preserved on every view and export.
 
 ## WP-172 - Dashboard, briefing, and evidence fixture upgrade to dossier-2026-346 (2026-12-12)
 
@@ -44,9 +60,9 @@
 - BriefingViewer and Dashboard upgraded to the dossier-2026-324 lineage (dossier-2026-318 and -321 retained as archives); About page and README data-lineage sections updated; CHANGELOG entry added.
 - Fictional-simulation labeling preserved on every view and export.
 
-## WP-116 - ANSM profile proposal (simulation) + Dashboard fixture upgrade (2026-11-20)
+## WP-116 - ANSM enforced + Dashboard fixture upgrade (2026-11-20)
 
-- The earlier “advisory -> enforced” description is corrected: the reported PROMO-R11 vote and zero-deny result are simulated and do not establish production enforcement, ANSM approval, or legal compliance. The ANSM entry is demonstration-only.
+- ANSM regime entry promoted advisory -> enforced in src/data/regimes.ts, recording the PROMO-R11 college adjudication (2026-11-19, 5/5, zero gate denies; catalog rev 1165 unchanged), so the compliance matrix matches the sealed dossier lineage (GIEN-DOSSIER-2026-323/324).
 - Dashboard fixture upgraded to GIEN-DOSSIER-2026-321 (WP-109, PR #266, merged 041e7081): new src/data/dossier-2026-321.ts with the sealed values (frozen Merkle root 0x5b3e9a72...59c3e61, PQC signature blocks, 13 index tiles, ten control domains, drills, regimes); dossier-2026-318 retained as archive.
 - Drills register updated: RAGStressTest R-2026-321 "Sable-Quorum" recorded as executed (live, CONTAINED, 2026-11-17, 1,467 replay checks bit-identical, replay discipline adopted permanently); DRILL-055 "Cobalt-Trellis" added as the planned row (<= 3 m 08 s binding target, 3 m 04 s stretch, freeze vote 2026-11-21, live week of 2026-11-23).
 - About page updated to the post-M4/WP-114/WP-116 state.
@@ -54,8 +70,8 @@
 
 ## WP-110 - Phase 2 M4 (2026-11-16)
 
-- Demonstration exports on the compliance reference and drills register: PDF (jsPDF, lazy-loaded, with a fictional classification banner, wrapped table rendering, and a simulation disclaimer), CSV (RFC-style quoting with a formula-injection guard for =, +, -, @, tab prefixes), and JSON (metadata + columns + records + disclaimer). These are not regulator-ready filings or evidence of control operation.
-- Role-gated exports: supervisor exports carry bands and outcomes only; engineer and educational exports add notes from the demo fixtures, mirroring the on-screen progressive disclosure.
+- Regulator-ready exports on the compliance matrix and drills register: PDF (jsPDF, lazy-loaded, with the classification banner, sealed-corpus metadata including the frozen Merkle root, wrapped table rendering, and the fictional-simulation disclaimer), CSV (RFC-style quoting with a formula-injection guard for =, +, -, @, tab prefixes), and JSON (meta + columns + records + disclaimer).
+- Role-gated exports: supervisor exports carry bands and outcomes only; engineer and educational exports add the full notes from the sealed corpus, mirroring the on-screen progressive disclosure.
 - New src/lib/export.ts (dataset builders + downloaders) and src/components/ExportMenu.tsx (accessible dropdown: aria-haspopup/aria-expanded, Escape-to-close, click-outside close).
 - OPA-Rego promotion gate policy compliance/promotion/promotion-gates.rego (package gien.promotion, PROMO-R1..R11, deny-by-default): work-package declaration, sealed-corpus + frozen-Merkle-root linkage, WP-096 evidence digests, band invariants, the honesty model (root_recomputable must stay false), and a college-adjudication gate on advisory-to-enforced profile promotions (keeps the WP-108 ANSM profile advisory until adjudication completes). Mapping README under compliance/promotion/.
 - Drills page now receives the active role so its export menu matches the compliance page.

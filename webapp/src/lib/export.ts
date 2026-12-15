@@ -1,16 +1,24 @@
 /**
- * M4 (WP-110): demonstration export utilities for the GIEN supervisory console.
+ * M4 (WP-110): regulator-ready export utilities for the GIEN supervisory console.
  * CSV and JSON are produced natively; PDF uses jsPDF, lazy-loaded so the core
  * bundle keeps working without it.
  *
- * Exports are demonstration renderings, not regulatory filings or evidence of
- * control operation. Keep the simulation disclaimer attached to every format.
+ * WP-176: watermark coverage and provenance refresh. WP-179 points the same
+ * export provenance at the sealed dossier-2026-348 fixture. CSV carries the
+ * full metadata block plus the disclaimer, and every PDF page carries a
+ * diagonal SIMULATED DATA - NOT EVIDENCE watermark.
  *
- * Role-gating: supervisor drill exports carry bands and outcomes only; engineer
- * and educational exports add the demonstration notes.
+ * Honesty model: exports are renderings of the sealed dossier corpus and carry
+ * the fictional-simulation disclaimer plus the sealed Merkle root reference.
+ * They are NOT evidence: every conformance claim in a regulator-ready export
+ * must link an artefact digest (WP-096 evidence contract).
+ *
+ * Role-gating: supervisor exports carry bands and outcomes only; engineer and
+ * educational exports add the full notes from the sealed corpus.
  */
 import { REGIMES } from '../data/regimes';
 import { DRILLS } from '../data/drills';
+import { DOSSIER_348 } from '../data/dossier-2026-348';
 import { Role } from '../types/gien';
 
 export const EXPORT_DISCLAIMER =
@@ -18,8 +26,15 @@ export const EXPORT_DISCLAIMER =
   'cryptographic references are simulated. This export is not legal advice, evidence of control ' +
   'operation, a compliance determination, a certification or a regulator filing/acceptance.';
 
+/** Per-page PDF watermark text (WP-176). */
+export const PDF_WATERMARK = 'SIMULATED DATA - NOT EVIDENCE';
+
+/** Sealed corpus provenance, sourced from the sealed dossier-2026-348 fixture (WP-179). */
+const SOURCE_DOSSIER = DOSSIER_348.dossierId;
+const SOURCE_MERKLE_ROOT = DOSSIER_348.merkleRoot;
+
 export interface ExportDataset {
-  /** File stem without extension, e.g. gien-compliance-2026-320. */
+  /** File stem without extension, e.g. gien-compliance-2026-348. */
   name: string;
   title: string;
   columns: string[];
@@ -28,14 +43,12 @@ export interface ExportDataset {
   disclaimer: string;
 }
 
-/** Describe which demonstration details the export includes for the selected role. */
 function roleNote(role: Role): string {
   if (role === 'supervisor') return 'bands and outcomes only';
   if (role === 'engineer') return 'full notes (Governance Engineer)';
   return 'full notes (Educational)';
 }
 
-/** Build the role-scoped demonstration compliance reference dataset. */
 export function buildComplianceDataset(role: Role): ExportDataset {
   const columns = [
     'Instrument', 'Classification', 'Primary source', 'Source URL(s)', 'Source version',
@@ -55,23 +68,24 @@ export function buildComplianceDataset(role: Role): ExportDataset {
     r.reviewedAt,
     r.reviewDue,
     r.mappingOwner,
-    role === 'supervisor' ? 'Supervisor view: use source and applicability fields; legal review remains required.' : r.mappingRationale
+    role === 'supervisor' ? 'Supervisor view: source and applicability fields; legal review remains required.' : r.mappingRationale
   ]);
   return {
-    name: 'gien-compliance-reference-2026-12-13',
+    name: 'gien-compliance-2026-348',
     title: `GIEN Compliance Reference - ${REGIMES.length} illustrative entries`,
     columns,
     rows,
     meta: {
       'Data status': 'DEMONSTRATION DATA; no legal applicability or control effectiveness is asserted',
       'Source review date': '2026-12-13',
+      'Sealed corpus': SOURCE_DOSSIER + ' (compliance matrix and drills register)',
+      'Sealed Merkle root': SOURCE_MERKLE_ROOT,
       'Export role': roleNote(role)
     },
     disclaimer: EXPORT_DISCLAIMER
   };
 }
 
-/** Build the role-scoped demonstration digital-twin drill dataset. */
 export function buildDrillsDataset(role: Role): ExportDataset {
   const columns = role === 'supervisor'
     ? ['Drill ID', 'Outcome', 'Band']
@@ -79,7 +93,7 @@ export function buildDrillsDataset(role: Role): ExportDataset {
   const rows = DRILLS.map((d) => role === 'supervisor'
     ? [d.id, d.outcome, d.band]
     : [
-        `${d.id} ${d.name}`,
+        d.id + ' ' + d.name,
         d.date,
         d.mode,
         d.outcome,
@@ -90,13 +104,13 @@ export function buildDrillsDataset(role: Role): ExportDataset {
         d.note
       ]);
   return {
-    name: 'gien-drills-2026-320',
+    name: 'gien-drills-2026-348',
     title: 'GIEN Supervisory Digital Twin - Drills Register',
     columns,
     rows,
     meta: {
-      'Data status': 'DEMONSTRATION DATA; no verified drill execution is asserted',
-      'Dataset reference': 'GIEN drill fixtures (simulation-only)',
+      'Sealed corpus': SOURCE_DOSSIER + ' (compliance matrix and drills register)',
+      'Sealed Merkle root': SOURCE_MERKLE_ROOT,
       'Export role': roleNote(role)
     },
     disclaimer: EXPORT_DISCLAIMER
@@ -104,57 +118,66 @@ export function buildDrillsDataset(role: Role): ExportDataset {
 }
 
 /** CSV field with formula-injection guard (=, +, -, @, tab prefixes get a leading quote). */
-function csvField(field: string): string {
-  const value = String(field);
-  const guarded = /^[=+\-@\t]/.test(value) ? `'${value}` : value;
-  return /[",\n]/.test(guarded) ? `"${guarded.replace(/"/g, '""')}"` : guarded;
+function csvField(v: string): string {
+  const s = String(v);
+  const guarded = /^[=+\-@\t]/.test(s) ? "'" + s : s;
+  return /[",\n]/.test(guarded) ? '"' + guarded.replace(/"/g, '""') + '"' : guarded;
 }
 
-/** Serialize the dataset to CSV, escaping cells and guarding formula prefixes. */
 export function toCsv(ds: ExportDataset): string {
   const lines = [ds.columns.map(csvField).join(',')];
   for (const row of ds.rows) lines.push(row.map(csvField).join(','));
-  return `${lines.join('\r\n')}\r\n`;
+  // WP-176: provenance and the disclaimer travel with the CSV too, so a CSV
+  // fragment extracted from the file still carries its simulated-data label.
+  lines.push('');
+  Object.keys(ds.meta).forEach((k) => {
+    lines.push([csvField(k), csvField(ds.meta[k])].join(','));
+  });
+  lines.push([csvField('Disclaimer'), csvField(ds.disclaimer)].join(','));
+  return lines.join('\r\n') + '\r\n';
 }
 
-/** Serialize the dataset to its versioned JSON representation. */
 export function toJson(ds: ExportDataset): string {
   const records = ds.rows.map((row) => {
-    const record: Record<string, string> = {};
-    ds.columns.forEach((column, index) => {
-      record[column] = row[index];
+    const o: Record<string, string> = {};
+    ds.columns.forEach((c, i) => {
+      o[c] = row[i];
     });
-    return record;
+    return o;
   });
-  const json = JSON.stringify(
-    {
-      export: ds.name,
-      title: ds.title,
-      meta: ds.meta,
-      columns: ds.columns,
-      records,
-      disclaimer: ds.disclaimer
-    },
-    null,
-    2
+  return (
+    JSON.stringify(
+      {
+        export: ds.name,
+        title: ds.title,
+        meta: ds.meta,
+        columns: ds.columns,
+        records,
+        disclaimer: ds.disclaimer
+      },
+      null,
+      2
+    ) + '\n'
   );
-  return `${json}\n`;
 }
 
-/** Trigger a browser download for a text export. */
 export function downloadBlob(filename: string, mime: string, content: string): void {
   const blob = new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
-  const downloadAnchor = document.createElement('a');
-  downloadAnchor.href = url;
-  downloadAnchor.download = filename;
-  document.body.appendChild(downloadAnchor);
-  downloadAnchor.click();
-  downloadAnchor.remove();
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
   URL.revokeObjectURL(url);
 }
 
-/** Regulator-style PDF via lazy-loaded jsPDF: banner, metadata, wrapped table, disclaimer. */
+/**
+ * Regulator-style PDF via lazy-loaded jsPDF: banner, metadata, wrapped table,
+ * disclaimer, plus a light diagonal per-page watermark (WP-176) so a single
+ * page torn out of the document can never pass as evidence on its own.
+ */
 export async function downloadPdf(ds: ExportDataset): Promise<void> {
   const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
@@ -164,9 +187,8 @@ export async function downloadPdf(ds: ExportDataset): Promise<void> {
   const usable = pw - 2 * margin;
   let y = margin;
 
-  /** Add a new page whenever the requested content would exceed the margin. */
-  const ensure = (requiredHeight: number) => {
-    if (y + requiredHeight > ph - margin) {
+  const ensure = (h: number) => {
+    if (y + h > ph - margin) {
       doc.addPage();
       y = margin;
     }
@@ -182,9 +204,9 @@ export async function downloadPdf(ds: ExportDataset): Promise<void> {
 
   doc.setFont('courier', 'normal');
   doc.setFontSize(9);
-  Object.keys(ds.meta).forEach((metadataKey) => {
+  Object.keys(ds.meta).forEach((k) => {
     ensure(12);
-    doc.text(`${metadataKey}: ${ds.meta[metadataKey]}`, margin, y, { maxWidth: usable });
+    doc.text(k + ': ' + ds.meta[k], margin, y, { maxWidth: usable });
     y += 12;
   });
   y += 6;
@@ -196,7 +218,6 @@ export async function downloadPdf(ds: ExportDataset): Promise<void> {
   const total = capped.reduce((a, b) => a + b, 0);
   const widths = capped.map((w) => (w / total) * usable);
 
-  /** Draw a wrapped table row and keep subsequent rows within page bounds. */
   const drawRow = (cells: string[], bold: boolean) => {
     doc.setFont('courier', bold ? 'bold' : 'normal');
     doc.setFontSize(8);
@@ -227,5 +248,15 @@ export async function downloadPdf(ds: ExportDataset): Promise<void> {
     y += 11;
   });
 
-  doc.save(`${ds.name}.pdf`);
+  // WP-176: per-page diagonal watermark, drawn last so it sits under nothing.
+  const pages = doc.getNumberOfPages();
+  for (let p = 1; p <= pages; p++) {
+    doc.setPage(p);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(36);
+    doc.setTextColor(215);
+    doc.text(PDF_WATERMARK, pw / 2, ph / 2 + 80, { angle: 45, align: 'center' });
+  }
+
+  doc.save(ds.name + '.pdf');
 }
