@@ -9,6 +9,11 @@ export default function ComplianceMatrixTable({ role }: { role: Role }) {
         evidence of enforcement, certification, or regulator acceptance. Check each linked primary source
         and complete the deployment-specific review before relying on a mapping.
       </p>
+      <p className="text-sm text-slate-700 dark:text-slate-200">
+        This page is a reference catalog ({REGIMES.length} entries), not the control crosswalk. The narrower
+        <code> compliance/crosswalk.yaml </code> lists selected control hypotheses; omission means no mapping
+        is asserted, not that a regime is inapplicable.
+      </p>
       <div className="overflow-x-auto">
         <table className="w-full text-sm border-collapse">
           <caption className="sr-only">Illustrative governance framework references and deployment-specific review gaps</caption>

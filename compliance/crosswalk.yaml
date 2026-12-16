@@ -3,10 +3,14 @@
 version: 0.2.0
 catalog_rev: '1165'
 scope_note: >
-  Demonstration-only control hypotheses. No deployment scope, legal applicability,
-  control operation, evidence artifact, or regulator acceptance has been verified.
-  Assign an accountable legal/compliance owner and complete the review metadata
-  before using any mapping for a real system.
+  This is a narrow demonstration control crosswalk, separate from the 18-entry
+  reference inventory in webapp/src/data/regimes.ts. It contains only selected
+  control hypotheses; omission means no mapping is asserted, not that a regime is
+  inapplicable. catalog_rev identifies the source OSCAL control-catalog revision,
+  not the crosswalk version or the number of reference regimes. No deployment
+  scope, legal applicability, control operation, evidence artifact, or regulator
+  acceptance has been verified. Assign an accountable legal/compliance owner and
+  complete the review metadata before using any mapping for a real system.
 regimes:
   - id: eu-ai-act
     name: EU AI Act

@@ -77,6 +77,7 @@ export function buildComplianceDataset(role: Role): ExportDataset {
     rows,
     meta: {
       'Data status': 'DEMONSTRATION DATA; no legal applicability or control effectiveness is asserted',
+      'Catalog and crosswalk scope': 'This reference inventory is separate from compliance/crosswalk.yaml, which contains only selected control hypotheses. Omission means no mapping is asserted, not that a regime is inapplicable.',
       'Source review date': '2026-12-13',
       'Sealed corpus': SOURCE_DOSSIER + ' (compliance matrix and drills register)',
       'Sealed Merkle root': SOURCE_MERKLE_ROOT,
@@ -93,7 +94,7 @@ export function buildDrillsDataset(role: Role): ExportDataset {
   const rows = DRILLS.map((d) => role === 'supervisor'
     ? [d.id, d.outcome, d.band]
     : [
-        d.id + ' ' + d.name,
+        `${d.id} ${d.name}`,
         d.date,
         d.mode,
         d.outcome,
