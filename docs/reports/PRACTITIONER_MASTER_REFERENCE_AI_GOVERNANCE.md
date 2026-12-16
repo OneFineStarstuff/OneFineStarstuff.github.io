@@ -248,7 +248,7 @@ Five production-grade reference architectures and their associated trust/complia
 
 ### 3.2 Trust/Compliance Stack Components
 
-```
+```text
 ┌──────────────────────────────────────────────────────────────────┐
 │  TRUST / COMPLIANCE STACK                                        │
 ├──────────────────────────────────────────────────────────────────┤
@@ -260,7 +260,7 @@ Five production-grade reference architectures and their associated trust/complia
 │  Layer 2: CI/CD Governance Gates │ 7-stage pipeline, bias tests  │
 │  Layer 1: Identity & Access      │ SPIFFE/SPIRE, mTLS, RBAC     │
 └──────────────────────────────────────────────────────────────────┘
-```
+```text
 
 ### 3.3 Model Registry Requirements
 
@@ -411,7 +411,7 @@ Specialised governance for G-SIFIs and financial institutions covering the Finan
 
 ### 5.3 Credit Scoring AI — Fairness Architecture
 
-```
+```text
 Credit Application → Pre-processing (PII removal, proxy detection)
     → Model Inference (XGBoost / Neural Net)
     → Fairness Gate (DI ≥ 0.80, SHAP explanations)
