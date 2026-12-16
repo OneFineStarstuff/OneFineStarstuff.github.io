@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "base_regulation": "Regulation (EU) 2024/1689",
+  "amending_regulation": "Regulation (EU) 2026/1744",
+  "consolidated_text_date": "2026-07-27",
+  "verified_on": "2026-12-16",
+  "official_sources": [
+    {
+      "kind": "amending_act",
+      "uri": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng"
+    },
+    {
+      "kind": "consolidated_text",
+      "uri": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "act_entry_into_force",
+      "date": "2024-08-01",
+      "provision": "Article 113, first paragraph",
+      "scope": "The Regulation entered into force on the twentieth day following publication."
+    },
+    {
+      "id": "chapters_i_ii",
+      "date": "2025-02-02",
+      "provision": "Article 113, third paragraph, point (a)",
+      "scope": "Chapters I and II apply, subject to the specifically deferred Article 5 provisions."
+    },
+    {
+      "id": "specified_chapters",
+      "date": "2025-08-02",
+      "provision": "Article 113, third paragraph, point (b)",
+      "scope": "Chapter III Section 4, Chapters V, VII and XII, and Article 78 apply, subject to the Article 101 exception."
+    },
+    {
+      "id": "articles_102_to_110",
+      "date": "2026-07-27",
+      "provision": "Article 113, third paragraph, point (d)",
+      "scope": "Articles 102 to 110 apply from this date."
+    },
+    {
+      "id": "general_application",
+      "date": "2026-08-02",
+      "provision": "Article 113, third paragraph",
+      "scope": "General application date; it does not accelerate the separately staged Chapter III Sections 1 to 3 high-risk provisions."
+    },
+    {
+      "id": "selected_article_5_provisions",
+      "date": "2026-12-02",
+      "provision": "Article 113, third paragraph, point (a)",
+      "scope": "Article 5(1), first subparagraph, points (ba) and (bb), and Article 5(1a) and (1b) apply from this date."
+    },
+    {
+      "id": "pre_existing_synthetic_content_article_50_2",
+      "date": "2026-12-02",
+      "provision": "Article 111(4)",
+      "scope": "Providers of AI systems, including GPAI systems, generating synthetic audio, image, video or text content and placed on the market before 2 August 2026 must take the necessary steps to comply with Article 50(2)."
+    },
+    {
+      "id": "pre_existing_gpai_models",
+      "date": "2027-08-02",
+      "provision": "Article 111(3)",
+      "scope": "Providers of GPAI models placed on the market before 2 August 2025 must take the necessary steps to comply by this date."
+    },
+    {
+      "id": "annex_iii_high_risk",
+      "date": "2027-12-02",
+      "provision": "Article 113, third paragraph, point (c)(i)",
+      "scope": "Chapter III Sections 1, 2 and 3, except Article 6(5), apply to systems classified as high-risk under Article 6(2) and Annex III."
+    },
+    {
+      "id": "annex_i_high_risk",
+      "date": "2028-08-02",
+      "provision": "Article 113, third paragraph, point (c)(ii)",
+      "scope": "Chapter III Sections 1, 2 and 3, except Article 6(5), apply to systems classified as high-risk under Article 6(1) and Annex I."
+    },
+    {
+      "id": "public_authority_high_risk",
+      "date": "2030-08-02",
+      "provision": "Article 111(2)",
+      "scope": "Providers and deployers of high-risk AI systems intended to be used by public authorities must take the necessary steps to comply by this date."
+    }
+  ],
+  "applicability_caveat": "These dates are not a blanket legal applicability determination. A system- and operator-specific assessment is required, including classification, role, placing on the market or putting into service, significant design changes, and any sector-specific rules. This register is a date-control aid, not legal advice or a compliance attestation."
+}
