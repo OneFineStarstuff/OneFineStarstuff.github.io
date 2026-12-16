@@ -3,22 +3,23 @@
 
 from __future__ import annotations
 
-from contextlib import redirect_stdout
 import hashlib
 import importlib.util
 import io
 import json
 import os
-import tempfile
 import sys
-from unittest.mock import patch
+import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from typing import Any
+from unittest.mock import patch
 
 MODULE_PATH = Path(__file__).with_name("validate_artifacts.py")
 spec = importlib.util.spec_from_file_location("validate_artifacts", MODULE_PATH)
-va = importlib.util.module_from_spec(spec)
-assert spec and spec.loader
+assert spec is not None and spec.loader is not None
+va: Any = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(va)
 
 
@@ -34,11 +35,16 @@ class ValidateArtifactsTests(unittest.TestCase):
         self.original_master_reference = va.MASTER_REFERENCE_DOC
         va.ARTIFACTS = self.artifacts
         va.ROOT = self.tmp_path
-        va.MASTER_REFERENCE_DOC = self.tmp_path / "ENTERPRISE_AGI_ASI_GOVERNANCE_MASTER_REFERENCE_2026_2035.md"
+        va.MASTER_REFERENCE_DOC = (
+            self.tmp_path
+            / "ENTERPRISE_AGI_ASI_GOVERNANCE_MASTER_REFERENCE_2026_2035.md"
+        )
         self.original_report_path = va.REPORT_PATH
         va.ROOT = self.tmp_path
         va.ARTIFACTS = self.artifacts
-        va.REPORT_PATH = self.tmp_path / "REGULATOR_READY_AGI_ASI_TECHNICAL_REPORT_2026_2030.md"
+        va.REPORT_PATH = (
+            self.tmp_path / "REGULATOR_READY_AGI_ASI_TECHNICAL_REPORT_2026_2030.md"
+        )
 
     def tearDown(self) -> None:
         va.ROOT = self.original_root
@@ -55,7 +61,8 @@ class ValidateArtifactsTests(unittest.TestCase):
     def _seed_valid_artifacts(self) -> None:
         self._write(
             self.artifacts / "control_mapping_matrix.csv",
-            "control_family,control_id,description,eu_ai_act_anchor,nist_ai_rmf_anchor,iso_42001_anchor,financial_anchor,evidence_artifacts,control_owner,review_frequency\n"
+            "control_family,control_id,description,eu_ai_act_anchor,nist_ai_rmf_anchor,"
+            "iso_42001_anchor,financial_anchor,evidence_artifacts,control_owner,review_frequency\n"
             "A,B,C,D,E,F,G,H,I,J\n"
             "A2,B2,C2,D2,E2,F2,G2,H2,I2,J2\n"
             "A3,B3,C3,D3,E3,F3,G3,H3,I3,J3\n"
@@ -108,16 +115,24 @@ class ValidateArtifactsTests(unittest.TestCase):
             ],
             "implementation_strategy": {"phase_2026": "x"},
         }
-        self._write(self.artifacts / "compliance_profile_2026.json", json.dumps(compliance_profile))
+        self._write(
+            self.artifacts / "compliance_profile_2026.json",
+            json.dumps(compliance_profile),
+        )
 
         annex_template = {
             "template_id": "eu-ai-act-annex-iv-tech-doc-v1",
             "version": "1.0.0",
-            "sections": [{"id": sid, "name": sid, "required": True} for sid in "ABCDEFGH"],
+            "sections": [
+                {"id": sid, "name": sid, "required": True} for sid in "ABCDEFGH"
+            ],
             "metadata": {},
             "evidence_links": {},
         }
-        self._write(self.artifacts / "annex_iv_technical_documentation_template.json", json.dumps(annex_template))
+        self._write(
+            self.artifacts / "annex_iv_technical_documentation_template.json",
+            json.dumps(annex_template),
+        )
 
         self._write(
             self.artifacts / "opa" / "release_gate.rego",
@@ -134,9 +149,9 @@ class ValidateArtifactsTests(unittest.TestCase):
             "package aigov.systemic\n"
             "default allow = false\n"
             "allow if { input.risk_tier >= 4; input.safety_case.approved; input.compute_registry.registered }\n"
-            "deny contains msg if { input.risk_tier >= 4; not input.safety_case.approved; msg := \"x\" }\n"
-            "deny contains msg if { input.risk_tier >= 4; not input.compute_registry.registered; msg := \"x\" }\n"
-            "deny contains msg if { input.risk_tier >= 4; input.crisis_simulation.last_run_days > 180; msg := \"x\" }\n",
+            'deny contains msg if { input.risk_tier >= 4; not input.safety_case.approved; msg := "x" }\n'
+            'deny contains msg if { input.risk_tier >= 4; not input.compute_registry.registered; msg := "x" }\n'
+            'deny contains msg if { input.risk_tier >= 4; input.crisis_simulation.last_run_days > 180; msg := "x" }\n',
         )
 
         self._write(
@@ -162,16 +177,16 @@ class ValidateArtifactsTests(unittest.TestCase):
             "  start: 2026-07-01\n"
             "  end: 2035-12-31\n"
             "segments:\n"
-            "  - name: phase_0_foundation\n"
+            "  - name: phase_0_foundational_hardening\n"
             "  - name: phase_1_policy_spec_industrialization\n"
             "  - name: phase_2_containment_perpetual_assurance\n"
             "    exit_criteria:\n"
-            "      critical_breach_mttc_seconds_max: 90\n"
+            "      critical_breach_mttc_seconds_max: 60\n"
             "  - name: phase_3_prudential_stress\n"
             "  - name: phase_4_supervisory_interoperability\n"
             "    exit_criteria:\n"
-            "      supervisory_requests_via_api_pct: 95\n"
-            "      manual_dossier_assembly_pct_max: 5\n"
+            "      supervisory_requests_via_api_pct: 98\n"
+            "      manual_dossier_assembly_pct_max: 2\n"
             "extension:\n"
             "  - period: 2035\n",
         )
@@ -183,7 +198,8 @@ class ValidateArtifactsTests(unittest.TestCase):
             "DORA,H,I,J,K\nNIS2,I,J,K,L\nHKMA Fintech 2030,J,K,L,M\nMAS FEAT,K,L,M,N\n",
         )
         self._write(
-            self.tmp_path / "ENTERPRISE_AGI_ASI_GOVERNANCE_MASTER_REFERENCE_2026_2035.md",
+            self.tmp_path
+            / "ENTERPRISE_AGI_ASI_GOVERNANCE_MASTER_REFERENCE_2026_2035.md",
             "# Enterprise AGI/ASI Governance Implementation Roadmap & Master Reference (2026–2035)\n"
             "## 2) Phased Roadmap (2026–2030) + Extension (2031–2035)\n"
             "## 4) Formal Verification and Policy-as-Code Conformance\n"
@@ -233,9 +249,9 @@ class ValidateArtifactsTests(unittest.TestCase):
             "## 4) AGI/ASI Safety, Containment, and Crisis Simulation Blueprint\n"
             "## 5) Civilizational-Scale AI and Compute Governance Mechanisms\n"
             "## 7) 2026–2030 Dependency-Aware Implementation Roadmap\n"
-            "<section audience=\"board\">x</section>\n"
-            "<section audience=\"regulator\">x</section>\n"
-            "<section audience=\"ai_platform_engineers\">x</section>\n"
+            '<section audience="board">x</section>\n'
+            '<section audience="regulator">x</section>\n'
+            '<section audience="ai_platform_engineers">x</section>\n'
             "</content>\n",
         )
 
@@ -251,12 +267,20 @@ class ValidateArtifactsTests(unittest.TestCase):
             "regulatory_playbook_mapping_2026_2035.csv",
             "rollout_plan_2026_2030.yaml",
         ]
-        manifest = {"package": "test", "version": "1.0.0", "generated_utc": "2026-01-01T00:00:00Z", "artifacts": {}, "external_artifacts": {}}
+        manifest: dict[str, Any] = {
+            "package": "test",
+            "version": "1.0.0",
+            "generated_utc": "2026-01-01T00:00:00Z",
+            "artifacts": {},
+            "external_artifacts": {},
+        }
         for rel in hash_targets:
             p = self.artifacts / rel
             manifest["artifacts"][rel] = hashlib.sha256(p.read_bytes()).hexdigest()
         report_rel = "REGULATOR_READY_AGI_ASI_TECHNICAL_REPORT_2026_2030.md"
-        manifest["external_artifacts"][report_rel] = hashlib.sha256((self.tmp_path / report_rel).read_bytes()).hexdigest()
+        manifest["external_artifacts"][report_rel] = hashlib.sha256(
+            (self.tmp_path / report_rel).read_bytes()
+        ).hexdigest()
         self._write(self.artifacts / "artifact_manifest.json", json.dumps(manifest))
 
     def test_all_validators_pass_for_good_assets(self) -> None:
@@ -276,7 +300,10 @@ class ValidateArtifactsTests(unittest.TestCase):
         self.assertEqual(va.validate_manifest_hashes(), [])
 
     def test_master_reference_fails_when_section_missing(self) -> None:
-        (self.tmp_path / "ENTERPRISE_AGI_ASI_GOVERNANCE_MASTER_REFERENCE_2026_2035.md").write_text(
+        (
+            self.tmp_path
+            / "ENTERPRISE_AGI_ASI_GOVERNANCE_MASTER_REFERENCE_2026_2035.md"
+        ).write_text(
             "# Enterprise AGI/ASI Governance Implementation Roadmap & Master Reference (2026–2035)\n",
             encoding="utf-8",
         )
@@ -331,7 +358,9 @@ class ValidateArtifactsTests(unittest.TestCase):
         errors = va.validate_regulatory_mapping_csv()
         self.assertTrue(any("missing required headers" in e for e in errors))
 
-    def test_regulatory_mapping_csv_fails_when_required_frameworks_missing(self) -> None:
+    def test_regulatory_mapping_csv_fails_when_required_frameworks_missing(
+        self,
+    ) -> None:
         (self.artifacts / "regulatory_playbook_mapping_2026_2035.csv").write_text(
             "framework,obligation,control_family,evidence_artifact,automation_mechanism\n"
             "Only One,A,B,C,D\n",
@@ -367,7 +396,9 @@ class ValidateArtifactsTests(unittest.TestCase):
         self.assertTrue(any("deny blocks" in e for e in errors))
 
     def test_manifest_hash_mismatch_fails(self) -> None:
-        (self.artifacts / "rollout_plan_2026_2030.yaml").write_text("program: bad\n", encoding="utf-8")
+        (self.artifacts / "rollout_plan_2026_2030.yaml").write_text(
+            "program: bad\n", encoding="utf-8"
+        )
         errors = va.validate_manifest_hashes()
         self.assertTrue(any("Hash mismatch" in e for e in errors))
 
@@ -380,7 +411,9 @@ class ValidateArtifactsTests(unittest.TestCase):
         self.assertTrue(any("at least 5 phases" in e for e in errors))
 
     def test_report_missing_token_fails(self) -> None:
-        (self.tmp_path / "REGULATOR_READY_AGI_ASI_TECHNICAL_REPORT_2026_2030.md").write_text(
+        (
+            self.tmp_path / "REGULATOR_READY_AGI_ASI_TECHNICAL_REPORT_2026_2030.md"
+        ).write_text(
             "<title>x</title>\n<abstract>x</abstract>\n<content>missing sections</content>\n",
             encoding="utf-8",
         )
@@ -393,7 +426,9 @@ class ValidateArtifactsTests(unittest.TestCase):
         manifest["external_artifacts"] = {"../bad.md": "d" * 64}
         manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
         errors = va.validate_manifest_hashes()
-        self.assertTrue(any("not allowed" in e or "escapes repository root" in e for e in errors))
+        self.assertTrue(
+            any("not allowed" in e or "escapes repository root" in e for e in errors)
+        )
 
     def test_manifest_schema_invalid_version_fails(self) -> None:
         manifest_path = self.artifacts / "artifact_manifest.json"
@@ -443,20 +478,20 @@ class ValidateArtifactsTests(unittest.TestCase):
             if previous is not None:
                 os.environ["OPA_BIN"] = previous
 
-
     def test_main_require_opa_returns_nonzero_when_missing(self) -> None:
         previous_env = os.environ.get("OPA_BIN")
         os.environ.pop("OPA_BIN", None)
         try:
             with patch.object(va.shutil, "which", return_value=None):
-                with patch.object(sys, "argv", ["validate_artifacts.py", "--require-opa"]):
+                with patch.object(
+                    sys, "argv", ["validate_artifacts.py", "--require-opa"]
+                ):
                     with redirect_stdout(io.StringIO()):
                         rc = va.main()
             self.assertNotEqual(rc, 0)
         finally:
             if previous_env is not None:
                 os.environ["OPA_BIN"] = previous_env
-
 
     def test_opa_bin_override_invalid_path_reports_error(self) -> None:
         previous = os.environ.get("OPA_BIN")
@@ -473,8 +508,14 @@ class ValidateArtifactsTests(unittest.TestCase):
     def test_opa_parse_subprocess_failure_reports_error(self) -> None:
         opa = self.tmp_path / "opa"
         opa.write_text("", encoding="utf-8")
-        with patch.object(va.subprocess, "run", side_effect=va.subprocess.TimeoutExpired(cmd="opa parse", timeout=20)):
-            errors = va.validate_opa_parse_optional(opa_bin_override=str(opa), require_opa=True)
+        with patch.object(
+            va.subprocess,
+            "run",
+            side_effect=va.subprocess.TimeoutExpired(cmd="opa parse", timeout=20),
+        ):
+            errors = va.validate_opa_parse_optional(
+                opa_bin_override=str(opa), require_opa=True
+            )
         self.assertTrue(any("execution failed" in e for e in errors))
 
 

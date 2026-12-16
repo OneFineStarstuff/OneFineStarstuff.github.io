@@ -15,12 +15,14 @@ import os
 import re
 import shutil
 import subprocess
-from typing import Any
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 ARTIFACTS = ROOT / "governance_blueprint"
-MASTER_REFERENCE_DOC = ROOT / "ENTERPRISE_AGI_ASI_GOVERNANCE_MASTER_REFERENCE_2026_2035.md"
+MASTER_REFERENCE_DOC = (
+    ROOT / "ENTERPRISE_AGI_ASI_GOVERNANCE_MASTER_REFERENCE_2026_2035.md"
+)
 REPORT_PATH = ROOT / "REGULATOR_READY_AGI_ASI_TECHNICAL_REPORT_2026_2030.md"
 
 
@@ -128,16 +130,30 @@ def validate_compliance_profile() -> list[str]:
     if load_errors:
         return errors
 
-    for key in ["profile_id", "version", "framework_mappings", "implementation_strategy"]:
+    for key in [
+        "profile_id",
+        "version",
+        "framework_mappings",
+        "implementation_strategy",
+    ]:
         if key not in data:
             errors.append(f"compliance_profile_2026.json missing key: {key}")
 
     mappings = data.get("framework_mappings", [])
     if not isinstance(mappings, list) or len(mappings) < 5:
-        errors.append("compliance_profile_2026.json must include at least 5 framework mappings.")
+        errors.append(
+            "compliance_profile_2026.json must include at least 5 framework mappings."
+        )
         return errors
 
-    required_entry_keys = {"control_id", "control_family", "frameworks", "owner", "implementation", "evidence"}
+    required_entry_keys = {
+        "control_id",
+        "control_family",
+        "frameworks",
+        "owner",
+        "implementation",
+        "evidence",
+    }
     for idx, entry in enumerate(mappings, start=1):
         if not isinstance(entry, dict):
             errors.append(f"framework_mappings[{idx}] must be an object")
@@ -211,10 +227,14 @@ def validate_rego_systemic_guardrails() -> list[str]:
     ]
     for token in expected_tokens:
         if token not in text:
-            errors.append(f"systemic_risk_guardrails.rego missing expected token: {token}")
+            errors.append(
+                f"systemic_risk_guardrails.rego missing expected token: {token}"
+            )
 
     if text.count("deny contains msg if") < 3:
-        errors.append("systemic_risk_guardrails.rego must define at least three deny blocks.")
+        errors.append(
+            "systemic_risk_guardrails.rego must define at least three deny blocks."
+        )
 
     return errors
 
@@ -239,18 +259,33 @@ def validate_yaml_shape() -> list[str]:
         if token not in text:
             errors.append(f"YAML roadmap missing expected token: {token}")
 
-    phase_names = re.findall(r"^\s*-\s+name:\s*([a-zA-Z0-9_]+)\s*$", text, flags=re.MULTILINE)
-    expected_phases = ["foundation", "industrialization", "advanced_assurance", "resilience_and_advantage"]
+    phase_names = re.findall(
+        r"^\s*-\s+name:\s*([a-zA-Z0-9_]+)\s*$", text, flags=re.MULTILINE
+    )
+    expected_phases = [
+        "foundation",
+        "industrialization",
+        "advanced_assurance",
+        "resilience_and_advantage",
+    ]
     if phase_names[:4] != expected_phases:
-        errors.append(f"YAML roadmap phase order mismatch: expected {expected_phases}, got {phase_names[:4]}")
+        errors.append(
+            f"YAML roadmap phase order mismatch: expected {expected_phases}, got {phase_names[:4]}"
+        )
 
-    workstream_entries = re.findall(r"^\s*-\s+([a-zA-Z0-9_]+)\s*$", text.split("workstreams:")[-1], flags=re.MULTILINE)
+    workstream_entries = re.findall(
+        r"^\s*-\s+([a-zA-Z0-9_]+)\s*$",
+        text.split("workstreams:")[-1],
+        flags=re.MULTILINE,
+    )
     if len(workstream_entries) < 3:
         errors.append("YAML roadmap must define at least 3 workstreams.")
 
     for ln, line in enumerate(text.splitlines(), start=1):
         if "\t" in line:
-            errors.append(f"YAML roadmap has tab indentation at line {ln}; use spaces only.")
+            errors.append(
+                f"YAML roadmap has tab indentation at line {ln}; use spaces only."
+            )
 
     return errors
 
@@ -273,16 +308,20 @@ def validate_roadmap_2035_shape() -> list[str]:
         if token not in text:
             errors.append(f"YAML 2035 roadmap missing expected token: {token}")
 
-    segment_names = re.findall(r"^\s*-\s+name:\s*([a-zA-Z0-9_]+)\s*$", text, flags=re.MULTILINE)
+    segment_names = re.findall(
+        r"^\s*-\s+name:\s*([a-zA-Z0-9_]+)\s*$", text, flags=re.MULTILINE
+    )
     expected = [
-        "phase_0_foundation",
+        "phase_0_foundational_hardening",
         "phase_1_policy_spec_industrialization",
         "phase_2_containment_perpetual_assurance",
         "phase_3_prudential_stress",
         "phase_4_supervisory_interoperability",
     ]
     if segment_names[:5] != expected:
-        errors.append(f"YAML 2035 roadmap segment order mismatch: expected {expected}, got {segment_names[:5]}")
+        errors.append(
+            f"YAML 2035 roadmap segment order mismatch: expected {expected}, got {segment_names[:5]}"
+        )
     if len(segment_names) != len(set(segment_names)):
         errors.append("YAML 2035 roadmap contains duplicate segment names.")
 
@@ -290,25 +329,43 @@ def validate_roadmap_2035_shape() -> list[str]:
     semantic_tokens = [
         "start: 2026-07-01",
         "end: 2035-12-31",
-        "critical_breach_mttc_seconds_max: 90",
-        "supervisory_requests_via_api_pct: 95",
-        "manual_dossier_assembly_pct_max: 5",
+        "critical_breach_mttc_seconds_max: 60",
+        "supervisory_requests_via_api_pct: 98",
+        "manual_dossier_assembly_pct_max: 2",
     ]
     for token in semantic_tokens:
         if token not in text:
             errors.append(f"YAML 2035 roadmap missing required semantic token: {token}")
+
+    return errors
+
+
 def validate_rollout_plan() -> list[str]:
     errors: list[str] = []
     path = ARTIFACTS / "rollout_plan_2026_2030.yaml"
     text = path.read_text(encoding="utf-8")
 
-    for token in ["program:", "version:", "phases:", "Phase A", "Phase E", "dependencies:", "exit_criteria:"]:
+    for token in [
+        "program:",
+        "version:",
+        "phases:",
+        "Phase A",
+        "Phase E",
+        "dependencies:",
+        "exit_criteria:",
+    ]:
         if token not in text:
-            errors.append(f"rollout_plan_2026_2030.yaml missing expected token: {token}")
+            errors.append(
+                f"rollout_plan_2026_2030.yaml missing expected token: {token}"
+            )
 
-    phase_count = len(re.findall(r"^\s*-\s+name:\s+Phase\s+[A-E]", text, flags=re.MULTILINE))
+    phase_count = len(
+        re.findall(r"^\s*-\s+name:\s+Phase\s+[A-E]", text, flags=re.MULTILINE)
+    )
     if phase_count < 5:
-        errors.append("rollout_plan_2026_2030.yaml must define at least 5 phases (A-E).")
+        errors.append(
+            "rollout_plan_2026_2030.yaml must define at least 5 phases (A-E)."
+        )
 
     return errors
 
@@ -319,13 +376,21 @@ def validate_report_structure() -> list[str]:
         return [f"Missing report file: {REPORT_PATH.name}"]
 
     text = REPORT_PATH.read_text(encoding="utf-8")
-    tag_pairs = [("<title>", "</title>"), ("<abstract>", "</abstract>"), ("<content>", "</content>")]
+    tag_pairs = [
+        ("<title>", "</title>"),
+        ("<abstract>", "</abstract>"),
+        ("<content>", "</content>"),
+    ]
     for open_tag, close_tag in tag_pairs:
         if text.count(open_tag) != 1 or text.count(close_tag) != 1:
-            errors.append(f"Technical report must contain exactly one {open_tag}/{close_tag} pair")
+            errors.append(
+                f"Technical report must contain exactly one {open_tag}/{close_tag} pair"
+            )
             continue
         if text.index(open_tag) > text.index(close_tag):
-            errors.append(f"Technical report has invalid tag order for {open_tag}/{close_tag}")
+            errors.append(
+                f"Technical report has invalid tag order for {open_tag}/{close_tag}"
+            )
 
     required_tokens = [
         "## 2) Integrated Regulatory Compliance Framework Mapping and Implementation",
@@ -362,7 +427,9 @@ def validate_regulatory_mapping_csv() -> list[str]:
 
         missing = required_headers.difference(reader.fieldnames)
         if missing:
-            errors.append(f"Regulatory playbook CSV missing required headers: {sorted(missing)}")
+            errors.append(
+                f"Regulatory playbook CSV missing required headers: {sorted(missing)}"
+            )
 
         rows = list(reader)
         if len(rows) < 10:
@@ -409,7 +476,13 @@ def validate_master_reference_markdown() -> list[str]:
     for label, pattern in required_patterns.items():
         if not re.search(pattern, text, flags=re.MULTILINE):
             errors.append(f"Master reference missing required section: {label}")
-def validate_opa_parse_optional(opa_bin_override: str = "", require_opa: bool = False) -> list[str]:
+
+    return errors
+
+
+def validate_opa_parse_optional(
+    opa_bin_override: str = "", require_opa: bool = False
+) -> list[str]:
     """Optionally validate Rego syntax if an OPA binary is available.
 
     Resolution order:
@@ -426,7 +499,10 @@ def validate_opa_parse_optional(opa_bin_override: str = "", require_opa: bool = 
         return [f"OPA_BIN path does not exist: {opa_bin}"]
 
     errors: list[str] = []
-    targets = [ARTIFACTS / "opa" / "release_gate.rego", ARTIFACTS / "opa" / "systemic_risk_guardrails.rego"]
+    targets = [
+        ARTIFACTS / "opa" / "release_gate.rego",
+        ARTIFACTS / "opa" / "systemic_risk_guardrails.rego",
+    ]
     for target in targets:
         try:
             proc = subprocess.run(
@@ -451,18 +527,30 @@ def validate_manifest_schema() -> list[str]:
     if load_errors:
         return load_errors
 
-    required_keys = {"package", "version", "generated_utc", "artifacts", "external_artifacts"}
+    required_keys = {
+        "package",
+        "version",
+        "generated_utc",
+        "artifacts",
+        "external_artifacts",
+    }
     missing = required_keys.difference(manifest.keys())
     if missing:
         errors.append(f"artifact_manifest.json missing keys: {sorted(missing)}")
 
     version = manifest.get("version", "")
     if not isinstance(version, str) or not re.match(r"^\d+\.\d+\.\d+$", version):
-        errors.append("artifact_manifest.json version must use semantic version format (x.y.z).")
+        errors.append(
+            "artifact_manifest.json version must use semantic version format (x.y.z)."
+        )
 
     generated_utc = manifest.get("generated_utc", "")
-    if not isinstance(generated_utc, str) or not re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$", generated_utc):
-        errors.append("artifact_manifest.json generated_utc must be in UTC ISO format YYYY-MM-DDTHH:MM:SSZ.")
+    if not isinstance(generated_utc, str) or not re.match(
+        r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$", generated_utc
+    ):
+        errors.append(
+            "artifact_manifest.json generated_utc must be in UTC ISO format YYYY-MM-DDTHH:MM:SSZ."
+        )
 
     return errors
 
@@ -486,7 +574,9 @@ def validate_manifest_hashes() -> list[str]:
             errors.append(f"Manifest artifact path key must be a string: {rel_path!r}")
             continue
         if not isinstance(expected_hash, str) or not _HEX64_RE.match(expected_hash):
-            errors.append(f"Manifest hash for {rel_path} must be a 64-char lowercase hex SHA-256.")
+            errors.append(
+                f"Manifest hash for {rel_path} must be a 64-char lowercase hex SHA-256."
+            )
             continue
         if rel_path.startswith("/") or ".." in Path(rel_path).parts:
             errors.append(f"Manifest artifact path is not allowed: {rel_path}")
@@ -500,38 +590,52 @@ def validate_manifest_hashes() -> list[str]:
             continue
         actual_hash = hashlib.sha256(artifact_path.read_bytes()).hexdigest()
         if actual_hash != expected_hash:
-            errors.append(f"Hash mismatch for {rel_path}: expected {expected_hash}, got {actual_hash}")
+            errors.append(
+                f"Hash mismatch for {rel_path}: expected {expected_hash}, got {actual_hash}"
+            )
 
     external_artifacts = manifest.get("external_artifacts", {})
     if not isinstance(external_artifacts, dict):
-        errors.append("artifact_manifest.json 'external_artifacts' must be an object when present.")
+        errors.append(
+            "artifact_manifest.json 'external_artifacts' must be an object when present."
+        )
         return errors
 
     for rel_path, expected_hash in external_artifacts.items():
         if not isinstance(rel_path, str):
-            errors.append(f"Manifest external artifact path key must be a string: {rel_path!r}")
+            errors.append(
+                f"Manifest external artifact path key must be a string: {rel_path!r}"
+            )
             continue
         if not isinstance(expected_hash, str) or not _HEX64_RE.match(expected_hash):
-            errors.append(f"Manifest external hash for {rel_path} must be a 64-char lowercase hex SHA-256.")
+            errors.append(
+                f"Manifest external hash for {rel_path} must be a 64-char lowercase hex SHA-256."
+            )
             continue
         if rel_path.startswith("/") or ".." in Path(rel_path).parts:
             errors.append(f"Manifest external artifact path is not allowed: {rel_path}")
             continue
         external_path = ROOT / rel_path
         if not _path_stays_within_root(external_path, ROOT):
-            errors.append(f"Manifest external artifact path escapes repository root: {rel_path}")
+            errors.append(
+                f"Manifest external artifact path escapes repository root: {rel_path}"
+            )
             continue
         if not external_path.exists():
             errors.append(f"Manifest references missing external file: {rel_path}")
             continue
         actual_hash = hashlib.sha256(external_path.read_bytes()).hexdigest()
         if actual_hash != expected_hash:
-            errors.append(f"External hash mismatch for {rel_path}: expected {expected_hash}, got {actual_hash}")
+            errors.append(
+                f"External hash mismatch for {rel_path}: expected {expected_hash}, got {actual_hash}"
+            )
 
     return errors
 
 
-def run_checks(*, opa_bin_override: str = "", require_opa: bool = False) -> dict[str, list[str]]:
+def run_checks(
+    *, opa_bin_override: str = "", require_opa: bool = False
+) -> dict[str, list[str]]:
     checks = {
         "control_mapping_matrix.csv": validate_csv,
         "evidence_event_schema.json": validate_json_schema,
@@ -546,7 +650,11 @@ def run_checks(*, opa_bin_override: str = "", require_opa: bool = False) -> dict
         "rollout_plan_2026_2030.yaml": validate_rollout_plan,
         "REGULATOR_READY_AGI_ASI_TECHNICAL_REPORT_2026_2030.md": validate_report_structure,
         "artifact_manifest.schema": validate_manifest_schema,
-        "opa.parse_optional": (lambda: validate_opa_parse_optional(opa_bin_override, require_opa=require_opa)),
+        "opa.parse_optional": (
+            lambda: validate_opa_parse_optional(
+                opa_bin_override, require_opa=require_opa
+            )
+        ),
         "artifact_manifest.json": validate_manifest_hashes,
     }
 
@@ -554,10 +662,25 @@ def run_checks(*, opa_bin_override: str = "", require_opa: bool = False) -> dict
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Validate governance blueprint artifacts.")
-    parser.add_argument("--json", action="store_true", help="Print machine-readable JSON output for CI integrations.")
-    parser.add_argument("--opa-bin", type=str, default="", help="Optional explicit OPA binary path for optional parse checks.")
-    parser.add_argument("--require-opa", action="store_true", help="Fail if OPA binary is unavailable for parse checks.")
+    parser = argparse.ArgumentParser(
+        description="Validate governance blueprint artifacts."
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Print machine-readable JSON output for CI integrations.",
+    )
+    parser.add_argument(
+        "--opa-bin",
+        type=str,
+        default="",
+        help="Optional explicit OPA binary path for optional parse checks.",
+    )
+    parser.add_argument(
+        "--require-opa",
+        action="store_true",
+        help="Fail if OPA binary is unavailable for parse checks.",
+    )
     args = parser.parse_args()
 
     results = run_checks(opa_bin_override=args.opa_bin, require_opa=args.require_opa)
