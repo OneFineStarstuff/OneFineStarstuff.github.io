@@ -3,7 +3,6 @@
 import json
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 MILESTONES_PATH = ROOT / "compliance" / "eu_ai_act_milestones.json"
 
@@ -26,17 +25,12 @@ def test_canonical_milestones_match_amended_article_113_and_111():
 
 
 def test_active_plans_use_the_amended_staged_high_risk_timetable():
-    plan_one = (
-        ROOT / "GIEN_CI_Trust_Knowledge_Backbone_Compliance_Plan.md"
-    ).read_text(encoding="utf-8")
-    plan_two = (ROOT / "GIEN_BACKBONE_PLAN_EDITION2.md").read_text(
+    plan_one = (ROOT / "GIEN_CI_Trust_Knowledge_Backbone_Compliance_Plan.md").read_text(
         encoding="utf-8"
     )
+    plan_two = (ROOT / "GIEN_BACKBONE_PLAN_EDITION2.md").read_text(encoding="utf-8")
     practitioner = (
-        ROOT
-        / "docs"
-        / "reports"
-        / "PRACTITIONER_MASTER_REFERENCE_AI_GOVERNANCE.md"
+        ROOT / "docs" / "reports" / "PRACTITIONER_MASTER_REFERENCE_AI_GOVERNANCE.md"
     ).read_text(encoding="utf-8")
 
     assert "2 December 2027" in plan_one
@@ -46,10 +40,7 @@ def test_active_plans_use_the_amended_staged_high_risk_timetable():
     assert "2 December 2027" in plan_two
     assert "2 August 2028" in plan_two
     assert "2 August 2027 milestone met" not in plan_one
-    assert (
-        "Article 6(1) high-risk product date, 2 August 2027"
-        not in plan_two
-    )
+    assert "Article 6(1) high-risk product date, 2 August 2027" not in plan_two
     assert "ARCHIVAL" in practitioner
     assert "Regulation (EU) 2026/1744" in practitioner
     assert "2 December 2027" in practitioner
