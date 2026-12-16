@@ -5,7 +5,7 @@ GIEN/Sentinel CI Trust Backbone and Knowledge Backbone — Implementation and Co
 </title>
 
 <abstract>
-Deep research and prioritized implementation and compliance plan for the two structural backbones of the GIEN/Sentinel governance estate: the CI trust backbone (the fail-closed, cryptographically attested promotion pipeline from branch to production) and the knowledge backbone (the regulator-navigable corpus of dossiers, registries, policies, and evidence). The plan maps every backbone capability explicitly against the official timelines and obligations of Regulation (EU) 2024/1689 (EU AI Act) and Regulation (EU) 2022/2554 (DORA), with key dates verified against EUR-Lex: EU AI Act entry into force 2 August 2024; prohibitions and AI literacy duties applicable 2 February 2025; general-purpose AI model obligations, governance and prohibitions-related penalties applicable 2 August 2025; high-risk system obligations under Annex III and Article 50 transparency duties applicable 2 August 2026 (live at plan date); and high-risk obligations for AI in regulated products under Annex I applicable 2 August 2027. DORA entered into force 16 January 2023 and its substantive obligations have applied since 17 January 2025, including ICT risk management (Articles 5-16), ICT-related incident management, classification and reporting (Articles 17-23), digital operational resilience testing including threat-led penetration testing (Articles 24-27), and ICT third-party risk management including the register of information (Articles 28-30). Because the plan date (December 2026) sits four months after the AI Act's Annex III application date and twenty-three months after DORA's application date, the plan is a current-state remediation and hardening program, not a future readiness program: it prioritizes the obligations already in force, then the 2 August 2027 milestone, then steady-state operation to 2028. All GIEN/Sentinel operational metrics referenced are simulated placeholders for a fictional governance simulation; the two regulations and their dates are real and cited to EUR-Lex.
+Deep research and prioritized implementation and compliance plan for the two structural backbones of the GIEN/Sentinel governance estate: the CI trust backbone (the fail-closed promotion pipeline from branch to production) and the knowledge backbone (the regulator-navigable corpus of dossiers, registries, policies, and evidence). The regulatory timeline reflects Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744 and the EUR-Lex consolidated text dated 27 July 2026: the Act entered into force on 1 August 2024; Chapters I and II apply from 2 February 2025, with specified additional Article 5 provisions from 2 December 2026; specified additional chapters and provisions apply from 2 August 2025; and the general application date is 2 August 2026. The general date does not make the deferred high-risk regime live: Chapter III Sections 1–3 apply to Article 6(2)/Annex III systems from 2 December 2027 and Article 6(1)/Annex I systems from 2 August 2028, subject to the Article 6(5) exception. Article 111 also sets a 2 December 2026 transition for qualifying pre-existing synthetic-content systems under Article 50(2), and a 2 August 2030 date for high-risk systems intended for public authorities. DORA entered into force on 16 January 2023 and its substantive obligations have applied since 17 January 2025. This plan prioritizes currently applicable duties and evidence preparation ahead of the staged 2027–2028 high-risk dates. Applicability must be assessed for each system and operator; dates alone establish neither scope nor compliance. All GIEN/Sentinel operational metrics referenced are simulated placeholders for a fictional governance simulation; the regulations and dates are real and cited to EUR-Lex.
 </abstract>
 
 <content>
@@ -19,7 +19,7 @@ As of the plan date (2026-12-03), both backbones operate at GREEN EL-1 in the fi
 - **Gap A (trust):** CI gates verify integrity (signatures, roots, lineage) but not yet obligation completeness — an EU AI Act Article 17-style quality-management evidence object and a DORA Article 28(3)-style register-of-information entry are not yet mandatory gate inputs.
 - **Gap B (knowledge):** The corpus is sealed and chain-linked (Merkle roots, WORM ledger) but not yet obligation-indexed — a supervisor cannot query "show me every artifact that evidences AI Act Article 12 record-keeping."
 - **Gap C (cadence):** Monitoring loops run continuously, but the linkage from a runtime alert to the incident-classification fields DORA expects for ICT-related incidents is manual.
-- **Gap D (horizon):** The 2 August 2027 milestone (AI Act obligations for high-risk AI in regulated products under Annex I) has no dedicated gate or dossier section yet.
+- **Gap D (horizon):** The amended high-risk timetable requires separate readiness gates for Article 6(2)/Annex III systems by 2 December 2027 and Article 6(1)/Annex I systems by 2 August 2028.
 
 This plan closes all four gaps in priority order over five quarters (2026-Q4 through 2028-Q1), with acceptance criteria per lever, honoring the estate's operating doctrine: one decision, one quarter, one lever.
 
@@ -29,29 +29,23 @@ This plan closes all four gaps in priority order over five quarters (2026-Q4 thr
 
 | Date | Milestone | Status at plan date (2026-12-03) |
 |---|---|---|
-| 2024-08-02 | Entry into force | Passed |
-| 2025-02-02 | Prohibitions (Art 5) and AI literacy duties (Art 4) applicable | Passed — 22 months in force |
-| 2025-08-02 | GPAI model obligations (Art 53-55), governance framework, notification system, penalties for prohibited practices applicable | Passed — 16 months in force |
-| 2026-08-02 | High-risk AI system obligations (Annex III; Arts 8-15, 26, 27 etc.), Article 50 transparency obligations, penalties regime extended | **LIVE — 4 months in force** |
-| 2027-08-02 | Obligations extend to high-risk AI embedded in regulated products (Annex I, Art 6(1)) | **8 months out** |
-| 2028 | Steady-state: post-market monitoring, incident reporting, conformity cycles | Forward |
+| 2024-08-01 | Regulation entered into force (20 days after Official Journal publication) | Passed |
+| 2025-02-02 | Chapters I and II apply; Article 5 prohibitions and Article 4 AI literacy duties, subject to the specifically deferred Article 5 provisions below | Passed |
+| 2025-08-02 | Chapter III Section 4, Chapters V, VII and XII, and Article 78 apply, subject to the Article 101 exception | Passed |
+| 2026-07-27 | Articles 102–110 apply under the amending Regulation (EU) 2026/1744 | Passed |
+| 2026-08-02 | General date of application; Article 50 transparency duties apply according to scope. This is not the Annex III or Annex I high-risk application date. | LIVE — 4 months in force |
+| 2026-12-02 | Specified additional Article 5 provisions apply; Article 111(4) steps for qualifying pre-existing synthetic-content systems under Article 50(2) are due | Effective — 1 day before plan date |
+| 2027-08-02 | Article 111(3) transition for qualifying pre-existing GPAI models placed on the market before 2 August 2025 | Forward — limited to the stated GPAI transition |
+| 2027-12-02 | Chapter III Sections 1–3 apply to Article 6(2)/Annex III high-risk systems, except Article 6(5) | Forward |
+| 2028-08-02 | Chapter III Sections 1–3 apply to Article 6(1)/Annex I high-risk systems, except Article 6(5) | Forward |
+| 2030-08-02 | Article 111(2) transition for providers and deployers of high-risk AI systems intended for public authorities | Long-horizon |
 
-Key provider/deployer obligations the backbones must evidence (Annex III high-risk regime, in force now):
+The 2 August 2026 general application date must not be read as activating the deferred Chapter III Sections 1–3 high-risk requirements for Annex III or Annex I systems. The dates above do not establish that any individual system or operator is in scope. Use the system- and operator-specific applicability assessment and the shared machine-readable register at `compliance/eu_ai_act_milestones.json`.
 
-- Art 9 — risk management system (continuous, iterative, documented)
-- Art 10 — data and data governance (training/validation/testing sets, representativeness, bias examination)
-- Art 11 + Annex IV — technical documentation, kept up to date, version-controlled
-- Art 12 — record-keeping / automatic logging over the lifetime of the system
-- Art 13 — transparency and instructions for use
-- Art 14 — human oversight, including for deployers
-- Art 15 — accuracy, robustness, cybersecurity
-- Art 17 — quality management system (provider)
-- Art 26 — deployer obligations (use per instructions, monitoring, incident awareness, logs)
-- Art 27 — fundamental rights impact assessment (certain deployers)
-- Art 43 — conformity assessment
-- Art 50 — transparency for certain systems (deep fake, emotion, synthetic content marking)
-- Art 72 — post-market monitoring system
-- Art 73 — serious incident reporting
+**Duties already applicable at the plan date:** Chapters I and II (with the additional Article 5 provisions from 2 December 2026); the provisions listed in Article 113(3)(b); the general application provisions from 2 August 2026, including Article 50 transparency obligations, subject to the Act's scope and transitional rules.
+
+**High-risk evidence preparation:** For systems classified under Article 6(2)/Annex III, prepare for Chapter III Sections 1–3 from 2 December 2027. For systems classified under Article 6(1)/Annex I, prepare for those Sections from 2 August 2028. Article 6(5) remains an express exception in Article 113(3)(c). Article 111 transitional rules and the relevant provider/deployer role must be assessed separately.
+
 
 ### 2.2 DORA — Regulation (EU) 2022/2554
 
@@ -71,10 +65,12 @@ Key obligations the backbones must evidence:
 
 | Window | Regulatory pressure on the backbones |
 |---|---|---
-| Now - 2027-08 | AI Act Annex III live: Art 12 logs, Art 17 QMS evidence, Art 72 post-market monitoring, Art 73 incident reporting must be demonstrable on demand; DORA steady-state: incident classification and RoI current |
+| Current–2027-12-01 | General AI Act application and Article 50 transparency duties are active; prepare and scope high-risk evidence ahead of the Annex III date. DORA steady-state incident classification and RoI remain current. |
 | 2027-02 | DORA TLPT cycle-2 window for the estate (3-year cadence from 2024-cycle) |
-| 2027-08-02 | Annex I product-embedded high-risk obligations land: conformity evidence, technical documentation for regulated products |
-| 2028+ | Audit cycles: assumed annual supervisory review of both regimes; AI Act Art 72/73 continuous |
+| 2027-12-02 | Annex III / Article 6(2) high-risk provisions in Chapter III Sections 1–3 begin to apply, except Article 6(5). |
+| 2028-08-02 | Annex I / Article 6(1) high-risk provisions in Chapter III Sections 1–3 begin to apply, except Article 6(5). |
+| 2030-08-02 | Article 111(2) public-authority high-risk transition date. |
+| 2028+ | Audit cycles: assumed annual supervisory review of both regimes; continuous duties remain subject to their own scope and dates. |
 
 ## 3. CI trust backbone — current state and target architecture
 
@@ -138,11 +134,11 @@ All gates fail closed. Gate decisions are written to the WORM ledger (T3/T4 loop
 | Quarter | Lever | Scope | Acceptance criteria |
 |---|---|---|---|
 | 2026-Q4 (this WP, WP-137/138) | L1 — Register & runtime gates | Monitoring register sealed (done); Edition 2 monitor with T5 + alert ladder (done); G4 runtime gate wired to promotion | G4 blocks a promotion when window alert ≥ ELEVATED (drill); T5 26/26 batches verified |
-| 2027-Q1 | L2 — Obligation gate G2 (AI Act live regime) | QMS evidence object schema; Art 9-17, 72, 73 artifacts required for every AI-affecting PR; Rego verification | G2 fails closed on a PR missing the QMS object (drill); obligation index covers 100% of new artifacts |
+| 2027-Q1 | L2 — Obligation gate G2 (current duties + high-risk readiness) | QMS evidence-object schema; stage Articles 9–17, 72 and 73 evidence by system class and the applicable Annex III / Annex I date; Rego verification | G2 fails closed on missing evidence inputs; the obligation index is ready before each applicable high-risk date |
 | 2027-Q1 | L3 — Obligation gate G2 (DORA RoI) | Art 28(3) register entries for all simulated ICT dependencies; dual-regime incident taxonomy | RoI generator emits entries; incident drill maps one alert to both regimes |
 | 2027-Q2 | L4 — G3 horizon gate (Annex I) | Conformity object schema for product-embedded high-risk AI; dry-run on two simulated products | G3 active in shadow mode; gap report to quorum |
 | 2027-Q2/Q3 | L5 — TLPT cycle-2 readiness | Threat-led penetration testing program mapped to monitoring register tasks T1-T6/S1-S10; testing evidence artifacts | TLPT plan approved; testing evidence gates green |
-| 2027-Q3 | L6 — Annex I live | G3 promoted to enforcing; technical documentation templates for regulated products | 2 August 2027 milestone met with zero RED alerts |
+| 2028-Q2 | L6 — Annex I enforcement readiness | G3 promoted to enforcing before the statutory date; technical documentation templates for regulated products | Controls and evidence are ready before 2 August 2028; system scope is assessed per operator |
 | 2027-Q4 | L7 — Supervisor query surface | Obligation-indexed query surface live in SPA (ComplianceMatrix/RegulatorExport); quarterly obligation completeness report | A simulated supervisor query returns complete artifact lists for 12 sampled articles |
 | 2028-Q1 | L8 — Steady-state audit mode | Annual evidence completeness cycle; post-market monitoring report automation (Art 72); incident reporting timeline drills (Art 73 + DORA Art 19) | Full-cycle drill passes; readiness CERTIFIED |
 
@@ -156,18 +152,18 @@ Each lever is scoped to one quarter and one decision, per estate doctrine. Depen
 | R2 | Obligation index becomes stale on legacy artifacts | Medium | Gap B persists | Index backfill sprint in L2; fail-closed on unindexed promotion |
 | R3 | Dual-regime incident taxonomy under-classifies | Low | Reporting delay | Taxonomy drill each quarter; supervisor review of mapping |
 | R4 | TLPT findings collide with G2 rollout | Medium | Schedule slip | L5 scoped as readiness, remediation deferred to next lever |
-| R5 | Annex I conformity evidence arrives late | Medium | 2027-08-02 miss | L4 shadow mode starts 2027-Q2, two quarters of runway |
+| R5 | Annex I conformity evidence arrives late | Medium | 2028-08-02 miss | L4 shadow mode starts 2027-Q2, providing more than one year of runway |
 
 ## 7. Verification and acceptance (this work package)
 
-- All key dates in Section 2 verified against EUR-Lex consolidated texts and Commission/authority publications (Regulation (EU) 2024/1689; Regulation (EU) 2022/2554): AI Act entry into force 2024-08-02, phased application 2025-02-02 / 2025-08-02 / 2026-08-02 / 2027-08-02; DORA in force 2023-01-16, applicable 2025-01-17.
+- Key AI Act dates were re-verified against the EUR-Lex consolidated text dated 2026-07-27, as amended by Regulation (EU) 2026/1744: entry into force 2024-08-01; general application 2026-08-02; specified Article 5 and Article 111(4) transitions 2026-12-02; Annex III 2027-12-02; Annex I 2028-08-02; and the Article 111(2) public-authority transition 2030-08-02. DORA entered into force 2023-01-16 and has applied since 2025-01-17. The shared date register is `compliance/eu_ai_act_milestones.json`.
 - L1 lever acceptance already executed: monitoring register sealed (16 tasks, T1-T6 + S1-S10); Edition 2 monitor live with alert ladder and T5 S3 Object Lock verification; unit and live-loop validation green (see the register's Section 7 validation record).
 - The remaining levers (L2-L8) are plan items with acceptance criteria, not yet implemented; their artifacts are placeholders until their quarter arrives.
 
 ## 8. Limitations and placeholders
 
 - This is a fictional governance simulation. GIEN, Omni-Sentinel, Sentinel v2.4, the dossier series, all telemetry values, counts (219 checks, 26 artifacts, 52 nodes, 1,510 replays), and risk likelihoods are simulated placeholders.
-- The two regulations and their dates are real and cited to EUR-Lex; nothing in this plan constitutes legal advice, and article-to-backbone mappings are engineering interpretations, not counsel.
+- The two regulations and their dates are real and cited to EUR-Lex; system- and operator-specific applicability must be assessed independently. Nothing in this plan constitutes legal advice, and article-to-backbone mappings are engineering interpretations, not counsel.
 - Operational metrics (G-SRI, coherence, health percentages) are simulated; the CI gates described are target architecture for the simulation estate, not deployed financial-sector infrastructure.
 
 </content>
