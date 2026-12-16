@@ -297,9 +297,7 @@ def _validate_manifest_entry(
         return [f"{path}: reports[{index}] must be an object"], None
     for field in sorted(required_fields):
         if field not in report:
-            errors.append(
-                f"{path}: reports[{index}] missing required field '{field}'"
-            )
+            errors.append(f"{path}: reports[{index}] missing required field '{field}'")
 
     report_path = report.get("path")
     if not isinstance(report_path, str):

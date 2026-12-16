@@ -90,6 +90,7 @@ class GenerateArtifactManifestTests(unittest.TestCase):
 
     def test_default_files_prefers_git_tracked_selftests_when_available(self) -> None:
         """Use tracked self-tests and discard paths that escape the repository."""
+
         class _Result:
             """Provide a controlled result for the mocked git command."""
 
