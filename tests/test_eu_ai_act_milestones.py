@@ -15,7 +15,10 @@ def test_canonical_milestones_match_amended_article_113_and_111():
     assert source["base_regulation"] == "Regulation (EU) 2024/1689"
     assert source["amending_regulation"] == "Regulation (EU) 2026/1744"
     assert milestones["selected_article_5_provisions"]["date"] == "2026-12-02"
-    assert milestones["pre_existing_synthetic_content_article_50_2"]["date"] == "2026-12-02"
+    assert (
+        milestones["pre_existing_synthetic_content_article_50_2"]["date"]
+        == "2026-12-02"
+    )
     assert milestones["annex_iii_high_risk"]["date"] == "2027-12-02"
     assert milestones["annex_i_high_risk"]["date"] == "2028-08-02"
     assert milestones["public_authority_high_risk"]["date"] == "2030-08-02"
@@ -23,9 +26,18 @@ def test_canonical_milestones_match_amended_article_113_and_111():
 
 
 def test_active_plans_use_the_amended_staged_high_risk_timetable():
-    plan_one = (ROOT / "GIEN_CI_Trust_Knowledge_Backbone_Compliance_Plan.md").read_text(encoding="utf-8")
-    plan_two = (ROOT / "GIEN_BACKBONE_PLAN_EDITION2.md").read_text(encoding="utf-8")
-    practitioner = (ROOT / "docs" / "reports" / "PRACTITIONER_MASTER_REFERENCE_AI_GOVERNANCE.md").read_text(encoding="utf-8")
+    plan_one = (
+        ROOT / "GIEN_CI_Trust_Knowledge_Backbone_Compliance_Plan.md"
+    ).read_text(encoding="utf-8")
+    plan_two = (ROOT / "GIEN_BACKBONE_PLAN_EDITION2.md").read_text(
+        encoding="utf-8"
+    )
+    practitioner = (
+        ROOT
+        / "docs"
+        / "reports"
+        / "PRACTITIONER_MASTER_REFERENCE_AI_GOVERNANCE.md"
+    ).read_text(encoding="utf-8")
 
     assert "2 December 2027" in plan_one
     assert "2 August 2028" in plan_one
@@ -34,7 +46,10 @@ def test_active_plans_use_the_amended_staged_high_risk_timetable():
     assert "2 December 2027" in plan_two
     assert "2 August 2028" in plan_two
     assert "2 August 2027 milestone met" not in plan_one
-    assert "Article 6(1) high-risk product date, 2 August 2027" not in plan_two
+    assert (
+        "Article 6(1) high-risk product date, 2 August 2027"
+        not in plan_two
+    )
     assert "ARCHIVAL" in practitioner
     assert "Regulation (EU) 2026/1744" in practitioner
     assert "2 December 2027" in practitioner
