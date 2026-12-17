@@ -839,7 +839,7 @@ Integration of Sentinel AI Governance Platform v2.4, Enterprise AI Agent Interop
 
 ### 10.1 Integrated Platform Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────┐
 │                    ENTERPRISE AI GOVERNANCE PLATFORM                 │
 ├──────────────┬──────────────┬──────────────┬───────────────────────┤
