@@ -76,7 +76,7 @@ A RED result returns process exit code 2. This is not equivalent to disabling a 
 
 ### Netlify
 
-The current PR head (`5ad5e25`) has failing Netlify contexts `Header rules`, `Pages changed`, `Redirect rules`, and `deploy/netlify`. The linked Netlify deploy details page is accessible without sign-in, but its log has only one line: `Deploy skipped`; Netlify says a newer deploy was scheduled for the same branch. This is a deploy supersession/race, not a build log or evidence that the build itself failed. The header/pages/redirect contexts expose no diagnostic text, and the linked deploy did not run, so their underlying causes remain undetermined. It is unverified whether the superseding deploy completed successfully; do not claim Netlify health from these statuses. The existing config requests `npm install` rather than deterministic `npm ci`; consider aligning it to the checked-in lockfile only after confirming the intended Netlify build contract.
+At PR head `f4fc40d`, the failing Netlify contexts are `Header rules`, `Pages changed`, `Redirect rules`, and `deploy/netlify`. The linked Netlify deploy details page is accessible without sign-in, but its log has only one line: `Deploy skipped`; Netlify says a newer deploy was scheduled for the same branch. This is a deploy supersession/race, not a build log or evidence that the build itself failed. The header/pages/redirect contexts expose no diagnostic text, and the linked deploy did not run, so their underlying causes remain undetermined. It is unverified whether the superseding deploy completed successfully; do not claim Netlify health from these statuses. The existing config requests `npm install` rather than deterministic `npm ci`; consider aligning it to the checked-in lockfile only after confirming the intended Netlify build contract.
 
 ### Dependency scanning
 
@@ -159,5 +159,5 @@ At the inspected head, the internal CI run passed determinism, crosswalk validat
 - Repository snapshot/branch: `v0/sentinel-supervisory-evidence`, SHA `0bd19867255be91af337d47b5f058a8508f73cdb`.
 - Inspected implementation: `omni_sentinel_24h_monitor.py`, `pqc_worm_logger.py`, `.github/workflows/gien-trust-gates.yml`, `netlify.toml`, `webapp/src/App.tsx`, dashboard, briefing, compliance and drill pages, and the monitoring register/runbook.
 - GitHub API access to repository security settings returned 403. No GitHub App installation, Dependabot setting, Debricked account, Netlify account configuration, cloud object, TPM quote, signing key, production host, or external scheduler state was changed or verified.
-- Netlify deploy details inspected: `https://app.netlify.com/projects/onefinestarstuff/deploys/6b253a179b734874ddd616e5` — it was skipped because a newer same-branch deploy was scheduled.
+- Netlify deploy details inspected: `https://app.netlify.com/projects/onefinestarstuff/deploys/6b253a56da778ac329f1f611` — it was skipped because a newer same-branch deploy was scheduled.
 - No assertion here should be read as production monitoring, successful production WORM retention, hardware attestation, cryptographic proof verification, legal compliance, or independent assurance.
