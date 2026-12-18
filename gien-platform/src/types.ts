@@ -26,14 +26,14 @@ export interface Framework {
   id: string;
   name: string;
   family: 'ai' | 'financial' | 'operational' | 'privacy' | 'fictional';
-  status: 'COMPLIANT' | 'PARTIAL' | 'NON-COMPLIANT' | 'PENDING';
-  controls: number;
-  total: number;
-  oscalSsp: boolean;
-  oscalAr: boolean;
-  opaViolations: number;
-  opaWarnings: number;
-  lastAssessed: string;
+  status: 'UNASSESSED';
+  illustrativeMappings: number;
+  illustrativeMappingTotal: number;
+  sampleSspPresent: boolean;
+  sampleAssessmentResultsPresent: boolean;
+  demoOpaViolations: number;
+  demoOpaWarnings: number;
+  fixtureDate: string;
 }
 
 export interface ControlDomain {

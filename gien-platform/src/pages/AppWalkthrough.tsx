@@ -6,7 +6,7 @@ const steps = [
   { title: '2. Adjust role and layer', text: 'Use the top-bar selectors to switch between Executive, Engineering, and Cryptographic views. Regulator links preserve your role and layer in the URL.' },
   { title: '3. Drill into risk telemetry', text: 'Click any index card to see thresholds, series, and (if applicable) the fictional/simulation flag on p(doom) fields.' },
   { title: '4. Check compliance', text: 'The Compliance Matrix lists all 18 frameworks. Filter by family or status and export to CSV.' },
-  { title: '5. Generate a dossier', text: 'The Regulator Export page builds a title/abstract/content dossier you can download or print to PDF.' },
+  { title: '5. Generate a simulation dossier', text: 'The Simulation Dossier Export page builds a clearly labeled synthetic dossier you can download or print to PDF.' },
 ];
 
 export default function AppWalkthrough() {

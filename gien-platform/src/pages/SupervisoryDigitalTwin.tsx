@@ -78,7 +78,7 @@ export default function SupervisoryDigitalTwin() {
         </p>
       </Card>
       <Card title="Replay Bundle export">
-        <p className="text-sm text-slate-500 mb-3">Replay Bundles are Merkle-anchored and signed JSON + PDF. Full export available in <strong>Regulator Export</strong>.</p>
+        <p className="text-sm text-slate-500 mb-3">Replay Bundles are Merkle-anchored and signed JSON + PDF. Full export available in <strong>Simulation Dossier Export</strong>.</p>
         <div className="flex gap-2">
           <button className="px-3 py-1.5 text-sm rounded border border-slate-300 dark:border-slate-700" disabled>Download JSON (simulated)</button>
           <button className="px-3 py-1.5 text-sm rounded border border-slate-300 dark:border-slate-700" disabled>Download PDF (simulated)</button>

@@ -64,9 +64,9 @@ export default function ExecutiveSummary() {
       <Disclosure min="engineering">
         <Card title="Engineering rollup">
           <div className="grid sm:grid-cols-2 gap-3 text-sm">
-            <div>Frameworks COMPLIANT: {frameworks.filter(f => f.status === 'COMPLIANT').length}/{frameworks.length}</div>
-            <div>OPA violations: {frameworks.reduce((s, f) => s + f.opaViolations, 0)}</div>
-            <div>OSCAL SSP/AR: all validated</div>
+            <div>Deployment-specific framework assessments: {frameworks.filter(f => f.status !== 'UNASSESSED').length}/{frameworks.length}</div>
+            <div>OPA fixture counters: {frameworks.reduce((s, f) => s + f.demoOpaViolations, 0)} demo violations (not a live scan)</div>
+            <div>OSCAL sample artifacts: presence flags only; validation is not asserted</div>
             <div>Merkle root: sha3-512:62af…d18c</div>
           </div>
         </Card>
@@ -74,7 +74,7 @@ export default function ExecutiveSummary() {
 
       <div className="flex gap-2 flex-wrap">
         <Link to="/telemetry" className="inline-flex items-center gap-1 text-sm text-sky-600 hover:underline">View full telemetry <ArrowRight className="w-3 h-3" /></Link>
-        <Link to="/export" className="inline-flex items-center gap-1 text-sm text-sky-600 hover:underline">Generate regulator dossier <ArrowRight className="w-3 h-3" /></Link>
+        <Link to="/export" className="inline-flex items-center gap-1 text-sm text-sky-600 hover:underline">Generate simulation dossier <ArrowRight className="w-3 h-3" /></Link>
       </div>
     </Page>
   );
