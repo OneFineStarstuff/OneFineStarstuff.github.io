@@ -56,7 +56,8 @@ simulated data.
   (GIEN-PEQ-001, WP-142) defines audience, evidence, format and depth settings for reports.
 
 
-- **GitHub repository federation** — [GIEN_GITHUB_REPOSITORY_FEDERATION_ARCHITECTURE.md](GIEN_GITHUB_REPOSITORY_FEDERATION_ARCHITECTURE.md) defines six dedicated GIEN repositories; [gien-repository-map.yaml](gien-repository-map.yaml) is the machine-readable registry; [scripts/bootstrap-gien-repositories.sh](scripts/bootstrap-gien-repositories.sh) creates the missing repositories as private by default after local GitHub CLI authentication. The six repositories are planned and are not yet created.
+- **GitHub repository federation** — [GIEN_GITHUB_REPOSITORY_FEDERATION_ARCHITECTURE.md](GIEN_GITHUB_REPOSITORY_FEDERATION_ARCHITECTURE.md) defines six dedicated GIEN repositories;
+[gien-repository-map.yaml](gien-repository-map.yaml) is the machine-readable registry; [scripts/bootstrap-gien-repositories.sh](scripts/bootstrap-gien-repositories.sh) creates the missing repositories as private by default after local GitHub CLI authentication. The six repositories are planned and are not yet created.
 
 ## Delivery convention
 
