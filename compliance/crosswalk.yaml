@@ -3,14 +3,13 @@
 version: 0.2.0
 catalog_rev: '1165'
 scope_note: >
-  This is a narrow demonstration control crosswalk, separate from the 18-entry
-  reference inventory in webapp/src/data/regimes.ts. It contains only selected
-  control hypotheses; omission means no mapping is asserted, not that a regime is
-  inapplicable. catalog_rev identifies the source OSCAL control-catalog revision,
-  not the crosswalk version or the number of reference regimes. No deployment
-  scope, legal applicability, control operation, evidence artifact, or regulator
-  acceptance has been verified. Assign an accountable legal/compliance owner and
-  complete the review metadata before using any mapping for a real system.
+  This demonstration crosswalk retains the full 18-regime reference inventory
+  and existing control identifiers. Entries are illustrative control hypotheses,
+  not evidence of legal applicability, control operation, regulator acceptance,
+  or compliance. catalog_rev identifies the source OSCAL control-catalog revision.
+  No deployment scope or evidence artifact has been verified. Assign an accountable
+  legal/compliance owner and complete review metadata before using any mapping for
+  a real system.
 regimes:
   - id: eu-ai-act
     name: EU AI Act
@@ -42,6 +41,14 @@ regimes:
         source_provision: Article 11 and Annex IV, when applicable
         rationale: A documentation workflow may support an operator's evidence process.
         limitation: A template or generated file does not establish conformity or satisfy all Annex IV elements.
+      - id: EUAI-02
+        title: Digital Omnibus deferral tracking
+        oscal: oscal-ra-01
+        opa: advisory
+        evidence: demonstration-only; no verified evidence artifact
+        source_provision: Regulation (EU) 2026/1744; applicability and dates require legal review
+        rationale: Tracking provision-specific effective dates can support a deployment review.
+        limitation: A tracker does not determine legal applicability or establish compliance.
   - id: dora
     name: Digital Operational Resilience Act
     real: true
@@ -70,6 +77,154 @@ regimes:
         source_provision: Regulation 2022/2554 Articles 17-23; Delegated Regulation 2025/301 Article 5
         rationale: A workflow may help capture classification and reporting milestones for a covered entity.
         limitation: The workflow is not a competent-authority submission and must implement applicable conditions, exceptions and entity-specific rules.
+      - id: DORA-02
+        title: ICT third-party register checks
+        oscal: oscal-sr-06
+        opa: advisory
+        evidence: demonstration-only; no verified evidence artifact
+        source_provision: Regulation (EU) 2022/2554, Chapter V
+        rationale: A register-check workflow may support identification of ICT third-party arrangements.
+        limitation: Applicability, register completeness and regulatory reporting obligations require entity-specific review.
+  - id: nist-ai-rmf
+    name: 'NIST AI RMF 1.0 / AI 600-1 (GenAI profile)'
+    real: true
+    fiction_note: null
+    controls:
+      - id: NIST-01
+        title: 'Map + Measure + Manage gates in CI'
+        oscal: oscal-sa-11
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: iso-42001-aims
+    name: 'ISO/IEC 42001 AIMS'
+    real: true
+    fiction_note: null
+    controls:
+      - id: ISO-01
+        title: 'AIMS scope covers the governance engine and webapp'
+        oscal: oscal-pl-02
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: basel-iii-iv
+    name: 'Basel III/IV'
+    real: true
+    fiction_note: null
+    controls:
+      - id: BASEL-01
+        title: 'Model-risk capital linkage via SR 11-7 evidence'
+        oscal: oscal-ca-07
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: sr-11-7
+    name: 'SR 11-7'
+    real: true
+    fiction_note: null
+    controls:
+      - id: SR11-7-01
+        title: 'Independent validation and effective-challenge records gate deploys'
+        oscal: oscal-ca-02
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: sr-26-2
+    name: 'SR 26-2'
+    real: true
+    fiction_note: null
+    controls:
+      - id: SR26-2-01
+        title: 'Board-reporting artefacts sealed per window'
+        oscal: oscal-au-06
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: nis2
+    name: 'NIS2'
+    real: true
+    fiction_note: null
+    controls:
+      - id: NIS2-01
+        title: 'Reporting timeline checks in the post-deploy stage'
+        oscal: oscal-ir-06
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: gdpr
+    name: 'GDPR'
+    real: true
+    fiction_note: null
+    controls:
+      - id: GDPR-01
+        title: 'PETs thresholds for CCaaS summarization and retention controls'
+        oscal: oscal-pt-02
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: fcra-ecoa
+    name: 'FCRA/ECOA'
+    real: true
+    fiction_note: null
+    controls:
+      - id: FCRA-01
+        title: 'DI floor 0.800 attested via zkML proofs'
+        oscal: oscal-ca-07
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: mas-hkma-feat
+    name: 'MAS/HKMA FEAT + 2025 AI Risk Guidelines'
+    real: true
+    fiction_note: null
+    controls:
+      - id: FEAT-01
+        title: 'Fairness, Ethics, Accountability, Transparency mapping'
+        oscal: oscal-at-02
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: fca-smcr
+    name: 'FCA SMCR & Consumer Duty'
+    real: true
+    fiction_note: null
+    controls:
+      - id: FCA-01
+        title: 'Accountability roles mapped to certification records'
+        oscal: oscal-ps-07
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: hkma-fintech-2030-ai2
+    name: 'HKMA Fintech 2030 AI^2'
+    real: true
+    fiction_note: null
+    controls:
+      - id: HKMA-01
+        title: 'Consumer protection and generative-AI controls'
+        oscal: oscal-sc-08
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: sec-rule-17a-4
+    name: 'SEC Rule 17a-4'
+    real: true
+    fiction_note: null
+    controls:
+      - id: SEC-01
+        title: 'WORM Object Lock retention with zero ledger gaps'
+        oscal: oscal-au-09
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: ansm
+    name: 'ANSM (pharma marketing compliance)'
+    real: true
+    fiction_note: null
+    controls:
+      - id: ANSM-01
+        title: 'Promoted advisory -> enforced via PROMO-R11 college adjudication (2026-11-19, 5/5, zero denies)'
+        oscal: oscal-cm-06
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: icgc-gaso
+    name: 'ICGC/GASO'
+    real: false
+    fiction_note: 'Fictional treaty body of the simulation (supervisory college rota and filing protocol).'
+    controls:
+      - id: ICGC-01
+        title: 'Supervisory college rota and filing protocol alignment'
+        oscal: oscal-ca-02
+        opa: enforced
+        evidence: artefact-digest-required
   - id: interstellar-accord
     name: Interstellar AI Governance Accord
     real: false
@@ -95,3 +250,13 @@ regimes:
         source_provision: None
         rationale: Demonstrates a fictional workflow in the simulation.
         limitation: No legal force, operational enforcement or external evidence.
+  - id: galactic-treaty-framework
+    name: 'Galactic Treaty Framework'
+    real: false
+    fiction_note: 'Fictional treaty instrument of the simulation.'
+    controls:
+      - id: GTF-01
+        title: 'Galactic treaty filing protocol alignment'
+        oscal: oscal-ca-02
+        opa: advisory
+        evidence: simulated

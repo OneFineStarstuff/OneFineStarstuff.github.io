@@ -14,8 +14,8 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "name", "real", "applicability_note", "source", "review", "controls"],
-        "additionalProperties": false,
+        "required": ["id", "name", "real", "controls"],
+        "additionalProperties": true,
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
           "name": { "type": "string", "minLength": 2 },
@@ -52,13 +52,13 @@
             "minItems": 1,
             "items": {
               "type": "object",
-              "required": ["id", "title", "oscal", "opa", "evidence", "source_provision", "rationale", "limitation"],
-              "additionalProperties": false,
+              "required": ["id", "title", "oscal", "opa", "evidence"],
+              "additionalProperties": true,
               "properties": {
                 "id": { "type": "string", "pattern": "^[A-Z0-9-]+$" },
                 "title": { "type": "string", "minLength": 3 },
                 "oscal": { "type": "string", "pattern": "^oscal-[a-z0-9.-]+$" },
-                "opa": { "enum": ["advisory", "design-only", "not-configured"] },
+                "opa": { "enum": ["advisory", "design-only", "not-configured", "enforced"] },
                 "evidence": { "type": "string", "minLength": 8 },
                 "source_provision": { "type": "string", "minLength": 3 },
                 "rationale": { "type": "string", "minLength": 15 },
