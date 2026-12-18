@@ -17,9 +17,9 @@ def test_readme_points_to_canonical_18_december_dossier_and_corrigendum():
 
 
 def test_monitoring_register_labels_s3_worm_as_unimplemented():
-    register = (ROOT / "OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md").read_text(
-        encoding="utf-8"
-    )
+    register = (
+        ROOT / "OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md"
+    ).read_text(encoding="utf-8")
 
     assert "does not connect to S3" in register
     assert "does not implement S3 Object Lock" in register
@@ -39,9 +39,30 @@ def test_corrigendum_corrects_ml_dsa_standard_assignment():
 
 
 def test_class_b_monitoring_values_are_explicitly_historical_simulation():
-    register = (ROOT / "OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md").read_text(
-        encoding="utf-8"
-    )
+    register = (
+        ROOT / "OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md"
+    ).read_text(encoding="utf-8")
 
     assert "historical simulated example from dossier-337" in register.lower()
     assert "not current configuration or production telemetry" in register.lower()
+
+
+def test_ci_register_replaces_the_stale_trust_gate_failure_note():
+    register = (
+        ROOT / "OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md"
+    ).read_text(encoding="utf-8")
+
+    assert "45afcd3220a37f50ae5bbaac61cdd3efa6b79f3c" in register
+    assert "12 completed successful runs" in register
+    assert "does not establish" in register
+    assert "trust-gates step currently fails at workflow parse level" not in register
+
+
+def test_local_logger_payload_is_explicitly_simulated_not_production_worm():
+    logger = (ROOT / "pqc_worm_logger.py").read_text(encoding="utf-8")
+
+    assert '"storage_mode": "local_simulation"' in logger
+    assert '"object_lock_metadata_simulated": True' in logger
+    assert '"signature_state": "SIMULATED_NOT_PQC"' in logger
+    assert "SHA384_CANONICAL_BATCH_DIGEST_NOT_A_MERKLE_TREE" in logger
+    assert "does not write to S3" in logger
