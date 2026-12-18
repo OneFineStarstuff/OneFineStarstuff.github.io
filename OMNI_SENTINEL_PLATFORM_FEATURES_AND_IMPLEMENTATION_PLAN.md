@@ -29,7 +29,7 @@ ladder (L0 log, L1 warn, L2 block merge, L3 page operator and freeze). The conso
 
 | Loop | Purpose | Configuration and frequency | Telemetry sources | Post-update behavior and remediation |
 | --- | --- | --- | --- | --- |
-| A-01 dispatcher watch | Ensure the 09:00 UTC dossier dispatch fires | scheduled_tasks ee980045, cron 30 15 * * * Asia/Rangoon | scheduled_tasks status, main HEAD | On miss, the day net delivers; log L1, never fabricate pre-close |
+| A-01 dispatcher watch | Ensure the 09:00 UTC dossier dispatch fires | scheduled_tasks ee980045, cron `30 15 * * *` Asia/Rangoon | scheduled_tasks status, main HEAD | On miss, the day net delivers; log L1, never fabricate pre-close |
 | A-02 safety-net chain | Guarantee one net per window | one-time nets at 11:00 UTC, max 5 active slots | scheduled_tasks.list | Create next net directly when a fire session cannot; completed nets are terminal, never revived |
 | A-03 trust gates | Release-gate CI parses and runs | workflow on main; wiring gated on open PR #286 | Actions runs, workflow YAML | L2 block merge until repaired; quote-parsing lesson recorded |
 | A-04 pre-commit / OPA bootstrap | Policy engine present before gates | bootstrap with pinned OPA; lever L-Q2027-Q1-01 | CI logs, OPA version check | L2 block; retry then fail-closed on checksum mismatch |
@@ -43,7 +43,7 @@ ladder (L0 log, L1 warn, L2 block merge, L3 page operator and freeze). The conso
 | --- | --- | --- | --- | --- |
 | B-01 index family | Track G-SRI 23.9, S_sys 0.156, C-SRI 14.3, G-SRI-VII 26.5, A-SRI 17.5, P-SRI 12.8, CGR-I 17.3, CCR-I 15.9, p(doom) 0.05 percent held | per-window sample against dossier-341 baselines | dossier record, simulator T1-T6 | band breach L1; two-window trend L2 review |
 | B-02 TEE / TPM PCR_MATCH | Attestation integrity, 52 of 52 nodes at 99.7 percent | expected PCR digest set per node class; transient window 5 min | attestation quotes, PCR_MATCH booleans | transient L0; persistent mismatch L3 freeze node class |
-| B-03 pqc_worm_logger verification | Evidence integrity chain | TARGET STATE: S3 Object Lock compliance mode, chain-linked 0x 64-hex roots, PQC-signed manifests. CURRENT STATE: the on-main logger is a LOCAL SIMULATION ONLY (SHA-384 batch digest plus demo HMAC; no Object Lock, no Merkle-DAG, no FIPS signing); an offline-tested S3 Object Lock reference adapter exists in unmerged open PR #243 (untouched) | logger output, bucket retention reports | digest mismatch L3 fail-closed; retention lapse L2 |
+| B-03 pqc_worm_logger verification | Evidence integrity chain | TARGET: S3 Object Lock, chain-linked 0x 64-hex roots, PQC-signed manifests. CURRENT: on-main logger is LOCAL SIMULATION ONLY (SHA-384 digest, demo HMAC; no Object Lock, Merkle-DAG or FIPS signing); reference adapter: open PR #243 (untouched) | logger output, retention reports | digest mismatch L3 fail-closed; retention lapse L2 |
 | B-04 zkML | Proof pipeline health 99.5 percent, p99 3.4 s, Stage C day 40 | per-window health sample | proof telemetry, DI 0.933 | below floor L1; Stage slippage L2 review |
 | B-05 Panels 13-15 replay determinism | 1,522 checks bit-identical REPLAY-RB-2026-341 | per-window deterministic replay | replay logs | any diff L3 (non-determinism is a containment-adjacent finding) |
 | B-06 ASA drift / kill-switch | drift +0.01 sigma; kill-switch 5 of 5 median 1.6 s | drill cadence per weekday rules | drill records | median above 2.0 s L2; failed arm-confirm L3 |
