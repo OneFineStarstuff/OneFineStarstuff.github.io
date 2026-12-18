@@ -70,8 +70,9 @@ simulation. Its behavior is explicit in source:
   `storage_mode=local_simulation`,
   `object_lock_metadata_simulated=true`, and
   `signature_state=SIMULATED_NOT_PQC`.
-- It does not connect to S3, implement or verify S3 Object Lock,
-  create a Merkle-DAG, or generate a FIPS PQC signature.
+- It does not connect to S3, does not implement S3 Object Lock, does
+  not verify S3 Object Lock, does not create a Merkle-DAG, and does
+  not generate a FIPS PQC signature.
 
 Consequently:
 
