@@ -146,16 +146,16 @@ This crosswalk is a scoping aid only. Mapping is not a finding of applicability 
 
 ### Repository snapshot
 
-The connected repository is `OneFineStarstuff/OneFineStarstuff.github.io`; this report is on branch `v0/sentinel-supervisory-evidence`. The inspected pull request is [#319](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/pull/319), head `f37c8cab1589842d9bfbb4af41c77ca8db3db180`. The PR head matched the checked commit when queried on 2026-12-18. The following states are the observed GitHub check results, not simulated GIEN metrics; external vendor details may require their linked consoles.
+The connected repository is `OneFineStarstuff/OneFineStarstuff.github.io`; this report is on branch `v0/sentinel-supervisory-evidence`. Pull request [#319](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/pull/319) is at head `e1449b631ee3bf170045886f2f3c682a2788809e`, with merge state **BLOCKED**. The current-head checks were refreshed on 2026-12-18 at approximately 15:28 UTC. These are observed GitHub/provider results, not simulated GIEN metrics; external vendor details may require their linked consoles.
 
 | Current check state | Names / observed result |
 | --- | --- |
-| **Failing / blocking** | `release-gate`, `oscal-diff`, `run-lint`, `Redirect rules`, `Header rules`, `Pages changed`, `deploy/netlify`, `DeepSource: JavaScript`, and Markdown lint (`MARKDOWN`) |
-| **Action required** | `Vulnerability analysis` (Debricked) and `Codacy Static Code Analysis` |
-| **Passing** | Among others: `build` (Jekyll), `reproducible-build`, `determinism`, `crosswalk`, `e2e`, `validate-regulator-blueprint`, `validate-governance-artifacts`, `governance-gates`, `CodeQL`, and the reported Deno/Python/webpack/Makefile checks |
-| **Skipped / neutral** | `gitStream.cm`, `CodeRabbit`, `Sourcery review`, and `Codeac Code Quality` as reported by their check providers |
+| **Failing / blocking** | `oscal-diff`, Netlify `Header rules`, `Redirect rules`, `Pages changed`, `guardrails/scan`, and `deploy/netlify` |
+| **Action required** | `Vulnerability analysis` (Debricked); this is not a clean scan |
+| **Passing** | `test`, `build`, `reproducible-build`, `determinism`, `crosswalk`, `e2e`, `CodeFactor`, `GitGuardian Security Checks`, and Vercel checks, among others |
+| **Pending** | `qlty check` was still analyzing; other checks may change after this snapshot |
 
-**Debricked request:** an organization administrator was asked in [a PR #319 comment](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/pull/319#issuecomment-7844843885) to reconnect or restore the Debricked GitHub integration. Until it reruns, PR dependency status remains unknown; a blocked integration is not a clean vulnerability result.
+**Debricked request:** an organization administrator was asked in [a PR #319 comment](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/pull/319#issuecomment-7844843885) and [follow-up](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/pull/319#issuecomment-7844962895) to reconnect or restore the Debricked GitHub integration and scan current head `e1449b631ee3bf170045886f2f3c682a2788809e`. Until it reruns, PR dependency status remains unknown; `ACTION_REQUIRED` is not a clean vulnerability result.
 
 **Dev-tool remediation in this branch:** `next-app` dev dependencies are now `eslint@9.39.5`, `eslint-config-next@16.5.3`, `vitest@4.1.12`, and `@types/node@20.19.43`; the lockfile is updated. ESLint 9 uses flat configuration, so `next lint` is replaced by `eslint .`. Local verification: 8 tests passed, ESLint passed, production build passed, and `npm audit` reports 0 vulnerabilities. The build warns that React 18 support is deprecated in Next.js 16 (React 19 is recommended before Next.js 17) and that Edge Runtime is deprecated. Next.js runtime dependencies were not changed in this targeted dev-dependency update. This local audit does not resolve or replace the separate Debricked check on PR #319.
 
