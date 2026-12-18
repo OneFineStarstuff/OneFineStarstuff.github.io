@@ -1,4 +1,4 @@
-"""Regression tests for the current EU AI Act application timetable."""
+""""Regression tests for the current EU AI Act application timetable."""
 
 import json
 from pathlib import Path
@@ -45,3 +45,13 @@ def test_active_plans_use_the_amended_staged_high_risk_timetable():
     assert "Regulation (EU) 2026/1744" in practitioner
     assert "2 December 2027" in practitioner
     assert "2 August 2028" in practitioner
+
+
+def test_annex_x_large_scale_it_transition_is_explicitly_scoped():
+    source = json.loads(MILESTONES_PATH.read_text(encoding="utf-8"))
+    milestones = {item["id"]: item for item in source["milestones"]}
+    annex_x = milestones["annex_x_large_scale_it_systems"]
+
+    assert annex_x["date"] == "2030-12-31"
+    assert "Annex X" in annex_x["scope"]
+    assert "before 2 August 2027" in annex_x["scope"]
