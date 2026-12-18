@@ -82,17 +82,26 @@ Do not place fictional treaties, indices, or control IDs in the legal-requiremen
 {
   "schema_version": "example-1",
   "label": "SIMULATED PLACEHOLDER — NOT OBSERVED",
-  "window": {"start_inclusive_utc": "2026-12-03T09:00:00Z", "end_exclusive_utc": "2026-12-04T09:00:00Z"},
+  "subject": "FICTIONAL G-SRI",
+  "period": {
+    "start_inclusive_utc": "2026-12-03T09:00:00Z",
+    "end_exclusive_utc": "2026-12-04T09:00:00Z"
+  },
+  "status": "UNKNOWN",
+  "data_class": "SIMULATED",
+  "source": null,
+  "collection_time_utc": null,
+  "scope": "Synthetic example only; no production tenant, workload, or observation.",
+  "coverage": null,
+  "formula_version": null,
   "index": "FICTIONAL G-SRI",
   "value": null,
   "unit": null,
-  "status": "UNKNOWN",
-  "source": null,
-  "coverage": null,
   "uncertainty": null,
+  "evidence_id": "EXAMPLE-ONLY-NOT-EVIDENCE",
   "evidence_digest": null,
-  "owner": null,
-  "limitations": "No simulated value or actual data supplied; no operational conclusion."
+  "reviewer": null,
+  "limitations": "No measured value or actual source supplied; this record is a schema example only and supports no operational conclusion."
 }
 ```
 

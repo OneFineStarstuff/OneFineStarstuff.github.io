@@ -140,7 +140,7 @@ For change streams, use authenticated, tenant-scoped WebSocket or SSE subscripti
 
 - Offer named, versioned sensitivity presets (for example, conservative, balanced, exploratory) with a read-only parameter summary and a custom mode limited to approved parameter ranges. Show which assumptions change and who approved the preset.
 - Use labeled sliders plus numeric entry, keyboard support, units, min/max, step, reset and an accessible readout. Validate cross-field constraints server-side; do not encode severity by color alone.
-- Every run captures scenario ID, immutable input snapshot, seed, sampler/distribution, trial count, code/model version, UTC run time, quantiles, confidence intervals and warnings. A repeated run with identical inputs and seed must reproduce the same result within the declared numerical tolerance.
+- Every run captures scenario ID, immutable input snapshot, seed, sampler/distribution, trial count, code/model version, UTC runtime, quantiles, confidence intervals and warnings. A repeated run with identical inputs and seed must reproduce the same result within the declared numerical tolerance.
 - Plot distributions and sensitivity bands, not only a single expected score. Clearly separate parameter uncertainty from model uncertainty and data uncertainty; surface low sample size and tail instability.
 - Label outputs **DEMONSTRATION DATA** until a governed metric specification, verified producer, calibration evidence and accountable owner are connected. Monte Carlo output is not a forecast, assurance result or safety guarantee.
 
