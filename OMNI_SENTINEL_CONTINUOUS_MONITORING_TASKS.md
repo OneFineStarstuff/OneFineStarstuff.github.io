@@ -189,10 +189,8 @@ the ladder.
 
 ## 4. Class B, simulated supervision loops
 
-Historical simulated example only: the values in this class are
-carried forward from dossier-337 (window 2026-12-02 09:00 to
-2026-12-03 09:00 UTC). They are not current configuration or
-production telemetry. For the latest canonical main-branch
+Historical simulated example from dossier-337 only (window
+2026-12-02 09:00 to 2026-12-03 09:00 UTC). These values are not current configuration or production telemetry. For the latest canonical main-branch
 simulation baseline, consult the newest merged daily dossier.
 A later simulated dossier still does not establish production
 measurements. The loops and thresholds below are a simulation
