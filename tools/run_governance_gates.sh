@@ -29,6 +29,8 @@ report_path.write_text(json.dumps(report, indent=2) + "\n")
 PYINNER
 }
 
+# The ERR trap assigns `status` when it executes; ShellCheck cannot see assignments inside trap strings.
+# shellcheck disable=SC2154
 trap 'status=$?; mark_failure_report "$LINENO" "$status"; exit "$status"' ERR
 
 python tools/validate_governance_artifacts.py --report "$REPORT_PATH"
@@ -101,18 +103,23 @@ if [[ -n "$OPA_BIN" ]]; then
   "$OPA_BIN" eval --format=raw --data governance_artifacts/rego/release_gate.rego \
     --input governance_artifacts/conftest/release_gate_policy_deny_test.yaml \
     'data.sentinel.release.allow' | rg -n '^false$'
+
+  echo "Running EGRC fail-closed policy regression suite"
+  "$OPA_BIN" test egrc/policies/egrc_fail_closed.rego egrc/policies/egrc_fail_closed_test.rego -v
   OPA_STATUS="pass"
 elif [[ "$STRICT_OPA" == "1" ]]; then
   OPA_STATUS="fail"
-  python - <<PY
+  python - "$REPORT_PATH" <<'PY'
 import json
+import sys
 from pathlib import Path
-p=Path("$REPORT_PATH")
-d=json.loads(p.read_text()) if p.exists() else {}
-d["status"]="fail"
-d["opa_status"]="fail"
-d["error"]="OPA unavailable in strict mode"
-p.write_text(json.dumps(d, indent=2)+"\n")
+
+report_path = Path(sys.argv[1])
+report = json.loads(report_path.read_text()) if report_path.exists() else {}
+report["status"] = "fail"
+report["opa_status"] = "fail"
+report["error"] = "OPA unavailable in strict mode"
+report_path.write_text(json.dumps(report, indent=2) + "\n")
 PY
   echo "OPA unavailable and strict mode enabled; failing." >&2
   exit 1
@@ -120,12 +127,15 @@ else
   echo "OPA not found; skipping OPA eval in local run" >&2
 fi
 
-python - <<PY
+python - "$REPORT_PATH" "$OPA_STATUS" <<'PY'
 import json
+import sys
 from pathlib import Path
-p=Path("$REPORT_PATH")
-d=json.loads(p.read_text()) if p.exists() else {}
-d["opa_status"]="$OPA_STATUS"
-d["runner_status"]="pass"
-p.write_text(json.dumps(d, indent=2)+"\n")
+
+report_path = Path(sys.argv[1])
+opa_status = sys.argv[2]
+report = json.loads(report_path.read_text()) if report_path.exists() else {}
+report["opa_status"] = opa_status
+report["runner_status"] = "pass"
+report_path.write_text(json.dumps(report, indent=2) + "\n")
 PY
