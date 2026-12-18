@@ -105,9 +105,17 @@ the ladder.
 
 - Purpose: keep every PR lint-clean and trust-gated before merge.
 - Current configuration: GitHub Actions workflows for lint, Deno
-  check, markdownlint and the path-scoped gien-platform CI. The
-  trust-gates step currently fails at workflow parse level; the
-  repair is the open neutral PR #286 (step-name quoting fix).
+  check, markdownlint, the path-scoped gien-platform CI and the
+  repository trust gates. The earlier PR #286 parsing-failure note
+  is historical and must not be treated as current state. For the
+  canonical main commit
+  45afcd3220a37f50ae5bbaac61cdd3efa6b79f3c (2026-12-18),
+  the push-event workflow query returned 12 completed successful
+  runs, including Python CI, gien-trust-gates, Sentinel Governance
+  Gates, Governance Artifact Validation, Governance Docs Lint and
+  Lint Code Base. These commit-associated results do not establish
+  that every external quality provider, pull-request head or
+  deployment target passed.
 - Frequency: per push and per PR.
 - Telemetry sources: workflow run results, check runs on the head
   commit.
@@ -181,10 +189,14 @@ the ladder.
 
 ## 4. Class B, simulated supervision loops
 
-All values in this class are fictional placeholders taken from
-dossier-337 (window 2026-12-02 09:00 to 2026-12-03 09:00 UTC). The
-loops and thresholds are the simulation contract; the numbers are not
-measurements of any real system.
+Historical simulated example only: the values in this class are
+carried forward from dossier-337 (window 2026-12-02 09:00 to
+2026-12-03 09:00 UTC). They are not current configuration or
+production telemetry. For the latest canonical main-branch
+simulation baseline, consult the newest merged daily dossier.
+A later simulated dossier still does not establish production
+measurements. The loops and thresholds below are a simulation
+contract, not evidence of live operation.
 
 ### B-01 Systemic-risk index poller
 
@@ -225,21 +237,33 @@ measurements of any real system.
 
 - Purpose: guarantee the append-only PQC Merkle-DAG audit ledger is
   tamper-evident and retention-locked.
-- Current configuration: pqc_worm_logger writes Merkle-DAG entries to
-  S3 with Object Lock in compliance mode. Signatures use ML-DSA-87
-  (FIPS 204), SLH-DSA (FIPS 205) and Falcon-1024. One frozen Merkle
-  root per dossier window, chain-linked to the prior root; hashes
-  are 0x-prefixed and exactly 64 lowercase hex characters.
-- Frequency: continuous append, hourly verification sweep, seal per
-  window at 09:00 UTC.
-- Telemetry sources: PQC signature blocks, root chain, Object Lock
-  retention metadata.
-- Expected behavior after planned updates: the vkFMv4 rotation draft
-  (lever L-Q2027-Q2-01, PROPOSED, inert) adds a five-stage key
-  rotation requiring five-of-five college quorum; until quorum the
-  rotation stays inert and the loop behavior is unchanged.
-- Remediation: a root mismatch or missing Object Lock is L3
-  fail-closed: seal halt, no dossier transmission, on-call page.
+- Current configuration: the checked-in `pqc_worm_logger.py` is a
+  local simulation only. It writes local JSON, computes a canonical
+  SHA-384 batch digest and creates a demo HMAC-SHA512 tag marked
+  `SIMULATED_NOT_PQC`. Its Object Lock fields are simulated metadata
+  (`object_lock_metadata_simulated=true`,
+  `storage_mode=local_simulation`). The implementation does not
+  connect to S3, does not implement S3 Object Lock, does not create
+  a Merkle-DAG, and does not generate a FIPS PQC signature.
+  Status: `PRODUCTION_WORM_UNVERIFIED`. S3 Object Lock and PQC
+  signing are target-state requirements, not deployed configuration.
+- Frequency: local simulation batches commit according to the
+  configured threshold. Continuous cloud append, hourly Object Lock
+  verification and 09:00 UTC production sealing are target-state
+  cadences; no cloud execution evidence is recorded here.
+- Telemetry sources: local JSON simulation artifacts, logger source
+  and regression tests. No cloud retention receipt or independent
+  PQC signature-verifier output is connected to this implementation.
+- Expected behavior after planned updates: a separate production
+  adapter must retrieve provider-side bucket identity, Object Lock
+  mode and retention data, and independently verify signatures plus
+  reproducible Merkle inclusion/consistency proofs before any
+  production assertion is promoted to VERIFIED.
+- Remediation: any dossier or report that repeats production WORM,
+  Merkle-DAG or FIPS-signature claims without provider-side and
+  independent verification evidence is marked UNVERIFIED. Hold any
+  release decision that depends on those assertions; a local file
+  write is not proof of a cloud WORM commit.
 
 ### B-04 zkML proof pipeline health and liveness loop
 
