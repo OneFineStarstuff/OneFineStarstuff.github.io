@@ -54,7 +54,7 @@ def test_ci_register_replaces_the_stale_trust_gate_failure_note():
 
     assert "45afcd3220a37f50ae5bbaac61cdd3efa6b79f3c" in register
     assert "12 completed successful runs" in register
-    assert "does not establish" in register
+    assert "do not establish" in register
     assert "trust-gates step currently fails at workflow parse level" not in register
 
 
