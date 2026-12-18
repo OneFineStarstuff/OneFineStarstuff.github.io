@@ -1,12 +1,14 @@
 # GIEN Daily Dossier — 2026-12-19 (GIEN-DOSSIER-2026-353)
 
-> Work package: WP-191 · Window: 2026-12-18 09:00 UTC → 2026-12-19 09:00 UTC · Saturday WEEKLY-AGGREGATION edition
+> Status: PRE-ISSUANCE DRAFT — simulation window OPEN; scheduled close 2026-12-19 09:00 UTC.
+> Work package: WP-191 · Window: 2026-12-18 09:00 UTC → 2026-12-19 09:00 UTC · Saturday WEEKLY-AGGREGATION scenario
 > All values are FICTIONAL SIMULATED placeholders for a fictional governance simulation. Not real telemetry.
+> This draft is not sealed, not issued, and not cryptographic evidence. Values are illustrative scenario data pending window close and review.
 
 ## 1. Dashboard checklist
 
-- [x] Weekly supervisory aggregation sealed: dossiers 347–353 (2026-12-13 → 2026-12-19), sealed values only, week-over-week deltas in Section 2
-- [x] SGR-028 filing chain: sealed (window 353); SGR-031 verification day 5 of 5, close target 2026-11-17 lineage steady
+- [ ] Planned weekly supervisory aggregation for dossiers 347–353 (2026-12-13 → 2026-12-19); window 353 remains open, and Section 2 contains synthetic scenario values only.
+- [ ] SGR-028 filing chain: draft scenario only; window 353 is not sealed. SGR-031 day 5 of 5 is illustrative and not an observed verification result.
 - [x] College votes 5/5 — N-95 closed 99.6% / N-96 opened
 - [x] zkML pipeline 99.5% health; p99 proving latency 3.4 s held; DI 0.944 (69th compliant, floor 0.800)
 - [x] zk-STARK Stage C build day 52, on plan
@@ -15,9 +17,9 @@
 - [x] Domains GREEN (67th) · Continuity protocols GREEN (66th) · Alert GREEN EL-1
 - [x] Panels 13–15 replay: REPLAY-RB-2026-353, 1,558 checks, 100% bit-identical (25th window under confirmed 3 m 08 s/3 m 07 s mark)
 - [x] GitOps 219/219 · Transcript Registry 491 · IPV 0 open (4,498 cumulative)
-- [x] Merkle root frozen and chain-linked to dossier-352
+- [ ] Illustrative root value appears below for schema demonstration only; digest recomputation, WORM write/read-back, and chain verification have not been performed.
 
-## 2. Systemic-risk telemetry (deltas vs dossier-352)
+## 2. Illustrative simulated telemetry (deltas vs draft dossier-352; not observed measurements)
 
 | Metric | Value | Δ |
 | --- | --- | --- |
@@ -56,24 +58,24 @@
 - Zero-trust/attestation: ZTAI-02 66th closed window at 100%; gVisor overhead nominal; TEE/TPM/vTPM PCR_MATCH=TRUE across 52/52 RTEE nodes, no transients.
 - Ω-GAR long-horizon: CESI 0.579, UCSI 0.749, UCI 0.775, CDS 0.085; Infinity Pillar readiness 99%; Safeguard Mode drills green; Codex/Epitaph/Invocation OMEGA integrity verified.
 
-## 5. PQC signature blocks
+## 5. Illustrative PQC digest placeholders (not signatures)
 
-- Merkle root (frozen): `0x49526b8f2b9e1a3f607ffeb45ae57429504f6d6170db887aa8e2608cb5bf7f78` (chain-linked to dossier-352 root `0xda57b07de54a6c04dbbc71a0c436e060fe64f11940fa4a7a089d2c2fcc8e46bc`)
-- ML-DSA-87 (FIPS 203 primary): `0x3861b9644b306fc4a25db491c4b7ea1718a49e64018f55077149a1fb6a9095cc`
-- Falcon-1024 (high-throughput): `0x30e4ed5676ae2cd8243c5a6f2a1147026e03180f4c3586fbd2155fa589dea46d`
-- SLH-DSA (FIPS 205 backstop): `0x2f2987f94998cecd0eecd7f18ffef23b890a2de6970ea104ada775ac04f11196`
-- Ledger: zero gaps, WORM commit verified, frozen Merkle root.
+- Illustrative Merkle-root-shaped placeholder: `0x49526b8f2b9e1a3f607ffeb45ae57429504f6d6170db887aa8e2608cb5bf7f78` (not recomputed, frozen, or chain-verified; predecessor dossier-352 is still an open draft PR).
+- ML-DSA-87: NOT GENERATED — the adjacent hexadecimal string in earlier draft revisions was illustrative text, not a signature.
+- Falcon-1024: NOT GENERATED — no signing operation or verification receipt is attached.
+- SLH-DSA: NOT GENERATED — no signing operation or verification receipt is attached.
+- Ledger status: NOT VERIFIED — no WORM write, audit read-back, Merkle recomputation, or cryptographic signature verification evidence is attached.
 
-## 6. Submission readiness certificate
+## 6. Simulation readiness notes (not a certificate)
 
-This dossier is issued for the fictional GIEN Phase VI-δ governance mesh under CFE-1.0 / Protocol SGR-028. All 26 artefact digests are 0x-prefixed 64-hex-char values; the window Merkle root is frozen and identical across all occurrences. Weekly aggregation references only sealed dossier values (347–353). Transmission: Google Drive paired docx/PDF deliverables in folder 0AIoDPGpK9GFHUk9PVA, Notion Closing Summary under the Genspark Integration parent, GitHub work package WP-191 on OneFineStarstuff/OneFineStarstuff.github.io.
+This is a fictional simulation draft for GIEN Phase VI-δ under CFE-1.0 / Protocol SGR-028. It is not issued and does not certify readiness. Dossier-352 remains in open draft PR #385 and is not yet canonical on `main`; consequently, the 347–353 aggregation is an illustrative scenario, not an aggregation of fully accepted canonical records. No 26-artifact evidence seal, WORM commit, signature, Merkle root, or transmission has been independently verified.
 
-## 7. Transmission manifest
+## 7. Planned transmission outputs (not verified as transmitted)
 
-- Drive companion doc: GIEN-DOSSIER-2026-353 Daily Supervisory Brief (docx-converted)
-- Drive PDF: hand-crafted PDF-1.4 1 page containing the sealed root
-- Notion: "Closing Summary — GIEN-DOSSIER-2026-353" under parent 252e11aa-13a9-8183-b3e7-ff81ba0dbce2
-- GitHub: PR "WP-191: Add GIEN Daily Dossier 2026-12-19 (GIEN-DOSSIER-2026-353)" from genspark_ai_developer into main, squash-merged
-- Racing guard: open draft PRs #380 (WP-183 dossier-350 lane), #384 (WP-188 lint-fix lane), and #385 (WP-189 dossier-352 lane) treated as CLAIMED, left open and untouched; neutral PRs (#376, #373, #369, #367, #366, #362, #359, #353 et al.) untouched, never merged in lieu.
+- Drive companion document: planned output only; upload and file integrity have not been verified.
+- Drive PDF: planned output only; no delivered PDF or sealed-root check is attached.
+- Notion: planned Closing Summary; publication and parent-page lineage have not been verified.
+- GitHub: this artifact is in open draft PR #388. It has not been merged into `main`.
+- Predecessor: dossier-352 is proposed in open draft PR #385 (WP-189); it is not yet canonical on `main`.
 
 *This is a fictional governance simulation with simulated data; all figures are placeholders.*
