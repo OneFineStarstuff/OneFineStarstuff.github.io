@@ -60,7 +60,7 @@
 
 ## 5. Illustrative PQC digest placeholders (not signatures)
 
-- Illustrative Merkle-root-shaped placeholder: `0x49526b8f2b9e1a3f607ffeb45ae57429504f6d6170db887aa8e2608cb5bf7f78` (not recomputed, frozen, or chain-verified; predecessor dossier-352 is still an open draft PR).
+- Illustrative Merkle-root-shaped placeholder: `0x49526b8f2b9e1a3f607ffeb45ae57429504f6d6170db887aa8e2608cb5bf7f78` (not recomputed, frozen, or chain-verified; it is shown as a scenario placeholder linked to the canonical dossier-352 root on `main`, not as cryptographic proof).
 - ML-DSA-87: NOT GENERATED — the adjacent hexadecimal string in earlier draft revisions was illustrative text, not a signature.
 - Falcon-1024: NOT GENERATED — no signing operation or verification receipt is attached.
 - SLH-DSA: NOT GENERATED — no signing operation or verification receipt is attached.
@@ -68,7 +68,7 @@
 
 ## 6. Simulation readiness notes (not a certificate)
 
-This is a fictional simulation draft for GIEN Phase VI-δ under CFE-1.0 / Protocol SGR-028. It is not issued and does not certify readiness. Dossier-352 remains in open draft PR #385 and is not yet canonical on `main`; consequently, the 347–353 aggregation is an illustrative scenario, not an aggregation of fully accepted canonical records. No 26-artifact evidence seal, WORM commit, signature, Merkle root, or transmission has been independently verified.
+This is a fictional simulation draft for GIEN Phase VI-δ under CFE-1.0 / Protocol SGR-028. It is not issued and does not certify readiness. Dossier-352 is canonical on `main` through WP-190 / PR #387 (merged 2026-12-18 09:32:11 UTC); PR #385 is a stale duplicate draft. Dossier-353 remains an open-window scenario, so the 347–353 aggregation is planned and illustrative, not sealed. No 26-artifact evidence seal, WORM commit, signature, Merkle root, or transmission for dossier-353 has been independently verified.
 
 ## 7. Planned transmission outputs (not verified as transmitted)
 
@@ -76,6 +76,6 @@ This is a fictional simulation draft for GIEN Phase VI-δ under CFE-1.0 / Protoc
 - Drive PDF: planned output only; no delivered PDF or sealed-root check is attached.
 - Notion: planned Closing Summary; publication and parent-page lineage have not been verified.
 - GitHub: this artifact is in open draft PR #388. It has not been merged into `main`.
-- Predecessor: dossier-352 is proposed in open draft PR #385 (WP-189); it is not yet canonical on `main`.
+- Canonical predecessor: dossier-352 is on `main` through WP-190 / PR #387 (merge commit `45afcd3220a37f50ae5bbaac61cdd3efa6b79f3c`). PR #385 is a stale duplicate draft and is not the canonical source.
 
 *This is a fictional governance simulation with simulated data; all figures are placeholders.*
