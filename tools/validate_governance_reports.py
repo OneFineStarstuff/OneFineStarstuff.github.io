@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validate governance report artifacts for required XML-like wrappers and section anchors."""
+
 from __future__ import annotations
 
 import argparse
