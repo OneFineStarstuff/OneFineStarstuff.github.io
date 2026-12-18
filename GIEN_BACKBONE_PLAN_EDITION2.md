@@ -37,7 +37,7 @@ Let’s get to work."
 
 ## 2. Authoritative source register (validated)
 
-| Source | Validation (2026-12-06) | Use |
+| Source | Validation (2026-12-18) | Use |
 | --- | --- | --- |
 | EU AI Act, Regulation (EU) 2024/1689 (consolidated 2026-07-27): https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727 | EUR-Lex consolidated text, including the 2026 amendment | REAL-CITATION, current obligation timing |
 | EU AI Act amendment, Regulation (EU) 2026/1744: https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng | EUR-Lex Official Journal text; verified 2026-12-18 | REAL-CITATION, amends Articles 111 and 113 |
@@ -58,7 +58,7 @@ qualifying pre-existing synthetic-content systems from **2 December
 2026**; the Article 111(3) transition for qualifying pre-existing
 GPAI models by **2 August 2027**; and the Article 111(2) transition
 for high-risk systems intended for public authorities by **2 August
-2030**; and the **31 December 2030** Article 111(1) transition, limited
+2030**; the **31 December 2030** Article 111(1) transition, limited
 to qualifying components of the Annex X large-scale IT systems placed
 on the market or put into service before 2 August 2027. These are
 provision- and actor-specific milestones, not a blanket conclusion
