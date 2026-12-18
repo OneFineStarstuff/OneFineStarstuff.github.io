@@ -15,7 +15,7 @@
 > lever and metric attributed to them are fictional simulated
 > constructs with placeholder values. The EU AI Act and DORA are
 > real regulations cited with EUR-Lex sources validated on
-> 2026-12-06; mappings are illustrative, are not legal advice,
+> 2026-12-18; mappings are illustrative, are not legal advice,
 > and imply no compliance or endorsement. No live measurements
 > are presented.
 
@@ -40,7 +40,7 @@ Let’s get to work."
 | Source | Validation (2026-12-06) | Use |
 | --- | --- | --- |
 | EU AI Act, Regulation (EU) 2024/1689 (consolidated 2026-07-27): https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727 | EUR-Lex consolidated text, including the 2026 amendment | REAL-CITATION, current obligation timing |
-| EU AI Act amendment, Regulation (EU) 2026/1744: https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng | EUR-Lex Official Journal text; verified 2026-12-16 | REAL-CITATION, amends Articles 111 and 113 |
+| EU AI Act amendment, Regulation (EU) 2026/1744: https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng | EUR-Lex Official Journal text; verified 2026-12-18 | REAL-CITATION, amends Articles 111 and 113 |
 | DORA, Regulation (EU) 2022/2554: https://eur-lex.europa.eu/eli/reg/2022/2554/oj | EUR-Lex title "Regulation - 2022/2554 - EN - DORA - EUR-Lex" | REAL-CITATION, obligation mapping |
 
 Rule: for EU obligations, only EUR-Lex and official portals are
@@ -58,8 +58,11 @@ qualifying pre-existing synthetic-content systems from **2 December
 2026**; the Article 111(3) transition for qualifying pre-existing
 GPAI models by **2 August 2027**; and the Article 111(2) transition
 for high-risk systems intended for public authorities by **2 August
-2030**. These are provision- and actor-specific milestones, not a
-blanket conclusion that a system or operator is in scope. Assess
+2030**; and the **31 December 2030** Article 111(1) transition, limited
+to qualifying components of the Annex X large-scale IT systems placed
+on the market or put into service before 2 August 2027. These are
+provision- and actor-specific milestones, not a blanket conclusion
+that a system or operator is in scope. Assess
 classification, provider/deployer role, market placement, significant
 design changes, and relevant sector rules for each system. The
 canonical dates and source links are maintained in
@@ -169,7 +172,7 @@ Recommendations for the 2035-2100+ epoch:
 Omni-Sentinel in this plan are fictional simulated data from the
 governance-simulation universe, provided as placeholders. The
 EU AI Act and DORA citations are real and were validated against
-EUR-Lex on 2026-12-16; the AI Act dates reflect the consolidated
+EUR-Lex on 2026-12-18; the AI Act dates reflect the consolidated
 text dated 2026-07-27 and Regulation (EU) 2026/1744. Mappings are
 illustrative, are not legal advice, and imply no compliance or
 endorsement.*

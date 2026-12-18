@@ -1,4 +1,4 @@
-""""Regression tests for the current EU AI Act application timetable."""
+"""Regression tests for the current EU AI Act application timetable."""
 
 import json
 from pathlib import Path
@@ -21,6 +21,7 @@ def test_canonical_milestones_match_amended_article_113_and_111():
     assert milestones["annex_iii_high_risk"]["date"] == "2027-12-02"
     assert milestones["annex_i_high_risk"]["date"] == "2028-08-02"
     assert milestones["public_authority_high_risk"]["date"] == "2030-08-02"
+    assert milestones["annex_x_large_scale_it_systems"]["date"] == "2030-12-31"
     assert "system- and operator-specific" in source["applicability_caveat"]
 
 
@@ -45,6 +46,9 @@ def test_active_plans_use_the_amended_staged_high_risk_timetable():
     assert "Regulation (EU) 2026/1744" in practitioner
     assert "2 December 2027" in practitioner
     assert "2 August 2028" in practitioner
+    assert "31 December 2030" in plan_one
+    assert "31 December 2030" in plan_two
+    assert "31 December 2030" in practitioner
 
 
 def test_annex_x_large_scale_it_transition_is_explicitly_scoped():
@@ -53,5 +57,6 @@ def test_annex_x_large_scale_it_transition_is_explicitly_scoped():
     annex_x = milestones["annex_x_large_scale_it_systems"]
 
     assert annex_x["date"] == "2030-12-31"
+    assert annex_x["provision"] == "Article 111(1)"
     assert "Annex X" in annex_x["scope"]
     assert "before 2 August 2027" in annex_x["scope"]

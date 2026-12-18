@@ -3,7 +3,7 @@
   "base_regulation": "Regulation (EU) 2024/1689",
   "amending_regulation": "Regulation (EU) 2026/1744",
   "consolidated_text_date": "2026-07-27",
-  "verified_on": "2026-12-16",
+  "verified_on": "2026-12-18",
   "official_sources": [
     {
       "kind": "amending_act",
@@ -80,7 +80,13 @@
       "date": "2030-08-02",
       "provision": "Article 111(2)",
       "scope": "Providers and deployers of high-risk AI systems intended to be used by public authorities must take the necessary steps to comply by this date."
+    },
+    {
+      "id": "annex_x_large_scale_it_systems",
+      "date": "2030-12-31",
+      "provision": "Article 111(1)",
+      "scope": "AI systems that are components of the large-scale IT systems established by the legal acts listed in Annex X and placed on the market or put into service before 2 August 2027 must be brought into compliance by this date."
     }
   ],
-  "applicability_caveat": "These dates are not a blanket legal applicability determination. A system- and operator-specific assessment is required, including classification, role, placing on the market or putting into service, significant design changes, and any sector-specific rules. This register is a date-control aid, not legal advice or a compliance attestation."
+  "applicability_caveat": "These dates are not a blanket legal applicability determination. A system- and operator-specific assessment is required, including classification, role, placing on the market or putting into service, significant design changes, and any sector-specific rules. This register is a date-control aid, not legal advice or a compliance attestation. The 31 December 2030 Annex X milestone is limited to qualifying components of the large-scale IT systems listed in Annex X; it is not a general extension for other AI systems."
 }

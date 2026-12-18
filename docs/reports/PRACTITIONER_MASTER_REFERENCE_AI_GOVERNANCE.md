@@ -19,7 +19,7 @@
 **Audience:** C-Suite, Board of Directors, Regulators, Enterprise Architects, AI Platform Engineers, Research Teams, CAIOs, G-SIFI Risk Committees, Sovereign Wealth Fund Committees, Financial Supervisors
 
 
-> **ARCHIVAL STATUS — regulatory update 2026-12-16:** This document is a
+> **ARCHIVAL STATUS — regulatory update 2026-12-18:** This document is a
 > 30 March 2026 snapshot. Its original “August 2026” high-risk timing
 > statements predate Regulation (EU) 2026/1744 and must not be used as
 > current implementation deadlines. The amended Article 113 timetable
@@ -32,7 +32,9 @@
 > synthetic-content systems under Article 50(2) apply by **2 December
 > 2026**; Article 111(2) sets **2 August 2030** for the necessary steps
 > by providers and deployers of high-risk systems intended for public
-> authorities. Consult `compliance/eu_ai_act_milestones.json` and the
+> authorities; Article 111(1) sets **31 December 2030** only for qualifying
+> components of Annex X large-scale IT systems placed on the market or
+> put into service before 2 August 2027. Consult `compliance/eu_ai_act_milestones.json` and the
 > EUR-Lex consolidated text dated 27 July 2026 for current timing.
 > Individual system and operator scope must still be assessed; these
 > dates are not a blanket compliance determination or legal advice.
