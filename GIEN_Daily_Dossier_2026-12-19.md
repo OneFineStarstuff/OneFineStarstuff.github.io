@@ -37,15 +37,15 @@
 | Δ_OSCAL | 0 | rev 1165 |
 | Evidence quote age | 12 h | at seal |
 
-**Weekly aggregation — week 51 (dossiers 347–353, sealed values only):** G-SRI 23.2 → 22.7 (−0.5, six consecutive new epoch lows); S_sys 0.150 → 0.144 (−0.006); DI 0.938 → 0.944 (seven compliant windows); TLA+ rev 1207 → rev 1213 (77/77 → 83/83, +1 invariant per normal edition); Panels replay checks 1,540 → 1,558 (+18, seven windows 100% bit-identical); Transcript Registry 486 → 491; IPV cumulative 4,492 → 4,498; zero DRILLs executed (DRILL-055 week remains CLOSED); zero ELEVATED compute-governance excursions; seven consecutive all-GREEN domain windows and six consecutive all-GREEN continuity windows.
+**Illustrative weekly aggregation scenario — week 51 (dossiers 347–353; not sealed):** G-SRI 23.2 → 22.7 (−0.5, six consecutive new epoch lows); S_sys 0.150 → 0.144 (−0.006); DI 0.938 → 0.944 (seven compliant windows); TLA+ rev 1207 → rev 1213 (77/77 → 83/83, +1 invariant per normal edition); Panels replay checks 1,540 → 1,558 (+18, seven windows 100% bit-identical); Transcript Registry 486 → 491; IPV cumulative 4,492 → 4,498; zero DRILLs executed (DRILL-055 week remains CLOSED); zero ELEVATED compute-governance excursions; seven consecutive all-GREEN domain windows and six consecutive all-GREEN continuity windows.
 
 ## 3. Corpus index
 
 | Artefact class | Count | Status |
 | --- | --- | --- |
-| Evidence-sealed artefacts | 26 | sealed under CFE-1.0 / Protocol SGR-028 |
-| TLA+ invariants (rev 1213) | 83/83 | +1 Saturday steady-state operating invariant |
-| OSCAL crosswalk regimes | 17 | EU AI Act, NIST AI RMF 1.0/AI 600-1, ISO/IEC 42001, Basel III/IV, SR 11-7, SR 26-2, DORA, NIS2, GDPR, MAS/HKMA FEAT, FCA SMCR & Consumer Duty, HKMA Fintech 2030 AI², SEC Rule 17a-4, FCRA/ECOA, ICGC/GASO, Interstellar AI Governance Accord, Galactic Treaty Framework — rev 1165, Δ 0 |
+| Synthetic artefact placeholders | 26 | illustrative count only; no artefacts sealed or independently verified |
+| Simulated TLA+ invariant tally (rev 1213) | 83/83 | illustrative scenario value only; no model-checker run or trace attached |
+| Simulated OSCAL crosswalk categories | 17 | illustrative list only; predecessor dossier-352 draft says 18, so the count discrepancy remains unresolved; catalog rev 1165 / Δ 0 is not a verified production result |
 | Transcript Registry entries | 491 | cumulative |
 | Intervention Proof Verifier contracts | 0 open | 4,498 cumulative proofs |
 | GitOps reconciliations | 219/219 | zero drift |
@@ -55,8 +55,8 @@
 
 - No DRILL scheduled (Saturday weekly-aggregation cadence); DRILL-055 week remains CLOSED.
 - ASA drift +0.01σ, contained; kill-switch heartbeats 5/5, median 1.6 s.
-- Zero-trust/attestation: ZTAI-02 66th closed window at 100%; gVisor overhead nominal; TEE/TPM/vTPM PCR_MATCH=TRUE across 52/52 RTEE nodes, no transients.
-- Ω-GAR long-horizon: CESI 0.579, UCSI 0.749, UCI 0.775, CDS 0.085; Infinity Pillar readiness 99%; Safeguard Mode drills green; Codex/Epitaph/Invocation OMEGA integrity verified.
+- Synthetic zero-trust/attestation scenario: ZTAI-02 66th window at 100%; gVisor overhead nominal; TEE/TPM/vTPM PCR_MATCH is represented as TRUE across 52/52 RTEE nodes. No real device attestation evidence is attached.
+- Synthetic Ω-GAR scenario values: CESI 0.579, UCSI 0.749, UCI 0.775, CDS 0.085; Infinity Pillar readiness 99%; Safeguard Mode drills green. Codex/Epitaph/Invocation OMEGA integrity is labelled verified only inside the fictional scenario; no cryptographic validation is evidenced.
 
 ## 5. Illustrative PQC digest placeholders (not signatures)
 
