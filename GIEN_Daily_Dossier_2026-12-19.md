@@ -45,7 +45,7 @@
 | --- | --- | --- |
 | Synthetic artefact placeholders | 26 | illustrative count only; no artefacts sealed or independently verified |
 | Simulated TLA+ invariant tally (rev 1213) | 83/83 | illustrative scenario value only; no model-checker run or trace attached |
-| Simulated OSCAL crosswalk categories | 17 | illustrative list only; predecessor dossier-352 draft says 18, so the count discrepancy remains unresolved; catalog rev 1165 / Δ 0 is not a verified production result |
+| Simulated OSCAL crosswalk categories | 17 | matches canonical dossier-352 on `main`; stale duplicate PR #385 lists 18 and is non-canonical; catalog rev 1165 / Δ 0 is not a verified production result |
 | Transcript Registry entries | 491 | cumulative |
 | Intervention Proof Verifier contracts | 0 open | 4,498 cumulative proofs |
 | GitOps reconciliations | 219/219 | zero drift |
