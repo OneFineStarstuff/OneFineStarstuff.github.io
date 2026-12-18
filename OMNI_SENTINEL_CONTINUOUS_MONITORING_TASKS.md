@@ -107,21 +107,28 @@ the ladder.
 - Current configuration: GitHub Actions workflows for lint, Deno
   check, markdownlint, the path-scoped gien-platform CI and the
   repository trust gates. The earlier PR #286 parsing-failure note
-  is historical and must not be treated as current state. For the
-  canonical main commit
+  is historical and must not be treated as current state. For the canonical main commit
   45afcd3220a37f50ae5bbaac61cdd3efa6b79f3c (2026-12-18),
   the push-event workflow query returned 12 completed successful
-  runs, including Python CI, gien-trust-gates, Sentinel Governance
-  Gates, Governance Artifact Validation, Governance Docs Lint and
-  Lint Code Base. These commit-associated results do not establish
-  that every external quality provider, pull-request head or
-  deployment target passed.
+  runs. Representative checks: [Python CI #1023](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50267116450),
+  [gien-trust-gates #800](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50267116576),
+  [Sentinel Governance Gates #1600](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50267116687),
+  [Governance Artifact Validation #1415](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50267116618),
+  [Lint Code Base #1682](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50267116674)
+  and [Deno #1516](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50267116730).
+  The full set also included Makefile CI, Docker Image CI,
+  NodeJS with Webpack, Next.js validation, Jekyll site CI and
+  Build and Push Docker Image. These commit-associated results
+  do not establish that every external quality provider,
+  pull-request head or deployment target passed.
 - Frequency: per push and per PR.
 - Telemetry sources: workflow run results, check runs on the head
   commit.
-- Expected behavior after planned updates: after #286 merges, the
-  trust gate parses and the EGRC e2e wiring work package can land.
-  Post-update behavior is a hard fail-closed gate on any red check.
+- Expected behavior after planned updates: each pull-request head is
+  evaluated independently; main-commit success does not substitute
+  for pull-request checks. Pending EGRC end-to-end wiring remains a
+  separate work package and is not inferred from this CI snapshot.
+  Mandatory red checks continue to block merge.
 - Remediation: a red check blocks merge. Lint-only repair PRs stay
   neutral and are never auto-merged.
 
@@ -201,7 +208,7 @@ contract, not evidence of live operation.
 - Purpose: maintain the GIEN systemic-risk index family that anchors
   every dossier: S_sys, G-SRI, C-SRI, CGR-I, CCR-I, G-SRI-VII,
   A-SRI, P-SRI, p(doom), p(doom)_kernel, delta_drift, delta_OSCAL.
-- Current configuration: the Sentinel v2.4 supervisory bus aggregates
+- Historical simulated example: the Sentinel v2.4 supervisory bus aggregates
   the indices over the 24 h window ending 09:00 UTC with 0.1 step
   granularity. Last sealed values: G-SRI 24.3 (49th improving of the
   last 50), S_sys 0.160, p(doom) 0.05 percent at the kernel floor.
@@ -219,7 +226,7 @@ contract, not evidence of live operation.
 
 - Purpose: verify hardware and runtime attestation coherence and
   enclave density.
-- Current configuration: 52 of 52 enclaves attested at 99.7 percent;
+- Historical simulated example: 52 of 52 enclaves attested at 99.7 percent;
   density record 19th window at 99.6 percent or better; PCR_MATCH is
   required on every measured boot chain; zero transients expected.
 - Frequency: continuous, with a per-window rollup.
@@ -267,7 +274,7 @@ contract, not evidence of live operation.
 
 - Purpose: keep the zero-knowledge compliance proof pipeline healthy,
   fast and live.
-- Current configuration: 99.5 percent proof success record, p99
+- Historical simulated example: 99.5 percent proof success record, p99
   latency 3.4 s, DI 0.929 (55th compliant window), zk-SNARK, STARK
   and SnarkPack stages, Stage C build day counter.
 - Frequency: continuous, with a per-window rollup.
@@ -282,7 +289,7 @@ contract, not evidence of live operation.
 
 - Purpose: prove replay determinism of the supervisory digital twin
   panels.
-- Current configuration: REPLAY-RB-2026-NNN bit-identical checks
+- Historical simulated example: REPLAY-RB-2026-NNN bit-identical checks
   (1,510 checks in dossier-337, 9th window under the confirmed 3 m
   08 s / 3 m 07 s reference mark).
 - Frequency: per window, plus a Sunday light-cycle re-verification.
@@ -295,7 +302,7 @@ contract, not evidence of live operation.
 
 - Purpose: bound supervisory agent drift and prove containment and
   kill-switch health.
-- Current configuration: delta_drift centered inside 0.1 sigma (36th
+- Historical simulated example: delta_drift centered inside 0.1 sigma (36th
   consecutive window), kill-switch 5 of 5 with median 1.6 s,
   VoiceCommander emergency-stop interface armed.
 - Frequency: continuous.
@@ -309,7 +316,7 @@ contract, not evidence of live operation.
 
 - Purpose: keep compliance artifacts and release policy in
   lockstep.
-- Current configuration: OSCAL 1.2.3 at revision 1165 (delta_OSCAL
+- Historical simulated example: OSCAL 1.2.3 at revision 1165 (delta_OSCAL
   0), 72 of 72 Rego checks passing, SSP and assessment-results
   validation per window.
 - Frequency: per window and per PR that touches policy.
@@ -325,7 +332,7 @@ contract, not evidence of live operation.
 ### B-08 ZTAI-02 vulnerability remediation tracker
 
 - Purpose: track zero-trust AI vulnerability remediation to closure.
-- Current configuration: 50th consecutive closed window at 100
+- Historical simulated example: 50th consecutive closed window at 100
   percent; zk voting round N-79 closed at 99.6 percent, N-80 open.
 - Frequency: per window.
 - Telemetry sources: zk vote outcomes, finding ledger.
@@ -337,7 +344,7 @@ contract, not evidence of live operation.
 
 - Purpose: verify the Kubernetes GitOps posture stays at its
   declared state.
-- Current configuration: 219 of 219 controls in declared state.
+- Historical simulated example: 219 of 219 controls in declared state.
 - Frequency: continuous reconciliation with a per-window rollup.
 - Telemetry sources: GitOps drift reports.
 - Expected behavior after planned updates: unchanged.
@@ -348,7 +355,7 @@ contract, not evidence of live operation.
 
 - Purpose: compute the governance composites and drive the alert
   level.
-- Current configuration: CESI 0.562, UCSI 0.732, UCI 0.758, CDS
+- Historical simulated example: CESI 0.562, UCSI 0.732, UCI 0.758, CDS
   0.102, Infinity Pillar 99 percent held, alert GREEN EL-1.
 - Frequency: per window.
 - Telemetry sources: composite calculators over the B-01 to B-09
@@ -361,7 +368,7 @@ contract, not evidence of live operation.
 ### B-11 Evidence freshness monitor
 
 - Purpose: keep dossier evidence quotes fresh at seal.
-- Current configuration: evidence quote age 12 h at seal, required in
+- Historical simulated example: evidence quote age 12 h at seal, required in
   every window.
 - Frequency: per seal.
 - Telemetry sources: quote timestamps.
