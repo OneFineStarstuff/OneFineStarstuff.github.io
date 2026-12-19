@@ -9,7 +9,7 @@ simulated data.
 ## What lives here
 
 - **Daily supervisory dossiers** — one canonical package per completed 09:00 UTC window.
-  Latest closed-window file: [GIEN_Daily_Dossier_2026-12-11.md](GIEN_Daily_Dossier_2026-12-11.md) (GIEN-DOSSIER-2026-345).
+  Latest canonical closed-window file on `main` as of 2026-12-19: [GIEN_Daily_Dossier_2026-12-18.md](GIEN_Daily_Dossier_2026-12-18.md) (GIEN-DOSSIER-2026-352). The accompanying [dossier-352 evidence corrigendum](GIEN_Daily_Dossier_2026-12-18_CORRIGENDUM.md) clarifies the FIPS algorithm mapping and the local-only PQC/WORM implementation boundary. Only merged main-branch dossiers are canonical.
   Historical repository/CI reconciliation: [GIEN_Daily_Dossier_2026-12-05_R1.md](GIEN_Daily_Dossier_2026-12-05_R1.md); this reconciliation applies to the 2026-12-05 dossier only.
 - **Governance dashboard prototype** — gien-platform/ is a React 18, TypeScript and Vite
   application for the fictional supervisory simulation. CI builds the app and smoke-tests
