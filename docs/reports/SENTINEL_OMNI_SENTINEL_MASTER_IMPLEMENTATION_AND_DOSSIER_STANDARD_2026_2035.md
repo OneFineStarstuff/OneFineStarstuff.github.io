@@ -1,3 +1,5 @@
+# Sentinel / Omni-Sentinel / GIEN v2.4
+
 <title>Sentinel / Omni-Sentinel / GIEN v2.4 — Master Implementation Specification and Daily Supervisory Dossier Standard, 2026–2035</title>
 
 <abstract>
@@ -5,7 +7,7 @@
 **Document ID:** SREXOT-SENTINEL-MASTER-2026-2035-001  
 **Edition:** 1.0 — 20 December 2026  
 **Scope:** Reference architecture, implementation roadmap, AI safety and governance, EAIP draft specification, risk/compliance dashboards, evidence integrity, continuous monitoring, and daily supervisory dossiers.  
-**Repository evidence snapshot:** `OneFineStarstuff/OneFineStarstuff.github.io`, `main` at `da2b87dc7ab404af0329ec83538b95201dbd7241` (19 December 2026).  
+**Repository evidence snapshot:** the `OneFineStarstuff` owner's GitHub Pages project repository, `main` at `da2b87dc7ab404af0329ec83538b95201dbd7241` (19 December 2026).  
 **Classification:** Engineering master specification; fictional-governance simulation.
 
 This specification defines a practical, evidence-first implementation path for the fictional Sentinel AI Governance Platform v2.4, Omni-Sentinel environment, GIEN governance mesh, and Enterprise AI Agent Interoperability Protocol (EAIP). It combines the current repository review with an implementable reference architecture, data contracts, security controls, compliance mappings, monitoring runbooks, UX patterns, and a 2026–2035 phased delivery plan.
@@ -1431,7 +1433,7 @@ This creates a multi-application repository, not a single integrated production 
 | P1 | No live streaming in canonical `gien-platform` | Package has React/Vite dependencies but no WebSocket/SSE client or Recharts/D3 dependencies; no backend fetch path in inspected pages | “Live” telemetry cannot be assumed | Add typed API client and event stream after backend contracts are stable |
 | P1 | Risk calculations and seeded series are not production models | `data.ts` generates deterministic synthetic trends and hard-coded thresholds | Scores have no calibrated interpretation | Separate risk engine service and methodology registry; add uncertainty and coverage |
 | P1 | Compliance matrix includes binary status claims | `Framework.status` accepts `COMPLIANT`; static fixtures show 100% mapped values | May be mistaken for legal or independent assurance | Use `ASSESSED`, `PARTIAL`, `GAP`, `NOT ASSESSED`, `STALE`, `NOT APPLICABLE` |
-| P1 | Prompt policy scan is a demo | `gien-platform` PromptArchitect uses fixed scan statuses; `gien-supervisory-brief` uses regex checks | Does not run OPA or an adversarial/evaluation suite | Create policy service, evaluation dataset, versioned prompt registry and review workflow |
+| P1 | Prompt policy scan is a demo | `gien-platform` PromptArchitect uses fixed scan statuses; `gien-supervisory-brief` uses regular-expression checks | Does not run OPA or an adversarial/evaluation suite | Create policy service, evaluation dataset, versioned prompt registry and review workflow |
 | P1 | Export dates and provenance are stale | inspected exports and window labels contain October/November 2026 values | Exports can be internally inconsistent with the latest dossier | Build exports from one pinned manifest, not page constants |
 | P1 | API contract is small and lacks security schemes | `api/openapi.json` exposes health/window/compliance/incidents and local server URL; inspected OpenAPI document has no declared security scheme | Incomplete contract for target platform | Version API, declare auth, error, pagination, tenant, freshness and idempotency |
 | P1 | Cryptographic service boundary is incomplete | `pqc_worm_logger_v2.py` signs and chains in memory, but inspected code does not perform Kafka/S3 persistence or independent read-back | Code tests cannot prove actual immutable storage | Separate signer, append service, object store adapter and independent verifier |
