@@ -8,8 +8,6 @@ Review of the crosswalk control-set reduction between base commit 45afcd3220a37f
 
 <content>
 
-# OSCAL crosswalk control-set drift review
-
 ## Decision summary
 
 The comparison finds 17 removed control IDs across 17 regimes. The change is a deliberate narrowing of the YAML from an 18-regime, placeholder-heavy catalog to three explicitly scoped demonstration entries; it is **not evidence that the removed laws, standards, or obligations were repealed or are inapplicable**. The new crosswalk states that omitted mappings assert no coverage, distinguishes it from the 18-regime reference inventory, and marks the remaining entries as advisory/demonstration-only.
