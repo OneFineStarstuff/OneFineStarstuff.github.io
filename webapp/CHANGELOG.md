@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 — Crosswalk and evidence-language review
+
+- Replaced the undifferentiated “all green” regime claim with a source-linked, deployment-scope review. The 18-entry reference separates binding law, supervisory guidance, voluntary frameworks, technical standards, internal labels, and fictional examples.
+- Corrected the ANSM profile description: a simulated vote or zero-deny result does not establish production enforcement or ANSM approval. The profile is demonstration-only.
+- Updated exports and UI to label fixture values and policy states as demonstration data, not legal determinations, control evidence, certifications, or regulatory filings.
+
 ## WP-188 - Dashboard, briefing, evidence, and export provenance upgrade to dossier-2026-351 (2026-12-17)
 
 - New sealed fixture src/data/dossier-2026-351.ts transcribed from GIEN-DOSSIER-2026-351 (WP-187, merge 1a28a7c5, merged 2026-12-17 09:45:06Z): frozen root 0x92925288e093a761421d67715cdb2bb5217ba5ea1bb5dbd8e06cced490aaef07, PQC signature blocks, 13 index tiles, the console domain board with dossier-351 notes, drills, and regimes.

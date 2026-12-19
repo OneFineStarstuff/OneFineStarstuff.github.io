@@ -1,267 +1,207 @@
-GIEN Daily Supervisory Dossier: Template Pack (Markdown, JSON Record
-and Signed Manifest) with Populated Simulated Example
+<!-- markdownlint-disable MD013 MD033 MD041 -->
+<title>
+GIEN / Omni-Sentinel Daily Dossier Template Pack — 2026-12-18 Edition
+</title>
 
-| Field | Value |
-| --- | --- |
-| Document ID | OMNI-TPL-DOS-001 |
-| Work package | WP-149 |
-| Edition | 1.0, 2026-12-05 |
-| Status | NORMATIVE TEMPLATE, CLASS_1, PUBLIC-SIM |
-| Suite design | OMNI-DOC-SUITE-001 (WP-141) |
-| Register of record | OMNI-REG-MON-001 (WP-137) |
-| Owner | GIEN Supervisory Automation Cell (fictional) |
+<abstract>
+Reusable Markdown, JSON, and signed-manifest templates for a closed 24-hour supervisory reporting window ending at 09:00 UTC, plus rules for a simulation-only example. All GIEN and Omni-Sentinel constructs are fictional. Every metric or status in an example must be labeled SIMULATED PLACEHOLDER. Regulatory references identify real EU legislation only and do not imply applicability or compliance.
+</abstract>
 
-> Fictional simulation notice. GIEN, Omni-Sentinel, Sentinel v2.4,
-> Protocol SGR-028, CFE-1.0, the GIEN treaties, and every index,
-> threshold and metric in this template and example are fictional
-> simulated constructs with placeholder values. Real regulations
-> and standards (EU AI Act, DORA, NIST FIPS 203/204/205, NIST AI
-> RMF, ISO/IEC 42001 and the others named below) are cited for
-> mapping context only. No endorsement, no legal advice, and no
-> claim of compliance is made or implied. All metrics are
-> simulated placeholders.
+<content>
 
-## 1. Purpose and scope
+# GIEN daily dossier template pack
 
-This pack is the schema of record for the daily 24-hour
-regulator-ready DevSecOps, AI governance, systemic-risk
-supervisory, deployment and compliance dossier of the fictional
-GIEN planetary and multiversal governance mesh and the
-Omni-Sentinel / Sentinel v2.4 governance stacks, for the
-evaluation window ending 09:00 UTC.
+**Scope:** Fictional GIEN planetary and multiversal governance mesh and Omni-Sentinel / Sentinel v2.4 governance stacks.
 
-It contains:
+**Window:** Most recent fully closed 24-hour window ending at 09:00 UTC.
 
-1. The Markdown fill-in template (section 2), the canonical
-   structure of record.
-2. The machine-readable JSON record schema (section 3), derived
-   from the same data, never authored separately.
-3. The signed manifest template (section 4) that carries the
-   frozen Merkle root, the PQC signature blocks and the artefact
-   list.
-4. A fully populated simulated example (section 5) for the most
-   recent CLOSED window (ending 2026-12-04 09:00 UTC), with every
-   value a labeled placeholder.
-5. Audience tailoring guidance (section 6).
+**Evidence:** Never invent unobserved data, signatures, hashes, roots, attestations, object-lock receipts, proof-verification results, or regulator acknowledgements.
 
-Standing rules: a populated dossier for a window may only be
-produced after that window closes at 09:00 UTC (the seal
-timestamp must be at or after the window close); unobserved
-windows are never fabricated; hashes are 0x-prefixed and exactly
-64 lowercase hex characters; quoted text is never altered;
-American English throughout; fictional constructs carry the
-[FICTIONAL] tag on first use.
+**Labels:** Mark fictional scenario constructs `[FICTIONAL]`; mark every sample number and status `SIMULATED PLACEHOLDER`; reserve `OBSERVED` and `VERIFIED` for identified retained evidence and named procedures.
 
-## 2. Markdown fill-in template
+## 1. Markdown dossier template
 
-Sections in angle brackets are placeholders. Keep the section
-order; the canonical 10-section supervisory package format is
-preserved.
+```text
+<title>GIEN-DOSSIER-YYYY-MM-DD — Daily Supervisory Dossier</title>
+<abstract>
+State the UTC window, evidence status, and fictional/simulation notice.
+</abstract>
+<content>
+# 1. Dashboard checklist
+Headline indices and status; tag each item as SIMULATED PLACEHOLDER,
+OBSERVED, or VERIFIED with source identity and evidence reference.
 
-```
-# GIEN-DOSSIER-YYYY-NNE - Daily Supervisory Brief (YYYY-MM-DD)
+# 2. Evaluation scope and corpus index
+Record window, system versions, artifacts, source timestamps, and gaps.
+Distinguish repository documents from operational evidence.
 
-**Evaluation window:** YYYY-MM-DD 09:00 UTC to YYYY-MM-DD 09:00 UTC
-**Edition:** <Monday college-resumption / normal / light-cycle /
-quiet-normalization / weekly aggregation>
-**Simulated data statement:** all telemetry, indices and metrics
-in this dossier are fictional simulated placeholders.
+# 3. Systemic-risk telemetry and index analysis
+Include S_sys, G-SRI, C-SRI, CGR-I, CCR-I, G-SRI-VII, A-SRI,
+P-SRI, p(doom), p(doom)_kernel, Δ_drift, Δ_OSCAL, revisions,
+OSCAL diffs, thresholds, provenance, and measurement limitations.
 
-## 1. Dashboard checklist
-<headline indices strip: G-SRI, S_sys, p(doom), DI, TEE density,
-GitOps ratio, Panels replay result, alert level; each with delta
-and threshold state>
+# 4. GIEN control domains 01–10 and GIEN-ZTAI-02 remediation
+List each domain and the source/test/owner for its state.
+Mark all GIEN domains and GIEN-ZTAI-02 [FICTIONAL]. Separate
+simulated closure from actual vulnerability remediation evidence.
 
-## 2. Corpus index
-<artefact list with paths and byte sizes>
+# 5. StaR-MoE routing stability
+Report routing policy/version, stability, expert-load balance,
+fallbacks, latency, window, provenance, or state NOT MEASURED.
 
-## 3. Systemic-risk telemetry and GIEN index analysis
-<table: index, value, delta vs prior window, threshold state,
-provenance SIMULATED. Indices: S_sys, G-SRI, C-SRI, CGR-I,
-CCR-I, G-SRI-VII, A-SRI, P-SRI, p(doom), p(doom)_kernel,
-delta_drift, delta_OSCAL. Include OSCAL diffs (revision and
-changed controls).>
+# 6. zk-verified AI controls and proof pipeline
+Cover zkML, zk-SNARK, zk-STARK, SnarkPack, success ratio, p99,
+DI/fairness, liveness, circuit/program identity, public inputs,
+verifier identity/version, and retained verification result.
+Separate proof generation from proof verification and truth of claim.
 
-## 4. GIEN control domains 01-10 and ZTAI-02
-<per-domain status GREEN/AMBER/RED [FICTIONAL];
-GIEN-ZTAI-02 [FICTIONAL] remediation: zk voting round, closure
-rate, open findings>
+# 7. PQC WORM and Merkle-DAG audit ledger
+Report actual ledger roots, chain links, artifact set, storage lock,
+trusted time, key IDs, and independent verification only if supplied.
+Identify FIPS 203 as ML-KEM (key establishment), FIPS 204 as
+ML-DSA (signature), and FIPS 205 as SLH-DSA (signature).
+Do not call Falcon-1024 a final FIPS primitive. Otherwise say NOT VERIFIED.
 
-## 5. StaR-MoE routing and Mixture-of-Experts stability
-<routing stability, expert load balance, fallback events>
+# 8. Hardware and RTEE/TEE/TPM/vTPM attestation coherence
+Record verifier, quote/certificate identity, freshness, PCR_MATCH,
+expected measurements, revocation state, transients, and evidence link.
 
-## 6. zk-verified AI controls and proof pipeline
-<zkML/zk-SNARK/STARK/SnarkPack health: success ratio, p99
-latency, DI compliance, fairness, liveness>
+# 9. Kubernetes/GitOps, ASA, and Panels 13–15
+Report live cluster source, reconciliations, drift, signed deployment
+identity, ASA drift/containment, kill-switch test, and replay receipt.
+Mark Panels 13–15 [FICTIONAL]; identify missing evidence.
 
-## 7. PQC WORM and Merkle-DAG audit ledger
-<root chain: this root, prior root; signatures ML-DSA-87
-(FIPS 204), Falcon-1024, SLH-DSA (FIPS 205); Object Lock state
-(compliance mode); artefact count>
+# 10. Compliance-as-code and jurisdictional matrices
+Record exact OSCAL schema/model and validator, OPA/Rego bundle digest,
+input digest, decision, SSP/assessment-results validation, and exceptions.
+Separate real EU laws from the [FICTIONAL] CFE-1.0 / Protocol SGR-028
+scenario namespace. Legal applicability requires accountable review.
 
-## 8. Hardware and attestation coherence
-<RTEE/TEE/TPM/vTPM: PCR_MATCH results, density, transients>
+# 11. Repository, deployment, and CI quality
+Identify repository, branch, commit, timestamp, PR, and per-check state.
+Do not treat skipped, neutral, stale, or action-required checks as passes.
 
-## 9. Kubernetes/GitOps posture, ASA drift and Panels 13-15
-<GitOps declared-state ratio; Autonomous Supervisory Agent
-[FICTIONAL] drift and containment, kill-switch drill; Panels
-13-15 [FICTIONAL] REPLAY-RB outcome>
-
-## 10. Compliance-as-code and jurisdictional matrices
-<OSCAL 1.2.3 revision, OPA-Rego pass ratio, SSP and
-assessment-results validation; cross-jurisdictional matrix
-with emphasis on EU AI Act (Regulation (EU) 2024/1689), DORA
-(Regulation (EU) 2022/2554), GDPR and NIS2; fictional treaty
-rows (CFE-1.0, Protocol SGR-028 [FICTIONAL]) kept in a
-separate sub-table; provenance column SIMULATED vs
-REAL-CITATION.>
-
-## 11. Deployment, repository and governance updates
-<merged work packages, CI state, incidents with timestamps>
-
-## Submission readiness certificate
-<fail-closed checklist result>
-
-## Transmission manifest
-<channel-by-channel delivery record with timestamps>
+# 12. Readiness and transmission
+Fail closed when scope, evidence, required review, or signature verification
+is missing. Record delivery only from an actual receipt; otherwise NONE.
+</content>
 ```
 
-## 3. JSON record schema
+## 2. JSON record template
 
-One JSON record per window, derived from the Markdown, with
-provenance: "SIMULATED" fixed at the top level.
+The JSON record is derived from the canonical dossier, not independently populated. Replace `null` only with source-backed values. Every example record must set `provenance` to `SIMULATED PLACEHOLDER` and keep the simulation marker in exported output.
 
-```
+```json
 {
-  "schema": "gien-dossier-record/1.0",
-  "provenance": "SIMULATED",
-  "window": { "start_utc": "...", "end_utc": "...",
-              "edition": "..." },
-  "indices": { "s_sys": 0.0, "g_sri": 0.0, "c_sri": 0.0,
-    "cgr_i": 0.0, "ccr_i": 0.0, "g_sri_vii": 0.0,
-    "a_sri": 0.0, "p_sri": 0.0, "p_doom_pct": 0.0,
-    "p_doom_kernel_pct": 0.0, "delta_drift_sigma": 0.0,
-    "delta_oscal": 0, "oscal_rev": 0 },
-  "domains": [ { "id": "01", "status": "GREEN" } ],
-  "proof_pipeline": { "success_ratio": 0.0, "p99_ms": 0,
-    "di": 0.0, "liveness": true },
-  "ledger": { "root": "0x<64 hex>", "prev_root": "0x<64 hex>",
-    "signatures": [ { "alg": "ML-DSA-87", "sig": "0x<64 hex>" } ],
-    "object_lock_mode": "compliance", "artefacts": 0 },
-  "attestation": { "pcr_match_ratio": 0.0, "enclaves": 52,
-    "density_pct": 0.0, "transients": 0 },
-  "gitops": { "declared": 219, "total": 219 },
-  "panels": { "replay_id": "REPLAY-RB-...", "checks": 0,
-    "bit_identical": true },
-  "alert": { "level": "EL-1" },
-  "seal": { "sealed_at_utc": "...", "seal_after_window_close": true }
+  "schema": "gien-dossier-record/1.1",
+  "provenance": "SIMULATED PLACEHOLDER",
+  "fictional_constructs": true,
+  "window": {
+    "start_utc": "YYYY-MM-DDT09:00:00Z",
+    "end_utc": "YYYY-MM-DDT09:00:00Z",
+    "edition": "simulation"
+  },
+  "indices": {
+    "s_sys": null,
+    "g_sri": null,
+    "c_sri": null,
+    "cgr_i": null,
+    "ccr_i": null,
+    "g_sri_vii": null,
+    "a_sri": null,
+    "p_sri": null,
+    "p_doom_pct": null,
+    "p_doom_kernel_pct": null,
+    "delta_drift_sigma": null,
+    "delta_oscal": null,
+    "oscal_revision": null
+  },
+  "domains": [
+    {"id": "01", "status": "NOT_MEASURED", "provenance": "SIMULATED PLACEHOLDER"}
+  ],
+  "pipeline": {
+    "zkml_health_pct": null,
+    "zkml_p99_ms": null,
+    "di": null,
+    "fairness": "NOT_MEASURED",
+    "liveness": "NOT_MEASURED",
+    "zk_snark": "NOT_MEASURED",
+    "zk_stark": "NOT_MEASURED",
+    "snarkpack": "NOT_MEASURED"
+  },
+  "ledger": {
+    "verification": "NOT_VERIFIED",
+    "root": null,
+    "previous_root": null,
+    "object_lock": "NOT_VERIFIED",
+    "signatures": []
+  },
+  "attestation": {
+    "pcr_match": "NOT_VERIFIED",
+    "nodes": null,
+    "transients": null
+  },
+  "deployment": {
+    "cluster_source": null,
+    "gitops_declared": null,
+    "gitops_reconciled": null,
+    "status": "NOT_VERIFIED"
+  },
+  "seal": {
+    "sealed_at_utc": null,
+    "after_window_close": null,
+    "provenance": "SIMULATED PLACEHOLDER"
+  }
 }
 ```
 
-Validation rules: root and signature fields must match
-^0x[0-9a-f]{64}$; sealed_at_utc must be at or after end_utc;
-provenance must be SIMULATED; any extra real citation carries
-its own provenance marker.
+Validation for an actual signed record must reject placeholders: require a closed window, seal time at/after window end, canonicalized artifact inventory, actual source/evidence references, and signatures verified using the declared algorithm/key/verifier. Do not fabricate a well-shaped hexadecimal string to pass validation.
 
-## 4. Signed manifest template
+## 3. Signed manifest template
 
-```
-# Manifest GIEN-DOSSIER-YYYY-NNE
+The manifest becomes a signed manifest only after a real signer signs the canonical manifest bytes and an independent verifier validates the signature and key identity. Before then it is an unsigned template; do not call it sealed or immutable.
+
+```yaml
+schema: gien-dossier-manifest/1.1
+provenance: SIMULATED PLACEHOLDER
+fictional_constructs: true
 window_end_utc: YYYY-MM-DDT09:00:00Z
-sealed_at_utc: <at or after window_end_utc>
-root: 0x<64 hex>
-prev_root: 0x<64 hex>
-signatures:
-  - alg: ML-DSA-87   # FIPS 204
-    sig: 0x<64 hex>
-  - alg: Falcon-1024
-    sig: 0x<64 hex>
-  - alg: SLH-DSA     # FIPS 205
-    sig: 0x<64 hex>
-artefacts:
-  - path: GIEN_Daily_Dossier_YYYY-MM-DD.md
-    bytes: <n>
-object_lock: compliance
-provenance: SIMULATED
+sealed_at_utc: null
+root: null
+previous_root: null
+root_algorithm: null
+signatures: []
+# Actual algorithm names: ML-DSA (FIPS 204) and/or SLH-DSA (FIPS 205).
+# ML-KEM (FIPS 203) establishes shared secrets; it is not a signature.
+# Falcon-1024 is not a final FIPS 203/204/205 signature primitive.
+artifacts: []
+object_lock:
+  mode: NOT_VERIFIED
+  provider_receipt: null
+verification:
+  verifier_id: null
+  verifier_version: null
+  result: NOT_VERIFIED
 ```
 
-Manifests chain-link by construction: each root commits to the
-prior root, and records land in immutable storage with Object
-Lock in compliance mode (register loop B-03). Retention follows
-a SEC Rule 17a-4-style schedule, applied fictionally and labeled
-as such.
+For a signed instance, retain the actual signature bytes and encoding, algorithm parameter set, key identifier, key-custody/validity metadata, verifier identity/version, input artifact list, canonicalization rules, storage receipt, and trusted timestamp. A digest does not prove authorship, time, storage immutability, or source truth.
 
-## 5. Populated simulated example (window ending 2026-12-04
-09:00 UTC, the most recent closed window at template publication)
+## 4. Current simulated example reference
 
-Every value below is a fictional simulated placeholder, taken
-from the dossier-338 baselines. Provenance: SIMULATED for all
-metrics.
+The latest closed example is `GIEN_Daily_Dossier_2026-12-18.md`, for 2026-12-17 09:00 UTC through 2026-12-18 09:00 UTC. It includes a dashboard, every named systemic-risk index, domains 01–10, ZTAI-02, StaR-MoE, zk pipeline, PQC/WORM/Merkle ledger, hardware attestation, GitOps/ASA/Panels 13–15, OSCAL/OPA, EU jurisdiction matrix, current PR checks, a submission-readiness decision, and an embedded template. All GIEN values in that report are simulated placeholders; missing system evidence is called NOT MEASURED or NOT VERIFIED. The example contains no fabricated root, signature, regulator acknowledgement, or proof verification.
 
-- Header: GIEN-DOSSIER-2026-338, window 2026-12-03 09:00 UTC to
-  2026-12-04 09:00 UTC, Friday quiet-normalization edition.
-- Dashboard strip: G-SRI 24.2 (delta -0.1, 50th improving of the
-  last 51), S_sys 0.159 (delta -0.1), p(doom) 0.05 percent held
-  at the kernel floor, DI 0.930 (56th compliant), TEE density
-  99.7 percent (52 of 52, 20th at or above 99.6), GitOps 219 of
-  219, Panels REPLAY-RB-2026-338 1,513 checks bit-identical,
-  alert GREEN EL-1.
-- Index table: C-SRI 14.6, G-SRI-VII 26.8, A-SRI 17.8, P-SRI
-  13.1, CGR-I 17.6, CCR-I 16.2 (all delta -0.1 [SIMULATED]),
-  delta_drift 0.0 sigma centered (37th inside 0.1 sigma),
-  delta_OSCAL 0 at revision 1165.
-- Domains 01-10: all GREEN (52nd consecutive) [FICTIONAL];
-  ZTAI-02: 51st closed window at 100 percent, zk round N-80
-  closed at 99.6 percent, N-81 opened [FICTIONAL].
-- Ledger: root 0x72055ed174964814965c6d36cf3a1e06c284a0f6b19d7ca0a81d447af5096501,
-  prev_root 0x4813ede8d807ab9c58f50e65e6464be54d83f4fb7c3dfb3253f3c8421325af05,
-  26 artefacts, Object Lock compliance mode, signatures
-  ML-DSA-87 0x7a5d33f4c035bf1f2fabe08e587ecde61aa991b3cd44ee1039b525e940e1ec9f,
-  Falcon-1024 0xa04de6ea520847ff225750daf12a72ffa8f0d5fb86e658ca143218af7e2ac841,
-  SLH-DSA 0xa289201b995681862b1234db755e5a1f0fe54e8f463812eae2bac1308dae6ebd.
-- Attestation: PCR_MATCH coherent across RTEE/TEE/TPM/vTPM,
-  zero transients [SIMULATED].
-- ASA and Panels: drift +0.01 sigma inside tolerance,
-  kill-switch 5 of 5 median 1.6 s, Panels 13-15 bit-identical
-  [FICTIONAL].
-- Jurisdictional matrix (illustrative mapping, not legal
-  advice): fictional controls map to EU AI Act risk-management
-  and transparency articles, DORA ICT risk-management and
-  resilience chapters, GDPR data-protection provisions and NIS2
-  incident-reporting duties [REAL-CITATION]; fictional treaty
-  rows (CFE-1.0, Protocol SGR-028) sit in a separate sub-table
-  [FICTIONAL].
-- Seal: sealed_at_utc 2026-12-04T09:0x UTC, at or after the
-  window close.
+## 5. Current EU timing references for template users
 
-## 6. Audience tailoring
+The AI Act was amended by Regulation (EU) 2026/1744. Do not reuse the former 2026-08-02 Annex III or 2027-08-02 Annex I high-risk dates. The amended Article 113 sets 2027-12-02 for Article 6(2)/Annex III systems and 2028-08-02 for Article 6(1)/Annex I systems. Other provisions keep their own dates; the amendment gives 2026-12-02 dates for the specified new Article 5 prohibited practices and the Article 111(4) transitional treatment for certain pre-existing synthetic-content systems. DORA has applied since 2025-01-17 under Article 64. Applicability, system classification, transitional treatment, and relevant national law must be reviewed for the specific entity.
 
-- A1 supervisory financial regulators and auditors: keep the
-  full index table, the jurisdictional matrix with control IDs,
-  the ledger root chain and the transmission manifest; lead
-  with the dashboard strip and the alert level.
-- A2 internal boards and executive committees: one page from
-  the dashboard strip plus exceptions and risk-acceptance
-  items; no raw matrices.
-- A3 engineering and DevSecOps: the JSON record, the manifest,
-  the CI state from section 11, and the runbook references.
-  Full layering rules: OMNI-DOC-SUITE-001 sections 2 and 4.
+Official EU sources:
 
-## 7. Verification and change control
+- [Regulation (EU) 2024/1689 — EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
+- [Regulation (EU) 2026/1744 — EUR-Lex](https://eur-lex.europa.eu/eli/reg/2026/1744/oj)
+- [Regulation (EU) 2022/2554 — EUR-Lex](https://eur-lex.europa.eu/eli/reg/2022/2554/oj)
+- [Regulation (EU) 2016/679 — EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+- [Directive (EU) 2022/2555 — EUR-Lex](https://eur-lex.europa.eu/eli/dir/2022/2555/oj)
 
-- This pack is updated by the work package that changes the
-  dossier schema.
-- One work package per PR; branches start fresh from main.
-- Racing note 2026-12-05: open PRs #326, #327 and #328 claim
-  WP-146, WP-147 and WP-148 for overlapping follow-ups; they
-  remain untouched and unmerged, so this pack took WP-149.
-  Dossier-339 remains a flagged pre-window-close delivery (sole
-  record, not re-delivered); dossier-340 net scheduled for
-  2026-12-06T11:00:00Z.
+*This template pack is not legal advice and does not establish a claim of regulatory compliance.*
 
-*All telemetry, indices, thresholds and identifiers in this
-template and example that describe GIEN or Omni-Sentinel are
-fictional simulated data from the governance-simulation
-universe, provided as placeholders. Real standards and
-regulations are cited for context only, with no implication of
-compliance or endorsement.*
+</content>

@@ -1,24 +1,21 @@
-# ANSM marketing-compliance profile (WP-108)
+# ANSM promotional-material policy example (WP-108)
 
-First domain-specific compliance-as-code profile beyond finance: a deny-by-default
-OPA/Rego policy for promotional material of medicinal products under ANSM oversight,
-with GDPR minimisation for HCP data and EU AI Act transparency alignment.
+Fictional, deny-by-default OPA/Rego example for review workflows around medicinal-product promotion. It is not an ANSM control catalogue, production policy, legal opinion or evidence of regulatory approval. The rules below are internal demonstration checks; they must not be presented as a complete statement of French advertising law.
 
-## Mapping
+## Mapping and limitations
 
-| Rule | Requirement | Regime anchor |
+| Rule | Demonstration check | Source / legal limitation |
 |---|---|---|
-| ANSM-R1 | Substantiation evidence digest present | ANSM advertising rules; OSCAL seed catalog control ANSM-1 |
-| ANSM-R2 | No off-label claims (approved SmPC scope) | ANSM advertising rules; OSCAL ANSM-2 |
-| ANSM-R3 | Mandatory safety information on consumer material | ANSM + EU pharmacovigilance; OSCAL ANSM-3 |
-| ANSM-R4 | HCP personal data redacted | GDPR Art. 5(1)(c) minimisation; OSCAL GDPR-5 |
-| ANSM-R5 | AI assistance disclosed | EU AI Act transparency; OSCAL EUAIA-13 |
+| ANSM-R1 | Require a substantiation reference | Internal evidence-hygiene check; not represented as a standalone statutory requirement. |
+| ANSM-R2 | Flag claims outside the approved product-information scope | Promotion is subject to French medicinal-product law and ANSM procedures; identify the exact product, audience, medium and current Code de la santé publique provision before relying on this check. |
+| ANSM-R3 | Check required safety information for the configured audience/material type | Required particulars depend on advertisement category and applicable instrument; the consumer-only example is not a complete rule. |
+| ANSM-R4 | Require a documented purpose/basis and minimization when HCP personal data is present | GDPR principles include purpose limitation and data minimization; redaction is one possible measure, not a universal legal requirement. The example does not determine lawful basis. |
+| ANSM-R5 | Require AI-use review metadata under this internal demo policy | This is not a general EU AI Act duty to disclose AI assistance in preparing promotional material. Assess Article 50 only where the actual generated/manipulated content falls within its specific scope. |
 
-## Usage
+## Usage and status
 
     opa eval -d compliance/ansm/ansm-marketing-reviewer.rego -i material.json data.gien.compliance.ansm
 
-Gate decisions are written to the evidence ledger; the profile is advisory in the
-M3 compliance matrix until college adjudication promotes it to enforced.
+A Rego `allow` result means only that the demonstration predicates passed for the supplied input. It does not grant an ANSM visa, establish advertising-law compliance, or prove GDPR lawfulness. Obtain current source documents and French legal/compliance review before using any profile for real material.
 
 *Fictional-simulation disclaimer: this profile is a governance-simulation artefact and does not constitute legal or regulatory advice.*

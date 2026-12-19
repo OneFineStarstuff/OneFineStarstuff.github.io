@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Test determinism scanner
+        run: python3 tests/test_determinism_scan.py
       - name: Determinism scan (executable Math.random ban, A1 companion)
         run: sh scripts/determinism_scan.sh
   crosswalk:
@@ -20,12 +22,12 @@ jobs:
       - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4
         with:
           node-version: "22"
+      - name: Install pinned Node dependencies
+        run: npm ci
       - name: Test OSCAL drift comparison
-        run: node --test scripts/oscal_diff.test.mjs
+        run: node --test scripts/oscal_diff.test.mjs tests/test_oscal_diff.mjs
       - name: Validate compliance crosswalk (B7, draft 2020-12)
-        run: |
-          npm install --no-save --no-package-lock --no-audit --no-fund yaml@2 ajv@8
-          node scripts/validate_crosswalk.mjs
+        run: node scripts/validate_crosswalk.mjs
   oscal-diff:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -63,10 +65,10 @@ jobs:
       - uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4
         with:
           node-version: "22"
-      - name: Install webapp dependencies and Playwright
+      - name: Install locked dependencies and Playwright
         run: |
-          npm install --prefix webapp --no-audit --no-fund
-          npm install --no-save --no-package-lock --no-audit --no-fund @playwright/test@1.49.1
+          npm ci
+          npm ci --prefix webapp
           npx playwright install --with-deps chromium
       - name: Watermark and p(doom) trust invariants (A2, A3)
         run: npx playwright test tests/e2e/watermark.spec.ts tests/e2e/pdoom.spec.ts --config tests/e2e/playwright.config.ts

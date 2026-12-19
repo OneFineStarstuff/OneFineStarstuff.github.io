@@ -81,7 +81,7 @@ export function normalizeSnapshot(document) {
     normalized[name] = normalizeControlIds(controls, name);
   }
   if (Object.keys(normalized).length === 0) {
-    throw new TypeError('snapshot must contain at least one regime');
+    throw new TypeError('snapshot must contain unique control IDs for at least one regime');
   }
   const sortedRegimes = Object.fromEntries(
     Object.entries(normalized).sort(([left], [right]) => compareStrings(left, right)),
@@ -136,7 +136,7 @@ function main() {
     const previous = JSON.parse(readFileSync(paths[0], 'utf8'));
     const next = JSON.parse(readFileSync(paths[1], 'utf8'));
     const result = diffSnapshots(previous, next);
-    process.stdout.write(`Delta_OSCAL revision: ${result.previousRevision} -> ${result.nextRevision}\n`);
+    const revisionStatus = result.previousRevision === result.nextRevision ? 'unchanged' : 'changed';
     for (const change of result.changedRegimes) {
       process.stdout.write(`Delta_OSCAL ${change.regime}: +${change.added.length} / -${change.removed.length}\n`);
       change.added.forEach((id) => process.stdout.write(`  + ${id}\n`));
@@ -147,6 +147,7 @@ function main() {
       process.exitCode = 2;
       return;
     }
+    process.stdout.write(`Delta_OSCAL: rev ${result.previousRevision} -> ${result.nextRevision} (${revisionStatus}), drift regimes: ${result.changedRegimes.length}\n`);
     process.stdout.write(result.changedRegimes.length > 0
       ? 'OSCAL CONTROL DRIFT EXPLICITLY APPROVED\n'
       : 'OSCAL CONTROL SET UNCHANGED\n');

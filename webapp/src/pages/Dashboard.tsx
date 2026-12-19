@@ -35,7 +35,7 @@ export default function Dashboard({ role }: Props) {
           Open the daily brief <ArrowRight size={16} />
         </Link>
         <Link to="/compliance" className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-slate-300 dark:border-slate-600 text-sm font-medium">
-          <Scale size={16} /> Compliance matrix (17 regimes)
+          <Scale size={16} /> Compliance reference (18 illustrative entries)
         </Link>
         <Link to="/drills" className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-slate-300 dark:border-slate-600 text-sm font-medium">
           <Activity size={16} /> Drills register

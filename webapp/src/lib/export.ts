@@ -16,15 +16,15 @@
  * Role-gating: supervisor exports carry bands and outcomes only; engineer and
  * educational exports add the full notes from the sealed corpus.
  */
-import { REGIMES, CATALOG_REV } from '../data/regimes';
+import { REGIMES } from '../data/regimes';
 import { DRILLS } from '../data/drills';
 import { DOSSIER_351 } from '../data/dossier-2026-351';
 import { Role } from '../types/gien';
 
 export const EXPORT_DISCLAIMER =
-  'Fictional governance simulation. GIEN, Omni-Sentinel and all indices, drills, filings, ' +
-  'signatures and Merkle roots shown are simulated artefacts and do not describe real systems. ' +
-  'Rendering of the sealed dossier corpus; not itself evidence.';
+  'DEMONSTRATION DATA. GIEN, Omni-Sentinel, all indices, drills, filings, signatures and ' +
+  'cryptographic references are simulated. This export is not legal advice, evidence of control ' +
+  'operation, a compliance determination, a certification or a regulator filing/acceptance.';
 
 /** Per-page PDF watermark text (WP-176). */
 export const PDF_WATERMARK = 'SIMULATED DATA - NOT EVIDENCE';
@@ -50,22 +50,35 @@ function roleNote(role: Role): string {
 }
 
 export function buildComplianceDataset(role: Role): ExportDataset {
-  const columns = ['Regime', 'Kind', 'OSCAL 1.1.2', 'OPA-Rego', 'Band', 'Note'];
+  const columns = [
+    'Instrument', 'Classification', 'Primary source', 'Source URL(s)', 'Source version',
+    'Provisions', 'Applicability note', 'Mapping status', 'Policy status',
+    'Source reviewed', 'Review due', 'Review owner', 'Mapping rationale'
+  ];
   const rows = REGIMES.map((r) => [
     r.name,
     r.kind,
-    r.oscal,
-    r.opa,
-    r.band,
-    role === 'supervisor' ? r.band + ' - bands and outcomes only' : r.note
+    r.sourceTitle,
+    r.sourceUrls.join(' | ') || 'No external source claimed',
+    r.sourceVersion,
+    r.provisions,
+    r.scopeNote,
+    r.mappingStatus,
+    r.policyStatus,
+    r.reviewedAt,
+    r.reviewDue,
+    r.mappingOwner,
+    role === 'supervisor' ? 'Supervisor view: source and applicability fields; legal review remains required.' : r.mappingRationale
   ]);
   return {
     name: 'gien-compliance-2026-351',
-    title: 'GIEN Compliance Matrix - ' + REGIMES.length + ' regimes (OSCAL 1.1.2 / OPA-Rego)',
+    title: `GIEN Compliance Reference - ${REGIMES.length} illustrative entries`,
     columns,
     rows,
     meta: {
-      'Catalog rev': CATALOG_REV,
+      'Data status': 'DEMONSTRATION DATA; no legal applicability or control effectiveness is asserted',
+      'Catalog and crosswalk scope': 'This reference inventory is separate from compliance/crosswalk.yaml, which contains only selected control hypotheses. Omission means no mapping is asserted, not that a regime is inapplicable.',
+      'Source review date': '2026-12-13',
       'Sealed corpus': SOURCE_DOSSIER + ' (compliance matrix and drills register)',
       'Sealed Merkle root': SOURCE_MERKLE_ROOT,
       'Export role': roleNote(role)
@@ -75,18 +88,22 @@ export function buildComplianceDataset(role: Role): ExportDataset {
 }
 
 export function buildDrillsDataset(role: Role): ExportDataset {
-  const columns = ['Drill', 'Date', 'Mode', 'Outcome', 'Convergence', 'Target', 'Replay determinism', 'Band', 'Note'];
-  const rows = DRILLS.map((d) => [
-    d.id + ' ' + d.name,
-    d.date,
-    d.mode,
-    d.outcome,
-    d.convergence || '-',
-    d.target,
-    d.replayDeterminism,
-    d.band,
-    d.note
-  ]);
+  const columns = role === 'supervisor'
+    ? ['Drill ID', 'Outcome', 'Band']
+    : ['Drill', 'Date', 'Mode', 'Outcome', 'Convergence', 'Target', 'Replay determinism', 'Band', 'Note'];
+  const rows = DRILLS.map((d) => role === 'supervisor'
+    ? [d.id, d.outcome, d.band]
+    : [
+        `${d.id} ${d.name}`,
+        d.date,
+        d.mode,
+        d.outcome,
+        d.convergence || '-',
+        d.target,
+        d.replayDeterminism,
+        d.band,
+        d.note
+      ]);
   return {
     name: 'gien-drills-2026-351',
     title: 'GIEN Supervisory Digital Twin - Drills Register',
@@ -180,7 +197,7 @@ export async function downloadPdf(ds: ExportDataset): Promise<void> {
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(12);
-  doc.text('TOP SECRET // SUPERVISORY EYES ONLY', pw / 2, y, { align: 'center' });
+  doc.text('DEMONSTRATION DATA // NOT A REGULATORY FILING', pw / 2, y, { align: 'center' });
   y += 20;
   doc.setFontSize(14);
   doc.text(ds.title, margin, y, { maxWidth: usable });

@@ -1,7 +1,7 @@
 /**
  * A1 (WP-114): cryptographically seeded randomness replacement.
  * Derived data must be either fully deterministic (replayable) or
- * crypto-seeded (unpredictable attestations); Math.random is neither.
+ * crypto-seeded (unpredictable attestations); the built-in pseudo-random generator is neither.
  */
 export function cryptoRandom(): number {
   if (typeof crypto === 'undefined' || typeof crypto.getRandomValues !== 'function') {

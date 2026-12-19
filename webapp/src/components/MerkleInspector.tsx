@@ -14,10 +14,12 @@ interface Result {
   error?: string;
 }
 
+/** Display the static evidence-leaf recomputation and its non-authoritative result. */
 export default function MerkleInspector() {
   const [status, setStatus] = useState<'idle' | 'running' | 'done'>('idle');
   const [result, setResult] = useState<Result | null>(null);
 
+  /** Recompute the fixture leaf digests and compare them with the sealed root. */
   async function run() {
     setStatus('running');
     try {

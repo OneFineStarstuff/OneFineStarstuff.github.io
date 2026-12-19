@@ -1,0 +1,12 @@
+{
+  "name": "gien-repository-ci",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix gien-platform run dev -- --host 0.0.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "ajv": "8.20.0",
+    "yaml": "2.9.1"
+  }
+}

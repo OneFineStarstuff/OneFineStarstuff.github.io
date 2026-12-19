@@ -3,6 +3,8 @@ import { Page, Card, ComplianceProgressBar, download, toCsv } from '../component
 import { frameworks } from '../data';
 import type { Framework } from '../types';
 
+const complianceNotice = 'Synthetic demonstration data only. These rows are unassessed references, not deployment-specific control tests, legal applicability decisions, OSCAL validation, certification, or regulator acceptance.';
+
 const sgr031 = {
   id: 'SGR-031',
   title: 'Treaty SGR-031 — pre-assembly exhibit set',
@@ -12,45 +14,45 @@ const sgr031 = {
   assemblyDate: '2026-11-06',
   oscalRev: 1161,
   baseline: 'GIEN-DOSSIER-2026-300',
+  disclaimer: 'Fictional scenario fixture only. This export is not evidence of real exhibit circulation, supervisory review, or regulatory filing.',
 };
 
 export default function ComplianceMatrix() {
   const [filter, setFilter] = useState<'all' | Framework['family']>('all');
-  const [statusFilter, setStatusFilter] = useState<'all' | Framework['status']>('all');
-
   const filtered = useMemo(() => frameworks.filter(f =>
-    (filter === 'all' || f.family === filter) &&
-    (statusFilter === 'all' || f.status === statusFilter)
-  ), [filter, statusFilter]);
+    filter === 'all' || f.family === filter
+  ), [filter]);
 
   const exportMatrix = () => {
-    download('compliance-matrix.csv', toCsv(filtered.map(f => ({
-      id: f.id, name: f.name, status: f.status,
-      controls: f.controls, total: f.total,
-      oscalSsp: f.oscalSsp, oscalAr: f.oscalAr,
-      opaViolations: f.opaViolations, opaWarnings: f.opaWarnings,
+    download('compliance-reference-demo.csv', toCsv(filtered.map(f => ({
+      id: f.id,
+      name: f.name,
+      assessmentStatus: f.status,
+      dataClassification: 'synthetic demonstration fixture',
+      illustrativeMappings: f.illustrativeMappings,
+      illustrativeMappingTotal: f.illustrativeMappingTotal,
+      sampleSspPresent: f.sampleSspPresent,
+      sampleAssessmentResultsPresent: f.sampleAssessmentResultsPresent,
+      demoOpaViolations: f.demoOpaViolations,
+      demoOpaWarnings: f.demoOpaWarnings,
+      fixtureDate: f.fixtureDate,
+      assessmentNotice: complianceNotice,
     }))), 'text/csv');
   };
 
   const exportSgr = () => {
-    download('sgr031-pre-assembly.json', JSON.stringify(sgr031, null, 2), 'application/json');
+    download('sgr031-pre-assembly-simulation.json', JSON.stringify(sgr031, null, 2), 'application/json');
   };
 
   return (
-    <Page title="Compliance Matrix" subtitle={filtered.length + ' of ' + frameworks.length + ' frameworks — 18 total'}>
+    <Page title="Compliance Reference" subtitle={filtered.length + ' of ' + frameworks.length + ' illustrative framework references · ' + frameworks.filter(f => f.status !== 'UNASSESSED').length + ' deployment-specific assessments'}>
+      <p role="note" className="rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">{complianceNotice}</p>
       <Card>
         <div className="flex flex-wrap gap-2 mb-4">
           <div className="flex flex-wrap gap-1">
             {(['all', 'ai', 'financial', 'operational', 'privacy', 'fictional'] as const).map(f => (
-              <button key={f} onClick={() => setFilter(f)} className={'text-xs px-2 py-1 rounded border ' + (filter === f ? 'bg-sky-600 text-white border-sky-600' : 'border-slate-300 dark:border-slate-700')}>
+              <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)} className={'text-xs px-2 py-1 rounded border ' + (filter === f ? 'bg-sky-600 text-white border-sky-600' : 'border-slate-300 dark:border-slate-700')}>
                 {f === 'all' ? 'All families' : f}
-              </button>
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-1 ml-auto">
-            {(['all', 'COMPLIANT', 'PARTIAL', 'NON-COMPLIANT', 'PENDING'] as const).map(s => (
-              <button key={s} onClick={() => setStatusFilter(s)} className={'text-xs px-2 py-1 rounded border ' + (statusFilter === s ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'border-slate-300 dark:border-slate-700')}>
-                {s === 'all' ? 'All statuses' : s}
               </button>
             ))}
           </div>
@@ -59,14 +61,15 @@ export default function ComplianceMatrix() {
 
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
+            <caption className="sr-only">Synthetic, unassessed framework references and illustrative fixture fields</caption>
             <thead>
               <tr className="text-left border-b border-slate-200 dark:border-slate-800">
-                <th className="py-2 pr-3">Framework</th>
-                <th className="py-2 pr-3">Status</th>
-                <th className="py-2 pr-3">Controls</th>
-                <th className="py-2 pr-3">OSCAL</th>
-                <th className="py-2 pr-3">OPA</th>
-                <th className="py-2 pr-3">Last assessed</th>
+                <th scope="col" className="py-2 pr-3">Framework</th>
+                <th scope="col" className="py-2 pr-3">Assessment status</th>
+                <th scope="col" className="py-2 pr-3">Illustrative mappings</th>
+                <th scope="col" className="py-2 pr-3">Sample artifacts</th>
+                <th scope="col" className="py-2 pr-3">OPA fixture</th>
+                <th scope="col" className="py-2 pr-3">Fixture date</th>
               </tr>
             </thead>
             <tbody>
@@ -77,14 +80,14 @@ export default function ComplianceMatrix() {
                     <div className="text-xs text-slate-500">{f.family}</div>
                   </td>
                   <td className="py-2 pr-3">
-                    <span className={'text-xs px-2 py-0.5 rounded ' + (f.status === 'COMPLIANT' ? 'bg-emerald-100 text-emerald-800' : f.status === 'PARTIAL' ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-800')}>
-                      {f.status}
+                    <span className="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200">
+                      Unassessed · demo
                     </span>
                   </td>
-                  <td className="py-2 pr-3 min-w-[140px]"><ComplianceProgressBar value={f.controls} total={f.total} /></td>
-                  <td className="py-2 pr-3 text-xs font-mono">{f.oscalSsp ? '✓' : '✗'}/{f.oscalAr ? '✓' : '✗'}</td>
-                  <td className="py-2 pr-3 text-xs font-mono">{f.opaViolations}v / {f.opaWarnings}w</td>
-                  <td className="py-2 pr-3 text-xs text-slate-500">{f.lastAssessed}</td>
+                  <td className="py-2 pr-3 text-xs">{f.illustrativeMappings}/{f.illustrativeMappingTotal} example mappings</td>
+                  <td className="py-2 pr-3 text-xs">SSP {f.sampleSspPresent ? 'sample present' : 'not included'} · AR {f.sampleAssessmentResultsPresent ? 'sample present' : 'not included'}</td>
+                  <td className="py-2 pr-3 text-xs">{f.demoOpaViolations} demo violations · {f.demoOpaWarnings} demo warnings</td>
+                  <td className="py-2 pr-3 text-xs text-slate-500">{f.fixtureDate}</td>
                 </tr>
               ))}
             </tbody>
@@ -98,7 +101,7 @@ export default function ComplianceMatrix() {
           <div>
             <p className="text-sm mb-2">{sgr031.title} — OSCAL catalog rev {sgr031.oscalRev} · baseline of record {sgr031.baseline}.</p>
             <ComplianceProgressBar value={sgr031.preAssemblyPct} total={100} />
-            <p className="text-xs text-slate-500 mt-1">Pre-assembly {sgr031.preAssemblyPct}% · {sgr031.exhibitsInCirculation}/{sgr031.exhibitsTotal} exhibit drafts in supervisory college circulation · assembly target {sgr031.assemblyDate}.</p>
+            <p className="text-xs text-slate-500 mt-1">Scenario fixture only: pre-assembly {sgr031.preAssemblyPct}% · {sgr031.exhibitsInCirculation}/{sgr031.exhibitsTotal} sample exhibit drafts · scenario date {sgr031.assemblyDate}. This is not evidence of real circulation, supervisory review, or filing.</p>
           </div>
           <div>
             <div className="flex flex-wrap gap-1">
@@ -108,7 +111,7 @@ export default function ComplianceMatrix() {
                 </span>
               ))}
             </div>
-            <p className="text-xs text-slate-500 mt-2">All twelve exhibit drafts are in supervisory college circulation; the pre-assembly tracker is carried into the Regulator Export dossier ahead of the {sgr031.assemblyDate} assembly.</p>
+            <p className="text-xs text-slate-500 mt-2">The 12 labels are illustrative draft placeholders only; no supervisory-college circulation or regulator submission is asserted.</p>
           </div>
         </div>
       </Card>

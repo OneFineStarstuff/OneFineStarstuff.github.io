@@ -11,7 +11,7 @@ interface Section { title: string; abstract: string; content: string; }
 function buildSections(opts: {
   audience: Role; layer: Layer; classification: Classification;
   includeTelemetry: boolean; includeCompliance: boolean; includeDomains: boolean;
-  frameworksFilter: 'all' | 'ai' | 'financial' | 'fictional';
+  frameworksFilter: 'all' | 'ai' | 'financial' | 'operational' | 'privacy' | 'fictional';
 }): Section[] {
   const sections: Section[] = [];
   if (opts.includeTelemetry) {
@@ -27,16 +27,16 @@ function buildSections(opts: {
     const filtered = opts.frameworksFilter === 'all' ? frameworks : frameworks.filter(f => f.family === opts.frameworksFilter);
     sections.push({
       title: `Cross-Jurisdictional Compliance Matrix — ${filtered.length} Frameworks — 2026-10-26 — ${opts.classification}`,
-      abstract: `${filtered.filter(f => f.status === 'COMPLIANT').length} of ${filtered.length} frameworks report COMPLIANT; ${filtered.filter(f => f.status === 'PARTIAL').length} report PARTIAL with active waiver review.`,
+      abstract: `0 of ${filtered.length} references have a deployment-specific assessment. These synthetic fixtures make no legal-applicability, compliance, certification, or regulator-acceptance determination.`,
       content: filtered.map(f =>
-        `${f.name}\n  Status: ${f.status}\n  Controls: ${f.controls}/${f.total}\n  OSCAL SSP: ${f.oscalSsp} · AR: ${f.oscalAr}\n  OPA: ${f.opaViolations} violations / ${f.opaWarnings} warnings`
+        `${f.name}\n  Assessment status: UNASSESSED (demo fixture)\n  Illustrative mappings: ${f.illustrativeMappings}/${f.illustrativeMappingTotal} (not tested controls)\n  Sample artifacts: SSP ${f.sampleSspPresent ? 'present' : 'not included'} · assessment results ${f.sampleAssessmentResultsPresent ? 'present' : 'not included'} (presence is not OSCAL validation)\n  OPA fixture counters: ${f.demoOpaViolations} demo violations / ${f.demoOpaWarnings} demo warnings (not a live policy evaluation)\n  Fixture date: ${f.fixtureDate} (not an assessment date)`
       ).join('\n\n'),
     });
   }
   if (opts.includeDomains) {
     sections.push({
       title: `GIEN Control Domains 01–10 — 2026-10-26 — ${opts.classification}`,
-      abstract: 'Nine of ten domains report GREEN. Domain 07 (Compliance-as-Code) reports AMBER with an active waiver.',
+      abstract: 'The synthetic fixture lists nine GREEN domains and one AMBER domain. These are scenario values, not measured operational posture or an active waiver.',
       content: domains.map(d => `Domain ${d.id} — ${d.name}: ${d.status} (risk ${d.risk.toFixed(2)}, ${d.openRemediations} open remediations)`).join('\n'),
     });
   }
@@ -51,14 +51,14 @@ export default function RegulatorExport() {
   const [includeTelemetry, setIncludeTelemetry] = useState(true);
   const [includeCompliance, setIncludeCompliance] = useState(true);
   const [includeDomains, setIncludeDomains] = useState(true);
-  const [frameworksFilter, setFrameworksFilter] = useState<'all' | 'ai' | 'financial' | 'fictional'>('all');
+  const [frameworksFilter, setFrameworksFilter] = useState<'all' | 'ai' | 'financial' | 'operational' | 'privacy' | 'fictional'>('all');
 
   const sections = useMemo(() => buildSections({ audience, layer, classification, includeTelemetry, includeCompliance, includeDomains, frameworksFilter }), [audience, layer, classification, includeTelemetry, includeCompliance, includeDomains, frameworksFilter]);
 
   const doc = sections.map(s => `<title>${s.title}</title>\n<abstract>${s.abstract}</abstract>\n<content>\n${s.content}\n</content>`).join('\n\n---\n\n');
 
   const downloadMd = () => {
-    const header = `# GIEN Dossier — FICTIONAL / SIMULATION\n\nClassification: ${classification}\nAudience: ${audience}\nLayer: ${layer}\nWindow: 2026-10-26T09:00:00Z\n\n---\n\n`;
+    const header = `# GIEN Simulation Dossier — FICTIONAL / SYNTHETIC DATA\n\nThis is a demonstration export, not a regulatory filing, compliance determination, control assessment, OSCAL validation, certification, or regulator acceptance.\n\nClassification: ${classification}\nAudience: ${audience}\nLayer: ${layer}\nScenario window: 2026-10-26T09:00:00Z\n\n---\n\n`;
     download('gien-dossier-2026-10-26.md', header + doc, 'text/markdown');
     push({ severity: 'GREEN', title: 'Dossier exported', body: 'Markdown downloaded with fictional watermark intact.' });
   };
@@ -72,7 +72,7 @@ export default function RegulatorExport() {
       pre{white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:12px;background:#f8fafc;padding:8px;border-radius:4px}
       h2{font-size:16px;margin-top:24px}</style></head>
       <body>
-      <div class="wm">FICTIONAL / SIMULATION — NOT REGULATORY ADVICE</div>
+      <div class="wm">FICTIONAL / SYNTHETIC DATA — NOT A REGULATORY FILING OR COMPLIANCE DETERMINATION</div>
       <h1>GIEN Dossier — ${classification}</h1>
       <p>Audience: ${audience} · Layer: ${layer} · Window: 2026-10-26T09:00:00Z</p>
       ${sections.map(s => `<h2>${s.title}</h2><p><em>${s.abstract}</em></p><pre>${s.content.replace(/</g, '&lt;')}</pre>`).join('')}
@@ -83,7 +83,7 @@ export default function RegulatorExport() {
   };
 
   return (
-    <Page title="Regulator Export" subtitle="Build a title/abstract/content dossier for download or PDF">
+    <Page title="Simulation Dossier Export" subtitle="Build a clearly labeled synthetic scenario dossier for download or print">
       <div className="grid md:grid-cols-2 gap-4">
         <Card title="Configuration">
           <div className="space-y-3 text-sm">
@@ -117,10 +117,12 @@ export default function RegulatorExport() {
             </div>
             <label className="block">
               <span className="text-slate-500">Framework filter</span>
-              <select value={frameworksFilter} onChange={e => setFrameworksFilter(e.target.value as 'all' | 'ai' | 'financial' | 'fictional')} className="mt-1 w-full border rounded px-2 py-1 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
+              <select value={frameworksFilter} onChange={e => setFrameworksFilter(e.target.value as 'all' | 'ai' | 'financial' | 'operational' | 'privacy' | 'fictional')} className="mt-1 w-full border rounded px-2 py-1 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
                 <option value="all">All families</option>
                 <option value="ai">AI governance</option>
                 <option value="financial">Financial</option>
+                <option value="operational">Operational</option>
+                <option value="privacy">Privacy</option>
                 <option value="fictional">Fictional / Treaty</option>
               </select>
             </label>

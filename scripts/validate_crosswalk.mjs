@@ -12,7 +12,7 @@ const doc = YAML.parse(readFileSync('compliance/crosswalk.yaml', 'utf-8'));
 const schema = JSON.parse(readFileSync('schemas/crosswalk.schema.json', 'utf-8'));
 const validate = new Ajv2020({ allErrors: true, strict: false }).compile(schema);
 if (!validate(doc)) {
-  console.error('CROSSWALK INVALID:', JSON.stringify(validate.errors, null, 2));
+  process.stderr.write(`CROSSWALK INVALID: ${JSON.stringify(validate.errors, null, 2)}\n`);
   process.exit(1);
 }
-console.log('CROSSWALK VALID (' + doc.regimes.length + ' regimes, catalog rev ' + doc.catalog_rev + ')');
+process.stdout.write(`CROSSWALK VALID (${doc.regimes.length} regimes, catalog rev ${doc.catalog_rev})\n`);

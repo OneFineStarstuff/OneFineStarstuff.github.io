@@ -104,11 +104,18 @@ export default function BriefingViewer({ role, onRoleChange }: Props) {
       </section>
 
       <section className="rounded-lg border border-slate-200 dark:border-slate-700 p-4">
-        <h2 className="flex items-center gap-2 font-semibold mb-3"><Scale size={18} /> Regulatory alignment (17 regimes, all GREEN)</h2>
+        <h2 className="flex items-center gap-2 font-semibold mb-3"><Scale size={18} /> Legacy framework labels in dossier snapshot</h2>
+        <p className="mb-3 text-sm text-slate-600 dark:text-slate-300">
+          This frozen demonstration list has no pass/fail status and predates the reviewed source reference.
+          It includes internal and fictional labels. No legal applicability, control effectiveness, or regulator
+          acceptance is asserted.
+        </p>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-sm list-disc list-inside">
           {d.regimes.map((r) => <li key={r}>{r}</li>)}
         </ul>
-        <p className="mt-3 text-sm">{d.continuityProtocols}. Alert level: {d.alertLevel}.</p>
+        <p className="mt-3 text-sm">
+          <a className="underline underline-offset-2" href="/compliance">Open the current source-linked reference (18 illustrative entries)</a>
+        </p>
       </section>
 
       <MerkleInspector />

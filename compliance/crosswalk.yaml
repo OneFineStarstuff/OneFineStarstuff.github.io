@@ -1,33 +1,90 @@
-# GIEN compliance crosswalk v2 (B7, WP-114; v2 WP-181).
-# Validated by schemas/crosswalk.schema.json via scripts/validate_crosswalk.mjs.
-# Fictional governance simulation scaffold: entries are illustrative placeholders.
-# v2 (WP-181): full 18-regime operational catalog aligned with webapp/src/data/regimes.ts,
-# a sealed-corpus provenance block, and an honesty rule requiring a fiction_note on
-# every real: false regime. Real standards keep their real-world names; fictional
-# instruments are labeled real: false.
-version: '2.0.0'
+# GIEN compliance crosswalk scaffold (B7, WP-114).
+# This is a demonstration map, not a legal applicability opinion or evidence of compliance.
+version: 0.2.0
 catalog_rev: '1165'
-provenance:
-  sealed_dossier: 'GIEN-DOSSIER-2026-348'
-  sealed_merkle_root: '0x08bf1cc28a840eedeb6e3fec5bde5ae3ef1aa964b91407ec9ee33d083429f970'
-  verification: 'Fictional governance simulation: crosswalk entries are illustrative placeholders verified against the sealed dossier corpus, not live telemetry.'
-  updated: '2026-12-14'
+scope_note: >
+  This demonstration crosswalk retains the full 18-regime reference inventory
+  and existing control identifiers. Entries are illustrative control hypotheses,
+  not evidence of legal applicability, control operation, regulator acceptance,
+  or compliance. catalog_rev identifies the source OSCAL control-catalog revision.
+  No deployment scope or evidence artifact has been verified. Assign an accountable
+  legal/compliance owner and complete review metadata before using any mapping for
+  a real system.
 regimes:
   - id: eu-ai-act
-    name: 'EU AI Act (Arts. 15/17/22/35/51, Annex IV; Digital Omnibus (EU) 2026/1744 deferral tracking)'
+    name: EU AI Act
     real: true
-    fiction_note: null
+    applicability_note: >
+      Classify the system under the amended Regulation, determine provider/deployer
+      roles and jurisdiction, and apply each provision-specific date. Chapter III,
+      Sections 1-3 apply from 2027-12-02 for Article 6(2)/Annex III systems and
+      2028-08-02 for Article 6(1)/Annex I systems; other provisions have separate dates.
+    source:
+      title: Regulation (EU) 2024/1689, as amended by Regulation (EU) 2026/1744
+      urls:
+        - https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+        - https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+      version: Consolidated legal text checked 2026-12-13
+      retrieved_at: '2026-12-13'
+      provisions: Articles 6, 9-15, 17-27, 50 and 113; Annexes I, III and IV, as applicable
+    review:
+      status: scope-review-required
+      owner: Legal/compliance owner (deployment-specific; unassigned in this demo)
+      due_date: '2027-03-13'
+      rationale: Applicability depends on system classification, actor, use, product legislation and effective date.
     controls:
       - id: EUAI-01
-        title: 'Technical documentation (Annex IV)'
-        oscal: oscal-ccd-11.1
-        opa: enforced
-        evidence: artefact-digest-required
+        title: Technical documentation planning
+        oscal: oscal-unmapped
+        opa: advisory
+        evidence: demonstration-only; no verified evidence artifact
+        source_provision: Article 11 and Annex IV, when applicable
+        rationale: A documentation workflow may support an operator's evidence process.
+        limitation: A template or generated file does not establish conformity or satisfy all Annex IV elements.
       - id: EUAI-02
-        title: 'Digital Omnibus (EU) 2026/1744 deferral tracking'
+        title: Digital Omnibus deferral tracking
         oscal: oscal-ra-01
-        opa: enforced
-        evidence: artefact-digest-required
+        opa: advisory
+        evidence: demonstration-only; no verified evidence artifact
+        source_provision: Regulation (EU) 2026/1744; applicability and dates require legal review
+        rationale: Tracking provision-specific effective dates can support a deployment review.
+        limitation: A tracker does not determine legal applicability or establish compliance.
+  - id: dora
+    name: Digital Operational Resilience Act
+    real: true
+    applicability_note: >
+      Determine whether the entity is within Article 2, any exclusions or simplified
+      regime apply, and identify competent authority and current delegated acts.
+    source:
+      title: Regulation (EU) 2022/2554 and Commission Delegated Regulation (EU) 2025/301
+      urls:
+        - https://eur-lex.europa.eu/eli/reg/2022/2554/oj
+        - https://eur-lex.europa.eu/eli/reg_del/2025/301/oj
+      version: Legal texts checked 2026-12-13
+      retrieved_at: '2026-12-13'
+      provisions: Articles 5-16, 17-23, 24-27, 28-44 and 45; Delegated Regulation 2025/301 Article 5
+    review:
+      status: scope-review-required
+      owner: Legal/compliance owner (deployment-specific; unassigned in this demo)
+      due_date: '2027-03-13'
+      rationale: Financial-entity scope, classification, reporting thresholds and exceptions must be assessed.
+    controls:
+      - id: DORA-01
+        title: Major ICT incident reporting workflow
+        oscal: oscal-unmapped
+        opa: advisory
+        evidence: demonstration-only; no verified evidence artifact
+        source_provision: Regulation 2022/2554 Articles 17-23; Delegated Regulation 2025/301 Article 5
+        rationale: A workflow may help capture classification and reporting milestones for a covered entity.
+        limitation: The workflow is not a competent-authority submission and must implement applicable conditions, exceptions and entity-specific rules.
+      - id: DORA-02
+        title: ICT third-party register checks
+        oscal: oscal-sr-06
+        opa: advisory
+        evidence: demonstration-only; no verified evidence artifact
+        source_provision: Regulation (EU) 2022/2554, Chapter V
+        rationale: A register-check workflow may support identification of ICT third-party arrangements.
+        limitation: Applicability, register completeness and regulatory reporting obligations require entity-specific review.
   - id: nist-ai-rmf
     name: 'NIST AI RMF 1.0 / AI 600-1 (GenAI profile)'
     real: true
@@ -76,21 +133,6 @@ regimes:
       - id: SR26-2-01
         title: 'Board-reporting artefacts sealed per window'
         oscal: oscal-au-06
-        opa: enforced
-        evidence: artefact-digest-required
-  - id: dora
-    name: 'DORA'
-    real: true
-    fiction_note: null
-    controls:
-      - id: DORA-01
-        title: 'ICT incident reporting hooks wired to AlertHistory'
-        oscal: oscal-ir-04
-        opa: enforced
-        evidence: artefact-digest-required
-      - id: DORA-02
-        title: 'ICT third-party register checks'
-        oscal: oscal-sr-06
         opa: enforced
         evidence: artefact-digest-required
   - id: nis2
@@ -184,15 +226,30 @@ regimes:
         opa: enforced
         evidence: artefact-digest-required
   - id: interstellar-accord
-    name: 'Interstellar AI Governance Accord'
+    name: Interstellar AI Governance Accord
     real: false
-    fiction_note: 'Fictional treaty instrument of the simulation.'
+    applicability_note: Fictional instrument for the GIEN governance simulation only.
+    source:
+      title: Fictional simulation artifact
+      urls: []
+      version: Fictional; no legal source
+      retrieved_at: '2026-12-13'
+      provisions: None
+    review:
+      status: simulation-only
+      owner: Product governance owner (demo)
+      due_date: '2027-03-13'
+      rationale: This entry is fictional and must not be represented as a treaty or law.
+    fiction_note: Fictional treaty instrument of the simulation.
     controls:
       - id: IAGA-01
-        title: 'College shadow-replay acknowledgement'
-        oscal: oscal-ca-02
+        title: College shadow-replay acknowledgement
+        oscal: oscal-unmapped
         opa: advisory
         evidence: simulated
+        source_provision: None
+        rationale: Demonstrates a fictional workflow in the simulation.
+        limitation: No legal force, operational enforcement or external evidence.
   - id: galactic-treaty-framework
     name: 'Galactic Treaty Framework'
     real: false

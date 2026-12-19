@@ -7,7 +7,7 @@ ROOT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 SOURCE_DIR=${DETERMINISM_SCAN_DIR:-"$ROOT_DIR/webapp/src"}
 
 if [ ! -d "$SOURCE_DIR" ]; then
-  echo "SCAN CONFIG ERROR: source directory not found: $SOURCE_DIR" >&2
+  echo "SCAN CONFIG ERROR: could not inspect source directory: $SOURCE_DIR" >&2
   exit 2
 fi
 

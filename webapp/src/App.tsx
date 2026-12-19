@@ -67,14 +67,15 @@ function About() {
       <h1 className="text-2xl font-bold">About this console</h1>
       <p className="text-sm">
         Phase 2 is delivered through the CI trust and knowledge backbone. M4 (WP-110) delivered
-        regulator-ready exports and the OPA-Rego promotion gate policy; M3 (WP-108) the compliance
-        matrix (17 regimes) and the drills register; M2 (WP-106) evidence drawers with honest
+        demonstration export helpers and the OPA-Rego promotion-gate example; M3 (WP-108) the illustrative,
+        source-linked compliance reference (18 entries) and drills register; M2 (WP-106) evidence drawers with honest
         root-recomputability semantics and the Merkle inspector; M1 (WP-102) the static shell and
         briefing viewer. WP-114 added the CI trust and knowledge backbone (determinism lint and
         Playwright invariants, bands-bound p(doom) test, reproducible build gate, accessible
         Sparkline, checksum-pinned OPA bundles, OSCAL diff focus, glossary, constitution, and
-        crosswalk with validator). WP-116 records the ANSM profile promotion from advisory to
-        enforced (PROMO-R11 college adjudication, 2026-11-19, with zero gate denies) and upgrades
+        crosswalk with validator). WP-116 records a simulated ANSM profile proposal; the reported
+        vote and zero-deny data do not establish production enforcement or ANSM approval, and the
+        profile remains demonstration-only; it also upgrades
         the Dashboard fixture to dossier-2026-321 (dossier-2026-318 retained as archive). WP-117
         upgrades the briefing, evidence, and Dashboard fixtures to the sealed dossier-2026-324
         lineage (weekly G-SRI/S_sys series embedded in the evidence payloads; dossier-2026-318
