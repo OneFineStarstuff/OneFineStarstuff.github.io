@@ -1,4 +1,4 @@
-CI Trust and Knowledge Backbone Plan, Edition 2
+# CI Trust and Knowledge Backbone Plan, Edition 2
 
 | Field | Value |
 | --- | --- |
@@ -15,7 +15,7 @@ CI Trust and Knowledge Backbone Plan, Edition 2
 > lever and metric attributed to them are fictional simulated
 > constructs with placeholder values. The EU AI Act and DORA are
 > real regulations cited with EUR-Lex sources validated on
-> 2026-12-06; mappings are illustrative, are not legal advice,
+> 2026-12-18; mappings are illustrative, are not legal advice,
 > and imply no compliance or endorsement. No live measurements
 > are presented.
 
@@ -37,18 +37,37 @@ Let’s get to work."
 
 ## 2. Authoritative source register (validated)
 
-| Source | Validation (2026-12-06) | Use |
+| Source | Validation (2026-12-18) | Use |
 | --- | --- | --- |
-| EU AI Act, Regulation (EU) 2024/1689: https://eur-lex.europa.eu/eli/reg/2024/1689/oj | EUR-Lex title "Regulation - EU - 2024/1689 - EN - EUR-Lex" | REAL-CITATION, obligation mapping |
+| EU AI Act, Regulation (EU) 2024/1689 (consolidated 2026-07-27): https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727 | EUR-Lex consolidated text, including the 2026 amendment | REAL-CITATION, current obligation timing |
+| EU AI Act amendment, Regulation (EU) 2026/1744: https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng | EUR-Lex Official Journal text; verified 2026-12-18 | REAL-CITATION, amends Articles 111 and 113 |
 | DORA, Regulation (EU) 2022/2554: https://eur-lex.europa.eu/eli/reg/2022/2554/oj | EUR-Lex title "Regulation - 2022/2554 - EN - DORA - EUR-Lex" | REAL-CITATION, obligation mapping |
 
 Rule: for EU obligations, only EUR-Lex and official portals are
 authoritative; summaries and press materials are never the basis
-of a gate. Public-record sequencing milestones (illustrative,
-not legal advice): DORA applies since 17 January 2025; the EU
-AI Act general application has been in force since
-2 August 2026; the next hard external milestone is the
-Article 6(1) high-risk product date, 2 August 2027.
+of a gate. The EU AI Act's general application date, 2 August 2026,
+does not activate every provision on that date. Under Article 113
+as amended by Regulation (EU) 2026/1744, Chapter III Sections 1–3
+(except Article 6(5)) apply to Article 6(2)/Annex III high-risk
+systems from **2 December 2027**, and to Article 6(1)/Annex I
+high-risk systems from **2 August 2028**.
+
+The amended timeline also records the selected additional Article 5
+provisions and the Article 111(4) Article 50(2) transition for
+qualifying pre-existing synthetic-content systems from **2 December
+2026**; the Article 111(3) transition for qualifying pre-existing
+GPAI models by **2 August 2027**; and the Article 111(2) transition
+for high-risk systems intended for public authorities by **2 August
+2030**; the **31 December 2030** Article 111(1) transition, limited
+to qualifying components of the Annex X large-scale IT systems placed
+on the market or put into service before 2 August 2027. These are
+provision- and actor-specific milestones, not a blanket conclusion
+that a system or operator is in scope. Assess
+classification, provider/deployer role, market placement, significant
+design changes, and relevant sector rules for each system. The
+canonical dates and source links are maintained in
+`compliance/eu_ai_act_milestones.json`.
+
 
 ## 3. Repository gap analysis (state of main, 2026-12-06)
 
@@ -92,10 +111,10 @@ Article 6(1) high-risk product date, 2 August 2027.
 | Quarter | Lever | Gates | Owner | Milestone context |
 | --- | --- | --- | --- | --- |
 | Q4 2026 | unblock the trust gate | G-01, G-05 | release gate owner; racing guard | AI Act general application in force |
-| Q1 2027 | pin the policy engine | G-02, G-03 | compute governance owner | Art. 6(1) milestone 2 Aug 2027 approaching |
+| Q1 2027 | pin the policy engine | G-02, G-03 | compute governance owner | Annex III / Article 6(2) milestone 2 Dec 2027 approaching; Annex I follows 2 Aug 2028 |
 | Q2 2027 | vkFMv4 quorum window | runbook B-03 | college, five of five | pre-milestone crypto posture |
-| Q3 2027 | crosswalk v2 and audit dry run | knowledge backbone | knowledge cell | ahead of 2 Aug 2027 |
-| Q4 2027 | watermark coverage and export gate | B-11, A-05 | release gate owner | post-milestone steady state |
+| Q3 2027 | crosswalk v2 and audit dry run | knowledge backbone | knowledge cell | ahead of the 2 Dec 2027 Annex III application date |
+| Q4 2027 | watermark coverage and export gate | B-11, A-05 | release gate owner | after Annex III application begins; ahead of Annex I on 2 Aug 2028 |
 
 Each quarter closes by transmitting a proof: the signed manifest
 of the quarter-end window plus the quorum record for any
@@ -153,5 +172,7 @@ Recommendations for the 2035-2100+ epoch:
 Omni-Sentinel in this plan are fictional simulated data from the
 governance-simulation universe, provided as placeholders. The
 EU AI Act and DORA citations are real and were validated against
-EUR-Lex on 2026-12-06; mappings are illustrative, are not legal
-advice, and imply no compliance or endorsement.*
+EUR-Lex on 2026-12-18; the AI Act dates reflect the consolidated
+text dated 2026-07-27 and Regulation (EU) 2026/1744. Mappings are
+illustrative, are not legal advice, and imply no compliance or
+endorsement.*
