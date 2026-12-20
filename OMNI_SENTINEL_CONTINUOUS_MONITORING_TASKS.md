@@ -64,7 +64,7 @@ the ladder.
 - Purpose: produce the daily GIEN regulator dossier for the 24 h
   evaluation window ending 09:00 UTC.
 - Current configuration: scheduled task "Daily GIEN Supervisory
-  Dossier", ID ee980045, recurring cron 30 15 * * * in Asia/Rangoon
+  Dossier", ID ee980045, recurring cron `30 15 * * *` in Asia/Rangoon
   (09:00 UTC). The prompt is self-contained: it embeds the prior
   sealed baselines, the duplicate guard, the string-form Notion title
   rule and the parent-page disambiguation.
@@ -109,15 +109,15 @@ the ladder.
   repository trust gates. The earlier PR #286 parsing-failure note
   is historical and must not be treated as current state. For the canonical main commit
   45afcd3220a37f50ae5bbaac61cdd3efa6b79f3c (2026-12-18),
-  the push-event workflow query returned 12 completed successful
-  runs. Representative checks: [Python CI #1023](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50267116450),
+  the push-event workflow query returned 12 completed successful runs.
+  Representative checks: [Python CI #1023](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50267116450),
   [gien-trust-gates #800](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50267116576),
   [Sentinel Governance Gates #1600](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50267116687),
   [Governance Artifact Validation #1415](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50267116618),
-  [Lint Code Base #1682](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50267116674)
+  [Lint codebase #1682](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50267116674)
   and [Deno #1516](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50267116730).
   The full set also included Makefile CI, Docker Image CI,
-  NodeJS with Webpack, Next.js validation, Jekyll site CI and
+  NodeJS with webpack, Next.js validation, Jekyll site CI and
   Build and Push Docker Image. These commit-associated results
   do not establish that every external quality provider,
   pull-request head or deployment target passed.
@@ -247,9 +247,9 @@ contract, not evidence of live operation.
   SHA-384 batch digest and creates a demo HMAC-SHA512 tag marked
   `SIMULATED_NOT_PQC`. Its Object Lock fields are simulated metadata
   (`object_lock_metadata_simulated=true`,
-  `storage_mode=local_simulation`). The implementation does not
-  connect to S3, does not implement S3 Object Lock, does not create
-  a Merkle-DAG, and does not generate a FIPS PQC signature.
+  `storage_mode=local_simulation`). The implementation
+  does not connect to S3, does not implement S3 Object Lock, does
+  not create a Merkle-DAG, and does not generate a FIPS PQC signature.
   Status: `PRODUCTION_WORM_UNVERIFIED`. S3 Object Lock and PQC
   signing are target-state requirements, not deployed configuration.
 - Frequency: local simulation batches commit according to the

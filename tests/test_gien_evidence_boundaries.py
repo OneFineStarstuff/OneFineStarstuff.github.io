@@ -3,6 +3,7 @@
 These tests validate documentation claims against the checked-in local logger.
 They do not establish production cloud retention or cryptographic assurance.
 """
+
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,9 +18,9 @@ def test_readme_points_to_canonical_18_december_dossier_and_corrigendum():
 
 
 def test_monitoring_register_labels_s3_worm_as_unimplemented():
-    register = (
-        ROOT / "OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md"
-    ).read_text(encoding="utf-8")
+    register = (ROOT / "OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md").read_text(
+        encoding="utf-8"
+    )
 
     assert "does not connect to S3" in register
     assert "does not implement S3 Object Lock" in register
@@ -28,9 +29,9 @@ def test_monitoring_register_labels_s3_worm_as_unimplemented():
 
 
 def test_corrigendum_corrects_ml_dsa_standard_assignment():
-    corrigendum = (
-        ROOT / "GIEN_Daily_Dossier_2026-12-18_CORRIGENDUM.md"
-    ).read_text(encoding="utf-8")
+    corrigendum = (ROOT / "GIEN_Daily_Dossier_2026-12-18_CORRIGENDUM.md").read_text(
+        encoding="utf-8"
+    )
 
     assert "ML-DSA-87 belongs to FIPS 204" in corrigendum
     assert "FIPS 203 specifies ML-KEM" in corrigendum
@@ -39,18 +40,18 @@ def test_corrigendum_corrects_ml_dsa_standard_assignment():
 
 
 def test_class_b_monitoring_values_are_explicitly_historical_simulation():
-    register = (
-        ROOT / "OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md"
-    ).read_text(encoding="utf-8")
+    register = (ROOT / "OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md").read_text(
+        encoding="utf-8"
+    )
 
     assert "historical simulated example from dossier-337" in register.lower()
     assert "not current configuration or production telemetry" in register.lower()
 
 
 def test_ci_register_replaces_the_stale_trust_gate_failure_note():
-    register = (
-        ROOT / "OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md"
-    ).read_text(encoding="utf-8")
+    register = (ROOT / "OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md").read_text(
+        encoding="utf-8"
+    )
 
     assert "45afcd3220a37f50ae5bbaac61cdd3efa6b79f3c" in register
     assert "12 completed successful runs" in register
