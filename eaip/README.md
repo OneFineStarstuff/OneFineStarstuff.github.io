@@ -4,8 +4,8 @@ This directory is the canonical home of the EAIP specification inside the OneFin
 
 ## Canonical spec
 
-- `eaip_specification.xml` — EAIP v3.4.1 (FINALIZED 2026-03-15), migrated verbatim from the Pinn repository. Designated canonical: highest spec version, RCE schema_version 3, and the name used across the GIEN governance documentation ("EAIP agent interoperability", WP-064 / WP-070 / WP-083).
-- `eaip-spec-v3.xsd` — companion XML Schema (v3.4.1), migrated verbatim from Pinn.
+- `eaip_specification.xml` — EAIP v3.5.0 (DRAFT 2026-12-20, WP-197), extending the FINALIZED v3.4.1 (2026-03-15) canonical specification migrated verbatim from the Pinn repository. v3.5.0 adds the Safety Handshake Profile (HELLO/ATTEST/AUTHORIZE/COMMIT-ABORT), trust verification requirements, and Executive Cognitive Orchestrator (ECO) oversight roles. Designated canonical: highest spec version, RCE schema_version 3, and the name used across the GIEN governance documentation ("EAIP agent interoperability", WP-064 / WP-070 / WP-083).
+- `eaip-spec-v3.xsd` — companion XML Schema (v3.5.0 draft; v3.4.1 finalized base), migrated verbatim from Pinn and extended under WP-197.
 
 ## Preserved alternate lineage
 
