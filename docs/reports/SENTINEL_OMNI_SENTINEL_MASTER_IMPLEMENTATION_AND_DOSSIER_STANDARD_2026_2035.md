@@ -269,7 +269,7 @@ All governance events should use a common envelope with a stable schema version 
   "event_id": "0194f2c0-0000-7000-8000-000000000001",
   "event_type": "risk.snapshot.created",
   "schema_uri": "https://schemas.example.invalid/governance/risk-snapshot/1.0.0",
-  "schema_digest": "sha384:<64-byte-hex-encoded-digest>",
+  "schema_digest": "sha384:<96-hex-character-digest>",
   "tenant_id": "tenant-placeholder",
   "subject_id": "urn:sentinel:agent:example",
   "resource_id": "urn:sentinel:system:example",
@@ -287,7 +287,7 @@ All governance events should use a common envelope with a stable schema version 
 }
 ```
 
-The example is synthetic. The `evidence_state` is mandatory. Source time and collector time must be distinct to make clock skew and delayed ingestion visible.
+The example is synthetic. The `evidence_state` is mandatory. SHA-384 produces a 48-byte digest, represented as 96 hexadecimal characters; the placeholder above uses that encoding. Source time and collector time must be distinct to make clock skew and delayed ingestion visible.
 
 ### 4.3 Risk snapshot schema
 
