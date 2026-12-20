@@ -156,7 +156,7 @@ A RED result returns process exit code 2. This is not equivalent to disabling a 
 
 ## 7. Evidence and limitations of this review
 
-- Original code-review snapshot/branch: `v0/sentinel-supervisory-evidence`, SHA `0bd19867255be91af337d47b5f058a8508f73cdb`. PR/check status refreshed separately on 2026-12-19 at head `b6eded97e1b4eabc9955a6d20345268ed5daa71a`; this refresh did not repeat the full code review.
+- Original code review snapshot/branch: `v0/sentinel-supervisory-evidence`, SHA `0bd19867255be91af337d47b5f058a8508f73cdb`. PR/check status refreshed separately on 2026-12-19 at head `b6eded97e1b4eabc9955a6d20345268ed5daa71a`; this refresh did not repeat the full code review.
 - Inspected implementation: `omni_sentinel_24h_monitor.py`, `pqc_worm_logger.py`, `.github/workflows/gien-trust-gates.yml`, `netlify.toml`, `webapp/src/App.tsx`, dashboard, briefing, compliance and drill pages, and the monitoring register/runbook.
 - GitHub API access to repository security settings returned 403. No GitHub App installation, Dependabot setting, Debricked account, Netlify account configuration, cloud object, TPM quote, signing key, production host, or external scheduler state was changed or verified.
 - Current Netlify check links point to deployment `https://app.netlify.com/projects/onefinestarstuff/deploys/6b269e0d72f9b339a7e4bd7e`; GitHub reports four associated checks failing, but their summaries omit root-cause detail. The deployment log was not inspected in this refresh. The earlier skipped deploy `6b253a56da778ac329f1f611` is historical only.
