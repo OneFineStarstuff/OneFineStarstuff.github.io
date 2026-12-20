@@ -20,9 +20,9 @@ The document separates four evidence states: **IMPLEMENTED** (code exists and ca
 
 <content>
 
-# 1. Executive direction
+## 1. Executive direction
 
-## 1.1 Target outcome
+### 1.1 Target outcome
 
 Build one coherent supervisory control plane that can:
 
@@ -39,7 +39,7 @@ Build one coherent supervisory control plane that can:
 
 The product is not a single dashboard. It is a **control plane plus evidence plane plus supervised user interface**. The user interface must never become the only place where a control exists.
 
-## 1.2 Architecture decisions
+### 1.2 Architecture decisions
 
 | Decision | Required direction | Reason |
 |---|---|---|
@@ -53,15 +53,15 @@ The product is not a single dashboard. It is a **control plane plus evidence pla
 | AI safety | Capability-bounded autonomy, independent evaluation, segmented containment, and human authorization | A generic “kill switch” or a single risk score is not a safety case. |
 | Reporting | Dossiers generated only from closed windows and evidence manifests | Prevents fabricated, backfilled, or prematurely sealed periods. |
 
-## 1.3 Current supervisory window status
+### 1.3 Current supervisory window status
 
 At the repository snapshot, `GIEN-DOSSIER-2026-353` (18 December 09:00 UTC to 19 December 09:00 UTC) is present on `main` as a fictional, simulated report. The draft for `GIEN-DOSSIER-2026-354` describes the next window, 19 December 09:00 UTC to 20 December 09:00 UTC. At 19 December 20:43 UTC the latter window was still open. It must not be described as a completed 24-hour report before its close at 20 December 09:00 UTC.
 
 The next dossier must be based on the actual close, source snapshots, repository state, workflow records, and any connected system evidence available at that time. A plausible value is not a measurement.
 
-# 2. Scope, evidence labels, and operating assumptions
+## 2. Scope, evidence labels, and operating assumptions
 
-## 2.1 Classification rules
+### 2.1 Classification rules
 
 Use the following labels in the UI, APIs, exports, and reports:
 
@@ -78,7 +78,7 @@ Use the following labels in the UI, APIs, exports, and reports:
 
 A value without a provenance label must be treated as untrusted presentation data.
 
-## 2.2 Fictional construct register
+### 2.2 Fictional construct register
 
 The following are design-time constructs, not external standards or legal authorities:
 
@@ -92,7 +92,7 @@ The following are design-time constructs, not external standards or legal author
 
 These labels may be used for simulation, demonstrations, design reviews, and training. They must be visually and semantically separated from the names of actual laws, standards, authorities, and assessed evidence.
 
-## 2.3 Real external baselines
+### 2.3 Real external baselines
 
 Use primary-source versions and keep their scope separate from the fictional product model:
 
@@ -106,9 +106,9 @@ Use primary-source versions and keep their scope separate from the fictional pro
 - **OSCAL v1.2.3:** Current NIST OSCAL release reference at the time of this document. It is a patch release and does not add a new OSCAL model or itself certify compliance.
 - **NIST FIPS 203/204/205 and NIST IR 8547:** PQC key-establishment, signature, and migration references.
 
-# 3. Reference architecture
+## 3. Reference architecture
 
-## 3.1 Logical architecture
+### 3.1 Logical architecture
 
 ```mermaid
 flowchart TB
@@ -197,7 +197,7 @@ flowchart TB
 
 **Design rule:** the UI consumes read models and submits governed commands. It does not make final authorization, calculate legal applicability, validate cryptographic evidence, or write authoritative audit records.
 
-## 3.2 Service boundaries
+### 3.2 Service boundaries
 
 | Service | Main responsibility | Authoritative output |
 |---|---|---|
@@ -215,7 +215,7 @@ flowchart TB
 | EAIP gateway | Validate peer, envelope, capability, message type, safety context, replay state, and integrity | Peer session and per-message policy decision |
 | Reporting service | Render audience-specific, closed-window dossiers and exports | Manifest-linked, watermarked export package |
 
-## 3.3 Trust zones
+### 3.3 Trust zones
 
 Separate these zones and enforce boundaries:
 
@@ -227,9 +227,9 @@ Separate these zones and enforce boundaries:
 6. **Assurance plane:** model evaluations, red-team results, formal verification, ZK verification, OSCAL validation, and third-party review.
 7. **Management plane:** break-glass authorization, emergency communications, key custody, and incident command. Keep available even when ordinary model and agent services are isolated.
 
-# 4. Core data model and event contracts
+## 4. Core data model and event contracts
 
-## 4.1 Canonical identifiers
+### 4.1 Canonical identifiers
 
 Use UUIDv7 or another reviewed collision-resistant identifier for mutable records. Use immutable, versioned identifiers for policies, schemas, models, and artifacts. Do not use display names as primary keys.
 
@@ -260,7 +260,7 @@ Minimum entity set:
 - `SupervisoryWindow`
 - `DossierManifest`
 
-## 4.2 Minimum common envelope
+### 4.2 Minimum common envelope
 
 All governance events should use a common envelope with a stable schema version and trace context:
 
@@ -289,7 +289,7 @@ All governance events should use a common envelope with a stable schema version 
 
 The example is synthetic. The `evidence_state` is mandatory. Source time and collector time must be distinct to make clock skew and delayed ingestion visible.
 
-## 4.3 Risk snapshot schema
+### 4.3 Risk snapshot schema
 
 ```json
 {
@@ -318,7 +318,7 @@ The example is synthetic. The `evidence_state` is mandatory. Source time and col
 
 For `p(doom)`, label the field `SIMULATION_ONLY`; do not render it as a probability of real-world catastrophe or use it for a public forecast. A future empirical estimator would require a separately validated estimand, event definition, calibration dataset, uncertainty treatment, independent review, and explicit communication policy.
 
-## 4.4 Evidence artifact manifest
+### 4.4 Evidence artifact manifest
 
 Every assessment/export artifact needs:
 
@@ -337,9 +337,9 @@ Every assessment/export artifact needs:
 
 No artifact should be called “sealed” based only on a formatted hexadecimal string.
 
-# 5. Systemic-risk telemetry and risk modelling
+## 5. Systemic-risk telemetry and risk modelling
 
-## 5.1 Fictional GIEN index family
+### 5.1 Fictional GIEN index family
 
 The platform may render the following as fictional, versioned indicators:
 
@@ -358,7 +358,7 @@ The platform may render the following as fictional, versioned indicators:
 | `Δ_drift` | Change in selected monitored behavior or model/agent state | Specify baseline, feature set, statistical test, and expected false alarms. |
 | `Δ_OSCAL` | Difference between a selected compliance baseline and current control artifact set | A zero diff means no detected document delta, not compliance. |
 
-## 5.2 Calculation governance
+### 5.2 Calculation governance
 
 Every index definition must include:
 
@@ -375,7 +375,7 @@ Every index definition must include:
 
 Avoid opaque composite scores. Provide a decomposition view so an examiner can identify which inputs moved the score.
 
-## 5.3 Threshold and risk-sensitivity UX
+### 5.3 Threshold and risk-sensitivity UX
 
 A sensitivity control is a **governed configuration editor**, not an arbitrary slider connected directly to an operational actuator.
 
@@ -393,7 +393,7 @@ Recommended interaction sequence:
 
 Use numeric input plus slider only as a convenience; keyboard entry, minimum/maximum bounds, units, and accessible text labels are mandatory. Never use color alone to communicate risk. Provide `UNKNOWN`, `STALE`, and `INSUFFICIENT EVIDENCE` states in addition to green/amber/red.
 
-## 5.4 Monte Carlo and scenario simulation
+### 5.4 Monte Carlo and scenario simulation
 
 The scenario engine should be a separate bounded service:
 
@@ -407,7 +407,7 @@ The scenario engine should be a separate bounded service:
 
 A 10,000-run fixture is a test load, not evidence of statistical validity. Do not present a simulated `p(doom)` output as a probability estimate without a defined outcome, sampling model, calibration evidence, and independent validation.
 
-## 5.5 Frontier AI risk assessment matrix
+### 5.5 Frontier AI risk assessment matrix
 
 Use a documented, context-specific rating scale. The illustrative likelihood/impact values below are **ordinal review prompts**, not empirically calibrated probabilities. Do not multiply them into a pseudo-precise risk score. Record inherent risk, control design, control operating evidence, residual risk, uncertainty, owner, and review date separately.
 
@@ -428,7 +428,7 @@ Use a documented, context-specific rating scale. The illustrative likelihood/imp
 | Evaluator gaming / misleading metrics | Model or agent optimizes proxy measures rather than the intended safety objective | Metric discontinuity, unexplained score improvement, benchmark contamination | Independent eval design, hidden holdout, evaluator rotation, qualitative review | Withdraw score, re-run independent evaluation, document limitations |
 | Human oversight bypass | High-impact decision proceeds without a competent human | Missing approval, rubber-stamp patterns, unavailable escalation owner | Named role, separation of duties, approval evidence, appeal path | Hold the action until genuine human review is completed |
 
-### 5.5.1 Risk decision record
+#### 5.5.1 Risk decision record
 
 Every material risk decision must record:
 
@@ -442,13 +442,13 @@ Every material risk decision must record:
 - expiry/review date and trigger for re-assessment
 - dissenting reviewer opinions and open POA&M items
 
-# 6. Enterprise AI Agent Interoperability Protocol (EAIP)
+## 6. Enterprise AI Agent Interoperability Protocol (EAIP)
 
-## 6.1 Status and design scope
+### 6.1 Status and design scope
 
 EAIP is a **fictional, proposed interoperability profile**, not an adopted public standard. The repository contains a draft envelope/handshake design; the profile requires versioned specification, independent threat review, inter-vendor interoperability tests, and a conformance suite before production use.
 
-## 6.2 Protocol layers
+### 6.2 Protocol layers
 
 | Layer | External reference basis | Proposed profile behavior |
 |---|---|---|
@@ -463,7 +463,7 @@ EAIP is a **fictional, proposed interoperability profile**, not an adopted publi
 
 The cited standards provide design input; they do not define EAIP or guarantee interoperability between implementations.
 
-## 6.3 Message envelope
+### 6.3 Message envelope
 
 ```json
 {
@@ -512,7 +512,7 @@ The cited standards provide design input; they do not define EAIP or guarantee i
 
 This is an illustrative schema instance. `ML-DSA-65` is a real standardized signature algorithm name, but the EAIP profile ID and the example message are fictional. The chosen signature algorithm must be compatible with the deployed cryptographic provider and independently reviewed.
 
-## 6.4 Message types
+### 6.4 Message types
 
 Minimum required message types:
 
@@ -535,7 +535,7 @@ Minimum required message types:
 
 Every message type needs a versioned schema, authorization matrix, max body size, TTL rule, replay rule, idempotency rule, and privacy classification.
 
-## 6.5 Five-step safety handshake
+### 6.5 Five-step safety handshake
 
 1. **Offer:** sender declares workload identity, software/model version, requested capabilities, message types, autonomy tier, and containment profile.
 2. **Challenge:** receiver returns a fresh nonce, expiry, required evidence set, verifier identity, and measurement-policy reference.
@@ -545,7 +545,7 @@ Every message type needs a versioned schema, authorization matrix, max body size
 
 A successful handshake does not imply that a later task is authorized. Re-check the policy decision for every state-changing action and every retry.
 
-## 6.6 Authentication, authorization, and replay protections
+### 6.6 Authentication, authorization, and replay protections
 
 - Authenticate both the transport peer and the workload identity; do not trust a JSON `agent_id` by itself.
 - Validate issuer, audience, expiry, not-before, key status, and token type.
@@ -558,7 +558,7 @@ A successful handshake does not imply that a later task is authorized. Re-check 
 - Re-authorize queued work at execution time. Expired/revoked capability cancels the queued action.
 - Do not claim exactly-once behavior across independent systems. Use idempotent handlers plus reconciliation.
 
-## 6.7 Trust verification
+### 6.7 Trust verification
 
 **TEE/TPM:** validate quote signature, certificate chain, nonce, event log, selected PCR measurements, reference-value policy, revocation, verifier identity, and freshness. `PCR_MATCH` is a platform-local policy predicate, not a general TPM standard field. A valid quote proves a bounded measured-state claim, not that the workload is secure, aligned, or safe.
 
@@ -566,7 +566,7 @@ A successful handshake does not imply that a later task is authorized. Re-check 
 
 **ZK evidence:** bind each proof to a statement, public-input schema, source-data commitment, circuit digest, proving-system parameters, verifier implementation, verification key ID, and time window. A proof proves only the statement encoded by that circuit over those inputs. It does not prove source-data truth, lawful processing, safe behavior, or legal compliance.
 
-## 6.8 Executive Cognitive Orchestrator roles
+### 6.8 Executive Cognitive Orchestrator roles
 
 ECO is a fictional governance/operating model. It must not become a single AI principal with unbounded authority.
 
@@ -581,9 +581,9 @@ ECO is a fictional governance/operating model. It must not become a single AI pr
 | System Owner | Intended purpose, deployment context, business impact, residual risk | Accepts only risks within formally delegated limits. |
 | Data Protection Officer / privacy lead | DPIA review, data subject rights, purpose limitation, transfer safeguards | Independent advice and escalation consistent with legal role. |
 
-# 7. AGI/ASI safety, containment, and administration
+## 7. AGI/ASI safety, containment, and administration
 
-## 7.1 Capability-tier model
+### 7.1 Capability-tier model
 
 CT-1 through CT-4 are fictional internal tiers. They are not EU AI Act risk classes or legal categories.
 
@@ -596,7 +596,7 @@ CT-1 through CT-4 are fictional internal tiers. They are not EU AI Act risk clas
 
 CT-4 should be treated as an exceptional authorization state, not an automatic capability grant.
 
-## 7.2 Layered containment
+### 7.2 Layered containment
 
 - **Identity:** unique workload identity, short-lived credentials, key revocation, no shared admin accounts.
 - **Policy:** deny by default; action/resource/tenant scoping; least privilege; policy checks at every tool boundary.
@@ -609,7 +609,7 @@ CT-4 should be treated as an exceptional authorization state, not an automatic c
 - **Evidence:** preserve trigger, policy version, action, identity, state transition, containment action, and restoration authorization.
 - **Human control:** irreversible and high-impact actions require explicit human authority; do not delegate final risk acceptance to the agent being governed.
 
-## 7.3 Stop, isolate, recover
+### 7.3 Stop, isolate, recover
 
 Design separate, testable operations:
 
@@ -625,9 +625,9 @@ Design separate, testable operations:
 
 A frontend “Emergency Stop” button that shows a toast is a simulation affordance; it is not operational containment. Never label it as a live system stop.
 
-# 8. PQC cryptographic evidence and WORM audit pipeline
+## 8. PQC cryptographic evidence and WORM audit pipeline
 
-## 8.1 Algorithm roles
+### 8.1 Algorithm roles
 
 - **FIPS 203:** ML-KEM key-encapsulation mechanism for establishing shared secrets. It is not a digital signature algorithm.
 - **FIPS 204:** ML-DSA digital signatures.
@@ -635,7 +635,7 @@ A frontend “Emergency Stop” button that shows a toast is a simulation afford
 - **Falcon/FN-DSA:** do not represent Falcon-1024 as one of final FIPS 203/204/205. Treat any use as a separately governed, versioned experimental or draft-profile choice until the standard and implementation status are verified.
 - **NIST IR 8547:** use as post-quantum migration planning guidance; do not infer a universal cutover date for every system.
 
-## 8.2 Evidence pipeline stages
+### 8.2 Evidence pipeline stages
 
 ```mermaid
 flowchart LR
@@ -650,7 +650,7 @@ flowchart LR
   M --> O["OSCAL assessment / dossier reference"]
 ```
 
-## 8.3 Production acceptance criteria
+### 8.3 Production acceptance criteria
 
 A real production claim requires all of the following:
 
@@ -669,7 +669,7 @@ A real production claim requires all of the following:
 
 **Repository finding:** `pqc_worm_logger.py` currently describes a local JSON simulation with SHA-384 canonical batch digest and demo HMAC-SHA512 marking; the monitoring runbook explicitly says it does not write to S3, configure Object Lock, create a Merkle-DAG, or generate FIPS PQC signatures. A separate `governance_artifacts/kafka/pqc_worm_logger_v2.py` uses `ML-DSA-65` and an in-memory hash chain, while its `retention` object models S3 Object Lock metadata. The inspected v2 implementation does not itself persist to Kafka/S3 or independently read back a locked object. Passing in-memory signature/hash-chain tests is useful repository evidence, not proof of production WORM storage.
 
-## 8.4 Merkle checkpoint model
+### 8.4 Merkle checkpoint model
 
 Each leaf should bind `event_id`, schema digest, payload digest, sequence, timestamp, tenant, and previous batch checkpoint. A signed checkpoint should additionally bind:
 
@@ -684,11 +684,11 @@ Each leaf should bind `event_id`, schema digest, payload digest, sequence, times
 
 An inclusion proof shows that a leaf is included in a tree under the stated assumptions. It does not prove the event is true or that retention is enforced. Use consistency proofs, independent witnesses, and read-back verification when append-only claims are material.
 
-## 8.5 Zero-knowledge regulatory verification architecture
+### 8.5 Zero-knowledge regulatory verification architecture
 
 ZK proofs are optional supplemental evidence for narrowly scoped statements. They must not be used to conceal the underlying assessment method from an authorized assessor or to convert an unverified source into a trusted fact.
 
-### Proof lifecycle
+#### Proof lifecycle
 
 1. **Statement registry:** register the exact claim to prove, its business meaning, owner, legal/control mapping, public-input schema, and prohibited interpretation.
 2. **Source commitment:** capture the source-data identity, collection timestamp, provenance, transformation version, and commitment algorithm. A commitment does not validate the source.
@@ -698,7 +698,7 @@ ZK proofs are optional supplemental evidence for narrowly scoped statements. The
 6. **Evidence receipt:** record verifier identity, verification time, result, public-input digest, source commitment, proof digest, and limitations.
 7. **OSCAL linkage:** add the receipt as supplemental assessment evidence for a specific control/assessment objective; retain ordinary audit evidence and the ability for authorized assessors to inspect the source.
 
-### ZK proof receipt
+#### ZK proof receipt
 
 ```json
 {
@@ -724,7 +724,7 @@ ZK proofs are optional supplemental evidence for narrowly scoped statements. The
 }
 ```
 
-### ZK assurance controls
+#### ZK assurance controls
 
 - No generic “ZK compliant” badge.
 - A proof must identify its precise statement and version.
@@ -734,9 +734,9 @@ ZK proofs are optional supplemental evidence for narrowly scoped statements. The
 - The verifier must not infer that a proof is legally admissible or that a regulator has accepted it.
 - Retain non-ZK evidence as required for audit, appeals, incident response, and lawful supervisory access.
 
-# 9. OSCAL and compliance engineering
+## 9. OSCAL and compliance engineering
 
-## 9.1 OSCAL 1.2.3 workflow
+### 9.1 OSCAL 1.2.3 workflow
 
 Use the OSCAL model types that fit the lifecycle:
 
@@ -752,7 +752,7 @@ CI checks should validate schema/metaschema, model version, internal references,
 
 The OSCAL v1.2.3 patch release is a real NIST version reference; it does not automatically validate every project document, and OSCAL is not a certification.
 
-## 9.2 Compliance crosswalk model
+### 9.2 Compliance crosswalk model
 
 Each mapped obligation/control needs:
 
@@ -773,7 +773,7 @@ Each mapped obligation/control needs:
 
 Replace binary “COMPLIANT” badges with evidence-aware states such as `ASSESSED — NO FINDING`, `PARTIAL`, `GAP`, `NOT ASSESSED`, `NOT APPLICABLE (REASON)`, `STALE`, and `CONFLICTED`. Reserve legal conclusions for the accountable legal/compliance function.
 
-## 9.3 Real framework alignment
+### 9.3 Real framework alignment
 
 | Framework | Relevant governance/engineering work | Product evidence |
 |---|---|---|
@@ -785,7 +785,7 @@ Replace binary “COMPLIANT” badges with evidence-aware states such as `ASSESS
 | GDPR | Lawfulness, purpose limitation, data minimization, accuracy, storage limitation, integrity/confidentiality, accountability, data subject rights, processor/transfer governance, DPIA where required | Processing register, lawful-basis assessment, DPIA, retention schedule, access log, rights workflow, processor contracts, transfer mechanism |
 | NIS2 | National transposition and entity-specific cybersecurity duties, risk measures, incident handling, supply-chain security, business continuity, access control, training | Jurisdiction register, covered-entity assessment, incident and supply-chain records, risk-control evidence |
 
-### 9.3.1 Legal timeline management
+#### 9.3.1 Legal timeline management
 
 The AI Act timeline must be implemented as data, not duplicated prose. Current primary-source baseline includes:
 
@@ -799,7 +799,7 @@ The AI Act timeline must be implemented as data, not duplicated prose. Current p
 
 These are not blanket dates for all systems. Applicability depends on provider/deployer role, product/system classification, intended purpose, market/service date, transitional provisions, and national context. A legal-source registry must preserve the amendment and consolidated-text lineage, not merely store dates.
 
-## 9.4 International cooperation policy
+### 9.4 International cooperation policy
 
 For a multi-jurisdiction supervisory network, adopt a documented cooperation protocol with:
 
@@ -815,7 +815,7 @@ For a multi-jurisdiction supervisory network, adopt a documented cooperation pro
 - Dispute handling, correction rights, and provenance-preserving updates.
 - No assertion that a fictional GIEN college, accord, or treaty creates legal authority.
 
-## 9.4 DORA and EU AI Act obligation map
+### 9.4 DORA and EU AI Act obligation map
 
 The following is an engineering crosswalk, not a legal opinion. Applicability, proportionality, competent authority, and national overlays must be assessed for each entity and system.
 
@@ -833,9 +833,9 @@ The following is an engineering crosswalk, not a legal opinion. Applicability, p
 | NIST AI RMF Govern/Map/Measure/Manage | Organization-wide lifecycle risk management | Governance policy, context maps, evaluation methods, remediation and continuous monitoring |
 | ISO/IEC 42001 | AI management system | AIMS scope, policy, roles, risk/impact assessment, objectives, operational control, internal audit, management review, corrective action |
 
-# 10. Product UI/UX and dashboard contracts
+## 10. Product UI/UX and dashboard contracts
 
-## 10.1 ExecutiveSummary
+### 10.1 ExecutiveSummary
 
 Purpose: concise supervisory posture with direct traceability.
 
@@ -851,7 +851,7 @@ Required panels:
 
 Each KPI click must open a drill-down to metric definition, source lineage, model version, uncertainty, thresholds, relevant incidents, control mappings, and evidence references.
 
-## 10.2 SystemicRiskTelemetry / SystemicRiskVisualization
+### 10.2 SystemicRiskTelemetry / SystemicRiskVisualization
 
 Use Recharts (if approved and installed) for standard time-series panels; use D3.js for dependency graphs, correlation matrices, and interactive causal topology. Keep the rendering accessible and reproducible.
 
@@ -870,7 +870,7 @@ Widget contract:
 
 Never mix long-horizon simulation, daily observed operational evidence, and legal deadline indicators into one unlabeled chart.
 
-## 10.3 DORARoadmapTimeline
+### 10.3 DORARoadmapTimeline
 
 Use a two-lane timeline:
 
@@ -879,7 +879,7 @@ Use a two-lane timeline:
 
 Legal deadlines are immutable source facts until the law changes. Internal milestones are plan records, not statutory obligations. Display dependency and slippage without blending the lanes.
 
-## 10.4 ComplianceMatrixPage
+### 10.4 ComplianceMatrixPage
 
 The current `gien-platform` route is `ComplianceMatrix` and the separate `gien-supervisory-brief` route is `Compliance`. Consolidate naming and data contracts.
 
@@ -893,7 +893,7 @@ Functions:
 - export selected OSCAL artifacts with schemas, version, provenance, and watermark
 - prohibit export wording that implies regulatory approval or certification without the relevant authority's evidence
 
-## 10.5 GovernancePolicySimulator
+### 10.5 GovernancePolicySimulator
 
 The simulator must distinguish a hypothetical policy run from a deployment:
 
@@ -905,7 +905,7 @@ The simulator must distinguish a hypothetical policy run from a deployment:
 - no real deployment occurs in preview mode
 - promotion requires test evidence, reviewer approval, signed policy artifact, and a separate deployment workflow
 
-## 10.6 RAGHealthMonitor and RAGDataAudit
+### 10.6 RAGHealthMonitor and RAGDataAudit
 
 Metrics to include:
 - source freshness, index build version, corpus coverage, ingestion failure rate
@@ -919,7 +919,7 @@ Metrics to include:
 
 A regular-expression scan alone must not be described as a validated safety or privacy assessment.
 
-## 10.7 PromptArchitect
+### 10.7 PromptArchitect
 
 Target workflow:
 
@@ -936,7 +936,7 @@ Target workflow:
 
 The current small React PromptArchitect pages are authoring/playground components. They do not prove an actual OPA evaluation, persistent registry, model evaluation service, or governed runtime deployment.
 
-## 10.7.1 Component interaction and state flow
+### 10.7.1 Component interaction and state flow
 
 ```mermaid
 flowchart LR
@@ -965,7 +965,7 @@ Expected interaction contract:
 - PromptArchitect consumes prompt templates, variables, policy/evaluation results, and release history. It can propose a release but cannot publish it without authorization.
 - Dossier Builder resolves all selected references to a single closed window and manifest before rendering. It does not recompute or fabricate values during PDF/Markdown export.
 
-## 10.8 Risk-sensitivity and incident interaction
+### 10.8 Risk-sensitivity and incident interaction
 
 - Use textual risk state and icons, never color alone.
 - Provide accessible keyboard controls and visible focus.
@@ -978,9 +978,9 @@ Expected interaction contract:
 - Allow users to pause updates and compare a pinned snapshot to a live stream.
 - Provide downloadable, source-linked data; never export a UI-only badge as audit evidence.
 
-# 11. Realtime dashboards and performance architecture
+## 11. Realtime dashboards and performance architecture
 
-## 11.1 WebSocket event contract
+### 11.1 WebSocket event contract
 
 Use WebSocket for bidirectional control/streaming only where required. For read-mostly feeds, Server-Sent Events may be operationally simpler. The client should subscribe to named topics and receive snapshots plus sequenced deltas.
 
@@ -1008,7 +1008,7 @@ Security:
 - protect against replay, cross-tenant leakage, and untrusted client input
 - do not expose raw secrets, prompts, private data, or sensitive measurements to broad dashboard topics
 
-## 11.2 D3.js and Recharts allocation
+### 11.2 D3.js and Recharts allocation
 
 - Recharts: standard time-series, bands, histograms, percentiles, and comparison panels.
 - D3.js: dependency graph, causal graph, topology, dense heatmap, custom interactive node layout.
@@ -1016,7 +1016,7 @@ Security:
 - Avoid chart-library duplication across two frontends. Use one supported charting contract and a single design system.
 - Keep all chart summaries accessible to screen readers and offer a tabular alternative.
 
-## 11.2.1 Accessibility and responsive interaction baseline
+### 11.2.1 Accessibility and responsive interaction baseline
 
 Target WCAG 2.2 AA as the engineering objective unless a stricter applicable requirement governs:
 
@@ -1031,7 +1031,7 @@ Target WCAG 2.2 AA as the engineering objective unless a stricter applicable req
 - Use plain language in executive mode while retaining technical identifiers and evidence references for engineering/cryptographic layers.
 - Provide a consistent legend for `SIMULATED`, `LIVE-VERIFIED`, `STALE`, `UNVERIFIED`, and `NOT ASSESSED`.
 
-## 11.3 Service objectives
+### 11.3 Service objectives
 
 Set production SLOs from measured workload and impact, not from fictional dossier values. Define:
 - end-to-end event freshness
@@ -1046,9 +1046,9 @@ Set production SLOs from measured workload and impact, not from fictional dossie
 
 Every SLO must have an owner, measurement implementation, exclusion policy, and error-budget response.
 
-# 12. Continuous monitoring and alerting task register
+## 12. Continuous monitoring and alerting task register
 
-## 12.1 Status qualification
+### 12.1 Status qualification
 
 The repository contains:
 - `OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md` (task register), which is a fictional-simulation register and contains stale entries on `main`;
@@ -1058,7 +1058,7 @@ The repository contains:
 
 The frequencies below are **documented design/scheduling frequencies**, not proof that each process is running. The Class B values are simulation placeholders. The monitoring register's B-03 description on `main` still claims a live S3/Merkle-DAG pipeline, while the runbook states that the current `pqc_worm_logger.py` is local-only. Treat that mismatch as `CONFLICTED` until its documentation correction is merged and independently verified.
 
-## 12.2 Class A — repository, delivery, and platform loops
+### 12.2 Class A — repository, delivery, and platform loops
 
 | ID | Purpose | Documented frequency | Telemetry/evidence | Expected action and remediation |
 |---|---|---|---|---|
@@ -1072,7 +1072,7 @@ The frequencies below are **documented design/scheduling frequencies**, not proo
 
 A-01/A-02 descriptions include scheduled-task identifiers and prior operational observations. They must be revalidated against the actual task scheduler before being described as “active.” A written schedule is not an execution log.
 
-## 12.3 Class B — simulated supervisory loops
+### 12.3 Class B — simulated supervisory loops
 
 | ID | Purpose | Documented frequency | Telemetry sources / evidence | Alert and remediation behavior |
 |---|---|---|---|---|
@@ -1088,7 +1088,7 @@ A-01/A-02 descriptions include scheduled-task identifiers and prior operational 
 | B-10 | Compute long-horizon Ω-GAR composites and escalation state | Per reporting window; long-horizon review separately governed | Inputs from B-01 to B-09, composite version, thresholds, missingness and confidence | Escalation must cite input evidence and the mapped real obligation where applicable. Long-horizon synthetic state is not daily operational fact. |
 | B-11 | Ensure evidence freshness at dossier seal | Every 09:00 UTC seal | Evidence timestamps, validity/expiry, signer status, verifier identity, source link, watermark and artifact manifest | Stale/expired/missing critical evidence prevents a positive assurance statement. Re-collect and re-seal; record the stale interval. |
 
-## 12.4 Production monitoring requirements
+### 12.4 Production monitoring requirements
 
 For each loop, store:
 - `monitor_id`, version, owner, escalation contact
@@ -1102,7 +1102,7 @@ For each loop, store:
 
 Never use a single “healthy” dashboard card to conceal a monitor that did not run.
 
-## 12.5 Alert lifecycle
+### 12.5 Alert lifecycle
 
 1. Detect and validate source event.
 2. Deduplicate and correlate related alerts.
@@ -1115,7 +1115,7 @@ Never use a single “healthy” dashboard card to conceal a monitor that did no
 9. Verify remediation independently.
 10. Close or downgrade with human sign-off and record residual risk.
 
-## 12.6 Monitoring acceptance criteria
+### 12.6 Monitoring acceptance criteria
 
 - No monitor can report green if its source is stale, unavailable, or synthetic without an explicit simulation label.
 - Monitor schedule, deployed implementation, and run history are three distinct fields.
@@ -1124,9 +1124,9 @@ Never use a single “healthy” dashboard card to conceal a monitor that did no
 - Failed verification cannot be auto-cleared solely by the same component that emitted the original result.
 - B-03 production status remains `UNVERIFIED` until the storage adapter, Object Lock configuration, read-back verifier, and integration tests exist and pass.
 
-# 13. Daily regulator-ready supervisory dossier standard
+## 13. Daily regulator-ready supervisory dossier standard
 
-## 13.1 Dossier construction rule
+### 13.1 Dossier construction rule
 
 A daily dossier covers a **closed** 24-hour evaluation window, normally 09:00 UTC to 09:00 UTC. It is generated from a pinned set of source snapshots and includes an evidence manifest. It must not claim observations from an unclosed window.
 
@@ -1137,7 +1137,7 @@ Audience profiles:
 - **Cryptographic/evidence:** canonicalization, hashes, signatures, key status, storage retention, read-back, chain continuity.
 - **Educational/research:** explanatory methods, assumptions, limitations, and simulated scenarios.
 
-## 13.2 Required dossier metadata
+### 13.2 Required dossier metadata
 
 - dossier ID and work package
 - reporting window start/end in UTC
@@ -1152,7 +1152,7 @@ Audience profiles:
 - known limitations and excluded sources
 - correction/corrigendum relationship to prior issue
 
-## 13.3 Daily dossier template
+### 13.3 Daily dossier template
 
 ```markdown
 <title>Sentinel / Omni-Sentinel Daily Supervisory Dossier — YYYY-MM-DD</title>
@@ -1278,7 +1278,7 @@ Include definitions, input coverage, uncertainty, threshold version, and limitat
 </content>
 ```
 
-## 13.4 Synthetic example (not a current daily report)
+### 13.4 Synthetic example (not a current daily report)
 
 The following example demonstrates presentation only. Every number is synthetic and must not be copied into an actual daily report.
 
@@ -1298,11 +1298,11 @@ This synthetic demonstration illustrates a complete report structure and evidenc
 
 <content>
 
-## 1. Executive supervisory summary
+### 1. Executive supervisory summary
 
 Synthetic overall posture: `AMBER — SIMULATED`. One policy-evidence source is marked stale; no statement of real regulatory compliance is made. The release is shown as `HOLD` pending evidence refresh and an independently reviewed re-assessment.
 
-## 2. Systemic-risk telemetry
+### 2. Systemic-risk telemetry
 
 | Fictional metric | Synthetic value | Synthetic delta | Evidence state | Interpretation |
 |---|---:|---:|---|---|
@@ -1313,7 +1313,7 @@ Synthetic overall posture: `AMBER — SIMULATED`. One policy-evidence source is 
 | `Δ_drift` | 0.03σ | +0.01σ | SIMULATED | Synthetic drift output; method not calibrated. |
 | `Δ_OSCAL` | 1 | +1 | SIMULATED | A document diff exists; it does not by itself mean non-compliance. |
 
-## 3. Attestation and cryptographic evidence
+### 3. Attestation and cryptographic evidence
 
 - TEE/TPM status: `NOT LIVE-VERIFIED`.
 - PCR_MATCH: `SIMULATED FIXTURE`.
@@ -1324,7 +1324,7 @@ Synthetic overall posture: `AMBER — SIMULATED`. One policy-evidence source is 
 
 The correct conclusion is **“cryptographic production evidence not established”**, not “WORM pipeline healthy.”
 
-## 4. Compliance and OSCAL
+### 4. Compliance and OSCAL
 
 - OSCAL schema validation: `PASS — TEST FIXTURE`.
 - System applicability: `NOT ASSESSED`.
@@ -1333,7 +1333,7 @@ The correct conclusion is **“cryptographic production evidence not established
 - EU AI Act role/classification: `PENDING LEGAL REVIEW`.
 - ISO/IEC 42001 AIMS evidence: `NOT ASSESSED`.
 
-## 5. Alerts and action items
+### 5. Alerts and action items
 
 | Synthetic alert | Severity | Action | Owner | Close condition |
 |---|---|---|---|---|
@@ -1341,13 +1341,13 @@ The correct conclusion is **“cryptographic production evidence not established
 | Object Lock not verifiable | RED | Hold evidence seal and inspect actual bucket/object retention settings | Evidence registrar | Independent read-back confirms retention |
 | Legal applicability missing | AMBER | Complete system-specific role and scope analysis | Legal/compliance | Signed applicability decision stored |
 
-## 6. Supervisory conclusion
+### 6. Supervisory conclusion
 
 This demonstration is suitable only for training and UI testing. It is not a legal filing, production status report, or operational assurance statement. No risk acceptance is implied.
 
 </content>
 
-## 13.5 Release rules
+### 13.5 Release rules
 
 - A window may be sealed only after its end time.
 - The dossier source manifest must pin repository commit and input snapshot hashes.
@@ -1357,9 +1357,9 @@ This demonstration is suitable only for training and UI testing. It is not a leg
 - Every export contains a visible and machine-readable simulation watermark where applicable.
 - External Drive/Notion transmission is marked `UNVERIFIED` until the actual uploaded artifact and destination are read back and checked.
 
-# 14. Roadmap, work packages, and release gates (2026–2035)
+## 14. Roadmap, work packages, and release gates (2026–2035)
 
-## 14.1 Delivery phases
+### 14.1 Delivery phases
 
 | Period | Engineering focus | Core deliverables | Exit criteria |
 |---|---|---|---|
@@ -1375,7 +1375,7 @@ This demonstration is suitable only for training and UI testing. It is not a leg
 
 These are proposed internal milestones, not predictions about AGI/ASI arrival or statutory timelines.
 
-## 14.2 Work package backlog
+### 14.2 Work package backlog
 
 | Priority | Work package | Main outputs | Dependencies |
 |---|---|---|---|
@@ -1393,7 +1393,7 @@ These are proposed internal milestones, not predictions about AGI/ASI arrival or
 | P2 | WP-L D3/Recharts streaming UX | Sequenced streaming, offline/replay, accessibility and virtualization | Telemetry API and canonical SPA |
 | P3 | WP-M Federated supervisory exchange | Cross-border policy profile, jurisdiction registry, selective disclosure | Privacy, legal and partner approvals |
 
-## 14.3 Release gates
+### 14.3 Release gates
 
 No release should advance solely because the dashboard is green.
 
@@ -1407,9 +1407,9 @@ No release should advance solely because the dashboard is green.
 - **Gate 7 — operations:** monitored SLO, alerting, rollback, incident playbook, disaster recovery.
 - **Gate 8 — approval:** named human owner, residual-risk acceptance, expiry/review date.
 
-# 15. Critical application review — repository snapshot
+## 15. Critical application review — repository snapshot
 
-## 15.1 Current structure observed
+### 15.1 Current structure observed
 
 The repository currently contains multiple overlapping web application surfaces:
 
@@ -1421,7 +1421,7 @@ The repository currently contains multiple overlapping web application surfaces:
 
 This creates a multi-application repository, not a single integrated production platform. A frontend consolidation decision and a canonical domain/API contract are prerequisites for reliable feature expansion.
 
-## 15.2 Highest-impact findings
+### 15.2 Highest-impact findings
 
 | Severity | Finding | Evidence observed | Impact | Recommendation |
 |---|---|---|---|---|
@@ -1441,7 +1441,7 @@ This creates a multi-application repository, not a single integrated production 
 | P2 | Chart dependencies are absent from primary SPA | D3/Recharts appear in design documents, not `gien-platform/package.json` | Roadmap promise exceeds implemented dependency baseline | Add selectively after bundle/accessibility/performance review |
 | P2 | Toast state uses non-cryptographic random IDs and timers without visible cleanup lifecycle | `contexts.tsx` uses `Math.random()` and `setTimeout` | Non-deterministic UI state; timer cleanup issues under teardown | Use UUID generation appropriate to identifiers and managed timer cleanup; never use UI IDs as security tokens |
 
-## 15.3 Additional backend/security review items
+### 15.3 Additional backend/security review items
 
 The inspected backend authentication middleware has a `catch (_error)` block that references `error` inside its exception handling path; this requires a regression test and correction. The same file provides process-random fallback JWT secrets when environment secrets are absent, which makes the signing key unstable across restarts and is not an acceptable production secret-management pattern.
 
@@ -1449,49 +1449,49 @@ The inspected NGINX configuration includes wildcard CORS and CSP allowances for 
 
 These are source-review findings, not claims that a publicly deployed instance is exploitable. Confirm reachability and deployed configuration before incident classification.
 
-## 15.4 Probing questions for architecture and governance review
+### 15.4 Probing questions for architecture and governance review
 
-### Product and system boundary
+#### Product and system boundary
 1. Which frontend is the canonical user experience: `gien-platform`, `gien-supervisory-brief`, or a new unified SPA?
 2. Which backend is the source of truth for inventory, risk, control assessment, evidence, and alert state?
 3. Which environments exist, who owns them, and what is currently deployed versus simulated?
 4. Which user tasks must be completed by an executive, regulator, engineering owner, assessor, and auditor?
 
-### Risk methodology
+#### Risk methodology
 5. What event or loss does each risk index estimate, over what horizon and population?
 6. Who approved normalization, weights, thresholds, missing-data policy, and uncertainty?
 7. Can a reviewer reconstruct each displayed value from a source snapshot and calculation version?
 8. What prevents a synthetic or stale source from raising a green status?
 9. Are `p(doom)` values permanently simulation-only, or is an empirical model being proposed? If empirical, where is the outcome definition and validation record?
 
-### Security and trust
+#### Security and trust
 10. Where are signing keys generated and held? Can the organization revoke them and verify historic signatures after rotation?
 11. Does the Object Lock claim correspond to a real bucket, object version, retention mode, legal hold, and independently read-back record?
 12. How are human identities, workload identities, service accounts, and emergency credentials separated?
 13. Can an agent invoke a tool without a fresh policy check and a resource-scoped capability?
 14. How are tenant boundaries tested across REST, WebSocket, search, exports, logs, and background jobs?
 
-### Compliance and data protection
+#### Compliance and data protection
 15. Who decides whether a particular system falls under the EU AI Act and which transitional rule applies?
 16. Which entity is the DORA financial entity, what ICT services are in scope, and who owns third-party risk evidence?
 17. Where are DPIAs, records of processing, retention policies, and cross-border transfer assessments?
 18. Which statements in the compliance matrix are backed by assessor-produced evidence versus generated by fixture code?
 19. How are national NIS2 implementing measures and competent-authority differences maintained?
 
-### Operations and resilience
+#### Operations and resilience
 20. What is the actual run history of each scheduled monitoring job?
 21. What happens when the policy engine, identity provider, evidence store, time-series store, or key service is unavailable?
 22. Which alerts page a human, which ones hold a release, and who can authorize restoration?
 23. Are recovery-time and recovery-point objectives measured in rehearsal?
 24. Which required CI checks are actually branch-protection gates?
 
-### UX and accessibility
+#### UX and accessibility
 25. Can a screen-reader user tell the difference between stale, simulated, live-verified, and unknown?
 26. Can a user understand why a threshold changed, who approved it, and how to roll it back?
 27. Can an examiner open the evidence supporting a metric without relying on color or a chart tooltip?
 28. Do dashboards remain usable with large tables, network interruption, zoom, keyboard-only navigation, and reduced motion?
 
-## 15.5 Prioritized remediation sequence
+### 15.5 Prioritized remediation sequence
 
 **Immediate (P0):**
 - Correct stale/false `fictional` and `COMPLIANT` labels.
@@ -1516,7 +1516,7 @@ These are source-review findings, not claims that a publicly deployed instance i
 - Complete accessibility, load, resilience, and end-to-end tests.
 - Pilot EAIP and ZK evidence with two independent implementations/verifiers.
 
-# 16. Governance RACI
+## 16. Governance RACI
 
 | Activity | Accountable (A) | Responsible (R) | Consulted (C) | Informed (I) |
 |---|---|---|---|---|
@@ -1533,9 +1533,9 @@ These are source-review findings, not claims that a publicly deployed instance i
 | Dossier approval | Supervisory reporting owner | Evidence/reporting team | Control owners, assessor | Executive/supervisory audience |
 | Independent assurance | Audit committee / authorized assurance owner | Internal/external auditor | Control owners | Board and supervisors |
 
-# 17. Verification strategy and acceptance tests
+## 17. Verification strategy and acceptance tests
 
-## 17.1 Frontend
+### 17.1 Frontend
 
 - Every page shows source state, last update, and window.
 - Simulation fixtures cannot be mistaken for live data.
@@ -1545,7 +1545,7 @@ These are source-review findings, not claims that a publicly deployed instance i
 - Critical alerts remain visible until acknowledged and have a durable detail view.
 - Exports reproduce the page's pinned source snapshot and carry provenance.
 
-## 17.2 Backend and API
+### 17.2 Backend and API
 
 - Authentication and authorization enforced per endpoint/resource/action.
 - Object-level and tenant-level authorization tested with negative cases.
@@ -1554,7 +1554,7 @@ These are source-review findings, not claims that a publicly deployed instance i
 - Audit event emitted for sensitive action and policy decision.
 - Error responses do not leak credentials, prompts, private policy, or stack traces.
 
-## 17.3 Risk and simulation
+### 17.3 Risk and simulation
 
 - A fixed seed and input digest produce the same result under the pinned engine version.
 - Missing or stale input yields `UNKNOWN` or degraded confidence, never silent zero.
@@ -1563,7 +1563,7 @@ These are source-review findings, not claims that a publicly deployed instance i
 - Monte Carlo sensitivity and convergence diagnostics are recorded.
 - Scenario result clearly distinguishes hypothetical from observed data.
 
-## 17.4 OSCAL and compliance
+### 17.4 OSCAL and compliance
 
 - Validate against official OSCAL v1.2.3 models/metaschemas.
 - Test references, control IDs, artifacts, and source versions.
@@ -1572,7 +1572,7 @@ These are source-review findings, not claims that a publicly deployed instance i
 - POA&M closure requires evidence and an independent reviewer where risk demands it.
 - Re-run regression tests when the legal source version or applicability rule changes.
 
-## 17.5 WORM, PQC and ZK
+### 17.5 WORM, PQC and ZK
 
 - Mutation, deletion, reordering, truncation, replay, stale key, revoked key, and corrupted signature tests fail as expected.
 - Actual immutable storage is configured and independently verified.
@@ -1581,7 +1581,7 @@ These are source-review findings, not claims that a publicly deployed instance i
 - ZK proof tests bind the right statement, public inputs, circuit, key, verifier, and source commitment.
 - No ZK output is converted to a broad compliance pass.
 
-## 17.6 Monitoring and reporting
+### 17.6 Monitoring and reporting
 
 - Scheduler record, run event, and evidence result are independently tracked.
 - Missed schedules trigger monitor-health alerts.
@@ -1590,7 +1590,7 @@ These are source-review findings, not claims that a publicly deployed instance i
 - Dossier manifests include repository SHA, input snapshots, schema versions, artifact digests, and verifier status.
 - A corrected dossier references its superseded version and does not erase audit history.
 
-# 18. Implementation notes for current repository
+## 18. Implementation notes for current repository
 
 Recommended first repository work packages should stay narrowly scoped and use separate PRs:
 
@@ -1607,7 +1607,7 @@ Recommended first repository work packages should stay narrowly scoped and use s
 
 Do not combine all ten work packages into one unreviewable change.
 
-## 18.1 Repository evidence snapshot and delivery dependencies
+### 18.1 Repository evidence snapshot and delivery dependencies
 
 Repository snapshot SHA: `da2b87dc7ab404af0329ec83538b95201dbd7241` (19 December 2026).
 
@@ -1626,7 +1626,7 @@ Verified repository observations at the review time:
 
 These repository states are a point-in-time review, not a statement of the current deployment configuration. Re-check the actual branch, PR checks, workflow logs, and live deployment before release decisions.
 
-# 19. Source register
+## 19. Source register
 
 Primary references reviewed for this specification:
 
