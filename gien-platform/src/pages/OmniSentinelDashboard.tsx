@@ -1,29 +1,45 @@
 import { Page, Card, StatusBadge } from '../components/ui';
+import { DOSSIER_355 } from '../../../webapp/src/data/dossier-2026-355';
 
 export default function OmniSentinelDashboard() {
-  const cards = [
-    { name: 'Cognitive Execution Environment', status: 'GREEN' as const, stat: '4 workers / 0 stuck' },
-    { name: 'StaR-MoE Router', status: 'GREEN' as const, stat: 'Entropy 0.93 · smoothing 1.4' },
-    { name: 'Guardian Attestation', status: 'GREEN' as const, stat: '100% density · 0 mismatches' },
-    { name: 'Infinity Pillar Readiness', status: 'AMBER' as const, stat: 'Level 3 of 5' },
-    { name: 'IASOS CivilizationalReadinessMonitor', status: 'GREEN' as const, stat: 'Steady state' },
-    { name: 'MaterialChangeTracker (PQC ledger)', status: 'GREEN' as const, stat: '0 unreviewed deltas' },
-  ];
+  const metrics = DOSSIER_355.indices.slice(0, 6);
+
   return (
-    <Page title="Omni-Sentinel Dashboard" subtitle="Mesh health, MoE routing, Guardian Attestation, Infinity Pillar">
+    <Page
+      title="Omni-Sentinel Dashboard"
+      subtitle={`Shared supervisory snapshot · ${DOSSIER_355.dossierId} · ${DOSSIER_355.window}`}
+    >
+      <p className="mb-4 rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
+        DEMONSTRATION DATA — both supervisory consoles read this immutable dossier fixture; it is not live telemetry or an independent verification.
+      </p>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {cards.map(c => (
-          <Card key={c.name}>
+        {metrics.map((metric) => (
+          <Card key={metric.key}>
             <div className="flex items-start justify-between gap-2">
               <div>
-                <div className="text-sm font-medium">{c.name}</div>
-                <div className="text-xs text-slate-500 mt-1">{c.stat}</div>
+                <div className="text-sm font-medium">{metric.label}</div>
+                <div className="mt-1 font-mono text-xl">{metric.value}</div>
+                <div className="mt-1 text-xs text-slate-500">{metric.note}</div>
               </div>
-              <StatusBadge status={c.status} />
+              <StatusBadge status={metric.band} />
             </div>
           </Card>
         ))}
       </div>
+      <Card title="Dossier control domains">
+        <div className="grid gap-3 sm:grid-cols-2">
+          {DOSSIER_355.domains.map((domain) => (
+            <div key={domain.id} className="flex items-start justify-between gap-3 border-b border-slate-200 pb-2 dark:border-slate-700">
+              <div>
+                <div className="text-sm font-medium">{domain.id} · {domain.name}</div>
+                <div className="mt-1 text-xs text-slate-500">{domain.note}</div>
+              </div>
+              <StatusBadge status={domain.status} />
+            </div>
+          ))}
+        </div>
+      </Card>
+      <p className="break-all text-xs text-slate-500">Source seal: {DOSSIER_355.merkleRoot}</p>
     </Page>
   );
 }

@@ -88,6 +88,18 @@ A RED result returns process exit code 2. This is not equivalent to disabling a 
 
 **Current PR gate snapshot (2026-12-19 15:12 UTC; head `b6eded97e1b4eabc9955a6d20345268ed5daa71a`):** internal `release-gate` and `oscal-diff` checks now pass, alongside build, determinism, crosswalk, E2E, and other repository checks. The PR remains blocked by provider checks: four Netlify failures, DeepSource JavaScript failure, GuardRails plan-limit failure, and Debricked/Codacy `ACTION_REQUIRED`. The earlier OSCAL-drift failure described in prior snapshots has cleared on this SHA; do not carry it forward as a current blocker. DeepSource’s report could not be opened (404), so finding-level review remains outstanding.
 
+**Provider triage refreshed 2026-12-21 for PR #319, head `390c3f423a459ffbb477c7a46cb5ffe800c1b9bb`:** this supersedes the older snapshot above for current state, without erasing it as history.
+
+- **Netlify (`Header rules`, `Pages changed`, `Redirect rules`, `deploy/netlify`):** the linked deployment `6b2958952c33cb5e29ff5714` reports “Deploy skipped” because another deploy was scheduled for the same branch. Classify these as superseded/skipped deployment checks, not a demonstrated build, header, redirect, or publish-root defect. Await or trigger a completed deploy for the current SHA; do not alter Netlify configuration based only on this skipped run.
+- **Codacy:** status is `ACTION_REQUIRED`; its PR summary reports 691 added versus 177 solved, with a 0-issue threshold. The 50 annotations include localization suggestions in `gien-platform` and lint/style/config diagnostics in `next-app/eslint.config.mjs`; those annotations are a visible subset, not an explanation of all 691 findings. Review the full provider report by category and confirm which items are actionable before changing rules or suppressing checks.
+- **DeepSource JavaScript:** failed with “Blocking issues or failing metrics found.” The check output provides no rule-level paths or counts, and its linked report was not available during this review. Treat as unresolved; obtain the provider report before targeted remediation. DeepSource Python and Shell passed.
+- **GuardRails:** the current check failed with the explicit title “Scan skipped, plan limit reached. Contact sales.” Classify as unavailable scan coverage due to the provider plan limit, not a code finding or a clean scan. An administrator must restore scan capacity before coverage can be relied on.
+- **Debricked (`Vulnerability analysis`):** `ACTION_REQUIRED`, not a clean scan. The check links to the integration recovery guidance rather than a finding report. Ask a repository administrator to restore/reauthorize the scanner and require a completed result tied to the same SHA before treating dependency coverage as active.
+- **Qlty:** the check is marked `pass` but its summary states “2 blocking issues, including 2 vulnerabilities.” Do not interpret the green check as a clean vulnerability result; inspect the linked Qlty report and resolve or formally disposition both findings.
+- **Passing current-head checks:** Vercel deployment, repository build/test, governance gates, determinism, crosswalk, E2E, OSCAL diff, CodeQL, and lint checks were observed passing for this snapshot. These do not replace missing provider scan reports or a completed Netlify deploy.
+
+**Triage conclusion:** prioritize review of the Qlty vulnerability findings and obtain the DeepSource/Codacy reports; restore Debricked coverage; separately confirm a completed Netlify deploy. No provider has been marked clean by inference, and no unsupported configuration change or scanner suppression was made.
+
 ## 4. Critical application review
 
 ### Evidence and governance integrity

@@ -11,23 +11,23 @@ export default function Dashboard({ role }: Props) {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Executive Summary - GIEN Supervisory Console</h1>
       <p className="text-sm text-slate-600 dark:text-slate-300">
-        Rendering layer over the daily dossier corpus. Current fixture: {d.dossierId} ({d.window}).
+        DEMONSTRATION DATA — shared immutable snapshot: {d.dossierId} ({d.window}). This is not live telemetry or an independent verification.
       </p>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="rounded-lg border border-green-300 dark:border-green-700 p-4">
           <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Systemic risk</p>
           <p className="text-2xl font-bold font-mono">G-SRI {d.indices[1].value}</p>
-          <p className="text-sm text-slate-600 dark:text-slate-300">New epoch low; 67th improving window of the last 68.</p>
+          <p className="text-sm text-slate-600 dark:text-slate-300">{d.indices[1].note}</p>
         </div>
         <div className="rounded-lg border border-green-300 dark:border-green-700 p-4">
-          <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Attestation</p>
-          <p className="text-2xl font-bold font-mono">TEE 52/52</p>
-          <p className="text-sm text-slate-600 dark:text-slate-300">99.7% density (record held; 37th window at or above 99.6%); ZTAI-02 68th closed window at 100%.</p>
+          <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Evidence &amp; sealing</p>
+          <p className="text-2xl font-bold font-mono">{d.artefacts} artifacts</p>
+          <p className="text-sm text-slate-600 dark:text-slate-300">{d.domains[3].note}</p>
         </div>
         <div className="rounded-lg border border-green-300 dark:border-green-700 p-4">
-          <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">zkML pipeline</p>
-          <p className="text-2xl font-bold font-mono">99.5%</p>
-          <p className="text-sm text-slate-600 dark:text-slate-300">Record held; p99 3.4 s; DI 0.945 (floor 0.800); Stage C day 54.</p>
+          <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Model provenance</p>
+          <p className="text-2xl font-bold font-mono">{d.domains[5].status}</p>
+          <p className="text-sm text-slate-600 dark:text-slate-300">{d.domains[5].note}</p>
         </div>
       </div>
       <div className="flex flex-wrap gap-4">

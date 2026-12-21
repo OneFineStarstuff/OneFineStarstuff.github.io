@@ -1,6 +1,7 @@
 # Changelog
 
 ## WP-199 - Dashboard, briefing, evidence, and export provenance upgrade to dossier-2026-355 (2026-12-21)
+- The Omni-Sentinel console now reads the same `webapp/src/data/dossier-2026-355.ts` fixture as the daily dossier dashboard, replacing its conflicting hard-coded/seeded headline status cards. Both dashboards label the snapshot as demonstration data and expose the same dossier window and source seal.
 
 - New sealed fixture src/data/dossier-2026-355.ts transcribed from GIEN-DOSSIER-2026-355 (WP-198, PR #397, merged 2026-12-21 09:55:28Z): frozen root 0x8bc9f7ee8ef1d6cab13c63ffe9164cd6e0901de5a98c49c80b728f3d48662f56, PQC signature blocks, 13 index tiles, the console domain board with dossier-355 notes, drills, and regimes. ML-DSA is labeled FIPS 204, matching the standing WP-193 corrigendum.
 - New src/data/evidence-2026-355.ts: 12 WP-096-contract evidence payloads from the sealed dossier-355 values. Inline G-SRI runs 24.2 -> 22.5 and S_sys runs 0.159 -> 0.142 across GIEN-DOSSIER-2026-338 -> -355. p(doom) stays 0.05% HELD at the kernel floor. Closes 352 through 355 are the sealed Friday, weekly-aggregation, Sunday light-cycle, and Monday editions, not interpolations. The dossier-339 point remains the flagged pre-window-close provisional filing (WP-144, runbook A-06 flag). Honesty model unchanged (root_recomputable: false; the QUOTE tile stays outside the drawer contract).
