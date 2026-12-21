@@ -69,7 +69,7 @@ the ladder.
   both were enabled with nextRun stuck at 2026-12-04 17:30 UTC
   (00:00 Asia/Yangon), which is before the 09:00 UTC window close.
   WP-200 moved both to daily 09:00 UTC. Next run: 2026-12-22
-  09:00 UTC. The older register id ee980045 was not in the live
+  09:00 UTC. The older register ID ee980045 was not in the live
   list and is not current configuration. Both dispatchers remain
   enabled; that duplicate is recorded, not silently paused.
   Prompts were not rewritten.
@@ -121,7 +121,7 @@ the ladder.
   56d8aa9be2e9e1fb1efebc903c85a971224762cd (2026-12-21, WP-199),
   representative push-event checks succeeded:
   [gien-trust-gates](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50845635340),
-  [Lint Code Base](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50845635302),
+  [lint workflow](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50845635302),
   [Python CI](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50845635406),
   [Deno](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50845635298)
   and [Sentinel Governance Gates](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50845635444).
