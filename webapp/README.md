@@ -24,6 +24,7 @@ React 18 + TypeScript, Vite, Tailwind CSS, React Router, Lucide React, Web Crypt
 - **WP-176 (delivered):** export watermark coverage and provenance refresh in src/lib/export.ts: the sealed-corpus ID and frozen Merkle root now derive from the dossier-2026-346 fixture (replacing the stale dossier-2026-320 constants), CSV exports carry the full metadata block plus the fictional-simulation disclaimer, and every PDF page carries a diagonal SIMULATED DATA - NOT EVIDENCE watermark.
 - **WP-179 (delivered):** briefing, evidence, Dashboard, and export provenance upgraded to the sealed dossier-2026-348 Monday college-resumption lineage. The inline series now runs GIEN-DOSSIER-2026-338 -> -348, adding the sealed 347 light-cycle and 348 Monday closes. Export stems are gien-compliance-2026-348 and gien-drills-2026-348. Honesty model unchanged; dossier-2026-346 retained as archive.
 - **WP-188 (delivered):** briefing, evidence, Dashboard, and export provenance upgraded to the sealed dossier-2026-351 Thursday normal-edition lineage. The inline series now runs GIEN-DOSSIER-2026-338 -> -351, adding the sealed 349, 350, and 351 closes. Export stems are gien-compliance-2026-351 and gien-drills-2026-351. Honesty model unchanged; dossier-2026-348 retained as archive.
+- **WP-199 (delivered):** briefing, evidence, Dashboard, and export provenance upgraded to the sealed dossier-2026-355 Monday college-resumption lineage. The inline series now runs GIEN-DOSSIER-2026-338 -> -355, adding the sealed 352 through 355 closes. Export stems are gien-compliance-2026-355 and gien-drills-2026-355. Honesty model unchanged; dossier-2026-351 retained as archive.
 - **WP-116:** ANSM profile promoted advisory -> enforced in the compliance matrix (PROMO-R11 college adjudication, 2026-11-19, 5/5, zero denies); Dashboard fixture upgraded to dossier-2026-321 (dossier-2026-318 retained as archive); drills register updated (R-2026-321 executed/CONTAINED; DRILL-055 Cobalt-Trellis planned, freeze vote 2026-11-21, live week of 2026-11-23).
 
 ## Run
@@ -42,7 +43,7 @@ compliance/promotion/promotion-gates.rego (package gien.promotion) is a deny-by-
 
 ## Data source of truth
 
-All rendered values derive from the latest sealed dossier lineage (currently the GIEN-DOSSIER-2026-351 fixtures (briefing, evidence, Dashboard) in src/data/; dossier-2026-348, -346, -342, -336, -330, -324, -321, -318, and -316 are retained as archives; the compliance matrix, drills register, and briefing corpus carry the sealed dossier-316 -> -351 values with the ANSM profile enforced). The app never contradicts the current dossier; it is a rendering layer over the daily dossier corpus.
+All rendered values derive from the latest sealed dossier lineage (currently the GIEN-DOSSIER-2026-355 fixtures (briefing, evidence, Dashboard) in src/data/; dossier-2026-351, -348, -346, -342, -336, -330, -324, -321, -318, and -316 are retained as archives; the compliance matrix, drills register, and briefing corpus carry the sealed dossier-316 -> -355 values with the ANSM profile enforced). The app never contradicts the current dossier; it is a rendering layer over the daily dossier corpus.
 
 ## Shared band thresholds
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## WP-199 - Dashboard, briefing, evidence, and export provenance upgrade to dossier-2026-355 (2026-12-21)
+
+- New sealed fixture src/data/dossier-2026-355.ts transcribed from GIEN-DOSSIER-2026-355 (WP-198, PR #397, merged 2026-12-21 09:55:28Z): frozen root 0x8bc9f7ee8ef1d6cab13c63ffe9164cd6e0901de5a98c49c80b728f3d48662f56, PQC signature blocks, 13 index tiles, the console domain board with dossier-355 notes, drills, and regimes. ML-DSA is labeled FIPS 204, matching the standing WP-193 corrigendum.
+- New src/data/evidence-2026-355.ts: 12 WP-096-contract evidence payloads from the sealed dossier-355 values. Inline G-SRI runs 24.2 -> 22.5 and S_sys runs 0.159 -> 0.142 across GIEN-DOSSIER-2026-338 -> -355. p(doom) stays 0.05% HELD at the kernel floor. Closes 352 through 355 are the sealed Friday, weekly-aggregation, Sunday light-cycle, and Monday editions, not interpolations. The dossier-339 point remains the flagged pre-window-close provisional filing (WP-144, runbook A-06 flag). Honesty model unchanged (root_recomputable: false; the QUOTE tile stays outside the drawer contract).
+- Dashboard stat cards updated to the dossier-355 values (G-SRI 22.5 new epoch low, 67th improving window of the last 68; TEE record held at 99.7% with the 37th window at or above 99.6% and ZTAI-02 at its 68th closed window; zkML record held at 99.5% with p99 3.4 s, DI 0.945, Stage C day 54). BriefingViewer and export provenance (gien-compliance-2026-355 / gien-drills-2026-355) follow the same sealed root. dossier-2026-351 retained as archive.
+- Fictional-simulation labeling preserved on every view and export.
+
+
 ## WP-188 - Dashboard, briefing, evidence, and export provenance upgrade to dossier-2026-351 (2026-12-17)
 
 - New sealed fixture src/data/dossier-2026-351.ts transcribed from GIEN-DOSSIER-2026-351 (WP-187, merge 1a28a7c5, merged 2026-12-17 09:45:06Z): frozen root 0x92925288e093a761421d67715cdb2bb5217ba5ea1bb5dbd8e06cced490aaef07, PQC signature blocks, 13 index tiles, the console domain board with dossier-351 notes, drills, and regimes.
