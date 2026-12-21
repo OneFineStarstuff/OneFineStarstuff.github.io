@@ -3,8 +3,8 @@
  * CSV and JSON are produced natively; PDF uses jsPDF, lazy-loaded so the core
  * bundle keeps working without it.
  *
- * WP-176: watermark coverage and provenance refresh. WP-179 and WP-188 point the same
- * export provenance at the sealed dossier-2026-348 and -351 fixtures (currently -351). CSV carries the
+ * WP-176: watermark coverage and provenance refresh. WP-179, WP-188, and WP-199 point the same
+ * export provenance at the sealed dossier fixture (currently dossier-2026-355). CSV carries the
  * full metadata block plus the disclaimer, and every PDF page carries a
  * diagonal SIMULATED DATA - NOT EVIDENCE watermark.
  *
@@ -18,7 +18,7 @@
  */
 import { REGIMES } from '../data/regimes';
 import { DRILLS } from '../data/drills';
-import { DOSSIER_351 } from '../data/dossier-2026-351';
+import { DOSSIER_355 } from '../data/dossier-2026-355';
 import { Role } from '../types/gien';
 
 export const EXPORT_DISCLAIMER =
@@ -29,12 +29,12 @@ export const EXPORT_DISCLAIMER =
 /** Per-page PDF watermark text (WP-176). */
 export const PDF_WATERMARK = 'SIMULATED DATA - NOT EVIDENCE';
 
-/** Sealed corpus provenance, sourced from the sealed dossier-2026-351 fixture (WP-188). */
-const SOURCE_DOSSIER = DOSSIER_351.dossierId;
-const SOURCE_MERKLE_ROOT = DOSSIER_351.merkleRoot;
+/** Sealed corpus provenance, sourced from the sealed dossier-2026-355 fixture (WP-199). */
+const SOURCE_DOSSIER = DOSSIER_355.dossierId;
+const SOURCE_MERKLE_ROOT = DOSSIER_355.merkleRoot;
 
 export interface ExportDataset {
-  /** File stem without extension, e.g. gien-compliance-2026-351. */
+  /** File stem without extension, e.g. gien-compliance-2026-355. */
   name: string;
   title: string;
   columns: string[];
@@ -71,7 +71,7 @@ export function buildComplianceDataset(role: Role): ExportDataset {
     role === 'supervisor' ? 'Supervisor view: source and applicability fields; legal review remains required.' : r.mappingRationale
   ]);
   return {
-    name: 'gien-compliance-2026-351',
+    name: 'gien-compliance-2026-355',
     title: `GIEN Compliance Reference - ${REGIMES.length} illustrative entries`,
     columns,
     rows,
@@ -105,7 +105,7 @@ export function buildDrillsDataset(role: Role): ExportDataset {
         d.note
       ]);
   return {
-    name: 'gien-drills-2026-351',
+    name: 'gien-drills-2026-355',
     title: 'GIEN Supervisory Digital Twin - Drills Register',
     columns,
     rows,

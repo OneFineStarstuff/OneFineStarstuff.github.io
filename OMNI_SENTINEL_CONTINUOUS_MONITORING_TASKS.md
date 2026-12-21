@@ -3,8 +3,8 @@
 | Field | Value |
 | --- | --- |
 | Document ID | OMNI-REG-MON-001 |
-| Work package | WP-137 |
-| Edition | 1.1, 2026-12-06 |
+| Work package | WP-137, schedule correction WP-200 |
+| Edition | 1.2, 2026-12-21 |
 | Status | NORMATIVE REGISTER, CLASS_1, PUBLIC-SIM |
 | Owner | GIEN Supervisory Automation Cell (fictional) |
 | Review cadence | updated by the work package that changes a loop |
@@ -63,11 +63,16 @@ the ladder.
 
 - Purpose: produce the daily GIEN regulator dossier for the 24 h
   evaluation window ending 09:00 UTC.
-- Current configuration: scheduled task "Daily GIEN Supervisory
-  Dossier", ID ee980045, recurring cron 30 15 * * * in Asia/Rangoon
-  (09:00 UTC). The prompt is self-contained: it embeds the prior
-  sealed baselines, the duplicate guard, the string-form Notion title
-  rule and the parent-page disambiguation.
+- Current configuration: two enabled Grok daily dispatchers,
+  "330#" (task 3c7f68de-51df-4d4d-b7b7-96c6532159ce) and "329#"
+  (task 97dbc6e8-588e-4ddb-a186-2b7ed9570875). Observed 2026-12-21:
+  both were enabled with nextRun stuck at 2026-12-04 17:30 UTC
+  (00:00 Asia/Yangon), which is before the 09:00 UTC window close.
+  WP-200 moved both to daily 09:00 UTC. Next run: 2026-12-22
+  09:00 UTC. The older register ID ee980045 was not in the live
+  list and is not current configuration. Both dispatchers remain
+  enabled; that duplicate is recorded, not silently paused.
+  Prompts were not rewritten.
 - Frequency: daily at 09:00 UTC; a run may start up to 60 min late.
 - Telemetry sources: repository git state, prior dossier baseline
   block, work package ledger.
@@ -87,7 +92,12 @@ the ladder.
   oldest fulfilled one-time slot is repurposed via update. Observed
   2026-12-04: a one-time task in status completed is terminal and
   cannot be resumed (invalid transition completed to scheduled).
-- Frequency: daily at 11:00 UTC, one chain link per day.
+- Frequency: daily at 11:00 UTC, one chain link per closed window.
+- Current configuration, added 2026-12-21: one-time safety net
+  "Dossier-356 safety net" (task 75325385-40b3-4ac5-bd74-617170413c44),
+  next run 2026-12-22 11:00 UTC. It checks main for
+  GIEN-DOSSIER-2026-356 and files that closed window only if the
+  file is missing. It must not file a later window.
 - Telemetry sources: GitHub main, Notion workspace search, Google
   Drive folder listing, Knowledge baseline.
 - Expected behavior after planned updates: unchanged. This register
@@ -105,15 +115,27 @@ the ladder.
 
 - Purpose: keep every PR lint-clean and trust-gated before merge.
 - Current configuration: GitHub Actions workflows for lint, Deno
-  check, markdownlint and the path-scoped gien-platform CI. The
-  trust-gates step currently fails at workflow parse level; the
-  repair is the open neutral PR #286 (step-name quoting fix).
+  check, markdownlint, the path-scoped gien-platform CI and the
+  repository trust gates. The earlier PR #286 parsing-failure note
+  is historical and must not be treated as current state. For the canonical main commit
+  56d8aa9be2e9e1fb1efebc903c85a971224762cd (2026-12-21, WP-199),
+  representative push-event checks succeeded:
+  [gien-trust-gates](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50845635340),
+  [lint workflow](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50845635302),
+  [Python CI](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50845635406),
+  [Deno](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50845635298)
+  and [Sentinel Governance Gates](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50845635444).
+  The 2026-12-18 snapshot (45afcd32) is historical. These commit-associated results
+  do not establish that every external quality provider,
+  pull-request head or deployment target passed.
 - Frequency: per push and per PR.
 - Telemetry sources: workflow run results, check runs on the head
   commit.
-- Expected behavior after planned updates: after #286 merges, the
-  trust gate parses and the EGRC e2e wiring work package can land.
-  Post-update behavior is a hard fail-closed gate on any red check.
+- Expected behavior after planned updates: each pull-request head is
+  evaluated independently; main-commit success does not substitute
+  for pull-request checks. Pending EGRC end-to-end wiring remains a
+  separate work package and is not inferred from this CI snapshot.
+  Mandatory red checks continue to block merge.
 - Remediation: a red check blocks merge. Lint-only repair PRs stay
   neutral and are never auto-merged.
 
@@ -141,9 +163,10 @@ the ladder.
   merge to main.
 - Frequency: per PR and per merge to main.
 - Telemetry sources: deploy status, build logs.
-- Expected behavior after planned updates: the export-path watermark
-  coverage work package adds a check so a deploy whose export paths
-  lack watermark coverage fails the preview.
+- Expected behavior after planned updates: watermark coverage
+  landed in WP-176 (per-page PDF watermark and CSV disclaimer).
+  A remaining deploy-netlify failure is still owned by open PR #166
+  and is not treated as fixed.
 - Remediation: the deploy-netlify failure class is owned by neutral
   PR #166; failures are diagnosed there, never worked around
   silently.
@@ -181,17 +204,19 @@ the ladder.
 
 ## 4. Class B, simulated supervision loops
 
-All values in this class are fictional placeholders taken from
-dossier-337 (window 2026-12-02 09:00 to 2026-12-03 09:00 UTC). The
-loops and thresholds are the simulation contract; the numbers are not
-measurements of any real system.
+Historical simulated example from dossier-337 only (window
+2026-12-02 09:00 to 2026-12-03 09:00 UTC). These values are not current configuration or production telemetry. For the latest canonical main-branch
+simulation baseline, consult the newest merged daily dossier.
+A later simulated dossier still does not establish production
+measurements. The loops and thresholds below are a simulation
+contract, not evidence of live operation.
 
 ### B-01 Systemic-risk index poller
 
 - Purpose: maintain the GIEN systemic-risk index family that anchors
   every dossier: S_sys, G-SRI, C-SRI, CGR-I, CCR-I, G-SRI-VII,
   A-SRI, P-SRI, p(doom), p(doom)_kernel, delta_drift, delta_OSCAL.
-- Current configuration: the Sentinel v2.4 supervisory bus aggregates
+- Historical simulated example: the Sentinel v2.4 supervisory bus aggregates
   the indices over the 24 h window ending 09:00 UTC with 0.1 step
   granularity. Last sealed values: G-SRI 24.3 (49th improving of the
   last 50), S_sys 0.160, p(doom) 0.05 percent at the kernel floor.
@@ -209,7 +234,7 @@ measurements of any real system.
 
 - Purpose: verify hardware and runtime attestation coherence and
   enclave density.
-- Current configuration: 52 of 52 enclaves attested at 99.7 percent;
+- Historical simulated example: 52 of 52 enclaves attested at 99.7 percent;
   density record 19th window at 99.6 percent or better; PCR_MATCH is
   required on every measured boot chain; zero transients expected.
 - Frequency: continuous, with a per-window rollup.
@@ -225,27 +250,39 @@ measurements of any real system.
 
 - Purpose: guarantee the append-only PQC Merkle-DAG audit ledger is
   tamper-evident and retention-locked.
-- Current configuration: pqc_worm_logger writes Merkle-DAG entries to
-  S3 with Object Lock in compliance mode. Signatures use ML-DSA-87
-  (FIPS 204), SLH-DSA (FIPS 205) and Falcon-1024. One frozen Merkle
-  root per dossier window, chain-linked to the prior root; hashes
-  are 0x-prefixed and exactly 64 lowercase hex characters.
-- Frequency: continuous append, hourly verification sweep, seal per
-  window at 09:00 UTC.
-- Telemetry sources: PQC signature blocks, root chain, Object Lock
-  retention metadata.
-- Expected behavior after planned updates: the vkFMv4 rotation draft
-  (lever L-Q2027-Q2-01, PROPOSED, inert) adds a five-stage key
-  rotation requiring five-of-five college quorum; until quorum the
-  rotation stays inert and the loop behavior is unchanged.
-- Remediation: a root mismatch or missing Object Lock is L3
-  fail-closed: seal halt, no dossier transmission, on-call page.
+- Current configuration: the checked-in `pqc_worm_logger.py` is a
+  local simulation only. It writes local JSON, computes a canonical
+  SHA-384 batch digest and creates a demo HMAC-SHA512 tag marked
+  `SIMULATED_NOT_PQC`. Its Object Lock fields are simulated metadata
+  (`object_lock_metadata_simulated=true`,
+  `storage_mode=local_simulation`). The implementation
+  does not connect to S3, does not implement S3 Object Lock, does
+  not create a Merkle-DAG, and does not generate a FIPS PQC signature.
+  Status: `PRODUCTION_WORM_UNVERIFIED`. S3 Object Lock and PQC
+  signing are target-state requirements, not deployed configuration.
+- Frequency: local simulation batches commit according to the
+  configured threshold. Continuous cloud append, hourly Object Lock
+  verification and 09:00 UTC production sealing are target-state
+  cadences; no cloud execution evidence is recorded here.
+- Telemetry sources: local JSON simulation artifacts, logger source
+  and regression tests. No cloud retention receipt or independent
+  PQC signature-verifier output is connected to this implementation.
+- Expected behavior after planned updates: a separate production
+  adapter must retrieve provider-side bucket identity, Object Lock
+  mode and retention data, and independently verify signatures plus
+  reproducible Merkle inclusion/consistency proofs before any
+  production assertion is promoted to VERIFIED.
+- Remediation: any dossier or report that repeats production WORM,
+  Merkle-DAG or FIPS-signature claims without provider-side and
+  independent verification evidence is marked UNVERIFIED. Hold any
+  release decision that depends on those assertions; a local file
+  write is not proof of a cloud WORM commit.
 
 ### B-04 zkML proof pipeline health and liveness loop
 
 - Purpose: keep the zero-knowledge compliance proof pipeline healthy,
   fast and live.
-- Current configuration: 99.5 percent proof success record, p99
+- Historical simulated example: 99.5 percent proof success record, p99
   latency 3.4 s, DI 0.929 (55th compliant window), zk-SNARK, STARK
   and SnarkPack stages, Stage C build day counter.
 - Frequency: continuous, with a per-window rollup.
@@ -260,7 +297,7 @@ measurements of any real system.
 
 - Purpose: prove replay determinism of the supervisory digital twin
   panels.
-- Current configuration: REPLAY-RB-2026-NNN bit-identical checks
+- Historical simulated example: REPLAY-RB-2026-NNN bit-identical checks
   (1,510 checks in dossier-337, 9th window under the confirmed 3 m
   08 s / 3 m 07 s reference mark).
 - Frequency: per window, plus a Sunday light-cycle re-verification.
@@ -273,7 +310,7 @@ measurements of any real system.
 
 - Purpose: bound supervisory agent drift and prove containment and
   kill-switch health.
-- Current configuration: delta_drift centered inside 0.1 sigma (36th
+- Historical simulated example: delta_drift centered inside 0.1 sigma (36th
   consecutive window), kill-switch 5 of 5 with median 1.6 s,
   VoiceCommander emergency-stop interface armed.
 - Frequency: continuous.
@@ -287,7 +324,7 @@ measurements of any real system.
 
 - Purpose: keep compliance artifacts and release policy in
   lockstep.
-- Current configuration: OSCAL 1.2.3 at revision 1165 (delta_OSCAL
+- Historical simulated example: OSCAL 1.2.3 at revision 1165 (delta_OSCAL
   0), 72 of 72 Rego checks passing, SSP and assessment-results
   validation per window.
 - Frequency: per window and per PR that touches policy.
@@ -303,7 +340,7 @@ measurements of any real system.
 ### B-08 ZTAI-02 vulnerability remediation tracker
 
 - Purpose: track zero-trust AI vulnerability remediation to closure.
-- Current configuration: 50th consecutive closed window at 100
+- Historical simulated example: 50th consecutive closed window at 100
   percent; zk voting round N-79 closed at 99.6 percent, N-80 open.
 - Frequency: per window.
 - Telemetry sources: zk vote outcomes, finding ledger.
@@ -315,7 +352,7 @@ measurements of any real system.
 
 - Purpose: verify the Kubernetes GitOps posture stays at its
   declared state.
-- Current configuration: 219 of 219 controls in declared state.
+- Historical simulated example: 219 of 219 controls in declared state.
 - Frequency: continuous reconciliation with a per-window rollup.
 - Telemetry sources: GitOps drift reports.
 - Expected behavior after planned updates: unchanged.
@@ -326,7 +363,7 @@ measurements of any real system.
 
 - Purpose: compute the governance composites and drive the alert
   level.
-- Current configuration: CESI 0.562, UCSI 0.732, UCI 0.758, CDS
+- Historical simulated example: CESI 0.562, UCSI 0.732, UCI 0.758, CDS
   0.102, Infinity Pillar 99 percent held, alert GREEN EL-1.
 - Frequency: per window.
 - Telemetry sources: composite calculators over the B-01 to B-09
@@ -339,7 +376,7 @@ measurements of any real system.
 ### B-11 Evidence freshness monitor
 
 - Purpose: keep dossier evidence quotes fresh at seal.
-- Current configuration: evidence quote age 12 h at seal, required in
+- Historical simulated example: evidence quote age 12 h at seal, required in
   every window.
 - Frequency: per seal.
 - Telemetry sources: quote timestamps.
@@ -350,12 +387,13 @@ measurements of any real system.
 
 ## 5. Planned updates and expected post-update behavior
 
-| Queued update | Lever or gate | Loops affected | Expected post-update behavior |
+| Queued or landed update | Lever or gate | Loops affected | Expected post-update behavior |
 | --- | --- | --- | --- |
-| EGRC e2e CI wiring | gated on neutral PR #286 | A-01, A-03 | dispatcher PRs pass the EGRC end-to-end gate; fail-closed on red |
-| Export-path watermark coverage | queued work package | B-11, A-05 | exports without watermark coverage fail preview and seal |
-| Crosswalk v2 | queued work package | B-01, B-10 | index and composite alerts cite mapped EU AI Act and DORA articles |
-| OPA pin-fill quorum ticket | L-Q2027-Q1-01 | A-04, B-07 | pinned, checksum-verified OPA in CI |
+| Dispatcher clock | WP-200, done 2026-12-21 | A-01, A-02 | daily runs at 09:00 UTC; 356 safety net at 2026-12-22 11:00 UTC |
+| EGRC e2e CI wiring | still gated on open PR #286 | A-01, A-03 | dispatcher PRs pass the EGRC end-to-end gate; fail-closed on red |
+| Export-path watermark coverage | WP-176, landed 2026-12-13 | B-11, A-05 | exports carry the disclaimer and the PDF watermark |
+| Crosswalk v2 | WP-181, landed 2026-12-14 | B-01, B-10 | 18-regime catalog with a sealed-corpus provenance block |
+| OPA pin-fill quorum ticket | L-Q2027-Q1-01, opened WP-185; pin file still empty | A-04, B-07 | pinned, checksum-verified OPA only after the quorum PR |
 | vkFMv4 key rotation | L-Q2027-Q2-01, PROPOSED, inert | B-03 | five-stage rotation after five-of-five college quorum |
 
 ## 6. Verification and change control
