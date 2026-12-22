@@ -21,7 +21,7 @@ function series(seed: number, base: number, n = 48, vol = 0.04): number[] {
   return out;
 }
 
-const riskIndexFixtures = [
+const riskIndexFixtures: Omit<RiskIndex, 'provenance'>[] = [
   { id: 'S_sys', label: 'S_sys', value: 0.43, delta: -0.01, thresholds: { amber: 0.3, red: 0.6, critical: 0.85 }, series: series(1, 0.43), fictional: true, description: 'System-wide systemic stress composite' },
   { id: 'G-SRI', label: 'G-SRI', value: 0.32, delta: -0.01, thresholds: { amber: 0.3, red: 0.6, critical: 0.85 }, series: series(2, 0.32), fictional: true, description: 'Global Supervisory Risk Index' },
   { id: 'C-SRI', label: 'C-SRI', value: 0.28, delta: -0.01, thresholds: { amber: 0.3, red: 0.6, critical: 0.85 }, series: series(3, 0.28), fictional: true, description: 'Cyber/Compute Systemic Risk' },
@@ -50,7 +50,7 @@ export const alerts: AlertEvent[] = [
   { id: 'a5', ts: '2026-10-25T08:30:00Z', severity: 'GREEN', source: 'Ledger', message: 'Merkle root sha3-512:62af…d18c validated', acknowledged: true },
 ];
 
-const frameworkFixtures = [
+const frameworkFixtures: Omit<Framework, 'provenance'>[] = [
   { id: 'eu-ai-act', name: 'EU AI Act', family: 'ai', status: 'COMPLIANT', controls: 142, total: 142, oscalSsp: true, oscalAr: true, opaViolations: 0, opaWarnings: 0, lastAssessed: '2026-10-26' },
   { id: 'nist-ai-rmf', name: 'NIST AI RMF 1.0', family: 'ai', status: 'COMPLIANT', controls: 98, total: 98, oscalSsp: true, oscalAr: true, opaViolations: 0, opaWarnings: 0, lastAssessed: '2026-10-26' },
   { id: 'nist-ai-600-1', name: 'NIST AI 600-1 (GenAI)', family: 'ai', status: 'COMPLIANT', controls: 61, total: 61, oscalSsp: true, oscalAr: true, opaViolations: 0, opaWarnings: 0, lastAssessed: '2026-10-26' },
@@ -98,7 +98,7 @@ export const phases: Phase[] = [
   { id: 'Ω-GAR', name: 'Phase Ω-GAR', epoch: '2081–2100+', readiness: 8, maturity: 1, objectives: ['Dissolution arc', 'UNIFIED-CODEX-OMEGA sealing', 'Eternal Corpus Transmission Protocol'], invariants: ['beacon_signature', 'corpus_seal'], milestones: [{ label: 'Protocol frozen', done: true }, { label: '2 open advisories', done: false }] },
 ];
 
-const attestationNodeFixtures = Array.from({ length: 72 }, (_, i) => ({
+const attestationNodeFixtures: Omit<AttestationNode, 'provenance'>[] = Array.from({ length: 72 }, (_, i) => ({
   id: `node-${i.toString().padStart(3, '0')}`,
   region: ['Americas', 'EMEA', 'APAC', 'Orbital'][Math.floor(i / 18)],
   valid: (i * 7) % 11 !== 0,
