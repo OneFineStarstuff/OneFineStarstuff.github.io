@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   build:
-    name: npm install, build and dev-server smoke test
+    name: provenance tests, build and dev-server smoke test
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -32,6 +32,8 @@ jobs:
           node-version: '20'
       - name: Install dependencies (npm install)
         run: npm install --no-fund --no-audit
+      - name: Run provenance contract tests
+        run: npm test
       - name: Type-check and build (npm run build)
         run: npm run build
       - name: Dev server smoke test (npm run dev)
