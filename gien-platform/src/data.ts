@@ -42,13 +42,18 @@ export const riskIndices: RiskIndex[] = riskIndexFixtures.map((metric) => ({
   provenance: SIMULATED_PROVENANCE,
 }));
 
-export const alerts: AlertEvent[] = [
+const alertFixtures: Omit<AlertEvent, 'provenance'>[] = [
   { id: 'a1', ts: '2026-10-26T04:18:00Z', severity: 'AMBER', source: 'SCP v3.0', message: 'Compliance bundle derivation exceeded SLA by 4 minutes', acknowledged: false },
   { id: 'a2', ts: '2026-10-26T02:05:00Z', severity: 'AMBER', source: 'OSCAL Waiver', message: 'HKMA AI² waiver renewed through 2027-01-31', acknowledged: true },
   { id: 'a3', ts: '2026-10-25T23:59:00Z', severity: 'GREEN', source: 'Archive Seal', message: '23:59 UTC cycle closure sealed', acknowledged: true },
   { id: 'a4', ts: '2026-10-25T18:00:00Z', severity: 'GREEN', source: 'Digital Twin', message: 'Panels 13-15 replayed byte-identically', acknowledged: true },
   { id: 'a5', ts: '2026-10-25T08:30:00Z', severity: 'GREEN', source: 'Ledger', message: 'Merkle root sha3-512:62af…d18c validated', acknowledged: true },
 ];
+
+export const alerts: AlertEvent[] = alertFixtures.map((alert) => ({
+  ...alert,
+  provenance: SIMULATED_PROVENANCE,
+}));
 
 const frameworkFixtures: Omit<Framework, 'provenance'>[] = [
   { id: 'eu-ai-act', name: 'EU AI Act', family: 'ai', status: 'COMPLIANT', controls: 142, total: 142, oscalSsp: true, oscalAr: true, opaViolations: 0, opaWarnings: 0, lastAssessed: '2026-10-26' },
@@ -77,7 +82,7 @@ export const frameworks: Framework[] = frameworkFixtures.map((framework) => ({
   provenance: SIMULATED_PROVENANCE,
 }));
 
-export const domains: ControlDomain[] = [
+const domainFixtures: Omit<ControlDomain, 'provenance'>[] = [
   { id: '01', name: 'Identity & Authority', status: 'GREEN', risk: 0.11, openRemediations: 0 },
   { id: '02', name: 'Policy & Constitutional Invariants', status: 'GREEN', risk: 0.13, openRemediations: 0 },
   { id: '03', name: 'Ledger Integrity', status: 'GREEN', risk: 0.08, openRemediations: 0 },
@@ -89,6 +94,11 @@ export const domains: ControlDomain[] = [
   { id: '09', name: 'Telemetry & Observability', status: 'GREEN', risk: 0.07, openRemediations: 0 },
   { id: '10', name: 'Interstellar Interop', status: 'GREEN', risk: 0.12, openRemediations: 0 },
 ];
+
+export const domains: ControlDomain[] = domainFixtures.map((domain) => ({
+  ...domain,
+  provenance: SIMULATED_PROVENANCE,
+}));
 
 export const phases: Phase[] = [
   { id: 'VI-δ', name: 'Phase VI-δ', epoch: '2026–2028', readiness: 68, maturity: 3, objectives: ['Planetary mesh stabilization', 'GIEN-ZTAI-02 remediation completion', 'PQC migration to FIPS 203/204/205'], invariants: ['kill_switch', 'monotonic_ledger_append', 'quorum_preserving_authority'], milestones: [{ label: 'ZTAI-02 closed', done: true }, { label: 'PQC migration 78%', done: false }, { label: 'vkFMv3 propagated', done: true }] },
