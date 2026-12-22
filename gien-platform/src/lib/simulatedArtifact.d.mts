@@ -10,7 +10,7 @@ export interface SimulatedArtifact<T extends Record<string, unknown>> {
   lifecycleStatus: ArtifactLifecycleStatus;
   provenance: {
     status: 'SIMULATED';
-    sourceId: string;
+    sourceId: string | null;
     reason: string;
     [key: string]: unknown;
   };
