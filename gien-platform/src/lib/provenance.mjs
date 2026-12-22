@@ -77,6 +77,8 @@ export function resolveProvenanceStatus(provenance, now = new Date()) {
     return 'UNVERIFIED';
   }
 
+  if (deadlineMs <= receivedMs) return 'STALE';
+  if (observedMs > nowMs || receivedMs > nowMs) return 'UNVERIFIED';
   if (nowMs >= deadlineMs) return 'STALE';
 
   if (status === 'LIVE_VERIFIED') return 'UNVERIFIED';
