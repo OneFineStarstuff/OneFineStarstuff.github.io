@@ -1,54 +1,80 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  getProvenanceStatus,
+  resolveProvenanceStatus,
   SIMULATED_PROVENANCE,
 } from '../src/lib/provenance.mjs';
 
-const claimedLiveEvidence = {
-  state: 'LIVE-VERIFIED',
-  source: 'authoritative telemetry provider',
-  evidenceRef: 'urn:evidence:fixture:123',
+const now = '2026-12-22T09:00:00.000Z';
+
+const reportedEvidence = {
+  status: 'REPORTED',
+  sourceId: 'fixture-source-01',
   observedAt: '2026-12-22T08:30:00.000Z',
-  verifiedAt: '2026-12-22T08:31:00.000Z',
-  verifier: 'independent-verifier',
+  receivedAt: '2026-12-22T08:31:00.000Z',
+  verificationId: null,
+  verificationMethod: null,
+  freshnessDeadline: '2026-12-22T10:00:00.000Z',
+  reason: 'Source-reported observation; independent verification has not occurred.',
 };
 
-test('bundled demonstration data is always classified as SIMULATED', () => {
-  assert.equal(getProvenanceStatus(SIMULATED_PROVENANCE), 'SIMULATED');
+const claimedLiveEvidence = {
+  ...reportedEvidence,
+  status: 'LIVE_VERIFIED',
+  verificationId: 'verification-receipt-01',
+  verificationMethod: 'signature-validation',
+  reason: 'Claimed signed verification; browser does not independently validate it.',
+};
+
+test('bundled demonstration data has a complete SIMULATED provenance record', () => {
+  assert.equal(resolveProvenanceStatus(SIMULATED_PROVENANCE, now), 'SIMULATED');
+  assert.equal(SIMULATED_PROVENANCE.sourceId, 'bundled-fixture-corpus');
+  assert.equal(typeof SIMULATED_PROVENANCE.reason, 'string');
+  assert.equal(SIMULATED_PROVENANCE.observedAt, null);
 });
 
-test('missing or malformed provenance fails closed as UNVERIFIED', () => {
-  assert.equal(getProvenanceStatus(undefined), 'UNVERIFIED');
-  assert.equal(getProvenanceStatus({ state: 'UNKNOWN' }), 'UNVERIFIED');
+test('missing, malformed, unknown, and lifecycle-only states fail closed', () => {
+  assert.equal(resolveProvenanceStatus(undefined, now), 'UNVERIFIED');
+  assert.equal(resolveProvenanceStatus({ status: 'UNKNOWN' }, now), 'UNVERIFIED');
+  assert.equal(resolveProvenanceStatus({ status: 'PROPOSED' }, now), 'UNVERIFIED');
+  assert.equal(resolveProvenanceStatus({ status: 'REPORTED' }, now), 'UNVERIFIED');
 });
 
-test('a frontend-only LIVE-VERIFIED claim remains UNVERIFIED even with metadata', () => {
-  assert.equal(getProvenanceStatus(claimedLiveEvidence), 'UNVERIFIED');
+test('a frontend-only LIVE_VERIFIED claim remains UNVERIFIED even with verifier metadata', () => {
+  assert.equal(resolveProvenanceStatus(claimedLiveEvidence, now), 'UNVERIFIED');
 });
 
-test('a frontend-only LIVE-VERIFIED claim cannot be promoted by incomplete metadata', () => {
-  const incomplete = { ...claimedLiveEvidence, verifier: '' };
-  assert.equal(getProvenanceStatus(incomplete), 'UNVERIFIED');
+test('valid source-reported evidence remains REPORTED, not verified', () => {
+  assert.equal(resolveProvenanceStatus(reportedEvidence, now), 'REPORTED');
 });
 
-test('future or contradictory timestamps do not change the fail-closed result', () => {
-  const futureObservation = {
-    ...claimedLiveEvidence,
-    observedAt: '2026-12-22T10:00:00.000Z',
-  };
-  const verificationBeforeObservation = {
-    ...claimedLiveEvidence,
-    observedAt: '2026-12-22T08:40:00.000Z',
-    verifiedAt: '2026-12-22T08:30:00.000Z',
-  };
-
-  assert.equal(getProvenanceStatus(futureObservation), 'UNVERIFIED');
-  assert.equal(getProvenanceStatus(verificationBeforeObservation), 'UNVERIFIED');
+test('reported evidence with malformed or contradictory timestamps fails closed', () => {
+  assert.equal(
+    resolveProvenanceStatus({ ...reportedEvidence, observedAt: 'not-a-date' }, now),
+    'UNVERIFIED',
+  );
+  assert.equal(
+    resolveProvenanceStatus({
+      ...reportedEvidence,
+      observedAt: '2026-12-22T08:40:00.000Z',
+      receivedAt: '2026-12-22T08:31:00.000Z',
+    }, now),
+    'UNVERIFIED',
+  );
 });
 
-test('non-live evidence states are preserved without being promoted to verified', () => {
-  for (const state of ['REPORTED', 'PROPOSED', 'STALE', 'UNAVAILABLE']) {
-    assert.equal(getProvenanceStatus({ state }), state);
+test('evidence past its freshness deadline resolves to STALE', () => {
+  assert.equal(
+    resolveProvenanceStatus({
+      ...reportedEvidence,
+      freshnessDeadline: '2026-12-22T08:59:59.999Z',
+    }, now),
+    'STALE',
+  );
+});
+
+test('non-observational states are preserved without being promoted', () => {
+  for (const status of ['STALE', 'UNAVAILABLE', 'UNVERIFIED']) {
+    assert.equal(resolveProvenanceStatus({ status, reason: status }, now), status);
   }
 });
