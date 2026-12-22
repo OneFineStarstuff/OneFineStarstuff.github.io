@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import { Page, Card, ComplianceProgressBar, download, toCsv } from '../components/ui';
 import { frameworks } from '../data';
 import type { Framework } from '../types';
+import { SIMULATED_PROVENANCE } from '../lib/provenance.mjs';
+import { createSimulatedArtifact } from '../lib/simulatedArtifact.mjs';
 
 const sgr031 = {
   id: 'SGR-031',
@@ -13,6 +15,13 @@ const sgr031 = {
   oscalRev: 1161,
   baseline: 'GIEN-DOSSIER-2026-300',
 };
+
+const sgr031Export = createSimulatedArtifact({
+  artifactType: 'GIEN_SGR031_PREASSEMBLY_FIXTURE',
+  lifecycleStatus: 'PROPOSED',
+  provenance: SIMULATED_PROVENANCE,
+  record: sgr031,
+});
 
 export default function ComplianceMatrix() {
   const [filter, setFilter] = useState<'all' | Framework['family']>('all');
@@ -33,7 +42,7 @@ export default function ComplianceMatrix() {
   };
 
   const exportSgr = () => {
-    download('sgr031-pre-assembly.json', JSON.stringify(sgr031, null, 2), 'application/json');
+    download('sgr031-simulated-fixture.json', JSON.stringify(sgr031Export, null, 2), 'application/json');
   };
 
   return (
@@ -91,9 +100,12 @@ export default function ComplianceMatrix() {
           </table>
         </div>
       </Card>
-      <Card title="Treaty pre-assembly — SGR-031" action={
-        <button onClick={exportSgr} className="text-xs px-2 py-1 rounded bg-emerald-600 text-white">Export pre-assembly JSON</button>
+      <Card title="SIMULATED treaty pre-assembly fixture — SGR-031" action={
+        <button onClick={exportSgr} className="text-xs px-2 py-1 rounded bg-emerald-600 text-white">Export simulation JSON</button>
       }>
+        <div className="rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 text-xs text-slate-700 dark:text-slate-300">
+          <strong>SIMULATED FIXTURE — PROPOSED LIFECYCLE.</strong> The percentages, exhibit counts, circulation labels, and dates below are illustrative data. They do not establish actual exhibit custody, supervisory circulation, OSCAL validation, or treaty status.
+        </div>
         <div className="grid md:grid-cols-2 gap-4 items-start">
           <div>
             <p className="text-sm mb-2">{sgr031.title} — OSCAL catalog rev {sgr031.oscalRev} · baseline of record {sgr031.baseline}.</p>
