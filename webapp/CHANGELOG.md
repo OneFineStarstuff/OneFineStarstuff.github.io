@@ -1,5 +1,12 @@
 # Changelog
 
+## WP-201 - Dashboard tiles fixture-driven; evidence drawer focus trap; role selector radiogroup (2026-12-21)
+
+- Dashboard stat cards now derive every value and narrative from the sealed dossier-2026-355 fixture: the G-SRI tile looks up the index by key ('G-SRI') instead of positional array access, and the attestation and zkML tiles read new optional SealedDossier fields (attestation, zkml) populated in src/data/dossier-2026-355.ts. No rendered text changes today; future fixture upgrades can no longer leave hardcoded card text stale or contradict the sealed dossier.
+- EvidenceDrawer now implements the ARIA modal pattern: initial focus on the close button, Tab/Shift+Tab focus trap within the dialog, and focus restoration to the previously focused element on close. Escape and backdrop-click behavior unchanged.
+- RoleSelector converted from an incomplete tablist/tab pattern to role="radiogroup"/role="radio" with aria-checked, roving tabindex, and arrow-key navigation with focus following selection.
+- Verification: npm run build (tsc && vite build) passes.
+
 ## WP-199 - Dashboard, briefing, evidence, and export provenance upgrade to dossier-2026-355 (2026-12-21)
 
 - New sealed fixture src/data/dossier-2026-355.ts transcribed from GIEN-DOSSIER-2026-355 (WP-198, PR #397, merged 2026-12-21 09:55:28Z): frozen root 0x8bc9f7ee8ef1d6cab13c63ffe9164cd6e0901de5a98c49c80b728f3d48662f56, PQC signature blocks, 13 index tiles, the console domain board with dossier-355 notes, drills, and regimes. ML-DSA is labeled FIPS 204, matching the standing WP-193 corrigendum.

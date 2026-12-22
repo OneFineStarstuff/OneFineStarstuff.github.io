@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { X, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { EvidencePayload, Role } from '../types/gien';
 import BandBadge from './BandBadge';
@@ -11,22 +11,49 @@ interface Props {
 }
 
 export default function EvidenceDrawer({ payload, schemaErrors, role, onClose }: Props) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
-    const h = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    const previous = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    const h = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     globalThis.addEventListener('keydown', h);
-    return () => globalThis.removeEventListener('keydown', h);
+    return () => {
+      globalThis.removeEventListener('keydown', h);
+      previous?.focus();
+    };
   }, [onClose]);
 
   const showHashes = role === 'engineer';
   const redact = (s: string) => (showHashes ? s : s.slice(0, 18) + '… (unseal as Governance Engineer)');
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={'Evidence: ' + payload.index.name}>
+    <div ref={dialogRef} className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={'Evidence: ' + payload.index.name}>
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
       <aside className="relative h-full w-full max-w-md overflow-y-auto bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-700 p-5 space-y-5">
         <div className="flex items-start justify-between gap-3">
           <h2 className="text-lg font-bold">{payload.index.name}</h2>
-          <button onClick={onClose} aria-label="Close evidence drawer" className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800">
+          <button ref={closeRef} onClick={onClose} aria-label="Close evidence drawer" className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800">
             <X size={18} />
           </button>
         </div>

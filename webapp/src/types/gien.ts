@@ -26,6 +26,8 @@ export interface SealedDossier {
   regimes: string[];
   continuityProtocols: string;
   alertLevel: string;
+  attestation?: { nodes: string; note: string };
+  zkml?: { health: string; note: string };
   omegaGar: { cesi: string; ucsi: string; uci: string; cds: string; infinityPillar: string };
 }
 
