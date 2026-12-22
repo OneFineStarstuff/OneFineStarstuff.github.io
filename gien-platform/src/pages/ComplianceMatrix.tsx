@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Page, Card, ComplianceProgressBar, download, toCsv } from '../components/ui';
 import { frameworks } from '../data';
 import type { Framework } from '../types';
+import { filterFrameworkFixtures } from '../lib/frameworkFilters.mjs';
 import { SIMULATED_PROVENANCE } from '../lib/provenance.mjs';
 import { createSimulatedArtifact } from '../lib/simulatedArtifact.mjs';
 
@@ -25,15 +26,14 @@ const sgr031Export = createSimulatedArtifact({
 
 export default function ComplianceMatrix() {
   const [filter, setFilter] = useState<'all' | Framework['family']>('all');
-  const [statusFilter, setStatusFilter] = useState<'all' | Framework['status']>('all');
 
-  const filtered = useMemo(() => frameworks.filter(f =>
-    (filter === 'all' || f.family === filter) &&
-    (statusFilter === 'all' || f.status === statusFilter)
-  ), [filter, statusFilter]);
+  const filtered = useMemo(
+    () => filterFrameworkFixtures(frameworks, filter),
+    [filter],
+  );
 
   const exportMatrix = () => {
-    download('compliance-matrix.csv', toCsv(filtered.map(f => ({
+    download('compliance-matrix-simulated-fixtures.csv', toCsv(filtered.map(f => ({
       id: f.id, name: f.name, status: f.status,
       controls: f.controls, total: f.total,
       oscalSsp: f.oscalSsp, oscalAr: f.oscalAr,
@@ -46,9 +46,9 @@ export default function ComplianceMatrix() {
   };
 
   return (
-    <Page title="Compliance Matrix" subtitle={filtered.length + ' of ' + frameworks.length + ' frameworks — 18 total'}>
+    <Page title="Compliance Matrix" subtitle={filtered.length + ' of ' + frameworks.length + ' simulated framework fixtures'}>
       <Card>
-        <div className="flex flex-wrap gap-2 mb-4">
+        <div className="flex flex-wrap gap-2 mb-4 items-center">
           <div className="flex flex-wrap gap-1">
             {(['all', 'ai', 'financial', 'operational', 'privacy', 'fictional'] as const).map(f => (
               <button key={f} onClick={() => setFilter(f)} className={'text-xs px-2 py-1 rounded border ' + (filter === f ? 'bg-sky-600 text-white border-sky-600' : 'border-slate-300 dark:border-slate-700')}>
@@ -56,13 +56,9 @@ export default function ComplianceMatrix() {
               </button>
             ))}
           </div>
-          <div className="flex flex-wrap gap-1 ml-auto">
-            {(['all', 'SIMULATED', 'COMPLIANT', 'PARTIAL', 'NON-COMPLIANT', 'PENDING'] as const).map(s => (
-              <button key={s} onClick={() => setStatusFilter(s)} className={'text-xs px-2 py-1 rounded border ' + (statusFilter === s ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'border-slate-300 dark:border-slate-700')}>
-                {s === 'all' ? 'All statuses' : s}
-              </button>
-            ))}
-          </div>
+          <span className="text-xs rounded border border-slate-300 dark:border-slate-700 px-2 py-1 text-slate-600 dark:text-slate-300">
+            Status: SIMULATED for every row
+          </span>
           <button onClick={exportMatrix} className="text-xs px-2 py-1 rounded bg-emerald-600 text-white ml-auto">Export CSV</button>
         </div>
 
@@ -86,7 +82,7 @@ export default function ComplianceMatrix() {
                     <div className="text-xs text-slate-500">{f.family}</div>
                   </td>
                   <td className="py-2 pr-3">
-                    <span className={'text-xs px-2 py-0.5 rounded ' + (f.status === 'SIMULATED' ? 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200' : f.status === 'COMPLIANT' ? 'bg-emerald-100 text-emerald-800' : f.status === 'PARTIAL' ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-800')}>
+                    <span className="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200">
                       {f.status}
                     </span>
                   </td>
@@ -96,6 +92,11 @@ export default function ComplianceMatrix() {
                   <td className="py-2 pr-3 text-xs text-slate-500">{f.lastAssessed}</td>
                 </tr>
               ))}
+              {filtered.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="py-3 text-sm text-slate-500">No framework fixtures match this family.</td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
@@ -115,7 +116,7 @@ export default function ComplianceMatrix() {
           <div>
             <div className="flex flex-wrap gap-1">
               {Array.from({ length: sgr031.exhibitsTotal }, (_, i) => (
-                <span key={i} className="text-xs px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                <span key={i} className="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
                   Draft {String(i + 1).padStart(2, '0')}
                 </span>
               ))}
