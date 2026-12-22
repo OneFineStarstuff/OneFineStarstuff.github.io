@@ -1,6 +1,23 @@
 export type Severity = 'GREEN' | 'AMBER' | 'RED' | 'CRITICAL';
 export type Role = 'regulator' | 'g-sifi' | 'engineer' | 'executive' | 'college' | 'educational';
 export type Layer = 'executive' | 'engineering' | 'crypto';
+export type ProvenanceStatus =
+  | 'SIMULATED'
+  | 'LIVE-VERIFIED'
+  | 'REPORTED'
+  | 'PROPOSED'
+  | 'STALE'
+  | 'UNAVAILABLE'
+  | 'UNVERIFIED';
+
+export interface DataProvenance {
+  state: ProvenanceStatus;
+  source: string;
+  evidenceRef: string | null;
+  observedAt: string | null;
+  verifiedAt: string | null;
+  verifier: string | null;
+}
 
 export interface RiskIndex {
   id: string;
@@ -11,6 +28,7 @@ export interface RiskIndex {
   series: number[];
   fictional: boolean;
   description: string;
+  provenance: DataProvenance;
 }
 
 export interface AlertEvent {
@@ -26,7 +44,8 @@ export interface Framework {
   id: string;
   name: string;
   family: 'ai' | 'financial' | 'operational' | 'privacy' | 'fictional';
-  status: 'COMPLIANT' | 'PARTIAL' | 'NON-COMPLIANT' | 'PENDING';
+  status: 'SIMULATED' | 'COMPLIANT' | 'PARTIAL' | 'NON-COMPLIANT' | 'PENDING';
+  provenance: DataProvenance;
   controls: number;
   total: number;
   oscalSsp: boolean;
@@ -61,4 +80,5 @@ export interface AttestationNode {
   valid: boolean;
   algorithm: 'ML-DSA-65' | 'ML-DSA-87' | 'SPHINCS+' | 'Falcon' | 'SLH-DSA';
   lastQuoteMin: number;
+  provenance: DataProvenance;
 }
