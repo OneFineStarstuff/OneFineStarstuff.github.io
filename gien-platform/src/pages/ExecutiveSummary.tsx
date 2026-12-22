@@ -13,8 +13,8 @@ export default function ExecutiveSummary() {
           <div className="flex items-center gap-3">
             <ShieldCheck className="w-10 h-10 text-emerald-600" />
             <div>
-              <div className="text-lg font-semibold">ELEVATED-BASELINE</div>
-              <div className="text-xs text-slate-500">Safeguard mode: not engaged</div>
+              <div className="text-lg font-semibold">SIMULATED · ELEVATED-BASELINE</div>
+              <div className="text-xs text-slate-500">Safeguard mode: simulated fixture flag only</div>
             </div>
           </div>
         </Card>
@@ -40,14 +40,14 @@ export default function ExecutiveSummary() {
       </Card>
 
       <div className="grid md:grid-cols-2 gap-4">
-        <Card title="Top items this window">
+        <Card title="Illustrative fixture events">
           <ul className="space-y-2 text-sm">
             <li className="flex gap-2"><Activity className="w-4 h-4 shrink-0 text-emerald-600 mt-0.5" />SIMULATED: ZTAI-02 fixture marks 25/25 findings closed; no live remediation feed is connected.</li>
             <li className="flex gap-2"><AlertTriangle className="w-4 h-4 shrink-0 text-amber-600 mt-0.5" />SIMULATED: SCP v3.0 fixture records a 4-minute SLA overrun; no live event feed is connected.</li>
             <li className="flex gap-2"><Activity className="w-4 h-4 shrink-0 text-emerald-600 mt-0.5" />SIMULATED: vkFMv3 fixture marks rotation as propagated; no production key service is connected.</li>
           </ul>
         </Card>
-        <Card title="Open AMBER domains">
+        <Card title="AMBER domain fixture states">
           {ambers.length === 0 ? <div className="text-sm text-slate-500">All control domains GREEN.</div> : (
             <ul className="space-y-2 text-sm">
               {ambers.map(d => (
@@ -65,7 +65,7 @@ export default function ExecutiveSummary() {
         <Card title="Engineering rollup">
           <div className="grid sm:grid-cols-2 gap-3 text-sm">
             <div>Framework rows: {frameworks.length} SIMULATED fixtures</div>
-            <div>OPA violations: {frameworks.reduce((s, f) => s + f.opaViolations, 0)}</div>
+            <div>OPA fixture violation count: {frameworks.reduce((s, f) => s + f.opaViolations, 0)}</div>
             <div>OSCAL SSP/AR: fixture flags only · not validated</div>
             <div>Merkle example: static placeholder · not independently verified</div>
           </div>
