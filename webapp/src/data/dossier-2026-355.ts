@@ -53,5 +53,7 @@ export const DOSSIER_355: SealedDossier = {
   ],
   continuityProtocols: 'CP-001..CP-010 all GREEN',
   alertLevel: 'GREEN (EL-1); compute governance BASELINE throughout the window',
+  attestation: { nodes: '52/52', note: '99.7% density (record held; 37th window at or above 99.6%); ZTAI-02 68th closed window at 100%.' },
+  zkml: { health: '99.5%', note: 'Record held; p99 3.4 s; DI 0.945 (floor 0.800); Stage C day 54.' },
   omegaGar: { cesi: '0.581', ucsi: '0.751', uci: '0.777', cds: '0.083', infinityPillar: '99%' }
 };
