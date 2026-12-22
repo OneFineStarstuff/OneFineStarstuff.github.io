@@ -74,7 +74,7 @@ export default function ExecutiveSummary() {
 
       <div className="flex gap-2 flex-wrap">
         <Link to="/telemetry" className="inline-flex items-center gap-1 text-sm text-sky-600 hover:underline">View full telemetry <ArrowRight className="w-3 h-3" /></Link>
-        <Link to="/export" className="inline-flex items-center gap-1 text-sm text-sky-600 hover:underline">Generate regulator dossier <ArrowRight className="w-3 h-3" /></Link>
+        <Link to="/export" className="inline-flex items-center gap-1 text-sm text-sky-600 hover:underline">Prepare internal simulation export <ArrowRight className="w-3 h-3" /></Link>
       </div>
     </Page>
   );

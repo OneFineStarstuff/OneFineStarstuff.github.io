@@ -30,7 +30,7 @@ const NAV = [
   { to: '/parity', label: 'Parity Dashboard', icon: BarChart3 },
   { to: '/frameworks', label: 'Global Frameworks', icon: Globe },
   { to: '/long-horizon', label: 'Long-Horizon Governance', icon: Gauge },
-  { to: '/export', label: 'Regulator Export', icon: FileText },
+  { to: '/export', label: 'Internal Simulation Export', icon: FileText },
   { to: '/walkthrough', label: 'App Walkthrough', icon: Users },
   { to: '/alerts', label: 'Alert History', icon: AlertTriangle },
 ];
