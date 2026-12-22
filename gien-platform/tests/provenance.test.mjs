@@ -5,9 +5,7 @@ import {
   SIMULATED_PROVENANCE,
 } from '../src/lib/provenance.mjs';
 
-const NOW = Date.parse('2026-12-22T09:00:00.000Z');
-
-const verifiedEvidence = {
+const claimedLiveEvidence = {
   state: 'LIVE-VERIFIED',
   source: 'authoritative telemetry provider',
   evidenceRef: 'urn:evidence:fixture:123',
@@ -17,45 +15,40 @@ const verifiedEvidence = {
 };
 
 test('bundled demonstration data is always classified as SIMULATED', () => {
-  assert.equal(getProvenanceStatus(SIMULATED_PROVENANCE, { now: NOW }), 'SIMULATED');
+  assert.equal(getProvenanceStatus(SIMULATED_PROVENANCE), 'SIMULATED');
 });
 
-test('missing provenance fails closed as UNVERIFIED', () => {
-  assert.equal(getProvenanceStatus(undefined, { now: NOW }), 'UNVERIFIED');
-  assert.equal(getProvenanceStatus({ state: 'LIVE-VERIFIED' }, { now: NOW }), 'UNVERIFIED');
+test('missing or malformed provenance fails closed as UNVERIFIED', () => {
+  assert.equal(getProvenanceStatus(undefined), 'UNVERIFIED');
+  assert.equal(getProvenanceStatus({ state: 'UNKNOWN' }), 'UNVERIFIED');
 });
 
-test('live evidence requires a source, evidence reference, observation time and verifier', () => {
-  assert.equal(getProvenanceStatus(verifiedEvidence, { now: NOW }), 'LIVE-VERIFIED');
-
-  const missingVerifier = { ...verifiedEvidence, verifier: '' };
-  assert.equal(getProvenanceStatus(missingVerifier, { now: NOW }), 'UNVERIFIED');
+test('a frontend-only LIVE-VERIFIED claim remains UNVERIFIED even with metadata', () => {
+  assert.equal(getProvenanceStatus(claimedLiveEvidence), 'UNVERIFIED');
 });
 
-test('future or contradictory timestamps fail closed', () => {
+test('a frontend-only LIVE-VERIFIED claim cannot be promoted by incomplete metadata', () => {
+  const incomplete = { ...claimedLiveEvidence, verifier: '' };
+  assert.equal(getProvenanceStatus(incomplete), 'UNVERIFIED');
+});
+
+test('future or contradictory timestamps do not change the fail-closed result', () => {
   const futureObservation = {
-    ...verifiedEvidence,
+    ...claimedLiveEvidence,
     observedAt: '2026-12-22T10:00:00.000Z',
   };
   const verificationBeforeObservation = {
-    ...verifiedEvidence,
+    ...claimedLiveEvidence,
     observedAt: '2026-12-22T08:40:00.000Z',
     verifiedAt: '2026-12-22T08:30:00.000Z',
   };
 
-  assert.equal(getProvenanceStatus(futureObservation, { now: NOW }), 'UNVERIFIED');
-  assert.equal(getProvenanceStatus(verificationBeforeObservation, { now: NOW }), 'UNVERIFIED');
-});
-
-test('old live evidence is marked STALE instead of remaining verified', () => {
-  assert.equal(
-    getProvenanceStatus(verifiedEvidence, { now: NOW, maxAgeMs: 10 * 60 * 1000 }),
-    'STALE',
-  );
+  assert.equal(getProvenanceStatus(futureObservation), 'UNVERIFIED');
+  assert.equal(getProvenanceStatus(verificationBeforeObservation), 'UNVERIFIED');
 });
 
 test('non-live evidence states are preserved without being promoted to verified', () => {
   for (const state of ['REPORTED', 'PROPOSED', 'STALE', 'UNAVAILABLE']) {
-    assert.equal(getProvenanceStatus({ state }, { now: NOW }), state);
+    assert.equal(getProvenanceStatus({ state }), state);
   }
 });
