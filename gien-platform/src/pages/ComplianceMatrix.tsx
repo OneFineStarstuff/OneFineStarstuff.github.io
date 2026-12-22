@@ -28,7 +28,7 @@ export default function ComplianceMatrix() {
       id: f.id, name: f.name, status: f.status,
       controls: f.controls, total: f.total,
       oscalSsp: f.oscalSsp, oscalAr: f.oscalAr,
-      opaViolations: f.opaViolations, opaWarnings: f.opaWarnings,
+      opaViolations: f.opaViolations, opaWarnings: f.opaWarnings, provenance: f.provenance.state,
     }))), 'text/csv');
   };
 
@@ -48,7 +48,7 @@ export default function ComplianceMatrix() {
             ))}
           </div>
           <div className="flex flex-wrap gap-1 ml-auto">
-            {(['all', 'COMPLIANT', 'PARTIAL', 'NON-COMPLIANT', 'PENDING'] as const).map(s => (
+            {(['all', 'SIMULATED', 'COMPLIANT', 'PARTIAL', 'NON-COMPLIANT', 'PENDING'] as const).map(s => (
               <button key={s} onClick={() => setStatusFilter(s)} className={'text-xs px-2 py-1 rounded border ' + (statusFilter === s ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'border-slate-300 dark:border-slate-700')}>
                 {s === 'all' ? 'All statuses' : s}
               </button>
@@ -63,10 +63,10 @@ export default function ComplianceMatrix() {
               <tr className="text-left border-b border-slate-200 dark:border-slate-800">
                 <th className="py-2 pr-3">Framework</th>
                 <th className="py-2 pr-3">Status</th>
-                <th className="py-2 pr-3">Controls</th>
-                <th className="py-2 pr-3">OSCAL</th>
-                <th className="py-2 pr-3">OPA</th>
-                <th className="py-2 pr-3">Last assessed</th>
+                <th className="py-2 pr-3">Fixture coverage</th>
+                <th className="py-2 pr-3">Fixture OSCAL flags</th>
+                <th className="py-2 pr-3">Fixture OPA values</th>
+                <th className="py-2 pr-3">Fixture baseline date</th>
               </tr>
             </thead>
             <tbody>
@@ -77,7 +77,7 @@ export default function ComplianceMatrix() {
                     <div className="text-xs text-slate-500">{f.family}</div>
                   </td>
                   <td className="py-2 pr-3">
-                    <span className={'text-xs px-2 py-0.5 rounded ' + (f.status === 'COMPLIANT' ? 'bg-emerald-100 text-emerald-800' : f.status === 'PARTIAL' ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-800')}>
+                    <span className={'text-xs px-2 py-0.5 rounded ' + (f.status === 'SIMULATED' ? 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200' : f.status === 'COMPLIANT' ? 'bg-emerald-100 text-emerald-800' : f.status === 'PARTIAL' ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-800')}>
                       {f.status}
                     </span>
                   </td>
