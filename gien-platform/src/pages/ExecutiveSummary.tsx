@@ -19,12 +19,12 @@ export default function ExecutiveSummary() {
           </div>
         </Card>
         <Card title="GIEN-ZTAI-02">
-          <div className="text-lg font-semibold">100% closed</div>
-          <div className="text-xs text-slate-500">25 / 25 findings remediated</div>
+          <div className="text-lg font-semibold">SIMULATED — 100% marked closed</div>
+          <div className="text-xs text-slate-500">Fixture count only · no remediation system is connected</div>
         </Card>
         <Card title="Constitutional invariants">
-          <div className="text-lg font-semibold">0 violations</div>
-          <div className="text-xs text-slate-500">TLA+ proofs · Δ_constitution = 0.00</div>
+          <div className="text-lg font-semibold">SIMULATED — 0 violations</div>
+          <div className="text-xs text-slate-500">Illustrative fixture · no live proof verifier is connected</div>
         </Card>
       </div>
 
@@ -42,9 +42,9 @@ export default function ExecutiveSummary() {
       <div className="grid md:grid-cols-2 gap-4">
         <Card title="Top items this window">
           <ul className="space-y-2 text-sm">
-            <li className="flex gap-2"><Activity className="w-4 h-4 shrink-0 text-emerald-600 mt-0.5" />ZTAI-02 fully closed (25/25). Program transitions to maintenance.</li>
-            <li className="flex gap-2"><AlertTriangle className="w-4 h-4 shrink-0 text-amber-600 mt-0.5" />SCP v3.0 bundle derivation ran 4 min over SLA. No data loss.</li>
-            <li className="flex gap-2"><Activity className="w-4 h-4 shrink-0 text-emerald-600 mt-0.5" />vkFMv3 verification-key rotation fully propagated.</li>
+            <li className="flex gap-2"><Activity className="w-4 h-4 shrink-0 text-emerald-600 mt-0.5" />SIMULATED: ZTAI-02 fixture marks 25/25 findings closed; no live remediation feed is connected.</li>
+            <li className="flex gap-2"><AlertTriangle className="w-4 h-4 shrink-0 text-amber-600 mt-0.5" />SIMULATED: SCP v3.0 fixture records a 4-minute SLA overrun; no live event feed is connected.</li>
+            <li className="flex gap-2"><Activity className="w-4 h-4 shrink-0 text-emerald-600 mt-0.5" />SIMULATED: vkFMv3 fixture marks rotation as propagated; no production key service is connected.</li>
           </ul>
         </Card>
         <Card title="Open AMBER domains">
@@ -64,10 +64,10 @@ export default function ExecutiveSummary() {
       <Disclosure min="engineering">
         <Card title="Engineering rollup">
           <div className="grid sm:grid-cols-2 gap-3 text-sm">
-            <div>Frameworks COMPLIANT: {frameworks.filter(f => f.status === 'COMPLIANT').length}/{frameworks.length}</div>
+            <div>Framework rows: {frameworks.length} SIMULATED fixtures</div>
             <div>OPA violations: {frameworks.reduce((s, f) => s + f.opaViolations, 0)}</div>
-            <div>OSCAL SSP/AR: all validated</div>
-            <div>Merkle root: sha3-512:62af…d18c</div>
+            <div>OSCAL SSP/AR: fixture flags only · not validated</div>
+            <div>Merkle example: static placeholder · not independently verified</div>
           </div>
         </Card>
       </Disclosure>
