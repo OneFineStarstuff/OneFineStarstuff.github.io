@@ -43,6 +43,92 @@ function buildSections(opts: {
   return sections;
 }
 
+type FrameworkFilter = 'all' | 'ai' | 'financial' | 'operational' | 'privacy' | 'fictional';
+
+interface ExportConfigurationProps {
+  audience: Role;
+  setAudience: (value: Role) => void;
+  layer: Layer;
+  setLayer: (value: Layer) => void;
+  classification: Classification;
+  setClassification: (value: Classification) => void;
+  includeTelemetry: boolean;
+  setIncludeTelemetry: (value: boolean) => void;
+  includeCompliance: boolean;
+  setIncludeCompliance: (value: boolean) => void;
+  includeDomains: boolean;
+  setIncludeDomains: (value: boolean) => void;
+  frameworksFilter: FrameworkFilter;
+  setFrameworksFilter: (value: FrameworkFilter) => void;
+  downloadMd: () => void;
+  printPdf: () => void;
+}
+
+function ExportConfiguration(props: ExportConfigurationProps) {
+  return (
+    <Card title="Configuration">
+      <div className="space-y-3 text-sm">
+        <label className="block">
+          <span className="text-slate-500">Audience</span>
+          <select value={props.audience} onChange={e => props.setAudience(e.target.value as Role)} className="mt-1 w-full border rounded px-2 py-1 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
+            <option value="regulator">Regulator</option>
+            <option value="executive">Executive</option>
+            <option value="college">Supervisory College</option>
+            <option value="educational">Educational</option>
+          </select>
+        </label>
+        <label className="block">
+          <span className="text-slate-500">Layer</span>
+          <select value={props.layer} onChange={e => props.setLayer(e.target.value as Layer)} className="mt-1 w-full border rounded px-2 py-1 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
+            <option value="executive">Executive</option>
+            <option value="engineering">Engineering</option>
+            <option value="crypto">Cryptographic</option>
+          </select>
+        </label>
+        <label className="block">
+          <span className="text-slate-500">Classification</span>
+          <select value={props.classification} onChange={e => props.setClassification(e.target.value as Classification)} className="mt-1 w-full border rounded px-2 py-1 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
+            <option>UNCLASSIFIED</option>
+            <option>RESTRICTED</option>
+            <option>CONFIDENTIAL</option>
+            <option>TREATY-GRADE</option>
+          </select>
+        </label>
+        <div className="space-y-1">
+          <label className="flex items-center gap-2"><input type="checkbox" checked={props.includeTelemetry} onChange={e => props.setIncludeTelemetry(e.target.checked)} /> Include systemic risk telemetry</label>
+          <label className="flex items-center gap-2"><input type="checkbox" checked={props.includeCompliance} onChange={e => props.setIncludeCompliance(e.target.checked)} /> Include compliance matrix</label>
+          <label className="flex items-center gap-2"><input type="checkbox" checked={props.includeDomains} onChange={e => props.setIncludeDomains(e.target.checked)} /> Include control domains</label>
+        </div>
+        <label className="block">
+          <span className="text-slate-500">Framework filter</span>
+          <select value={props.frameworksFilter} onChange={e => props.setFrameworksFilter(e.target.value as FrameworkFilter)} className="mt-1 w-full border rounded px-2 py-1 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
+            <option value="all">All families</option>
+            <option value="ai">AI governance</option>
+            <option value="financial">Financial</option>
+            <option value="operational">Operational</option>
+            <option value="privacy">Privacy</option>
+            <option value="fictional">Fictional / Treaty</option>
+          </select>
+        </label>
+        <div className="flex gap-2 pt-2">
+          <button onClick={props.downloadMd} className="px-3 py-1.5 text-sm rounded bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">Download Markdown</button>
+          <button onClick={props.printPdf} className="px-3 py-1.5 text-sm rounded bg-sky-600 text-white">Print / PDF</button>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+function ExportPreview({ sections, document }: { sections: Section[]; document: string }) {
+  return (
+    <Card title="Preview">
+      <pre className="text-xs font-mono whitespace-pre-wrap max-h-[60vh] overflow-y-auto bg-slate-50 dark:bg-slate-900 p-3 rounded">
+        {sections.length === 0 ? 'Select at least one section to include.' : document}
+      </pre>
+    </Card>
+  );
+}
+
 export default function RegulatorExport() {
   const { push } = useToast();
   const [audience, setAudience] = useState<Role>('regulator');
@@ -85,58 +171,25 @@ export default function RegulatorExport() {
   return (
     <Page title="Simulation Dossier Export" subtitle="Build a clearly labeled synthetic scenario dossier for download or print">
       <div className="grid md:grid-cols-2 gap-4">
-        <Card title="Configuration">
-          <div className="space-y-3 text-sm">
-            <label className="block">
-              <span className="text-slate-500">Audience</span>
-              <select value={audience} onChange={e => setAudience(e.target.value as Role)} className="mt-1 w-full border rounded px-2 py-1 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
-                <option value="regulator">Regulator</option>
-                <option value="executive">Executive</option>
-                <option value="college">Supervisory College</option>
-                <option value="educational">Educational</option>
-              </select>
-            </label>
-            <label className="block">
-              <span className="text-slate-500">Layer</span>
-              <select value={layer} onChange={e => setLayer(e.target.value as Layer)} className="mt-1 w-full border rounded px-2 py-1 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
-                <option value="executive">Executive</option>
-                <option value="engineering">Engineering</option>
-                <option value="crypto">Cryptographic</option>
-              </select>
-            </label>
-            <label className="block">
-              <span className="text-slate-500">Classification</span>
-              <select value={classification} onChange={e => setClassification(e.target.value as Classification)} className="mt-1 w-full border rounded px-2 py-1 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
-                <option>UNCLASSIFIED</option><option>RESTRICTED</option><option>CONFIDENTIAL</option><option>TREATY-GRADE</option>
-              </select>
-            </label>
-            <div className="space-y-1">
-              <label className="flex items-center gap-2"><input type="checkbox" checked={includeTelemetry} onChange={e => setIncludeTelemetry(e.target.checked)} /> Include systemic risk telemetry</label>
-              <label className="flex items-center gap-2"><input type="checkbox" checked={includeCompliance} onChange={e => setIncludeCompliance(e.target.checked)} /> Include compliance matrix</label>
-              <label className="flex items-center gap-2"><input type="checkbox" checked={includeDomains} onChange={e => setIncludeDomains(e.target.checked)} /> Include control domains</label>
-            </div>
-            <label className="block">
-              <span className="text-slate-500">Framework filter</span>
-              <select value={frameworksFilter} onChange={e => setFrameworksFilter(e.target.value as 'all' | 'ai' | 'financial' | 'operational' | 'privacy' | 'fictional')} className="mt-1 w-full border rounded px-2 py-1 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
-                <option value="all">All families</option>
-                <option value="ai">AI governance</option>
-                <option value="financial">Financial</option>
-                <option value="operational">Operational</option>
-                <option value="privacy">Privacy</option>
-                <option value="fictional">Fictional / Treaty</option>
-              </select>
-            </label>
-            <div className="flex gap-2 pt-2">
-              <button onClick={downloadMd} className="px-3 py-1.5 text-sm rounded bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">Download Markdown</button>
-              <button onClick={printPdf} className="px-3 py-1.5 text-sm rounded bg-sky-600 text-white">Print / PDF</button>
-            </div>
-          </div>
-        </Card>
-        <Card title="Preview">
-          <pre className="text-xs font-mono whitespace-pre-wrap max-h-[60vh] overflow-y-auto bg-slate-50 dark:bg-slate-900 p-3 rounded">
-{sections.length === 0 ? 'Select at least one section to include.' : doc}
-          </pre>
-        </Card>
+        <ExportConfiguration
+          audience={audience}
+          setAudience={setAudience}
+          layer={layer}
+          setLayer={setLayer}
+          classification={classification}
+          setClassification={setClassification}
+          includeTelemetry={includeTelemetry}
+          setIncludeTelemetry={setIncludeTelemetry}
+          includeCompliance={includeCompliance}
+          setIncludeCompliance={setIncludeCompliance}
+          includeDomains={includeDomains}
+          setIncludeDomains={setIncludeDomains}
+          frameworksFilter={frameworksFilter}
+          setFrameworksFilter={setFrameworksFilter}
+          downloadMd={downloadMd}
+          printPdf={printPdf}
+        />
+        <ExportPreview sections={sections} document={doc} />
       </div>
     </Page>
   );
