@@ -1,4 +1,5 @@
 export type InternalAudienceProfile = 'g-sifi' | 'engineer' | 'executive';
+export type InternalPresentationLayer = 'executive' | 'engineering' | 'crypto';
 export type InternalClassificationLabel =
   | 'INTERNAL-DEMO'
   | 'INTERNAL-REVIEW'
@@ -9,6 +10,8 @@ export interface InternalSimulationReportMetadata {
   artifactType: 'GIEN_INTERNAL_SIMULATION_REPORT';
   audienceScope: 'INTERNAL_ONLY';
   audienceProfile: InternalAudienceProfile;
+  presentationLayer: InternalPresentationLayer;
+  presentationLayerSemantics: string;
   classificationLabel: InternalClassificationLabel;
   classificationSemantics: string;
   dataStatus: 'SIMULATED';
@@ -21,6 +24,7 @@ export interface InternalSimulationReportMetadata {
 export declare function createInternalSimulationReportMetadata(input?: {
   generatedAt?: string;
   audienceProfile?: InternalAudienceProfile;
+  presentationLayer?: InternalPresentationLayer;
   classificationLabel?: InternalClassificationLabel;
   sourceId?: string;
 }): Readonly<InternalSimulationReportMetadata>;

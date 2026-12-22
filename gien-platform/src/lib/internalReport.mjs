@@ -4,7 +4,8 @@ const CLASSIFICATION_LABELS = new Set([
   'INTERNAL-REVIEW',
   'SYNTHETIC-ONLY',
 ]);
-const ISO_UTC_TIMESTAMP = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/;
+const PRESENTATION_LAYERS = new Set(['executive', 'engineering', 'crypto']);
+const ISO_UTC_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 
 function isCanonicalUtcTimestamp(value) {
   if (typeof value !== 'string' || !ISO_UTC_TIMESTAMP.test(value)) return false;
@@ -15,6 +16,7 @@ function isCanonicalUtcTimestamp(value) {
 export function createInternalSimulationReportMetadata({
   generatedAt = new Date().toISOString(),
   audienceProfile = 'executive',
+  presentationLayer = 'executive',
   classificationLabel = 'INTERNAL-REVIEW',
   sourceId = 'bundled-fixture-corpus',
 } = {}) {
@@ -23,6 +25,9 @@ export function createInternalSimulationReportMetadata({
   }
   if (!AUDIENCE_PROFILES.has(audienceProfile)) {
     throw new TypeError('audienceProfile must be an internal review profile');
+  }
+  if (!PRESENTATION_LAYERS.has(presentationLayer)) {
+    throw new TypeError('presentationLayer must be a supported descriptive layer');
   }
   if (!CLASSIFICATION_LABELS.has(classificationLabel)) {
     throw new TypeError('classificationLabel must be an internal display label');
@@ -36,6 +41,8 @@ export function createInternalSimulationReportMetadata({
     artifactType: 'GIEN_INTERNAL_SIMULATION_REPORT',
     audienceScope: 'INTERNAL_ONLY',
     audienceProfile,
+    presentationLayer,
+    presentationLayerSemantics: 'Descriptive label only; it does not filter or redact report content.',
     classificationLabel,
     classificationSemantics:
       'Display label only; it does not enforce authorization, access control, or redaction.',

@@ -15,17 +15,20 @@ test('creates internal-only metadata and does not invent an observation window',
   assert.equal(metadata.generatedAt, generatedAt);
   assert.equal(metadata.reportingWindow, null);
   assert.deepEqual(metadata.sourceIds, ['bundled-fixture-corpus']);
+  assert.equal(metadata.presentationLayer, 'executive');
+  assert.match(metadata.presentationLayerSemantics, /does not filter or redact/i);
   assert.match(metadata.classificationSemantics, /does not enforce authorization/i);
   assert.match(metadata.disclaimer, /not .* regulatory submission/i);
   assert.ok(Object.isFrozen(metadata));
   assert.ok(Object.isFrozen(metadata.sourceIds));
 });
 
-test('allows only internal review profiles and document labels', () => {
+test('allows only internal review profiles, supported layers, and document labels', () => {
   assert.equal(
     createInternalSimulationReportMetadata({
       generatedAt,
       audienceProfile: 'engineer',
+      presentationLayer: 'crypto',
       classificationLabel: 'SYNTHETIC-ONLY',
     }).audienceProfile,
     'engineer',
@@ -33,6 +36,10 @@ test('allows only internal review profiles and document labels', () => {
   assert.throws(
     () => createInternalSimulationReportMetadata({ generatedAt, audienceProfile: 'regulator' }),
     /internal review profile/,
+  );
+  assert.throws(
+    () => createInternalSimulationReportMetadata({ generatedAt, presentationLayer: 'redacted' }),
+    /supported descriptive layer/,
   );
   assert.throws(
     () => createInternalSimulationReportMetadata({ generatedAt, classificationLabel: 'CONFIDENTIAL' }),

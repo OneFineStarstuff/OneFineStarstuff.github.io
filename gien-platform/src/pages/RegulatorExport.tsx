@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { Page, Card, download } from '../components/ui';
 import { useToast } from '../contexts';
 import { riskIndices, frameworks, domains } from '../data';
-import type { Layer } from '../types';
 import {
   createInternalSimulationReportMetadata,
   escapeHtml,
@@ -10,6 +9,7 @@ import {
 import type {
   InternalAudienceProfile,
   InternalClassificationLabel,
+  InternalPresentationLayer,
 } from '../lib/internalReport.mjs';
 
 type Section = { title: string; abstract: string; content: string };
@@ -18,6 +18,12 @@ const AUDIENCE_LABELS: Record<InternalAudienceProfile, string> = {
   'g-sifi': 'G-SIFI / LFI internal review',
   engineer: 'Governance engineering',
   executive: 'Executive review',
+};
+
+const LAYER_LABELS: Record<InternalPresentationLayer, string> = {
+  executive: 'Executive',
+  engineering: 'Engineering',
+  crypto: 'Cryptographic',
 };
 
 function buildSections(opts: {
@@ -65,6 +71,7 @@ function buildMarkdownHeader(metadata: ReturnType<typeof createInternalSimulatio
     '',
     `Audience scope: ${metadata.audienceScope}`,
     `Internal review profile: ${AUDIENCE_LABELS[metadata.audienceProfile]}`,
+    `Presentation layer: ${LAYER_LABELS[metadata.presentationLayer]} (descriptive only; does not filter or redact content)`,
     `Document label: ${metadata.classificationLabel} (display only; does not enforce access control, authorization, or redaction)`,
     `Data status: ${metadata.dataStatus}`,
     `Source ID: ${metadata.sourceIds.join(', ')}`,
@@ -80,7 +87,7 @@ function buildMarkdownHeader(metadata: ReturnType<typeof createInternalSimulatio
 export default function RegulatorExport() {
   const { push } = useToast();
   const [audienceProfile, setAudienceProfile] = useState<InternalAudienceProfile>('executive');
-  const [layer, setLayer] = useState<Layer>('executive');
+  const [presentationLayer, setPresentationLayer] = useState<InternalPresentationLayer>('executive');
   const [classificationLabel, setClassificationLabel] = useState<InternalClassificationLabel>('INTERNAL-REVIEW');
   const [includeTelemetry, setIncludeTelemetry] = useState(true);
   const [includeCompliance, setIncludeCompliance] = useState(true);
@@ -100,6 +107,7 @@ export default function RegulatorExport() {
   const createMetadata = () => createInternalSimulationReportMetadata({
     generatedAt: new Date().toISOString(),
     audienceProfile,
+    presentationLayer,
     classificationLabel,
   });
 
@@ -123,6 +131,7 @@ export default function RegulatorExport() {
       <div class="wm">SIMULATED — INTERNAL ONLY — NOT A REGULATORY SUBMISSION</div>
       <h1>GIEN Internal Simulation Report</h1>
       <p>Audience scope: ${escapeHtml(metadata.audienceScope)} · Internal review profile: ${escapeHtml(AUDIENCE_LABELS[metadata.audienceProfile])}</p>
+      <p>Presentation layer: ${escapeHtml(LAYER_LABELS[metadata.presentationLayer])} (descriptive only; does not filter or redact content)</p>
       <p>Document label: ${escapeHtml(metadata.classificationLabel)} (display only; not access control, authorization, or redaction)</p>
       <p>Data status: ${escapeHtml(metadata.dataStatus)} · Source ID: ${escapeHtml(metadata.sourceIds.join(', '))}</p>
       <p>Generated at: ${escapeHtml(metadata.generatedAt)}</p>
@@ -138,7 +147,7 @@ export default function RegulatorExport() {
   return (
     <Page title="Internal Simulation Export" subtitle="Generate internal-only fixture documents; no external circulation or regulatory submission">
       <div className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200 mb-4">
-        <strong>SIMULATED / INTERNAL ONLY.</strong> Audience profile and document label are descriptive metadata only. They do not provide authorization, access control, confidentiality, or redaction. Exported reports contain static fixtures and are not regulatory submissions.
+        <strong>SIMULATED / INTERNAL ONLY.</strong> Audience profile, presentation layer, and document label are descriptive metadata only. They do not provide authorization, access control, confidentiality, or redaction. Exported reports contain static fixtures and are not regulatory submissions.
       </div>
       <div className="grid md:grid-cols-2 gap-4">
         <Card title="Configuration">
@@ -152,8 +161,8 @@ export default function RegulatorExport() {
               </select>
             </label>
             <label className="block">
-              <span className="text-slate-500">Layer</span>
-              <select value={layer} onChange={e => setLayer(e.target.value as Layer)} className="mt-1 w-full border rounded px-2 py-1 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
+              <span className="text-slate-500">Presentation layer (descriptive only)</span>
+              <select value={presentationLayer} onChange={e => setPresentationLayer(e.target.value as InternalPresentationLayer)} className="mt-1 w-full border rounded px-2 py-1 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
                 <option value="executive">Executive</option>
                 <option value="engineering">Engineering</option>
                 <option value="crypto">Cryptographic</option>
