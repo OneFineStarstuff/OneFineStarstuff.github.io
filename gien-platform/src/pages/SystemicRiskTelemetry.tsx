@@ -23,7 +23,7 @@ export default function SystemicRiskTelemetry() {
     download('risk-indices-simulated-fixture.csv', toCsv(rows), 'text/csv');
   };
   const exportJson = () => {
-    const snapshot = { data_status: 'SIMULATED', fixture_baseline_date: '2026-10-26', source: 'bundled deterministic demonstration fixtures', indices: riskIndices.map(r => ({ id: r.id, value: r.value, delta: r.delta, severity: severityFor(r.value, r.thresholds), fictional: r.fictional })) };
+    const snapshot = { data_status: 'SIMULATED', fixture_baseline_date: '2026-10-26', source: 'bundled deterministic demonstration fixtures', indices: riskIndices.map(r => ({ id: r.id, value: r.value, delta: r.delta, severity: severityFor(r.value, r.thresholds), fictional: r.fictional, provenance: getProvenanceStatus(r.provenance) })) };
     download('risk-indices-simulated-fixture.json', JSON.stringify(snapshot, null, 2), 'application/json');
   };
 
