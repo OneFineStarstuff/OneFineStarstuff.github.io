@@ -1,23 +1,30 @@
 export type ProvenanceStatus =
   | 'SIMULATED'
-  | 'LIVE-VERIFIED'
   | 'REPORTED'
-  | 'PROPOSED'
+  | 'LIVE_VERIFIED'
+  | 'UNVERIFIED'
   | 'STALE'
-  | 'UNAVAILABLE'
-  | 'UNVERIFIED';
+  | 'UNAVAILABLE';
 
 export interface DataProvenance {
-  state: ProvenanceStatus;
-  source: string;
-  evidenceRef: string | null;
+  status: ProvenanceStatus;
+  sourceId: string | null;
   observedAt: string | null;
-  verifiedAt: string | null;
-  verifier: string | null;
+  receivedAt: string | null;
+  verificationId: string | null;
+  verificationMethod: string | null;
+  freshnessDeadline: string | null;
+  reason: string;
 }
 
 export const SIMULATED_PROVENANCE: Readonly<DataProvenance>;
 
+export function resolveProvenanceStatus(
+  provenance: Partial<DataProvenance> | null | undefined,
+  now?: Date | string,
+): ProvenanceStatus;
+
 export function getProvenanceStatus(
   provenance: Partial<DataProvenance> | null | undefined,
+  now?: Date | string,
 ): ProvenanceStatus;
