@@ -1,3 +1,4 @@
+---
 name: GIEN Platform CI
 
 on:
@@ -40,8 +41,11 @@ jobs:
         run: |
           npm run dev -- --port 4173 --strictPort > /tmp/vite-dev.log 2>&1 &
           DEV_PID=$!
+          trap 'kill "$DEV_PID" 2>/dev/null || true' EXIT
           ok=0
-          for i in $(seq 1 30); do
+          attempt=0
+          while [ "$attempt" -lt 30 ]; do
+            attempt=$((attempt + 1))
             sleep 1
             if curl -sf http://localhost:4173/ > /dev/null; then
               ok=1
@@ -49,7 +53,6 @@ jobs:
             fi
           done
           cat /tmp/vite-dev.log
-          kill $DEV_PID 2>/dev/null || true
           if [ "$ok" -ne 1 ]; then
             echo "vite dev server did not respond on http://localhost:4173"
             exit 1
