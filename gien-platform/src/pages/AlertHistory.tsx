@@ -8,7 +8,7 @@ export default function AlertHistory() {
   const [onlyUnack, setOnlyUnack] = useState(false);
   const filtered = alerts.filter(a => (severity === 'all' || a.severity === severity) && (!onlyUnack || !a.acknowledged));
 
-  const exportCsv = () => download('alerts.csv', toCsv(filtered.map(a => ({ ...a }))), 'text/csv');
+  const exportCsv = () => download('alerts.csv', toCsv(filtered.map(a => ({ id: a.id, ts: a.ts, severity: a.severity, source: a.source, message: a.message, acknowledged: a.acknowledged, provenance: a.provenance.status }))), 'text/csv');
 
   return (
     <Page title="Alert History" subtitle="Unified alert log with severity filtering and CSV export">
