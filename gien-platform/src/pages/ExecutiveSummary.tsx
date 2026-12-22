@@ -7,7 +7,7 @@ export default function ExecutiveSummary() {
   const headline = riskIndices.slice(0, 5);
   const ambers = domains.filter(d => d.status !== 'GREEN');
   return (
-    <Page title="Executive Summary" subtitle="24-hour supervisory briefing · window ending 2026-10-26 09:00 UTC">
+    <Page title="Executive Summary" subtitle="Historical demonstration fixture · baseline 2026-10-26 · not a current 24-hour observation">
       <div className="grid md:grid-cols-3 gap-4">
         <Card title="Overall posture">
           <div className="flex items-center gap-3">
