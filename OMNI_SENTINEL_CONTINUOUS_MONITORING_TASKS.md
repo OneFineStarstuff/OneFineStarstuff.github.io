@@ -125,9 +125,13 @@ the ladder.
   [Python CI](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50845635406),
   [Deno](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50845635298)
   and [Sentinel Governance Gates](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/actions/runs/50845635444).
-  The 2026-12-18 snapshot (45afcd32) is historical. These commit-associated results
-  do not establish that every external quality provider,
-  pull-request head or deployment target passed.
+  The 2026-12-18 snapshot commit
+  45afcd3220a37f50ae5bbaac61cdd3efa6b79f3c recorded 14 completed successful
+  push-event workflow runs across 12 distinct workflow names. This is a
+  historical CI record for that commit only. These commit-associated results
+  do not establish that every external quality provider, later pull-request
+  head or deployment target passed; they do not establish live telemetry,
+  production WORM retention or regulatory compliance.
 - Frequency: per push and per PR.
 - Telemetry sources: workflow run results, check runs on the head
   commit.
