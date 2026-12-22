@@ -28,7 +28,7 @@ export default function ComplianceMatrix() {
       id: f.id, name: f.name, status: f.status,
       controls: f.controls, total: f.total,
       oscalSsp: f.oscalSsp, oscalAr: f.oscalAr,
-      opaViolations: f.opaViolations, opaWarnings: f.opaWarnings, provenance: f.provenance.state,
+      opaViolations: f.opaViolations, opaWarnings: f.opaWarnings, provenance: f.provenance.status,
     }))), 'text/csv');
   };
 
