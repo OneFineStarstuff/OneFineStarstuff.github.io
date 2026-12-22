@@ -20,5 +20,4 @@ export const SIMULATED_PROVENANCE: Readonly<DataProvenance>;
 
 export function getProvenanceStatus(
   provenance: Partial<DataProvenance> | null | undefined,
-  options?: { now?: number; maxAgeMs?: number },
 ): ProvenanceStatus;
