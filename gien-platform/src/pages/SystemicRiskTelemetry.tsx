@@ -28,7 +28,7 @@ export default function SystemicRiskTelemetry() {
   };
 
   return (
-    <Page title="Systemic Risk Telemetry" subtitle="24h window ending 2026-10-27 09:00 UTC · RED band transitions open a mandatory acknowledgement flow in enterprise mode">
+    <Page title="Systemic Risk Telemetry" subtitle="Bundled synthetic risk-index fixtures · historical baseline 2026-10-26 · not a current evaluation window">
       <div className="flex flex-wrap gap-2">
         <button onClick={exportCsv} className="px-3 py-1.5 text-sm rounded bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">Export CSV</button>
         <button onClick={exportJson} className="px-3 py-1.5 text-sm rounded border border-slate-300 dark:border-slate-700">Export JSON snapshot</button>
