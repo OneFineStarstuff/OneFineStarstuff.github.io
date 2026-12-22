@@ -2,6 +2,7 @@ import React from 'react';
 import type { Severity } from '../types';
 import { useRole } from '../contexts';
 import { toCsv } from '../lib/csv.mjs';
+export { toCsv };
 
 export function Watermark() {
   return (
