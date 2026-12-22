@@ -120,7 +120,7 @@ export default function ComplianceMatrix() {
                 </span>
               ))}
             </div>
-            <p className="text-xs text-slate-500 mt-2">All twelve exhibit drafts are in supervisory college circulation; the pre-assembly tracker is carried into the Regulator Export dossier ahead of the {sgr031.assemblyDate} assembly.</p>
+            <p className="text-xs text-slate-500 mt-2">The fixture displays {sgr031.exhibitsInCirculation}/{sgr031.exhibitsTotal} sample drafts with a circulation label. This is not evidence of actual supervisory circulation or custody; the date is a historical fixture field.</p>
           </div>
         </div>
       </Card>
