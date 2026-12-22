@@ -1,5 +1,14 @@
 # Changelog
 
+## WP-201 - Dashboard, briefing, evidence, and export provenance upgrade to dossier-2026-356 (2026-12-22)
+
+- New sealed fixture src/data/dossier-2026-356.ts transcribed from GIEN-DOSSIER-2026-356 (WP-199, PR #402, merged 2026-12-22 09:51:25Z): frozen root 0x991cab96e446990c63236ab1003690ad656bd973d2d885affb8873501fd08bef, PQC signature blocks, 13 index tiles, the console domain board with dossier-356 notes, drills, and regimes. ML-DSA is labeled FIPS 204, matching the standing WP-193 corrigendum.
+- New src/data/evidence-2026-356.ts: 12 WP-096-contract evidence payloads from the sealed dossier-356 values. Inline G-SRI runs 24.2 -> 22.4 and S_sys runs 0.159 -> 0.141 across GIEN-DOSSIER-2026-338 -> -356. p(doom) stays 0.05% HELD at the kernel floor. Close 356 is the sealed Tuesday normal edition, not an interpolation. The dossier-339 point remains the flagged pre-window-close provisional filing (WP-144, runbook A-06 flag). Honesty model unchanged (root_recomputable: false; the QUOTE tile stays outside the drawer contract).
+- Dashboard stat cards updated to the dossier-356 values (G-SRI 22.4 new epoch low, 68th improving window of the last 69; TEE record held at 99.7% with the 38th window at or above 99.6% and ZTAI-02 at its 69th closed window; zkML record held at 99.5% with p99 3.4 s, DI 0.946, Stage C day 55). BriefingViewer and export provenance (gien-compliance-2026-356 / gien-drills-2026-356) follow the same sealed root. dossier-2026-355 retained as archive.
+- Evidence-boundary test updated to the WP-200 CI snapshot (commit 56d8aa9) so it no longer requires the replaced 2026-12-18 wording.
+- Fictional-simulation labeling preserved on every view and export.
+
+
 ## WP-199 - Dashboard, briefing, evidence, and export provenance upgrade to dossier-2026-355 (2026-12-21)
 
 - New sealed fixture src/data/dossier-2026-355.ts transcribed from GIEN-DOSSIER-2026-355 (WP-198, PR #397, merged 2026-12-21 09:55:28Z): frozen root 0x8bc9f7ee8ef1d6cab13c63ffe9164cd6e0901de5a98c49c80b728f3d48662f56, PQC signature blocks, 13 index tiles, the console domain board with dossier-355 notes, drills, and regimes. ML-DSA is labeled FIPS 204, matching the standing WP-193 corrigendum.
