@@ -64,11 +64,11 @@ interface ExportConfigurationProps {
   printPdf: () => void;
 }
 
+/** Collects the presentation and fixture-selection options for a dossier export. */
 function ExportConfiguration(props: ExportConfigurationProps) {
   return (
     <Card title="Configuration">
-      <div className="space-y-3 text-sm">
-        <label className="block">
+        <label className="mb-3 block text-sm">
           <span className="text-slate-500">Audience</span>
           <select value={props.audience} onChange={e => props.setAudience(e.target.value as Role)} className="mt-1 w-full border rounded px-2 py-1 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
             <option value="regulator">Regulator</option>
@@ -77,7 +77,7 @@ function ExportConfiguration(props: ExportConfigurationProps) {
             <option value="educational">Educational</option>
           </select>
         </label>
-        <label className="block">
+        <label className="mb-3 block text-sm">
           <span className="text-slate-500">Layer</span>
           <select value={props.layer} onChange={e => props.setLayer(e.target.value as Layer)} className="mt-1 w-full border rounded px-2 py-1 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
             <option value="executive">Executive</option>
@@ -85,7 +85,7 @@ function ExportConfiguration(props: ExportConfigurationProps) {
             <option value="crypto">Cryptographic</option>
           </select>
         </label>
-        <label className="block">
+        <label className="mb-3 block text-sm">
           <span className="text-slate-500">Classification</span>
           <select value={props.classification} onChange={e => props.setClassification(e.target.value as Classification)} className="mt-1 w-full border rounded px-2 py-1 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
             <option>UNCLASSIFIED</option>
@@ -94,12 +94,12 @@ function ExportConfiguration(props: ExportConfigurationProps) {
             <option>TREATY-GRADE</option>
           </select>
         </label>
-        <div className="space-y-1">
+        <div className="mb-3 space-y-1">
           <label className="flex items-center gap-2"><input type="checkbox" checked={props.includeTelemetry} onChange={e => props.setIncludeTelemetry(e.target.checked)} /> Include systemic risk telemetry</label>
           <label className="flex items-center gap-2"><input type="checkbox" checked={props.includeCompliance} onChange={e => props.setIncludeCompliance(e.target.checked)} /> Include compliance matrix</label>
           <label className="flex items-center gap-2"><input type="checkbox" checked={props.includeDomains} onChange={e => props.setIncludeDomains(e.target.checked)} /> Include control domains</label>
         </div>
-        <label className="block">
+        <label className="mb-3 block text-sm">
           <span className="text-slate-500">Framework filter</span>
           <select value={props.frameworksFilter} onChange={e => props.setFrameworksFilter(e.target.value as FrameworkFilter)} className="mt-1 w-full border rounded px-2 py-1 bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700">
             <option value="all">All families</option>
@@ -114,7 +114,6 @@ function ExportConfiguration(props: ExportConfigurationProps) {
           <button onClick={props.downloadMd} className="px-3 py-1.5 text-sm rounded bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">Download Markdown</button>
           <button onClick={props.printPdf} className="px-3 py-1.5 text-sm rounded bg-sky-600 text-white">Print / PDF</button>
         </div>
-      </div>
     </Card>
   );
 }

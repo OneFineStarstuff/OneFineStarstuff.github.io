@@ -19,6 +19,7 @@ const sgr031 = {
 
 type FamilyFilter = 'all' | Framework['family'];
 
+/** Renders the selectable framework-family filters for the reference table. */
 function FamilyFilters({ filter, onFilterChange }: { filter: FamilyFilter; onFilterChange: (value: FamilyFilter) => void }) {
   const families = ['all', 'ai', 'financial', 'operational', 'privacy', 'fictional'] as const;
 
@@ -38,6 +39,7 @@ function FamilyFilters({ filter, onFilterChange }: { filter: FamilyFilter; onFil
   );
 }
 
+/** Renders one clearly labeled, unassessed framework reference. */
 function FrameworkRow({ framework }: { framework: Framework }) {
   return (
     <tr className="border-b border-slate-100 dark:border-slate-900">
@@ -58,10 +60,10 @@ function FrameworkRow({ framework }: { framework: Framework }) {
   );
 }
 
+/** Displays the supplied framework references in an accessible table. */
 function FrameworkTable({ frameworks: rows }: { frameworks: Framework[] }) {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm">
+      <table className="block w-full overflow-x-auto text-sm">
         <caption className="sr-only">Synthetic, unassessed framework references and illustrative fixture fields</caption>
         <thead>
           <tr className="text-left border-b border-slate-200 dark:border-slate-800">
@@ -77,10 +79,10 @@ function FrameworkTable({ frameworks: rows }: { frameworks: Framework[] }) {
           {rows.map(framework => <FrameworkRow key={framework.id} framework={framework} />)}
         </tbody>
       </table>
-    </div>
   );
 }
 
+/** Presents the fictional SGR-031 exhibit fixture and its JSON export action. */
 function TreatyPreAssemblyCard({ onExport }: { onExport: () => void }) {
   return (
     <Card title="Treaty pre-assembly — SGR-031" action={
@@ -93,14 +95,12 @@ function TreatyPreAssemblyCard({ onExport }: { onExport: () => void }) {
           <p className="text-xs text-slate-500 mt-1">Scenario fixture only: pre-assembly {sgr031.preAssemblyPct}% · {sgr031.exhibitsInCirculation}/{sgr031.exhibitsTotal} sample exhibit drafts · scenario date {sgr031.assemblyDate}. This is not evidence of real circulation, supervisory review, or filing.</p>
         </div>
         <div>
-          <div className="flex flex-wrap gap-1">
-            {Array.from({ length: sgr031.exhibitsTotal }, (_, i) => (
-              <span key={i} className="text-xs px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                Draft {String(i + 1).padStart(2, '0')}
-              </span>
-            ))}
-          </div>
-          <p className="text-xs text-slate-500 mt-2">The 12 labels are illustrative draft placeholders only; no supervisory-college circulation or regulator submission is asserted.</p>
+          {Array.from({ length: sgr031.exhibitsTotal }, (_, i) => (
+            <span key={i} className="mr-1 inline-block text-xs px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+              Draft {String(i + 1).padStart(2, '0')}
+            </span>
+          ))}
+          <p className="mt-2 text-xs text-slate-500">The 12 labels are illustrative draft placeholders only; no supervisory-college circulation or regulator submission is asserted.</p>
         </div>
       </div>
     </Card>
