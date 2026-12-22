@@ -122,7 +122,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <main className="flex-1 p-4 md:p-6">{children}</main>
 
         <footer className="px-4 py-3 text-xs text-slate-500 border-t border-slate-200 dark:border-slate-800">
-          Window: 2026-10-26T09:00:00Z · Role: {role} · Layer: {layer}
+          Data: SIMULATED fixture corpus · historical baseline 2026-10-26 · Role: {role} · Layer: {layer}
         </footer>
       </div>
 
