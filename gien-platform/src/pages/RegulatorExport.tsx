@@ -60,7 +60,7 @@ export default function RegulatorExport() {
   const downloadMd = () => {
     const header = `# GIEN Simulation Fixture Export\n\n**SIMULATED — NOT LIVE TELEMETRY OR A COMPLIANCE DETERMINATION**\n\nClassification label: ${classification}\nAudience preview: ${audience}\nLayer preview: ${layer}\nFixture baseline date: 2026-10-26 (historical static fixture; not a reporting window)\n\n---\n\n`;
     download('gien-simulation-fixture-export.md', header + doc, 'text/markdown');
-    push({ severity: 'GREEN', title: 'Dossier exported', body: 'Markdown downloaded with fictional watermark intact.' });
+    push({ severity: 'GREEN', title: 'Simulation fixture exported', body: 'Markdown downloaded with simulation and provenance disclosures intact.' });
   };
 
   const printPdf = () => {
@@ -83,7 +83,7 @@ export default function RegulatorExport() {
   };
 
   return (
-    <Page title="Regulator Export" subtitle="Build a title/abstract/content dossier for download or PDF">
+    <Page title="Simulation Export Builder" subtitle="Build a labeled fixture document for internal demonstration; not a regulatory submission">
       <div className="grid md:grid-cols-2 gap-4">
         <Card title="Configuration">
           <div className="space-y-3 text-sm">
