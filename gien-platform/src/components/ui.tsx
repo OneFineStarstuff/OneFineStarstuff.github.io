@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Severity } from '../types';
 import { useRole } from '../contexts';
+import { toCsv } from '../lib/csv.mjs';
 
 export function Watermark() {
   return (
@@ -125,9 +126,3 @@ export function download(filename: string, content: string, mime = 'text/plain')
   URL.revokeObjectURL(url);
 }
 
-export function toCsv(rows: Record<string, string | number | boolean>[]): string {
-  if (rows.length === 0) return '';
-  const headers = Object.keys(rows[0]);
-  const body = rows.map(r => headers.map(h => JSON.stringify(r[h] ?? '')).join(','));
-  return [headers.join(','), ...body].join('\n');
-}
