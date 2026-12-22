@@ -63,6 +63,35 @@ test('reported evidence with malformed or contradictory timestamps fails closed'
   );
 });
 
+test('future observations and receipts fail closed', () => {
+  assert.equal(
+    resolveProvenanceStatus({
+      ...reportedEvidence,
+      observedAt: '2026-12-22T09:01:00.000Z',
+      receivedAt: '2026-12-22T09:02:00.000Z',
+    }, now),
+    'UNVERIFIED',
+  );
+
+  assert.equal(
+    resolveProvenanceStatus({
+      ...reportedEvidence,
+      receivedAt: '2026-12-22T09:01:00.000Z',
+    }, now),
+    'UNVERIFIED',
+  );
+});
+
+test('a freshness deadline before or at receipt time resolves to STALE', () => {
+  assert.equal(
+    resolveProvenanceStatus({
+      ...reportedEvidence,
+      freshnessDeadline: '2026-12-22T08:30:00.000Z',
+    }, now),
+    'STALE',
+  );
+});
+
 test('evidence past its freshness deadline resolves to STALE', () => {
   assert.equal(
     resolveProvenanceStatus({
