@@ -17,7 +17,7 @@ export interface DataProvenance {
   reason: string;
 }
 
-export const SIMULATED_PROVENANCE: Readonly<DataProvenance>;
+export const SIMULATED_PROVENANCE: Readonly<DataProvenance & { status: 'SIMULATED'; sourceId: string; reason: string }>;
 
 export function resolveProvenanceStatus(
   provenance: Partial<DataProvenance> | null | undefined,
