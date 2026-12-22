@@ -5,7 +5,7 @@ import { useRole } from '../contexts';
 export function Watermark() {
   return (
     <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider px-2 py-1 rounded border border-amber-400/50 bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300">
-      FICTIONAL / SIMULATION
+      SIMULATED FIXTURE DATA
     </span>
   );
 }
@@ -98,8 +98,8 @@ export function Sparkline({ data, width = 160, height = 36, color }: { data: num
   const step = width / Math.max(1, data.length - 1);
   const d = data.map((v, i) => `${i === 0 ? 'M' : 'L'} ${i * step} ${height - ((v - min) / span) * height}`).join(' ');
   return (
-    <svg width={width} height={height} role="img" aria-label="24h trend">
-      <title>24-hour trend</title>
+    <svg width={width} height={height} role="img" aria-label="Deterministic simulation fixture trend; no observation window">
+      <title>Deterministic simulation fixture trend</title>
       <path d={d} fill="none" stroke={color || '#3b82f6'} strokeWidth={1.75} />
     </svg>
   );
@@ -110,7 +110,7 @@ export function ComplianceProgressBar({ value, total }: { value: number; total: 
   return (
     <div className="flex items-center gap-2">
       <div className="flex-1 h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-        <div className="h-full bg-emerald-500 transition-all duration-500" style={{ width: `${pct}%` }} />
+        <div className="h-full bg-slate-500 transition-all duration-500" style={{ width: `${pct}%` }} />
       </div>
       <span className="text-xs font-mono text-slate-500 w-16 text-right">{value}/{total}</span>
     </div>
