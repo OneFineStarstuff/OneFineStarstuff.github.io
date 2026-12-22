@@ -16,18 +16,18 @@ function buildSections(opts: {
   const sections: Section[] = [];
   if (opts.includeTelemetry) {
     sections.push({
-      title: `Systemic Risk Telemetry — S_sys / G-SRI / C-SRI — 2026-10-26 — ${opts.classification}`,
-      abstract: 'Composite indices show a slight easing across all headline measures. Narrative p(doom) fields remain simulation-only.',
+      title: `SIMULATED Systemic Risk Fixtures — S_sys / G-SRI / C-SRI — baseline 2026-10-26 — ${opts.classification}`,
+      abstract: 'All index values and trend series are SIMULATED bundled fixtures. They are not observations, forecasts, or verified risk estimates.',
       content: riskIndices.map(r =>
-        `${r.label} = ${r.value.toFixed(3)} (Δ ${r.delta >= 0 ? '+' : ''}${r.delta.toFixed(3)})${r.fictional ? '  [SIMULATION FIELD]' : ''}`
+        `${r.label} = ${r.value.toFixed(3)} (Δ ${r.delta >= 0 ? '+' : ''}${r.delta.toFixed(3)}) [SIMULATED FIXTURE]`
       ).join('\n'),
     });
   }
   if (opts.includeCompliance) {
     const filtered = opts.frameworksFilter === 'all' ? frameworks : frameworks.filter(f => f.family === opts.frameworksFilter);
     sections.push({
-      title: `Cross-Jurisdictional Compliance Matrix — ${filtered.length} Frameworks — 2026-10-26 — ${opts.classification}`,
-      abstract: `${filtered.filter(f => f.status === 'COMPLIANT').length} of ${filtered.length} frameworks report COMPLIANT; ${filtered.filter(f => f.status === 'PARTIAL').length} report PARTIAL with active waiver review.`,
+      title: `SIMULATED Framework Coverage Fixtures — ${filtered.length} Frameworks — baseline 2026-10-26 — ${opts.classification}`,
+      abstract: `All ${filtered.length} framework rows are SIMULATED fixtures. Control counts and OSCAL/OPA fields are illustrative metadata and do not establish conformity or legal compliance.`,
       content: filtered.map(f =>
         `${f.name}\n  Status: ${f.status}\n  Controls: ${f.controls}/${f.total}\n  OSCAL SSP: ${f.oscalSsp} · AR: ${f.oscalAr}\n  OPA: ${f.opaViolations} violations / ${f.opaWarnings} warnings`
       ).join('\n\n'),
@@ -35,8 +35,8 @@ function buildSections(opts: {
   }
   if (opts.includeDomains) {
     sections.push({
-      title: `GIEN Control Domains 01–10 — 2026-10-26 — ${opts.classification}`,
-      abstract: 'Nine of ten domains report GREEN. Domain 07 (Compliance-as-Code) reports AMBER with an active waiver.',
+      title: `SIMULATED GIEN Control Domain Fixtures 01–10 — baseline 2026-10-26 — ${opts.classification}`,
+      abstract: 'All domain bands, risk values, and remediation counts are simulated fixture data and are not live control status.',
       content: domains.map(d => `Domain ${d.id} — ${d.name}: ${d.status} (risk ${d.risk.toFixed(2)}, ${d.openRemediations} open remediations)`).join('\n'),
     });
   }
@@ -58,8 +58,8 @@ export default function RegulatorExport() {
   const doc = sections.map(s => `<title>${s.title}</title>\n<abstract>${s.abstract}</abstract>\n<content>\n${s.content}\n</content>`).join('\n\n---\n\n');
 
   const downloadMd = () => {
-    const header = `# GIEN Dossier — FICTIONAL / SIMULATION\n\nClassification: ${classification}\nAudience: ${audience}\nLayer: ${layer}\nWindow: 2026-10-26T09:00:00Z\n\n---\n\n`;
-    download('gien-dossier-2026-10-26.md', header + doc, 'text/markdown');
+    const header = `# GIEN Simulation Fixture Export\n\n**SIMULATED — NOT LIVE TELEMETRY OR A COMPLIANCE DETERMINATION**\n\nClassification label: ${classification}\nAudience preview: ${audience}\nLayer preview: ${layer}\nFixture baseline date: 2026-10-26 (historical static fixture; not a reporting window)\n\n---\n\n`;
+    download('gien-simulation-fixture-export.md', header + doc, 'text/markdown');
     push({ severity: 'GREEN', title: 'Dossier exported', body: 'Markdown downloaded with fictional watermark intact.' });
   };
 
@@ -74,7 +74,7 @@ export default function RegulatorExport() {
       <body>
       <div class="wm">FICTIONAL / SIMULATION — NOT REGULATORY ADVICE</div>
       <h1>GIEN Dossier — ${classification}</h1>
-      <p>Audience: ${audience} · Layer: ${layer} · Window: 2026-10-26T09:00:00Z</p>
+      <p>Audience preview: ${audience} · Layer preview: ${layer} · Historical fixture baseline: 2026-10-26</p>
       ${sections.map(s => `<h2>${s.title}</h2><p><em>${s.abstract}</em></p><pre>${s.content.replace(/</g, '&lt;')}</pre>`).join('')}
       </body></html>`);
     w.document.close();
