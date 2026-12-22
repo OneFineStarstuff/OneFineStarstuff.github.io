@@ -1,22 +1,47 @@
 export type Severity = 'GREEN' | 'AMBER' | 'RED' | 'CRITICAL';
 export type Role = 'regulator' | 'g-sifi' | 'engineer' | 'executive' | 'college' | 'educational';
 export type Layer = 'executive' | 'engineering' | 'crypto';
+
 export type ProvenanceStatus =
   | 'SIMULATED'
-  | 'LIVE-VERIFIED'
   | 'REPORTED'
-  | 'PROPOSED'
+  | 'LIVE_VERIFIED'
+  | 'UNVERIFIED'
   | 'STALE'
-  | 'UNAVAILABLE'
-  | 'UNVERIFIED';
+  | 'UNAVAILABLE';
+
+export type LifecycleStatus =
+  | 'PROPOSED'
+  | 'IMPLEMENTED'
+  | 'TESTED'
+  | 'DEPLOYED';
 
 export interface DataProvenance {
-  state: ProvenanceStatus;
-  source: string;
-  evidenceRef: string | null;
+  status: ProvenanceStatus;
+  sourceId: string | null;
   observedAt: string | null;
-  verifiedAt: string | null;
-  verifier: string | null;
+  receivedAt: string | null;
+  verificationId: string | null;
+  verificationMethod: string | null;
+  freshnessDeadline: string | null;
+  reason: string;
+}
+
+export interface ReportingWindow {
+  id: string;
+  startAt: string;
+  endAt: string;
+  generatedAt: string;
+  timezone: 'UTC';
+}
+
+export interface GovernedMetric<T> {
+  id: string;
+  name: string;
+  value: T | null;
+  unit: string | null;
+  reportingWindow: ReportingWindow;
+  provenance: DataProvenance;
 }
 
 export interface RiskIndex {
@@ -38,6 +63,7 @@ export interface AlertEvent {
   source: string;
   message: string;
   acknowledged: boolean;
+  provenance: DataProvenance;
 }
 
 export interface Framework {
@@ -61,6 +87,7 @@ export interface ControlDomain {
   status: Severity;
   risk: number;
   openRemediations: number;
+  provenance: DataProvenance;
 }
 
 export interface Phase {
