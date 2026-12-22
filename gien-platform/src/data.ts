@@ -47,7 +47,7 @@ const alertFixtures: Omit<AlertEvent, 'provenance'>[] = [
   { id: 'a2', ts: '2026-10-26T02:05:00Z', severity: 'AMBER', source: 'OSCAL Waiver', message: 'HKMA AI² waiver renewed through 2027-01-31', acknowledged: true },
   { id: 'a3', ts: '2026-10-25T23:59:00Z', severity: 'GREEN', source: 'Archive Seal', message: '23:59 UTC cycle closure sealed', acknowledged: true },
   { id: 'a4', ts: '2026-10-25T18:00:00Z', severity: 'GREEN', source: 'Digital Twin', message: 'Panels 13-15 replayed byte-identically', acknowledged: true },
-  { id: 'a5', ts: '2026-10-25T08:30:00Z', severity: 'GREEN', source: 'Ledger', message: 'Merkle root sha3-512:62af…d18c validated', acknowledged: true },
+  { id: 'a5', ts: '2026-10-25T08:30:00Z', severity: 'GREEN', source: 'Ledger', message: 'Illustrative hash placeholder shown; no root was computed or validated', acknowledged: true },
 ];
 
 export const alerts: AlertEvent[] = alertFixtures.map((alert) => ({
