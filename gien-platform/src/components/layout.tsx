@@ -115,7 +115,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </button>
           </div>
           <div className="px-4 py-1 text-[10px] font-mono bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-t border-amber-200 dark:border-amber-900">
-            FICTIONAL / SIMULATION — NOT REGULATORY ADVICE — All entities, indices, treaties and cryptographic artifacts are synthetic.
+            SIMULATED FIXTURES — NO LIVE TELEMETRY OR EVIDENCE VERIFIER CONNECTED — NOT REGULATORY ADVICE.
           </div>
         </header>
 
