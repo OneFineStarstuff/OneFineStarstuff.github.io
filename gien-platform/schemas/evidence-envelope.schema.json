@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GIEN Evidence Envelope",
+  "description": "Draft-only evidence metadata contract. A digest value is supplied metadata and is not computed here. This schema does not authenticate sources, verify content bytes or signatures, authorize processing, scan privacy risks, enforce retention, or prove durable sealing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "evidenceId",
+    "source",
+    "timestamps",
+    "content",
+    "privacy",
+    "retention",
+    "lineage",
+    "verification",
+    "lifecycleStatus"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "evidenceId": {
+      "type": "string",
+      "pattern": "^evd_[a-z0-9][a-z0-9._-]{2,127}$"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "timestamps": {
+      "$ref": "#/$defs/timestamps"
+    },
+    "content": {
+      "$ref": "#/$defs/content"
+    },
+    "privacy": {
+      "$ref": "#/$defs/privacy"
+    },
+    "retention": {
+      "$ref": "#/$defs/retention"
+    },
+    "lineage": {
+      "$ref": "#/$defs/lineage"
+    },
+    "verification": {
+      "$ref": "#/$defs/verification"
+    },
+    "lifecycleStatus": {
+      "const": "DRAFT"
+    }
+  },
+  "$defs": {
+    "utcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\\\d{4}-\\\\d{2}-\\\\d{2}T\\\\d{2}:\\\\d{2}:\\\\d{2}\\\\.\\\\d{3}Z$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceSystemId",
+        "sourceRecordId",
+        "sourceRevision",
+        "sourceLocator",
+        "authorityStatus",
+        "permissionStatus"
+      ],
+      "properties": {
+        "sourceSystemId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+        },
+        "sourceRecordId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "sourceRevision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "sourceLocator": {
+          "description": "Non-secret HTTPS URL or URN. HTTPS locators may not contain userinfo, query strings, or fragments.",
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^urn:[A-Za-z0-9][A-Za-z0-9:._-]{1,255}$"
+            },
+            {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://[^/?#@]+(/[^?#]*)?$"
+            }
+          ]
+        },
+        "authorityStatus": {
+          "const": "NOT_ASSESSED"
+        },
+        "permissionStatus": {
+          "const": "NOT_ASSESSED"
+        }
+      }
+    },
+    "timestamps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observedAt",
+        "retrievedAt",
+        "processedAt"
+      ],
+      "properties": {
+        "observedAt": {
+          "$ref": "#/$defs/utcTimestamp"
+        },
+        "retrievedAt": {
+          "$ref": "#/$defs/utcTimestamp"
+        },
+        "processedAt": {
+          "$ref": "#/$defs/utcTimestamp"
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mediaType",
+        "byteLength",
+        "digestAlgorithm",
+        "digestValue"
+      ],
+      "properties": {
+        "mediaType": {
+          "type": "string",
+          "pattern": "^[a-z0-9!#$&^_.+-]+/[a-z0-9!#$&^_.+-]+$"
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "digestAlgorithm": {
+          "type": "string",
+          "enum": [
+            "SHA-256",
+            "SHA-384"
+          ]
+        },
+        "digestValue": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{64}|[a-f0-9]{96})$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "digestAlgorithm": {
+                "const": "SHA-256"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "digestValue": {
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "digestAlgorithm": {
+                "const": "SHA-384"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "digestValue": {
+                "pattern": "^[a-f0-9]{96}$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification",
+        "processingPurpose",
+        "jurisdiction",
+        "scanStatus",
+        "redactionStatus"
+      ],
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "CONFIDENTIAL",
+            "RESTRICTED"
+          ]
+        },
+        "processingPurpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "jurisdiction": {
+          "type": "string",
+          "pattern": "^(?:[A-Z]{2}|MULTI|UNKNOWN)$"
+        },
+        "scanStatus": {
+          "const": "NOT_RUN"
+        },
+        "redactionStatus": {
+          "const": "NOT_ASSESSED"
+        }
+      }
+    },
+    "retention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policyRef"
+      ],
+      "properties": {
+        "policyRef": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$"
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parentEvidenceIds",
+        "transformations"
+      ],
+      "properties": {
+        "parentEvidenceIds": {
+          "type": "array",
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^evd_[a-z0-9][a-z0-9._-]{2,127}$"
+          }
+        },
+        "transformations": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "toolId",
+              "version",
+              "executedAt"
+            ],
+            "properties": {
+              "toolId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "executedAt": {
+                "$ref": "#/$defs/utcTimestamp"
+              }
+            }
+          }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "method",
+        "receiptId",
+        "verifiedAt",
+        "reason"
+      ],
+      "properties": {
+        "status": {
+          "const": "UNVERIFIED"
+        },
+        "method": {
+          "type": "null"
+        },
+        "receiptId": {
+          "type": "null"
+        },
+        "verifiedAt": {
+          "type": "null"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

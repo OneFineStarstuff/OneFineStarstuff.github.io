@@ -6,7 +6,7 @@
 **Authentication direction:** OIDC  
 **Evidence priority:** Provenance first  
 **Record version:** 1.0.0  
-**Last updated:** 2026-12-23
+**Last updated:** 2026-12-24
 
 ## 1. Decision statement
 
@@ -54,6 +54,7 @@ A candidate must be assessed against all of the following before approval:
 - **Security:** TLS certificate validation, server-side endpoint allowlisting, egress controls, SSRF-resistant URL resolution, malware/content scanning, safe parsing, quarantine, and no browser-held source credentials.
 
 Endpoint references in the demonstrator contract must be HTTPS URLs without embedded userinfo, query strings, or fragments. Credentials belong only in opaque secret-manager references. This frontend check does not resolve DNS, enforce a hostname allowlist, prevent DNS rebinding, or authorize network egress; those controls must be implemented and tested by the future server-side adapter.
+
 - **Freshness and lineage:** source publication time, source version, observed time, retrieved time, processing time, freshness deadline, parent/derived record links, and explicit stale/unavailable outcomes.
 - **Availability and performance:** measured latency distribution, expected throughput, rate limits, retry/backoff, idempotency, outage behavior, recovery-point expectations, and replay limits.
 - **Retention and evidence custody:** lifecycle policy, deletion behavior, legal holds, object/version retention, exportability, auditability, and proof of retention configuration.
@@ -82,7 +83,7 @@ flowchart LR
 
 The browser must never hold source credentials or directly ingest privileged internal records. Source adapters must run behind a server-side trust boundary. Quarantine must precede indexing and downstream retrieval.
 
-## 6. Minimum evidence envelope to implement
+## 6. Minimum evidence envelope
 
 Every ingested object should eventually carry, at minimum:
 
@@ -97,6 +98,14 @@ Every ingested object should eventually carry, at minimum:
 - lifecycle state kept separate from provenance state.
 
 A digest is not a signature. A signature is not proof that the source is authoritative. A WORM storage setting is not proof that a particular record was successfully retained. Each assertion requires its own inspectable evidence.
+
+### 6.1 Demonstrator implementation boundary — 2026-12-24
+
+The demonstrator now defines a draft-only envelope contract in `schemas/evidence-envelope.schema.json`, with a runtime constructor and validator in `src/lib/evidenceEnvelope.mjs`. The constructor captures source revision and locator, observed/retrieved/processed timestamps, media type and byte length, a supplied SHA-256 or SHA-384 digest value, privacy classification and purpose, jurisdiction, retention-policy reference, and parent/derivation lineage.
+
+The constructor fixes source authority and permission to `NOT_ASSESSED`, privacy scanning to `NOT_RUN`, redaction to `NOT_ASSESSED`, verification to `UNVERIFIED`, and lifecycle to `DRAFT`. It rejects caller-supplied verification or lifecycle promotions and returns a detached, deeply frozen metadata object.
+
+This is a metadata contract only. The digest is validated for syntax and length but is **not calculated from content bytes**. The implementation does not fetch a source, ingest or quarantine an object, perform malware/PII scanning, make a lawful-basis decision, enforce a retention policy, calculate a Merkle root, validate a signature, provide durable storage, or prove WORM behavior. A trusted backend must independently perform those operations and issue authenticated verification receipts before any verified state is introduced.
 
 ## 7. Operational state model
 
