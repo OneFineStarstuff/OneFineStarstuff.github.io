@@ -62,3 +62,12 @@ test('the runtime constructor output stays inside the schema state boundary', ()
   assert.equal(envelope.lifecycleStatus, schema.properties.lifecycleStatus.const);
   assert.equal(envelope.source.authorityStatus, schema.$defs.source.properties.authorityStatus.const);
 });
+
+
+test('UTC timestamp schema pattern matches canonical timestamps and rejects non-timestamps', () => {
+  const timestampPattern = new RegExp(schema.$defs.utcTimestamp.pattern);
+
+  assert.equal(timestampPattern.test('2026-12-24T08:54:00.000Z'), true);
+  assert.equal(timestampPattern.test('not-a-timestamp'), false);
+  assert.equal(timestampPattern.test('2026-12-24T08:54:00Z'), false);
+});
