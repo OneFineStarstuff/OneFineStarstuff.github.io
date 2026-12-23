@@ -116,3 +116,26 @@ test('rejects non-array snapshots', () => {
     ['envelopes must be an array representing a complete snapshot'],
   );
 });
+
+
+test('rejects snapshots above the evidence-envelope count budget', () => {
+  assert.deepEqual(
+    validateEvidenceEnvelopeGraph(new Array(10_001)),
+    ['snapshot exceeds maximum of 10000 evidence envelopes'],
+  );
+});
+
+test('rejects snapshots above the total lineage-edge budget', () => {
+  const parents = Array.from(
+    { length: 100 },
+    (_, index) => `evd_missing_${String(index).padStart(3, '0')}`,
+  );
+  const envelope = makeEnvelope('evd_many_edges_001', parents);
+  const repeatedSnapshot = Array.from({ length: 1001 }, () => envelope);
+
+  assert.ok(
+    validateEvidenceEnvelopeGraph(repeatedSnapshot).includes(
+      'snapshot exceeds maximum of 100000 lineage references',
+    ),
+  );
+});
