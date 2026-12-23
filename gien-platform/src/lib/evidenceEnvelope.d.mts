@@ -81,6 +81,7 @@ export declare function validateEvidenceEnvelope(envelope: unknown): string[];
 /**
  * Validates a complete in-memory evidence snapshot for unique IDs, present
  * parents, acyclic lineage, and parent-before-child processing chronology.
+ * Snapshots are limited to 10,000 envelopes and 100,000 lineage references.
  * This is structural validation only, not persistence or cryptographic proof.
  */
 export declare function validateEvidenceEnvelopeGraph(envelopes: unknown): string[];

@@ -105,6 +105,8 @@ The demonstrator now defines a draft-only envelope contract in `schemas/evidence
 
 The constructor fixes source authority and permission to `NOT_ASSESSED`, privacy scanning to `NOT_RUN`, redaction to `NOT_ASSESSED`, verification to `UNVERIFIED`, and lifecycle to `DRAFT`. It rejects caller-supplied verification or lifecycle promotions and returns a detached, deeply frozen metadata object.
 
+The in-memory lineage snapshot validator checks uniqueness, parent closure, cycle absence, and parent-before-child processing chronology. To bound client-side validation work, it rejects snapshots above 10,000 envelopes or 100,000 total parent references; it never truncates a snapshot and reports it as valid. Larger evidence collections must be partitioned by a trusted service into complete lineage-closed snapshots before this helper is used.
+
 This is a metadata contract only. The digest is validated for syntax and length but is **not calculated from content bytes**. The implementation does not fetch a source, ingest or quarantine an object, perform malware/PII scanning, make a lawful-basis decision, enforce a retention policy, calculate a Merkle root, validate a signature, provide durable storage, or prove WORM behavior. A trusted backend must independently perform those operations and issue authenticated verification receipts before any verified state is introduced.
 
 ## 7. Operational state model

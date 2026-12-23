@@ -10,6 +10,9 @@ const DIGEST_LENGTHS = new Map([
   ['SHA-384', 96],
 ]);
 
+const MAX_EVIDENCE_ENVELOPES = 10_000;
+const MAX_LINEAGE_REFERENCES = 100_000;
+
 const INPUT_KEYS = [
   'evidenceId',
   'source',
@@ -386,10 +389,26 @@ export function validateEvidenceEnvelopeGraph(envelopes) {
     return ['envelopes must be an array representing a complete snapshot'];
   }
 
+  if (envelopes.length > MAX_EVIDENCE_ENVELOPES) {
+    return ['snapshot exceeds maximum of ' + MAX_EVIDENCE_ENVELOPES + ' evidence envelopes'];
+  }
+
   const errors = [];
   const envelopesById = new Map();
+  let lineageReferenceCount = 0;
 
   for (const [index, envelope] of envelopes.entries()) {
+    const parentIds = envelope?.lineage?.parentEvidenceIds;
+    if (Array.isArray(parentIds)) {
+      lineageReferenceCount += parentIds.length;
+      if (lineageReferenceCount > MAX_LINEAGE_REFERENCES) {
+        errors.push(
+          'snapshot exceeds maximum of ' + MAX_LINEAGE_REFERENCES + ' lineage references',
+        );
+        return errors;
+      }
+    }
+
     const envelopeErrors = validateEnvelope(envelope);
     for (const error of envelopeErrors) {
       errors.push('envelopes[' + index + ']: ' + error);
