@@ -372,3 +372,131 @@ export function createEvidenceEnvelope(input) {
 export function validateEvidenceEnvelope(envelope) {
   return validateEnvelope(envelope);
 }
+
+
+/**
+ * Validates a complete in-memory snapshot of evidence envelopes.
+ *
+ * Every referenced parent must be present in the supplied snapshot. This checks
+ * structural lineage consistency only; it does not prove that records were
+ * persisted, that sources or digests are authentic, or that signatures verify.
+ */
+export function validateEvidenceEnvelopeGraph(envelopes) {
+  if (!Array.isArray(envelopes)) {
+    return ['envelopes must be an array representing a complete snapshot'];
+  }
+
+  const errors = [];
+  const envelopesById = new Map();
+
+  for (const [index, envelope] of envelopes.entries()) {
+    const envelopeErrors = validateEnvelope(envelope);
+    for (const error of envelopeErrors) {
+      errors.push('envelopes[' + index + ']: ' + error);
+    }
+
+    const evidenceId = envelope && typeof envelope === 'object'
+      ? envelope.evidenceId
+      : null;
+    if (typeof evidenceId !== 'string' || !EVIDENCE_ID.test(evidenceId)) {
+      continue;
+    }
+    if (envelopesById.has(evidenceId)) {
+      errors.push('envelopes[' + index + '] has duplicate evidenceId: ' + evidenceId);
+      continue;
+    }
+    envelopesById.set(evidenceId, envelope);
+  }
+
+  for (const [index, envelope] of envelopes.entries()) {
+    const evidenceId = envelope && typeof envelope === 'object'
+      ? envelope.evidenceId
+      : null;
+    if (
+      typeof evidenceId !== 'string' ||
+      !EVIDENCE_ID.test(evidenceId) ||
+      envelopesById.get(evidenceId) !== envelope
+    ) {
+      continue;
+    }
+
+    const parentIds = envelope.lineage?.parentEvidenceIds;
+    if (!Array.isArray(parentIds)) continue;
+    const childProcessedAt = timestampMilliseconds(envelope.timestamps?.processedAt);
+
+    for (const parentId of parentIds) {
+      const parent = envelopesById.get(parentId);
+      if (!parent) {
+        errors.push(
+          'envelopes[' + index + '].lineage.parentEvidenceIds references missing evidenceId: ' +
+          parentId,
+        );
+        continue;
+      }
+
+      const parentProcessedAt = timestampMilliseconds(parent.timestamps?.processedAt);
+      if (
+        childProcessedAt !== null &&
+        parentProcessedAt !== null &&
+        parentProcessedAt > childProcessedAt
+      ) {
+        errors.push(
+          'envelopes[' + index + '] cannot be processed before parent ' + parentId,
+        );
+      }
+    }
+  }
+
+  // Iterative depth-first traversal avoids call-stack exhaustion on deep graphs.
+  const visitState = new Map();
+  const reportedCycles = new Set();
+
+  for (const evidenceId of envelopesById.keys()) {
+    if (visitState.get(evidenceId) === 2) continue;
+
+    visitState.set(evidenceId, 1);
+    const root = envelopesById.get(evidenceId);
+    const stack = [{
+      evidenceId,
+      parentIds: Array.isArray(root.lineage?.parentEvidenceIds)
+        ? root.lineage.parentEvidenceIds
+        : [],
+      nextParentIndex: 0,
+    }];
+
+    while (stack.length > 0) {
+      const frame = stack[stack.length - 1];
+      if (frame.nextParentIndex >= frame.parentIds.length) {
+        visitState.set(frame.evidenceId, 2);
+        stack.pop();
+        continue;
+      }
+
+      const parentId = frame.parentIds[frame.nextParentIndex];
+      frame.nextParentIndex += 1;
+      if (!envelopesById.has(parentId)) continue;
+
+      const parentState = visitState.get(parentId);
+      if (parentState === 1) {
+        if (!reportedCycles.has(parentId)) {
+          reportedCycles.add(parentId);
+          errors.push('lineage graph contains a cycle involving ' + parentId);
+        }
+        continue;
+      }
+      if (parentState === 2) continue;
+
+      const parent = envelopesById.get(parentId);
+      visitState.set(parentId, 1);
+      stack.push({
+        evidenceId: parentId,
+        parentIds: Array.isArray(parent.lineage?.parentEvidenceIds)
+          ? parent.lineage.parentEvidenceIds
+          : [],
+        nextParentIndex: 0,
+      });
+    }
+  }
+
+  return errors;
+}

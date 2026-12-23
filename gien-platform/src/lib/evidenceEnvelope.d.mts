@@ -76,3 +76,11 @@ export declare function createEvidenceEnvelope(
 
 /** Structural and demonstrator-state validation only; not cryptographic or storage verification. */
 export declare function validateEvidenceEnvelope(envelope: unknown): string[];
+
+
+/**
+ * Validates a complete in-memory evidence snapshot for unique IDs, present
+ * parents, acyclic lineage, and parent-before-child processing chronology.
+ * This is structural validation only, not persistence or cryptographic proof.
+ */
+export declare function validateEvidenceEnvelopeGraph(envelopes: unknown): string[];
