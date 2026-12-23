@@ -27,7 +27,7 @@ function isHttpsEndpoint(value) {
   if (typeof value !== 'string') return false;
   try {
     const url = new URL(value);
-    return url.protocol === 'https:' && Boolean(url.hostname) && !url.username && !url.password;
+    return url.protocol === 'https:' && Boolean(url.hostname) && !url.username && !url.password && !url.search && !url.hash;
   } catch {
     return false;
   }
@@ -97,7 +97,7 @@ export function validateSourceRegistry(registry) {
     }
     if (registry.connectorStatus === 'CONFIGURED' || registry.connectorStatus === 'CONNECTED') {
       if (!isHttpsEndpoint(registry.endpointReference)) {
-        errors.push('endpointReference must be an HTTPS URL without embedded credentials');
+        errors.push('endpointReference must be an HTTPS URL without embedded credentials, query strings, or fragments');
       }
       if (typeof registry.credentialReference !== 'string' || !SECRET_REFERENCE.test(registry.credentialReference)) {
         errors.push('credentialReference must be a secret:// vault reference, never a raw credential');

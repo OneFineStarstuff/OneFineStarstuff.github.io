@@ -52,6 +52,8 @@ A candidate must be assessed against all of the following before approval:
 - **Authorization:** least-privilege read scopes, OIDC/workload identity where supported, role separation, secret-manager references, and auditable administrative changes.
 - **Privacy and lawful processing:** documented purpose, controller/processor roles, lawful basis assessment, data minimization, special-category-data handling where relevant, retention/deletion rules, data-subject-rights process, and transfer restrictions.
 - **Security:** TLS certificate validation, server-side endpoint allowlisting, egress controls, SSRF-resistant URL resolution, malware/content scanning, safe parsing, quarantine, and no browser-held source credentials.
+
+Endpoint references in the demonstrator contract must be HTTPS URLs without embedded userinfo, query strings, or fragments. Credentials belong only in opaque secret-manager references. This frontend check does not resolve DNS, enforce a hostname allowlist, prevent DNS rebinding, or authorize network egress; those controls must be implemented and tested by the future server-side adapter.
 - **Freshness and lineage:** source publication time, source version, observed time, retrieved time, processing time, freshness deadline, parent/derived record links, and explicit stale/unavailable outcomes.
 - **Availability and performance:** measured latency distribution, expected throughput, rate limits, retry/backoff, idempotency, outage behavior, recovery-point expectations, and replay limits.
 - **Retention and evidence custody:** lifecycle policy, deletion behavior, legal holds, object/version retention, exportability, auditability, and proof of retention configuration.

@@ -34,9 +34,9 @@
       ]
     },
     "endpointReference": {
-      "description": "HTTPS endpoint without embedded username or password. Runtime validation must also reject userinfo.",
+      "description": "HTTPS endpoint without embedded username, password, query string, or fragment. Runtime validation must also reject userinfo.",
       "anyOf": [
-        { "type": "string", "format": "uri", "pattern": "^https://" },
+        { "type": "string", "format": "uri", "pattern": "^https://[^?#]+$" },
         { "type": "null" }
       ]
     },
@@ -99,7 +99,7 @@
             "if": { "properties": { "connectorStatus": { "enum": ["CONFIGURED", "CONNECTED"] } } },
             "then": {
               "properties": {
-                "endpointReference": { "type": "string", "format": "uri", "pattern": "^https://" },
+                "endpointReference": { "type": "string", "format": "uri", "pattern": "^https://[^?#]+$" },
                 "credentialReference": { "type": "string", "pattern": "^secret://[A-Za-z0-9._/-]{2,160}$" }
               }
             }

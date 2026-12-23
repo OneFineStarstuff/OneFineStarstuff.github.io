@@ -35,6 +35,25 @@ test('selected sources in CONFIGURED state require an identifier and HTTPS endpo
   assert.equal(resolveConnectorReadiness(registry), 'UNVERIFIED');
 });
 
+test('endpoint references reject query strings and fragments', () => {
+  for (const endpointReference of [
+    'https://registry.example.test/api?access_token=secret',
+    'https://registry.example.test/api#credential',
+  ]) {
+    const registry = {
+      ...clone(DEFAULT_SOURCE_REGISTRY),
+      strategyStatus: 'SELECTED',
+      connectorStatus: 'CONFIGURED',
+      sourceSystemId: 'approved-registry',
+      endpointReference,
+      credentialReference: 'secret://gien/registry-reader',
+      ingestionEnabled: false,
+    };
+    assert.ok(validateSourceRegistry(registry).some(error => error.includes('endpointReference')));
+    assert.equal(resolveConnectorReadiness(registry), 'UNVERIFIED');
+  }
+});
+
 test('ingestion remains disabled until a connector is connected', () => {
   const registry = {
     ...clone(DEFAULT_SOURCE_REGISTRY),
