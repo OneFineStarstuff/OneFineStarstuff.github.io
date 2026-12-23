@@ -27,7 +27,7 @@ function isHttpsEndpoint(value) {
   if (typeof value !== 'string') return false;
   try {
     const url = new URL(value);
-    return url.protocol === 'https:' && Boolean(url.hostname) && !url.username && !url.password && !url.search && !url.hash;
+    return url.protocol === 'https:' && Boolean(url.hostname) && !url.username && !url.password && !value.includes('?') && !value.includes('#');
   } catch {
     return false;
   }

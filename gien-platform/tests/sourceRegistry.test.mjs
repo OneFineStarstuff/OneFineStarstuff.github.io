@@ -39,6 +39,8 @@ test('endpoint references reject query strings and fragments', () => {
   for (const endpointReference of [
     'https://registry.example.test/api?access_token=secret',
     'https://registry.example.test/api#credential',
+    'https://registry.example.test/api?',
+    'https://registry.example.test/api#',
   ]) {
     const registry = {
       ...clone(DEFAULT_SOURCE_REGISTRY),
