@@ -61,12 +61,25 @@ def _is_selftest_step(step: list[str]) -> bool:
     return Path(step[1]).name.startswith("selftest_") and step[1].endswith(".py")
 
 
-def build_steps(*, json_report: bool, skip_selftest: bool, opa_bin: str = "", require_opa: bool = False) -> list[list[str]]:
+def build_steps(
+    *,
+    json_report: bool,
+    skip_selftest: bool,
+    opa_bin: str = "",
+    require_opa: bool = False,
+) -> list[list[str]]:
     steps: list[list[str]] = [
-        [sys.executable, "governance_blueprint/validation/generate_artifact_manifest.py", "--check"],
+        [
+            sys.executable,
+            "governance_blueprint/validation/generate_artifact_manifest.py",
+            "--check",
+        ],
     ]
 
-    validate_cmd = [sys.executable, "governance_blueprint/validation/validate_artifacts.py"]
+    validate_cmd = [
+        sys.executable,
+        "governance_blueprint/validation/validate_artifacts.py",
+    ]
     if json_report:
         validate_cmd.append("--json")
     if opa_bin:
@@ -75,23 +88,41 @@ def build_steps(*, json_report: bool, skip_selftest: bool, opa_bin: str = "", re
         validate_cmd.append("--require-opa")
     steps.append(validate_cmd)
 
-    steps.append([sys.executable, "governance_blueprint/validation/lint_python_sources.py"])
-    steps.append([sys.executable, "governance_blueprint/validation/validate_dashboard_links.py"])
+    steps.append(
+        [sys.executable, "governance_blueprint/validation/lint_python_sources.py"]
+    )
+    steps.append(
+        [sys.executable, "governance_blueprint/validation/validate_dashboard_links.py"]
+    )
 
     if not skip_selftest:
-        steps.append([sys.executable, "governance_blueprint/validation/selftest_validate_artifacts.py"])
-        steps.append([sys.executable, "governance_blueprint/validation/selftest_generate_artifact_manifest.py"])
-        steps.append([sys.executable, "governance_blueprint/validation/selftest_run_validation_suite.py"])
-        for selftest in _selftest_scripts():
-            steps.append([sys.executable, selftest])
+        discovered = _selftest_scripts()
+        preferred = [
+            "governance_blueprint/validation/selftest_validate_artifacts.py",
+            "governance_blueprint/validation/selftest_generate_artifact_manifest.py",
+            "governance_blueprint/validation/selftest_run_validation_suite.py",
+        ]
+        included: set[str] = set()
+        for name in preferred:
+            if name in discovered:
+                steps.append([sys.executable, name])
+                included.add(name)
+        for selftest in discovered:
+            if selftest not in included:
+                steps.append([sys.executable, selftest])
 
     return steps
 
 
-def _write_suite_report(path: Path, step_results: list[dict], validator_report: dict | None) -> None:
+def _write_suite_report(
+    path: Path, step_results: list[dict], validator_report: dict | None
+) -> None:
     payload = {
         "ok": all(step["returncode"] == 0 for step in step_results),
-        "generated_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "generated_utc": datetime.now(timezone.utc)
+        .replace(microsecond=0)
+        .isoformat()
+        .replace("+00:00", "Z"),
         "steps": step_results,
         "validator_report": validator_report,
     }
@@ -182,7 +213,9 @@ def main() -> int:
             rc = completed.returncode
             if rc == 0:
                 try:
-                    validator_payload = json.loads(report_path.read_text(encoding="utf-8"))
+                    validator_payload = json.loads(
+                        report_path.read_text(encoding="utf-8")
+                    )
                 except json.JSONDecodeError:
                     rc = MALFORMED_VALIDATOR_JSON_RC
                     print("Validator JSON report is malformed.")
@@ -192,7 +225,9 @@ def main() -> int:
                     first_failure_rc = rc
                 if not args.no_fail_fast:
                     if args.suite_report:
-                        _write_suite_report(Path(args.suite_report), step_results, validator_payload)
+                        _write_suite_report(
+                            Path(args.suite_report), step_results, validator_payload
+                        )
                     return rc
             continue
 
@@ -206,12 +241,16 @@ def main() -> int:
                 first_failure_rc = rc
             if not args.no_fail_fast:
                 if args.suite_report:
-                    _write_suite_report(Path(args.suite_report), step_results, validator_payload)
+                    _write_suite_report(
+                        Path(args.suite_report), step_results, validator_payload
+                    )
                 return rc
 
     if first_failure_rc != 0:
         if args.suite_report:
-            _write_suite_report(Path(args.suite_report), step_results, validator_payload)
+            _write_suite_report(
+                Path(args.suite_report), step_results, validator_payload
+            )
         return first_failure_rc
 
     if not args.quiet:

@@ -3,27 +3,42 @@
 
 from __future__ import annotations
 
-from contextlib import redirect_stdout
 import importlib.util
 import io
 import json
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
 MODULE_PATH = Path(__file__).with_name("run_validation_suite.py")
 spec = importlib.util.spec_from_file_location("run_validation_suite", MODULE_PATH)
+assert spec is not None and spec.loader is not None
 rs = importlib.util.module_from_spec(spec)
-assert spec and spec.loader
 spec.loader.exec_module(rs)
 
 
 class RunValidationSuiteTests(unittest.TestCase):
     def test_is_selftest_step_uses_script_name(self) -> None:
-        self.assertTrue(rs._is_selftest_step([sys.executable, "governance_blueprint/validation/selftest_validate_artifacts.py"]))
-        self.assertFalse(rs._is_selftest_step([sys.executable, "governance_blueprint/validation/validate_artifacts.py", "--flag=selftest_x"]))
+        self.assertTrue(
+            rs._is_selftest_step(
+                [
+                    sys.executable,
+                    "governance_blueprint/validation/selftest_validate_artifacts.py",
+                ]
+            )
+        )
+        self.assertFalse(
+            rs._is_selftest_step(
+                [
+                    sys.executable,
+                    "governance_blueprint/validation/validate_artifacts.py",
+                    "--flag=selftest_x",
+                ]
+            )
+        )
         self.assertFalse(rs._is_selftest_step([sys.executable]))
 
     def test_selftest_script_discovery_uses_git_ls_files_when_available(self) -> None:
@@ -36,7 +51,9 @@ class RunValidationSuiteTests(unittest.TestCase):
 
         with patch.object(rs.subprocess, "run", return_value=_R()):
             scripts = rs._selftest_scripts()
-        self.assertEqual(scripts, ["governance_blueprint/validation/selftest_validate_artifacts.py"])
+        self.assertEqual(
+            scripts, ["governance_blueprint/validation/selftest_validate_artifacts.py"]
+        )
 
     def test_selftest_script_discovery_is_sorted(self) -> None:
         scripts = rs._selftest_scripts()
@@ -50,30 +67,59 @@ class RunValidationSuiteTests(unittest.TestCase):
 
         with patch.object(rs.subprocess, "run", return_value=_R()):
             scripts = rs._selftest_scripts()
-        self.assertTrue(any(s.endswith("selftest_run_validation_suite.py") for s in scripts))
+        self.assertTrue(
+            any(s.endswith("selftest_run_validation_suite.py") for s in scripts)
+        )
 
     def test_build_steps_without_json_report(self) -> None:
-        steps = rs.build_steps(json_report=False, skip_selftest=False, opa_bin="", require_opa=False)
-        selftests = rs._selftest_scripts()
+        steps = rs.build_steps(
+            json_report=False, skip_selftest=False, opa_bin="", require_opa=False
+        )
+        discovered = rs._selftest_scripts()
+        preferred = [
+            "governance_blueprint/validation/selftest_validate_artifacts.py",
+            "governance_blueprint/validation/selftest_generate_artifact_manifest.py",
+            "governance_blueprint/validation/selftest_run_validation_suite.py",
+        ]
         expected = [
-            [sys.executable, "governance_blueprint/validation/generate_artifact_manifest.py", "--check"],
+            [
+                sys.executable,
+                "governance_blueprint/validation/generate_artifact_manifest.py",
+                "--check",
+            ],
             [sys.executable, "governance_blueprint/validation/validate_artifacts.py"],
             [sys.executable, "governance_blueprint/validation/lint_python_sources.py"],
-            [sys.executable, "governance_blueprint/validation/validate_dashboard_links.py"],
-            [sys.executable, "governance_blueprint/validation/selftest_validate_artifacts.py"],
-            [sys.executable, "governance_blueprint/validation/selftest_generate_artifact_manifest.py"],
-            [sys.executable, "governance_blueprint/validation/selftest_run_validation_suite.py"],
+            [
+                sys.executable,
+                "governance_blueprint/validation/validate_dashboard_links.py",
+            ],
         ]
-        expected.extend([[sys.executable, p] for p in selftests])
+        for name in preferred:
+            if name in discovered:
+                expected.append([sys.executable, name])
+        expected.extend([[sys.executable, p] for p in discovered if p not in preferred])
         self.assertEqual(steps, expected)
 
     def test_build_steps_with_json_and_skip_selftest(self) -> None:
-        steps = rs.build_steps(json_report=True, skip_selftest=True, opa_bin="", require_opa=False)
+        steps = rs.build_steps(
+            json_report=True, skip_selftest=True, opa_bin="", require_opa=False
+        )
         expected = [
-            [sys.executable, "governance_blueprint/validation/generate_artifact_manifest.py", "--check"],
-            [sys.executable, "governance_blueprint/validation/validate_artifacts.py", "--json"],
+            [
+                sys.executable,
+                "governance_blueprint/validation/generate_artifact_manifest.py",
+                "--check",
+            ],
+            [
+                sys.executable,
+                "governance_blueprint/validation/validate_artifacts.py",
+                "--json",
+            ],
             [sys.executable, "governance_blueprint/validation/lint_python_sources.py"],
-            [sys.executable, "governance_blueprint/validation/validate_dashboard_links.py"],
+            [
+                sys.executable,
+                "governance_blueprint/validation/validate_dashboard_links.py",
+            ],
         ]
         self.assertEqual(steps, expected)
 
@@ -83,10 +129,23 @@ class RunValidationSuiteTests(unittest.TestCase):
         self.assertEqual(
             steps,
             [
-                [sys.executable, "governance_blueprint/validation/generate_artifact_manifest.py", "--check"],
-                [sys.executable, "governance_blueprint/validation/validate_artifacts.py"],
-                [sys.executable, "governance_blueprint/validation/lint_python_sources.py"],
-                [sys.executable, "governance_blueprint/validation/validate_dashboard_links.py"],
+                [
+                    sys.executable,
+                    "governance_blueprint/validation/generate_artifact_manifest.py",
+                    "--check",
+                ],
+                [
+                    sys.executable,
+                    "governance_blueprint/validation/validate_artifacts.py",
+                ],
+                [
+                    sys.executable,
+                    "governance_blueprint/validation/lint_python_sources.py",
+                ],
+                [
+                    sys.executable,
+                    "governance_blueprint/validation/validate_dashboard_links.py",
+                ],
             ],
         )
 
@@ -106,7 +165,11 @@ class RunValidationSuiteTests(unittest.TestCase):
         steps = rs.build_steps(json_report=True, skip_selftest=False)
         self.assertEqual(
             steps[1],
-            [sys.executable, "governance_blueprint/validation/validate_artifacts.py", "--json"],
+            [
+                sys.executable,
+                "governance_blueprint/validation/validate_artifacts.py",
+                "--json",
+            ],
         )
         self.assertEqual(
             [cmd[1] for cmd in steps if "selftest_" in cmd[1]],
@@ -118,7 +181,9 @@ class RunValidationSuiteTests(unittest.TestCase):
         )
 
     def test_build_steps_with_opa_bin(self) -> None:
-        steps = rs.build_steps(json_report=False, skip_selftest=True, opa_bin="/tmp/opa", require_opa=False)
+        steps = rs.build_steps(
+            json_report=False, skip_selftest=True, opa_bin="/tmp/opa", require_opa=False
+        )
         self.assertEqual(
             steps[1],
             [
@@ -128,10 +193,11 @@ class RunValidationSuiteTests(unittest.TestCase):
                 "/tmp/opa",
             ],
         )
-
 
     def test_build_steps_with_json_and_opa_bin(self) -> None:
-        steps = rs.build_steps(json_report=True, skip_selftest=True, opa_bin="/tmp/opa", require_opa=False)
+        steps = rs.build_steps(
+            json_report=True, skip_selftest=True, opa_bin="/tmp/opa", require_opa=False
+        )
         self.assertEqual(
             steps[1],
             [
@@ -142,10 +208,11 @@ class RunValidationSuiteTests(unittest.TestCase):
                 "/tmp/opa",
             ],
         )
-
 
     def test_build_steps_with_require_opa(self) -> None:
-        steps = rs.build_steps(json_report=False, skip_selftest=True, opa_bin="", require_opa=True)
+        steps = rs.build_steps(
+            json_report=False, skip_selftest=True, opa_bin="", require_opa=True
+        )
         self.assertEqual(
             steps[1],
             [
@@ -155,9 +222,10 @@ class RunValidationSuiteTests(unittest.TestCase):
             ],
         )
 
-
     def test_build_steps_with_json_and_require_opa(self) -> None:
-        steps = rs.build_steps(json_report=True, skip_selftest=True, opa_bin="/tmp/opa", require_opa=True)
+        steps = rs.build_steps(
+            json_report=True, skip_selftest=True, opa_bin="/tmp/opa", require_opa=True
+        )
         self.assertEqual(
             steps[1],
             [
@@ -169,7 +237,6 @@ class RunValidationSuiteTests(unittest.TestCase):
                 "--require-opa",
             ],
         )
-
 
     def test_suite_writes_json_report_path(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -184,7 +251,16 @@ class RunValidationSuiteTests(unittest.TestCase):
                 return R()
 
             with patch.object(rs.subprocess, "run", side_effect=fake_run):
-                with patch("sys.argv", ["run_validation_suite.py", "--json-report", str(report), "--skip-selftest", "--quiet"]):
+                with patch(
+                    "sys.argv",
+                    [
+                        "run_validation_suite.py",
+                        "--json-report",
+                        str(report),
+                        "--skip-selftest",
+                        "--quiet",
+                    ],
+                ):
                     rc = rs.main()
 
             self.assertEqual(rc, 0)
@@ -222,7 +298,6 @@ class RunValidationSuiteTests(unittest.TestCase):
             self.assertTrue(report.exists())
             self.assertIn('"ok": true', report.read_text(encoding="utf-8"))
 
-
     def test_json_report_uses_opa_env_override(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             report = Path(tmp) / "report-env.json"
@@ -253,8 +328,9 @@ class RunValidationSuiteTests(unittest.TestCase):
                     rc = rs.main()
 
             self.assertEqual(rc, 0)
-            self.assertTrue(any(env and env.get("OPA_BIN") == "/tmp/opa" for env in seen_envs))
-
+            self.assertTrue(
+                any(env and env.get("OPA_BIN") == "/tmp/opa" for env in seen_envs)
+            )
 
     def test_suite_writes_suite_report(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -296,16 +372,26 @@ class RunValidationSuiteTests(unittest.TestCase):
             suite_report = Path(tmp) / "suite-fail.json"
 
             with patch.object(rs, "_run", return_value=2):
-                with patch("sys.argv", ["run_validation_suite.py", "--suite-report", str(suite_report), "--skip-selftest", "--quiet"]):
+                with patch(
+                    "sys.argv",
+                    [
+                        "run_validation_suite.py",
+                        "--suite-report",
+                        str(suite_report),
+                        "--skip-selftest",
+                        "--quiet",
+                    ],
+                ):
                     rc = rs.main()
 
             self.assertEqual(rc, 2)
             self.assertTrue(suite_report.exists())
             payload = json.loads(suite_report.read_text(encoding="utf-8"))
             self.assertFalse(payload["ok"])
-            self.assertEqual(payload["steps"][0]["name"], "generate_artifact_manifest.py")
+            self.assertEqual(
+                payload["steps"][0]["name"], "generate_artifact_manifest.py"
+            )
             self.assertEqual(payload["steps"][0]["returncode"], 2)
-
 
     def test_malformed_validator_json_fails(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -317,7 +403,7 @@ class RunValidationSuiteTests(unittest.TestCase):
                     returncode = 0
 
                 if stdout is not None:
-                    stdout.write('{not-json}\n')
+                    stdout.write("{not-json}\n")
                 return R()
 
             with patch.object(rs.subprocess, "run", side_effect=fake_run):
@@ -341,7 +427,6 @@ class RunValidationSuiteTests(unittest.TestCase):
             self.assertFalse(payload["ok"])
             self.assertEqual(payload["steps"][1]["name"], "validate_artifacts.py")
             self.assertEqual(payload["steps"][1]["returncode"], 3)
-
 
     def test_no_fail_fast_runs_all_steps(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -378,7 +463,15 @@ class RunValidationSuiteTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             suite_report = Path(tmp) / "suite-no-selftests.json"
             with patch.object(rs, "_selftest_scripts", return_value=[]):
-                with patch("sys.argv", ["run_validation_suite.py", "--quiet", "--suite-report", str(suite_report)]):
+                with patch(
+                    "sys.argv",
+                    [
+                        "run_validation_suite.py",
+                        "--quiet",
+                        "--suite-report",
+                        str(suite_report),
+                    ],
+                ):
                     with redirect_stdout(io.StringIO()):
                         rc = rs.main()
             self.assertEqual(rc, rs.NO_SELFTESTS_DISCOVERED_RC)
@@ -386,8 +479,9 @@ class RunValidationSuiteTests(unittest.TestCase):
             payload = json.loads(suite_report.read_text(encoding="utf-8"))
             self.assertFalse(payload["ok"])
             self.assertEqual(payload["steps"][0]["name"], "selftest_discovery")
-            self.assertEqual(payload["steps"][0]["returncode"], rs.NO_SELFTESTS_DISCOVERED_RC)
-
+            self.assertEqual(
+                payload["steps"][0]["returncode"], rs.NO_SELFTESTS_DISCOVERED_RC
+            )
 
 
 if __name__ == "__main__":
