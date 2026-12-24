@@ -12,6 +12,7 @@ on:
   pull_request:
     paths:
       - 'governance_artifacts/**'
+      - '.github/workflows/runnable-assurance.yml'
   workflow_dispatch:
 
 permissions:
@@ -58,6 +59,10 @@ jobs:
       - name: Install snarkjs + circomlib
         working-directory: governance_artifacts/zk
         run: npm install
+
+      - name: Install Solidity compiler dependencies
+        working-directory: governance_blueprint/contracts
+        run: npm ci
 
       - name: Fetch TLA+ tools
         run: |
