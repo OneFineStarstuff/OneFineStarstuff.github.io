@@ -73,7 +73,7 @@
         },
         "responses": {
           "202": {
-            "description": "Request accepted and queued. The response contains a request identifier for read-only polling.",
+            "description": "Accepted: request is durably queued. The response contains a request identifier for read-only polling.",
             "headers": {
               "Location": {
                 "schema": {
