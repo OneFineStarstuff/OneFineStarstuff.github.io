@@ -65,6 +65,10 @@ Request status is a read-only resource with states `QUEUED`, `RUNNING`, `COMPLET
 
 The evidence projection has the states `UNVERIFIED`, `VERIFIED`, `REJECTED`, `INDETERMINATE`, or `STALE`. A `VERIFIED` projection must be tied to a non-expired receipt that still binds to the active evidence revision, trusted signing key, and approved policy version.
 
+All success and error responses on these protected operations MUST include `Cache-Control: no-store`. This prevents browsers, shared caches, and intermediaries from persisting tenant-scoped status or request metadata. The OpenAPI specification applies the same reusable response-header contract to every declared response, including authentication, authorization, conflict, throttling, and dependency errors.
+
+The `Location` header and `statusUrl` in a `202` response MUST be the same-origin, root-relative API path `/v1/verification-requests/{requestId}` with a syntactically valid `vrq_` identifier. Absolute URLs, protocol-relative URLs, query strings, and fragments are not permitted. The backend derives this path from its issued request ID; clients must not treat a server-supplied absolute destination as trusted navigation.
+
 Responses expose only receipt metadata (ID, issue/expiry, policy ID/version, audit reference). They do not return raw evidence, private key data, bearer tokens, raw scan output, or full receipt payload/signature by default.
 
 ## 7. Error semantics

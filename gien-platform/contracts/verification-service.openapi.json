@@ -78,7 +78,8 @@
               "Location": {
                 "schema": {
                   "type": "string",
-                  "format": "uri-reference"
+                  "format": "uri-reference",
+                  "pattern": "^/v1/verification-requests/vrq_[a-z0-9][a-z0-9._-]{2,127}$"
                 }
               },
               "Retry-After": {
@@ -86,6 +87,9 @@
                   "type": "integer",
                   "minimum": 1
                 }
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
               }
             },
             "content": {
@@ -104,6 +108,11 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
             }
           },
           "401": {
@@ -113,6 +122,11 @@
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
               }
             }
           },
@@ -124,6 +138,11 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
             }
           },
           "404": {
@@ -133,6 +152,11 @@
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
               }
             }
           },
@@ -144,6 +168,11 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
             }
           },
           "412": {
@@ -153,6 +182,11 @@
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
               }
             }
           },
@@ -164,6 +198,11 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
             }
           },
           "429": {
@@ -174,6 +213,9 @@
                   "type": "integer",
                   "minimum": 1
                 }
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
               }
             },
             "content": {
@@ -191,6 +233,11 @@
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
               }
             }
           }
@@ -236,6 +283,11 @@
                   "$ref": "#/components/schemas/VerificationRequestStatus"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
             }
           },
           "401": {
@@ -245,6 +297,11 @@
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
               }
             }
           },
@@ -256,6 +313,11 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
             }
           },
           "404": {
@@ -265,6 +327,11 @@
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
               }
             }
           },
@@ -276,6 +343,11 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
             }
           },
           "503": {
@@ -285,6 +357,11 @@
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
               }
             }
           }
@@ -332,6 +409,11 @@
                   "$ref": "#/components/schemas/EvidenceVerificationProjection"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
             }
           },
           "401": {
@@ -341,6 +423,11 @@
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
               }
             }
           },
@@ -352,6 +439,11 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
             }
           },
           "404": {
@@ -361,6 +453,11 @@
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
               }
             }
           },
@@ -372,6 +469,11 @@
                   "$ref": "#/components/schemas/Problem"
                 }
               }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
             }
           },
           "503": {
@@ -381,6 +483,11 @@
                 "schema": {
                   "$ref": "#/components/schemas/Problem"
                 }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
               }
             }
           }
@@ -486,7 +593,8 @@
           },
           "statusUrl": {
             "type": "string",
-            "format": "uri-reference"
+            "format": "uri-reference",
+            "pattern": "^/v1/verification-requests/vrq_[a-z0-9][a-z0-9._-]{2,127}$"
           }
         }
       },
@@ -649,6 +757,15 @@
         "type": "string",
         "format": "date-time",
         "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+      }
+    },
+    "headers": {
+      "NoStore": {
+        "description": "Prevents browsers, shared caches, and intermediary caches from storing tenant-scoped verification data or errors.",
+        "schema": {
+          "type": "string",
+          "const": "no-store"
+        }
       }
     }
   },
