@@ -1,5 +1,13 @@
 # Changelog
 
+## WP-203 - Dashboard, briefing, evidence, and export provenance upgrade to dossier-2026-358 (2026-12-24)
+
+- New sealed fixture src/data/dossier-2026-358.ts transcribed from GIEN-DOSSIER-2026-358 (WP-202, PR #412, merged 2026-12-24 09:40:38Z): frozen root 0x553525a3990f2fc47c8683a8f4c9133bea92d5af86a536bee655be22a0abeec1, PQC signature blocks, 13 index tiles, the console domain board with dossier-358 notes, drills, and regimes. ML-DSA is labeled FIPS 204, matching the standing WP-193 corrigendum.
+- New src/data/evidence-2026-358.ts: 12 WP-096-contract evidence payloads from the sealed dossier-358 values. Inline G-SRI runs 24.2 -> 22.2 and S_sys runs 0.159 -> 0.139 across GIEN-DOSSIER-2026-338 -> -358. The sealed Wednesday close (dossier-357: G-SRI 22.3, S_sys 0.140) is a series point, not an interpolation. p(doom) stays 0.05% HELD at the kernel floor. The dossier-339 point remains the flagged pre-window-close provisional filing (WP-144, runbook A-06 flag). Honesty model unchanged (root_recomputable: false; the QUOTE tile stays outside the drawer contract).
+- Dashboard stat cards updated to the dossier-358 values (G-SRI 22.2 new epoch low, 70th improving window of the last 71; TEE record held at 99.7% with the 40th window at or above 99.6% and ZTAI-02 at its 71st closed window; zkML record held at 99.5% with p99 3.4 s, DI 0.948, Stage C day 57). BriefingViewer and export provenance (gien-compliance-2026-358 / gien-drills-2026-358) follow the same sealed root. dossier-2026-356 retained as archive.
+- Fictional-simulation labeling preserved on every view and export.
+
+
 ## WP-201 - Dashboard, briefing, evidence, and export provenance upgrade to dossier-2026-356 (2026-12-22)
 
 - New sealed fixture src/data/dossier-2026-356.ts transcribed from GIEN-DOSSIER-2026-356 (WP-199, PR #402, merged 2026-12-22 09:51:25Z): frozen root 0x991cab96e446990c63236ab1003690ad656bd973d2d885affb8873501fd08bef, PQC signature blocks, 13 index tiles, the console domain board with dossier-356 notes, drills, and regimes. ML-DSA is labeled FIPS 204, matching the standing WP-193 corrigendum.
