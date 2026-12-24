@@ -3,7 +3,7 @@
   "info": {
     "title": "GIEN Verification Service API",
     "version": "1.0.0",
-    "description": "Protected backend contract for requesting verification of an immutable evidence record and reading its derived status. Bearer JWT validation must verify issuer, audience, expiry, not-before, token subject, client identity, and signature against server-managed trust configuration. An identity provider has not been selected and no issuer, JWKS endpoint, or deployment server URL is configured by this contract. This specification is interface-only and does not provide a running backend, evidence repository, signer, or verification implementation."
+    "description": "Protected backend contract for requesting verification of an immutable evidence record and reading its derived status. Bearer JWT validation must verify issuer, audience, expiry, not-before, token subject, client identity, and signature against server-managed trust configuration. The identity provider is not selected and no issuer, JWKS endpoint, or deployment server URL is configured by this contract. This specification is interface-only and does not provide a running backend, evidence repository, signer, or verification implementation."
   },
   "tags": [
     {

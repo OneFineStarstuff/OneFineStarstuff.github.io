@@ -23,7 +23,7 @@ export interface AuthenticatedVerificationPrincipal {
   readonly audiences: readonly string[];
   readonly scopes: readonly string[];
   readonly tokenId: string;
-  /** Derived by server-side issuer/claim mapping; never copied from the request body. */
+  /** Server-derived tenant context from issuer/claim mapping; never copied from the request body. */
   readonly tenantContext: string;
 }
 
