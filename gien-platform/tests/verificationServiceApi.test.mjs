@@ -106,3 +106,38 @@ test('HTTP error contract includes authorization, stale revision, conflict, and 
     true,
   );
 });
+
+
+test('every protected verification API response disables shared and intermediary caching', () => {
+  const operations = Object.values(contract.paths).flatMap(path =>
+    Object.values(path).filter(operation => operation && typeof operation === 'object' && operation.responses),
+  );
+
+  assert.equal(operations.length, 3);
+  for (const operation of operations) {
+    for (const [status, response] of Object.entries(operation.responses)) {
+      assert.deepEqual(
+        response.headers?.['Cache-Control'],
+        { $ref: '#/components/headers/NoStore' },
+        `${operation.operationId} ${status} must require the no-store response header`,
+      );
+    }
+  }
+
+  assert.deepEqual(contract.components.headers.NoStore.schema, {
+    type: 'string',
+    const: 'no-store',
+  });
+});
+
+test('accepted verification requests return only a same-origin API-relative polling path', () => {
+  const accepted = contract.components.schemas.VerificationRequestAccepted;
+  const expectedPattern = '^/v1/verification-requests/vrq_[a-z0-9][a-z0-9._-]{2,127}$';
+
+  assert.equal(accepted.properties.statusUrl.format, 'uri-reference');
+  assert.equal(accepted.properties.statusUrl.pattern, expectedPattern);
+
+  const location = requestOperation.responses['202'].headers.Location.schema;
+  assert.equal(location.format, 'uri-reference');
+  assert.equal(location.pattern, expectedPattern);
+});
