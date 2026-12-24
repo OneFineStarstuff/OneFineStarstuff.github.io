@@ -142,3 +142,8 @@ This is a target interaction, not an existing running architecture.
 | State-transition release | Independent release approver | All acceptance evidence, rollback and incident runbooks |
 
 **Release status remains NOT IMPLEMENTED / NOT ENABLED.** No receipt signer, verifier, trust store, backend API, production ledger, source connector, or verified-evidence status transition is delivered by this contract-only increment.
+
+
+## 11. API boundary companion
+
+The protected HTTP interface and authorization model are specified separately in `VERIFICATION_SERVICE_API_CONTRACT.md` and `contracts/verification-service.openapi.json`. The server-only port declarations are in `src/contracts/verificationService.d.mts`. These contracts define request submission and read-only status retrieval; they do not implement a server, authentication, signing, persistence, or state transitions.
