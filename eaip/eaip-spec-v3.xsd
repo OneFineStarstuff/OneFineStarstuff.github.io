@@ -4,7 +4,7 @@
            targetNamespace="urn:eaip:v1"
            elementFormDefault="qualified"
            attributeFormDefault="unqualified"
-           version="3.4.1">
+           version="3.5.0">
 
   <!-- ============================================================
        §1 Root Element: <EAIPDocument>
@@ -16,9 +16,10 @@
         <xs:element name="TransportLayer" type="eaip:TransportLayerType"/>
         <xs:element name="IdentityLayer" type="eaip:IdentityLayerType"/>
         <xs:element name="StateManagement" type="eaip:StateManagementType"/>
+        <xs:element name="SafetyOversightLayer" type="eaip:SafetyOversightLayerType"/>
         <xs:element name="Appendices" type="eaip:AppendicesType" minOccurs="0"/>
       </xs:sequence>
-      <xs:attribute name="specVersion" type="xs:string" use="required" fixed="3.4.1"/>
+      <xs:attribute name="specVersion" type="xs:string" use="required" fixed="3.5.0"/>
     </xs:complexType>
   </xs:element>
 
@@ -82,6 +83,45 @@
           </xs:sequence>
         </xs:complexType>
       </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Safety & Oversight Layer: Handshake Profile + ECO (v3.5.0) -->
+  <xs:complexType name="SafetyOversightLayerType">
+    <xs:sequence>
+      <xs:element name="ProtocolOverview" type="xs:string"/>
+      <xs:element name="HandshakeProfile">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Phase" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:simpleContent>
+                  <xs:extension base="xs:string">
+                    <xs:attribute name="order" type="xs:integer" use="required"/>
+                  </xs:extension>
+                </xs:simpleContent>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="TrustVerification" type="xs:string"/>
+      <xs:element name="ECOversight">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Role" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:simpleContent>
+                  <xs:extension base="xs:string">
+                    <xs:attribute name="name" type="xs:string" use="required"/>
+                  </xs:extension>
+                </xs:simpleContent>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SafetyRules" type="xs:string"/>
     </xs:sequence>
   </xs:complexType>
 
