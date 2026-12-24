@@ -148,3 +148,10 @@ The source strategy decision cannot be considered closed by an engineering commi
 ## 10. Explicit non-goals
 
 This decision record does not select a provider, provision storage, configure OIDC, issue credentials, connect telemetry, ingest data, establish GDPR compliance, validate a regulatory control, or certify a cryptographic or retention mechanism. Those activities require their own implementation and evidence.
+
+
+### 6.2 Backend verification receipt contract — 2026-12-24
+
+A proposed server-issued receipt interface is specified in `BACKEND_VERIFICATION_RECEIPT_CONTRACT.md` and `schemas/verification-receipt.schema.json`. It binds a receipt to an exact evidence ID, source record revision, digest algorithm/value, issuer, audience, one-time request challenge, verification policy/version, check results, freshness interval, and a JWS signature representation over RFC 8785 canonical JSON.
+
+The contract is **not an implementation**. It provides no signer, key store, trust configuration, signature verification, nonce service, backend API, append-only receipt ledger, or evidence-state transition. The frontend's draft-only envelope remains `UNVERIFIED`. Any future state projection must be backend-derived from a trusted receipt and append-only event history. See the receipt contract for issuer/key trust, algorithm allow-listing, replay protection, exact evidence binding, policy semantics, stale-state derivation, privacy requirements, acceptance tests, and release ownership.
