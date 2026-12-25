@@ -49,7 +49,7 @@
 
 ## Transmission manifest
 - GitHub: this file, branch genspark_ai_developer → main, PR "WP-191: Add GIEN Daily Dossier 2026-12-19 (GIEN-DOSSIER-2026-353)", squash-merge
-- Google Drive: paired docx + pdf in folder 0AIoDPGpK9GFHUk9PVA, title "GIEN-DOSSIER-2026-353 Daily Supervisory Brief - GIEN Phase VI-d Governance Mesh - 2026-12-19"
+- Google Drive: paired docx + PDF in folder 0AIoDPGpK9GFHUk9PVA, title "GIEN-DOSSIER-2026-353 Daily Supervisory Brief - GIEN Phase VI-d Governance Mesh - 2026-12-19"
 - Notion: "Closing Summary — GIEN-DOSSIER-2026-353" under Genspark Integration (parent 252e11aa-13a9-8183-b3e7-ff81ba0dbce2)
 - Knowledge: projects topic updated with dossier-353 baseline bullet
 
