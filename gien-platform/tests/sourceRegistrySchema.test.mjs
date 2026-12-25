@@ -14,6 +14,7 @@ test('source registry schema uses JSON Schema 2020-12 and matches the runtime de
   assert.deepEqual(schema.default, DEFAULT_SOURCE_REGISTRY);
   assert.deepEqual(validateSourceRegistry(schema.default), []);
   assert.equal(schema.additionalProperties, false);
+  assert.equal(schema.properties.ingestionEnabled.const, false);
   assert.equal(schema.properties.endpointReference.anyOf[0].pattern, '^https://[^?#]+$');
 });
 
