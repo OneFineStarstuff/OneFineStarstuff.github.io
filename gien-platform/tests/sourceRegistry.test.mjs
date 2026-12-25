@@ -108,3 +108,23 @@ test('unknown fields and malformed input fail closed', () => {
   assert.ok(validateSourceRegistry(null).length > 0);
   assert.equal(resolveConnectorReadiness(null), 'UNVERIFIED');
 });
+
+
+test('frontend source registry never authorizes ingestion, even for a connected connector', () => {
+  const registry = {
+    ...clone(DEFAULT_SOURCE_REGISTRY),
+    strategyStatus: 'SELECTED',
+    connectorStatus: 'CONNECTED',
+    ingestionEnabled: true,
+    sourceSystemId: 'approved-registry',
+    endpointReference: 'https://registry.example.test/api',
+    credentialReference: 'secret://gien/registry-reader',
+    healthCheckAt: '2026-12-25T08:00:00.000Z',
+    lastSuccessfulSyncAt: '2026-12-25T07:59:00.000Z',
+  };
+
+  assert.ok(
+    validateSourceRegistry(registry).some(error => error.includes('ingestionEnabled must remain false')),
+  );
+  assert.equal(resolveConnectorReadiness(registry), 'UNVERIFIED');
+});
