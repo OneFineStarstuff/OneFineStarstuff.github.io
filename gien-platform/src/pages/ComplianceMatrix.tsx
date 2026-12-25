@@ -42,14 +42,14 @@ export default function ComplianceMatrix() {
         <div className="flex flex-wrap gap-2 mb-4">
           <div className="flex flex-wrap gap-1">
             {(['all', 'ai', 'financial', 'operational', 'privacy', 'fictional'] as const).map(f => (
-              <button key={f} onClick={() => setFilter(f)} className={'text-xs px-2 py-1 rounded border ' + (filter === f ? 'bg-sky-600 text-white border-sky-600' : 'border-slate-300 dark:border-slate-700')}>
+              <button key={f} onClick={() => setFilter(f)} aria-pressed={filter === f} className={'text-xs px-2 py-1 rounded border ' + (filter === f ? 'bg-sky-600 text-white border-sky-600' : 'border-slate-300 dark:border-slate-700')}>
                 {f === 'all' ? 'All families' : f}
               </button>
             ))}
           </div>
           <div className="flex flex-wrap gap-1 ml-auto">
             {(['all', 'COMPLIANT', 'PARTIAL', 'NON-COMPLIANT', 'PENDING'] as const).map(s => (
-              <button key={s} onClick={() => setStatusFilter(s)} className={'text-xs px-2 py-1 rounded border ' + (statusFilter === s ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'border-slate-300 dark:border-slate-700')}>
+              <button key={s} onClick={() => setStatusFilter(s)} aria-pressed={statusFilter === s} className={'text-xs px-2 py-1 rounded border ' + (statusFilter === s ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'border-slate-300 dark:border-slate-700')}>
                 {s === 'all' ? 'All statuses' : s}
               </button>
             ))}

@@ -16,7 +16,7 @@ export default function AlertHistory() {
         <div className="flex flex-wrap gap-2 mb-4 items-center">
           <div className="flex gap-1">
             {(['all', 'GREEN', 'AMBER', 'RED', 'CRITICAL'] as const).map(s => (
-              <button key={s} onClick={() => setSeverity(s)} className={`text-xs px-2 py-1 rounded border ${severity === s ? 'bg-sky-600 text-white border-sky-600' : 'border-slate-300 dark:border-slate-700'}`}>{s}</button>
+              <button key={s} onClick={() => setSeverity(s)} aria-pressed={severity === s} className={`text-xs px-2 py-1 rounded border ${severity === s ? 'bg-sky-600 text-white border-sky-600' : 'border-slate-300 dark:border-slate-700'}`}>{s}</button>
             ))}
           </div>
           <label className="text-xs flex items-center gap-1">
