@@ -1,4 +1,7 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
-  base = "next-app"
-  command = "npm install && npm run build"
-  publish = ".next"
+  base = "gien-platform"
+  command = "npm install --no-fund --no-audit && npm run build"
+  publish = "dist"
+  environment = { NODE_VERSION = "20" }
