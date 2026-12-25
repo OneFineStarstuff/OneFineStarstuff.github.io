@@ -32,6 +32,8 @@ jobs:
           node-version: '20'
       - name: Install dependencies (npm install)
         run: npm install --no-fund --no-audit
+      - name: Dependency security audit (fail on high and critical)
+        run: npm audit --audit-level=high
       - name: Type-check and build (npm run build)
         run: npm run build
       - name: Dev server smoke test (npm run dev)
