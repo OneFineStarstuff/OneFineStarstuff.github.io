@@ -119,7 +119,7 @@ This is a metadata contract only. The digest is validated for syntax and length 
 | `CONNECTED` | Connector readiness metadata and timestamps are present | Does not imply content trust; ingestion still requires server-side policy authorization |
 | `UNVERIFIED` | Invalid, contradictory, or incomplete metadata | Fail closed; no ingestion |
 
-The frontend's `CONNECTED` label is descriptive connector readiness only. A backend must independently authenticate the workload, test connectivity, enforce source authorization, and validate each retrieved record.
+The frontend's `CONNECTED` label is descriptive connector readiness only. A backend must independently authenticate the workload, test connectivity, enforce source authorization, and validate each retrieved record. In the v1 demonstrator, `ingestionEnabled` is a fixed `false` invariant for every registry state; `CONNECTED` never authorizes or activates ingestion. A future server-side ingestion controller must make its own authenticated policy decision and expose any operational state through a separate read-only projection. It must not trust browser-supplied registry fields.
 
 ## 8. Ownership and approval gates
 
