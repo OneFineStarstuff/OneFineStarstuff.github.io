@@ -1,5 +1,14 @@
 # Changelog
 
+## WP-204 - Dashboard, briefing, evidence, and export provenance upgrade to dossier-2026-359 (2026-12-25)
+
+- New sealed fixture src/data/dossier-2026-359.ts transcribed from GIEN-DOSSIER-2026-359 (WP-203, PR #416, merged 2026-12-25 09:05:17Z): frozen root 0xf2229b7b2dcb9ab62c2673e997a0f28097d045d7babd6c94d616a6d21f4ec72f, PQC signature blocks, 13 index tiles, the console domain board with dossier-359 notes, drills, and regimes. ML-DSA is labeled FIPS 204, matching the standing WP-193 corrigendum. Omega-GAR and the continuity-protocol streak were not restated in the sealed Friday dossier, so those fields say so instead of repeating Thursday's figures.
+- New src/data/evidence-2026-359.ts: 12 WP-096-contract evidence payloads from the sealed dossier-359 values. Inline G-SRI runs 24.2 -> 22.1 and S_sys runs 0.159 -> 0.138 across GIEN-DOSSIER-2026-338 -> -359. p(doom) stays 0.05% HELD at the kernel floor. The dossier-339 point remains the flagged pre-window-close provisional filing (WP-144, runbook A-06 flag). Honesty model unchanged (root_recomputable: false; the QUOTE tile stays outside the drawer contract).
+- Corrected the dossier-358 evidence archive: A-SRI is 15.8 and CGR-I is 15.6, matching the sealed Thursday dossier. The previous evidence file had those two values swapped.
+- Dashboard stat cards updated to the dossier-359 values (G-SRI 22.1 new epoch low, 71st improving window of the last 72; TEE record held at 99.7% with the 41st window at or above 99.6% and ZTAI-02 at its 72nd closed window; zkML record held at 99.5% with p99 3.4 s, DI 0.949, Stage C day 58). BriefingViewer and export provenance (gien-compliance-2026-359 / gien-drills-2026-359) follow the same sealed root. dossier-2026-358 retained as archive.
+- Fictional-simulation labeling preserved on every view and export.
+
+
 ## WP-203 - Dashboard, briefing, evidence, and export provenance upgrade to dossier-2026-358 (2026-12-24)
 
 - New sealed fixture src/data/dossier-2026-358.ts transcribed from GIEN-DOSSIER-2026-358 (WP-202, PR #412, merged 2026-12-24 09:40:38Z): frozen root 0x553525a3990f2fc47c8683a8f4c9133bea92d5af86a536bee655be22a0abeec1, PQC signature blocks, 13 index tiles, the console domain board with dossier-358 notes, drills, and regimes. ML-DSA is labeled FIPS 204, matching the standing WP-193 corrigendum.
