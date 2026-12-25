@@ -73,7 +73,7 @@ export const EVIDENCE_358: Record<EvidenceIndexId, EvidencePayload> = {
     { control_id: 'CD-10', regimes: ['Interstellar AI Governance Accord'] },
     { control_id: 'CD-02', regimes: [R_NIST] }
   ]),
-  a_sri: ev('a_sri', 'Alignment-side risk', 'Risk contribution from model-alignment assurance.', 15.6, 'index', -0.1, 'Steady.', [
+  a_sri: ev('a_sri', 'Alignment-side risk', 'Risk contribution from model-alignment assurance.', 15.8, 'index', -0.1, 'Steady.', [
     { control_id: 'CD-04', regimes: [R_EU, R_NIST] },
     { control_id: 'CD-02', regimes: [R_SR11] }
   ]),
@@ -81,7 +81,7 @@ export const EVIDENCE_358: Record<EvidenceIndexId, EvidencePayload> = {
     { control_id: 'CD-08', regimes: [R_ISO, 'DORA'] },
     { control_id: 'CD-02', regimes: [R_NIST] }
   ]),
-  cgr_i: ev('cgr_i', 'Constitutional-grade readiness', 'Readiness of the constitutional governance layer (CFE-1.0 / SGR-028).', 15.8, 'index', -0.1, 'Steady.', [
+  cgr_i: ev('cgr_i', 'Constitutional-grade readiness', 'Readiness of the constitutional governance layer (CFE-1.0 / SGR-028).', 15.6, 'index', -0.1, 'Steady.', [
     { control_id: 'CD-01', regimes: ['Galactic Treaty Framework'] },
     { control_id: 'CD-02', regimes: [R_NIST] }
   ]),
