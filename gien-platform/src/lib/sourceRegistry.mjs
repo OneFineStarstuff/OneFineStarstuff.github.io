@@ -68,6 +68,7 @@ export function validateSourceRegistry(registry) {
   if (!STRATEGY_STATES.has(registry.strategyStatus)) errors.push('strategyStatus is invalid');
   if (!CONNECTOR_STATES.has(registry.connectorStatus)) errors.push('connectorStatus is invalid');
   if (typeof registry.ingestionEnabled !== 'boolean') errors.push('ingestionEnabled must be boolean');
+  if (registry.ingestionEnabled !== false) errors.push('ingestionEnabled must remain false in frontend metadata until trusted server-side policy authorization is implemented');
   if (typeof registry.reason !== 'string' || registry.reason.trim().length === 0) errors.push('reason must be non-empty');
 
   const nullableFields = ['sourceSystemId', 'endpointReference', 'credentialReference', 'healthCheckAt', 'lastSuccessfulSyncAt'];
@@ -79,7 +80,6 @@ export function validateSourceRegistry(registry) {
 
   if (registry.strategyStatus === 'NOT_SELECTED') {
     if (registry.connectorStatus !== 'NOT_CONFIGURED') errors.push('connectorStatus must be NOT_CONFIGURED until a strategy is selected');
-    if (registry.ingestionEnabled !== false) errors.push('ingestionEnabled must be false until a strategy is selected');
     for (const field of nullableFields) {
       if (registry[field] !== null) errors.push(field + ' must be null until a strategy is selected');
     }
@@ -93,7 +93,6 @@ export function validateSourceRegistry(registry) {
       if (registry.endpointReference !== null || registry.credentialReference !== null) {
         errors.push('endpointReference and credentialReference must remain null while connector is NOT_CONFIGURED');
       }
-      if (registry.ingestionEnabled) errors.push('ingestionEnabled must be false while connector is NOT_CONFIGURED');
     }
     if (registry.connectorStatus === 'CONFIGURED' || registry.connectorStatus === 'CONNECTED') {
       if (!isHttpsEndpoint(registry.endpointReference)) {
@@ -102,9 +101,6 @@ export function validateSourceRegistry(registry) {
       if (typeof registry.credentialReference !== 'string' || !SECRET_REFERENCE.test(registry.credentialReference)) {
         errors.push('credentialReference must be a secret:// vault reference, never a raw credential');
       }
-    }
-    if (registry.connectorStatus !== 'CONNECTED' && registry.ingestionEnabled) {
-      errors.push('ingestionEnabled may be true only when connectorStatus is CONNECTED');
     }
     if (registry.connectorStatus === 'CONNECTED') {
       if (!isCanonicalUtcTimestamp(registry.healthCheckAt)) errors.push('healthCheckAt must be a canonical UTC timestamp for a connected connector');
