@@ -26,7 +26,10 @@
       "type": "string",
       "enum": ["NOT_CONFIGURED", "CONFIGURED", "CONNECTED"]
     },
-    "ingestionEnabled": { "type": "boolean" },
+    "ingestionEnabled": {
+      "const": false,
+      "description": "Fixed false in the frontend demonstrator. This field cannot authorize or activate server-side ingestion."
+    },
     "sourceSystemId": {
       "anyOf": [
         { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$" },
