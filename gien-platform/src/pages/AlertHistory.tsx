@@ -8,10 +8,10 @@ export default function AlertHistory() {
   const [onlyUnack, setOnlyUnack] = useState(false);
   const filtered = alerts.filter(a => (severity === 'all' || a.severity === severity) && (!onlyUnack || !a.acknowledged));
 
-  const exportCsv = () => download('alerts.csv', toCsv(filtered.map(a => ({ ...a }))), 'text/csv');
+  const exportCsv = () => download('alerts-simulated-fixtures.csv', toCsv(filtered.map(a => ({ id: a.id, ts: a.ts, severity: a.severity, source: a.source, message: a.message, acknowledged: a.acknowledged, provenance: a.provenance.status }))), 'text/csv');
 
   return (
-    <Page title="Alert History" subtitle="Unified alert log with severity filtering and CSV export">
+    <Page title="Alert History" subtitle="Historical synthetic alert-event fixtures — not a live event stream">
       <Card>
         <div className="flex flex-wrap gap-2 mb-4 items-center">
           <div className="flex gap-1">
@@ -32,6 +32,7 @@ export default function AlertHistory() {
               <div className="flex-1">
                 <div className="text-sm">{a.message}</div>
                 <div className="text-xs text-slate-500">{a.source} · {a.ts}{a.acknowledged ? ' · acknowledged' : ''}</div>
+                <div className="mt-1 text-[10px] font-mono text-slate-500">{a.provenance.status} FIXTURE · not a live event</div>
               </div>
             </li>
           ))}
