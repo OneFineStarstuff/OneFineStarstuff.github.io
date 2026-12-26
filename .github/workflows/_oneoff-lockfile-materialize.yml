@@ -1,0 +1,67 @@
+name: Temporary verified lockfile materialization
+
+on:
+  push:
+    branches:
+      - fix/gien-platform-dependency-security-2026-12-25
+    paths:
+      - '.github/workflows/_oneoff-lockfile-materialize.yml'
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  materialize:
+    if: github.ref == 'refs/heads/fix/gien-platform-dependency-security-2026-12-25'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: fix/gien-platform-dependency-security-2026-12-25
+          persist-credentials: true
+
+      - name: Fetch and verify exact CI-generated lockfile
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          artifact=/tmp/gien-platform-package-lock.zip
+          curl --fail --location --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/17847822268/zip" \
+            --output "${artifact}"
+          unzip -Z1 "${artifact}" | grep -Fx 'package-lock.json'
+          unzip -p "${artifact}" package-lock.json > gien-platform/package-lock.json
+          echo "ed85afaf450ecd1d98fd765b652993d9c48a2b88676a29a8271d924e6fdc97c1  gien-platform/package-lock.json" | sha256sum --check
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const manifest = JSON.parse(fs.readFileSync('gien-platform/package.json', 'utf8'));
+          const lock = JSON.parse(fs.readFileSync('gien-platform/package-lock.json', 'utf8'));
+          const root = lock.packages?.[''];
+          if (lock.lockfileVersion !== 3) throw new Error('Expected npm lockfileVersion 3');
+          for (const section of ['dependencies', 'devDependencies']) {
+            if (JSON.stringify(root?.[section] ?? {}) !== JSON.stringify(manifest[section] ?? {})) {
+              throw new Error(`Lockfile root ${section} does not match package.json`);
+            }
+          }
+          console.log(`Verified ${Object.keys(lock.packages).length - 1} locked package entries`);
+          NODE
+
+      - name: Commit verified lockfile to this feature branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gien-platform/package-lock.json
+          if git diff --cached --quiet; then
+            echo "Verified lockfile already matches the branch."
+            exit 0
+          fi
+          git commit -m "build(gien-platform): add CI-generated dependency lockfile"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${GH_TOKEN}" | base64 -w0)" \
+            push origin HEAD:fix/gien-platform-dependency-security-2026-12-25
