@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   build:
-    name: npm install, build and dev-server smoke test
+    name: npm ci, audit, build and dev-server smoke test
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -30,8 +30,10 @@ jobs:
         uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
         with:
           node-version: '20'
-      - name: Install dependencies (npm install)
-        run: npm install --no-fund --no-audit
+      - name: Install dependencies (npm ci)
+        run: npm ci --no-fund --no-audit
+      - name: Dependency security audit (fail on high and critical)
+        run: npm audit --audit-level=high
       - name: Type-check and build (npm run build)
         run: npm run build
       - name: Dev server smoke test (npm run dev)
@@ -39,11 +41,14 @@ jobs:
           npm run dev -- --port 4173 --strictPort > /tmp/vite-dev.log 2>&1 &
           DEV_PID=$!
           ok=0
-          for i in $(seq 1 30); do
+          for attempt in $(seq 1 30); do
             sleep 1
             if curl -sf http://localhost:4173/ > /dev/null; then
               ok=1
               break
+            fi
+            if [ "$((attempt % 5))" -eq 0 ]; then
+              echo "Waiting for Vite dev server (${attempt}/30 seconds)..."
             fi
           done
           cat /tmp/vite-dev.log
