@@ -1,0 +1,798 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GIEN Verification Service API",
+    "version": "1.0.0",
+    "description": "Protected backend contract for requesting verification of an immutable evidence record and reading its derived status. Bearer JWT validation must verify issuer, audience, expiry, not-before, token subject, client identity, and signature against server-managed trust configuration. The identity provider is not selected and no issuer, JWKS endpoint, or deployment server URL is configured by this contract. This specification is interface-only and does not provide a running backend, evidence repository, signer, or verification implementation."
+  },
+  "tags": [
+    {
+      "name": "Verification Requests",
+      "description": "Create and inspect asynchronous backend verification requests."
+    },
+    {
+      "name": "Evidence Verification",
+      "description": "Read the backend-derived verification projection for an evidence record."
+    }
+  ],
+  "paths": {
+    "/v1/evidence/{evidenceId}/verification-requests": {
+      "post": {
+        "tags": [
+          "Verification Requests"
+        ],
+        "operationId": "createEvidenceVerificationRequest",
+        "summary": "Request backend verification for an immutable evidence revision",
+        "description": "Queues verification of an evidence revision already held by the backend evidence service. The backend resolves the immutable record and digest; callers cannot submit evidence content, digest, tenant, nonce, receipt, or verification outcome.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-required-scopes": [
+          "evidence:verify"
+        ],
+        "x-authorization-contract": {
+          "principal": "Validated server-created principal from the bearer token.",
+          "tenantIsolation": "Resolve tenant/resource boundary only from validated issuer and subject claims through deployment-managed claim mapping; never accept tenant identity from the request.",
+          "resourceCheck": "Authorize the principal for this evidenceId before disclosing whether the record exists.",
+          "idempotency": "Same Idempotency-Key and same normalized request fingerprint returns the original request. Same key with a different fingerprint returns 409. This key is not the verification challenge nonce."
+        },
+        "parameters": [
+          {
+            "name": "evidenceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^evd_[a-z0-9][a-z0-9._-]{2,127}$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "Client-generated high-entropy idempotency key, scoped to authenticated principal and operation. It is not a signing nonce.",
+            "schema": {
+              "type": "string",
+              "minLength": 32,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerificationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted: request is durably queued. The response contains a request identifier for read-only polling.",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "format": "uri-reference",
+                  "pattern": "^/v1/verification-requests/vrq_[a-z0-9][a-z0-9._-]{2,127}$"
+                }
+              },
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationRequestAccepted"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed request.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid bearer token.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "403": {
+            "description": "Principal is not authorized for evidence verification.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "404": {
+            "description": "Evidence record not found or not visible to this principal.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency key was previously used with a different request fingerprint or a conflicting request exists.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "412": {
+            "description": "Expected evidence revision does not match the currently available immutable revision.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "422": {
+            "description": "Policy reference is unknown, disabled, or not permitted for this evidence classification.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Required verification, evidence, signing, or ledger dependency is unavailable. No verified result may be issued.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/verification-requests/{requestId}": {
+      "get": {
+        "tags": [
+          "Verification Requests"
+        ],
+        "operationId": "getVerificationRequest",
+        "summary": "Read verification request progress",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-required-scopes": [
+          "evidence:read"
+        ],
+        "x-authorization-contract": {
+          "tenantIsolation": "Resolve request ownership and tenant from the validated principal; do not trust caller-supplied tenant IDs.",
+          "disclosure": "Return only request state and safe metadata for requests the principal is authorized to read."
+        },
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^vrq_[a-z0-9][a-z0-9._-]{2,127}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current request state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationRequestStatus"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid bearer token.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "403": {
+            "description": "Principal is not authorized to read this request.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "404": {
+            "description": "Request not found or not visible to this principal.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "503": {
+            "description": "Status service unavailable.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/evidence/{evidenceId}/verification": {
+      "get": {
+        "tags": [
+          "Evidence Verification"
+        ],
+        "operationId": "getEvidenceVerificationProjection",
+        "summary": "Read backend-derived verification status",
+        "description": "Returns a read-only projection derived from backend receipt and audit history. It does not return a mutable evidence object or accept a caller-supplied status.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-required-scopes": [
+          "evidence:read"
+        ],
+        "x-authorization-contract": {
+          "tenantIsolation": "Resolve tenant/resource boundary from the validated principal and server-managed claim mapping.",
+          "statusAuthority": "Only the backend verification service and append-only receipt/event history are authoritative.",
+          "responseMinimization": "Return receipt metadata and audit reference only; do not expose private signing data, raw evidence content, or scanner output."
+        },
+        "parameters": [
+          {
+            "name": "evidenceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^evd_[a-z0-9][a-z0-9._-]{2,127}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Read-only derived status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidenceVerificationProjection"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid bearer token.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "403": {
+            "description": "Principal is not authorized to read this evidence record.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "404": {
+            "description": "Evidence record not found or not visible to this principal.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          },
+          "503": {
+            "description": "Status service unavailable.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Cache-Control": {
+                "$ref": "#/components/headers/NoStore"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Bearer JWT access token. The server must verify signature, issuer, audience, expiry, not-before, issued-at, token type, subject, client identity, and key status against deployment-managed trust configuration. Identity provider discovery and issuer configuration are not selected by this contract."
+      }
+    },
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "title",
+          "status"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "integer",
+            "minimum": 400,
+            "maximum": 599
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_]{2,64}$"
+          }
+        }
+      },
+      "VerificationRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "expectedEvidenceRevision",
+          "policyId"
+        ],
+        "properties": {
+          "expectedEvidenceRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "Opaque revision token returned by the trusted evidence API. It is a concurrency precondition, not a digest or proof."
+          },
+          "policyId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$",
+            "description": "Identifier of a policy already allow-listed by the backend. The client cannot submit policy contents or policy versions."
+          }
+        }
+      },
+      "VerificationRequestAccepted": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "evidenceId",
+          "state",
+          "acceptedAt",
+          "pollAfterSeconds",
+          "statusUrl"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "pattern": "^vrq_[a-z0-9][a-z0-9._-]{2,127}$"
+          },
+          "evidenceId": {
+            "type": "string",
+            "pattern": "^evd_[a-z0-9][a-z0-9._-]{2,127}$"
+          },
+          "state": {
+            "const": "QUEUED"
+          },
+          "acceptedAt": {
+            "$ref": "#/components/schemas/UtcTimestamp"
+          },
+          "pollAfterSeconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 120
+          },
+          "statusUrl": {
+            "type": "string",
+            "format": "uri-reference",
+            "pattern": "^/v1/verification-requests/vrq_[a-z0-9][a-z0-9._-]{2,127}$"
+          }
+        }
+      },
+      "VerificationRequestStatus": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "evidenceId",
+          "state",
+          "createdAt",
+          "updatedAt"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "pattern": "^vrq_[a-z0-9][a-z0-9._-]{2,127}$"
+          },
+          "evidenceId": {
+            "type": "string",
+            "pattern": "^evd_[a-z0-9][a-z0-9._-]{2,127}$"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "QUEUED",
+              "RUNNING",
+              "COMPLETED",
+              "FAILED"
+            ]
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/UtcTimestamp"
+          },
+          "updatedAt": {
+            "$ref": "#/components/schemas/UtcTimestamp"
+          },
+          "verificationOutcome": {
+            "type": "string",
+            "enum": [
+              "VERIFIED",
+              "REJECTED",
+              "INDETERMINATE"
+            ]
+          },
+          "receiptId": {
+            "type": "string",
+            "pattern": "^vrc_[a-z0-9][a-z0-9._-]{2,127}$"
+          },
+          "problem": {
+            "$ref": "#/components/schemas/Problem"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "COMPLETED"
+                }
+              },
+              "required": [
+                "state"
+              ]
+            },
+            "then": {
+              "required": [
+                "verificationOutcome",
+                "receiptId"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "FAILED"
+                }
+              },
+              "required": [
+                "state"
+              ]
+            },
+            "then": {
+              "required": [
+                "problem"
+              ]
+            }
+          }
+        ]
+      },
+      "EvidenceVerificationProjection": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidenceId",
+          "status",
+          "evaluatedAt"
+        ],
+        "properties": {
+          "evidenceId": {
+            "type": "string",
+            "pattern": "^evd_[a-z0-9][a-z0-9._-]{2,127}$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "UNVERIFIED",
+              "VERIFIED",
+              "REJECTED",
+              "INDETERMINATE",
+              "STALE"
+            ]
+          },
+          "evaluatedAt": {
+            "$ref": "#/components/schemas/UtcTimestamp"
+          },
+          "receipt": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "receiptId",
+              "issuedAt",
+              "expiresAt",
+              "policyId",
+              "policyVersion",
+              "auditReference"
+            ],
+            "properties": {
+              "receiptId": {
+                "type": "string",
+                "pattern": "^vrc_[a-z0-9][a-z0-9._-]{2,127}$"
+              },
+              "issuedAt": {
+                "$ref": "#/components/schemas/UtcTimestamp"
+              },
+              "expiresAt": {
+                "$ref": "#/components/schemas/UtcTimestamp"
+              },
+              "policyId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$"
+              },
+              "policyVersion": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "auditReference": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "description": "Safe receipt metadata only. The API does not return signing material, raw receipt payloads, evidence content, or scanner output."
+          }
+        }
+      },
+      "UtcTimestamp": {
+        "type": "string",
+        "format": "date-time",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+      }
+    },
+    "headers": {
+      "NoStore": {
+        "description": "Prevents browsers, shared caches, and intermediary caches from storing tenant-scoped verification data or errors.",
+        "schema": {
+          "type": "string",
+          "const": "no-store"
+        }
+      }
+    }
+  },
+  "x-gien-authentication-profile": {
+    "status": "PROPOSED_NOT_CONFIGURED",
+    "tokenType": "OIDC-compatible JWT bearer access token",
+    "requiredClaims": [
+      "iss",
+      "sub",
+      "aud",
+      "exp",
+      "nbf",
+      "iat",
+      "jti"
+    ],
+    "validation": "Validate signature and allowed algorithm, issuer, audience, expiry, not-before, issued-at, token identifier/replay policy, subject, authorized client, and required scopes.",
+    "tenantContext": "Derived by server-side mapping from validated claims. No request field may override tenant context.",
+    "providerSelection": "NOT_SELECTED"
+  },
+  "x-gien-no-client-mutation": {
+    "prohibitedOperations": [
+      "submit-verification-receipt",
+      "verify-receipt",
+      "set-evidence-verification-status",
+      "promote-evidence-to-verified",
+      "write-tenant-context"
+    ],
+    "rule": "No public client API operation may write receipt content or directly set a derived verification outcome."
+  }
+}

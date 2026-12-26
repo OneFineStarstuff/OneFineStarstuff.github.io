@@ -1,8 +1,7 @@
-// WP-074 — RAG metric event schema of record (GIEN platform, SPA mode).
-// Pure threshold evaluators, WORM audit-event builders, and the alert-wiring fixture
-// replay implementing the WP-072 metric contract. Fictional-simulation artefact;
-// enterprise mode asserts the same contract by CI fixture tests and commits every
-// event with ML-DSA-87.
+// WP-074 — RAG metric threshold and event fixture contract (GIEN platform, SPA mode).
+// This module evaluates bundled examples locally. It does not connect to a RAG
+// service, authorize releases, persist events to WORM storage, issue ML-DSA
+// signatures, or dispatch production notifications.
 
 export const CONTRACT_VERSION = '1.0.0';
 
@@ -67,7 +66,7 @@ export function evaluateReleaseGates(sample: RagWindowSample): { gate: RagMetric
   });
 }
 
-// ---- WORM audit event envelope (WP-072 feature-5 minimum fields) ----
+// ---- Local event fixture envelope; not signed or persisted ----
 
 export interface RagAuditEvent {
   event_id: string;
@@ -79,10 +78,11 @@ export interface RagAuditEvent {
   severity: EventSeverity;
   subject_ref: string;
   evidence_ref: string;
+  // Legacy field name retained for compatibility; value is a non-cryptographic fixture marker.
   prev_event_hash: string;
 }
 
-// Deterministic stand-in for the enterprise SHA-384 chain linkage (no crypto dependency in SPA mode).
+// Short deterministic fixture marker only; intentionally not a cryptographic hash.
 function chainHash(input: string): string {
   let h1 = 0x811c9dc5;
   let h2 = 0x01000193;
@@ -105,7 +105,7 @@ export function buildGateDecisionEvent(sample: RagWindowSample, gate: RagMetricI
     outcome: verdict + ' (' + gate + ' = ' + value + ', ' + band + ')',
     severity: verdict === 'BLOCK' ? 'RED' : 'GREEN',
     subject_ref: gate,
-    evidence_ref: 'merkle://dossier-300/' + sample.window_id,
+    evidence_ref: 'fixture://rag-health/' + sample.window_id,
     prev_event_hash: chainHash(sample.window_id + gate + band + verdict),
   };
 }
@@ -120,12 +120,12 @@ export function buildBandTransitionEvent(sample: RagWindowSample, metric: RagMet
     outcome: metric + ' ' + fromBand + ' → ' + toBand,
     severity: toBand === 'RED' ? 'RED' : toBand === 'AMBER' ? 'AMBER' : 'GREEN',
     subject_ref: metric,
-    evidence_ref: 'merkle://dossier-300/' + sample.window_id,
+    evidence_ref: 'fixture://rag-health/' + sample.window_id,
     prev_event_hash: chainHash(sample.window_id + metric + fromBand + toBand),
   };
 }
 
-// ---- Alert-wiring fixture replay ----
+// ---- Local alert-policy fixture replay; no external alert wiring ----
 
 export interface ReplayRow {
   scenario: string;

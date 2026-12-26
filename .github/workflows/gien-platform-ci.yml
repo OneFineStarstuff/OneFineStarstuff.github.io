@@ -1,3 +1,4 @@
+---
 name: GIEN Platform CI
 
 on:
@@ -18,7 +19,7 @@ permissions:
 
 jobs:
   build:
-    name: npm install, build and dev-server smoke test
+    name: npm ci, audit, provenance tests, build and dev-server smoke test
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -30,16 +31,23 @@ jobs:
         uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
         with:
           node-version: '20'
-      - name: Install dependencies (npm install)
-        run: npm install --no-fund --no-audit
+      - name: Install dependencies (npm ci)
+        run: npm ci --no-fund --no-audit
+      - name: Dependency security audit (fail on high and critical)
+        run: npm audit --audit-level=high
+      - name: Run provenance contract tests
+        run: npm test
       - name: Type-check and build (npm run build)
         run: npm run build
       - name: Dev server smoke test (npm run dev)
         run: |
           npm run dev -- --port 4173 --strictPort > /tmp/vite-dev.log 2>&1 &
           DEV_PID=$!
+          trap 'kill "$DEV_PID" 2>/dev/null || true' EXIT
           ok=0
-          for i in $(seq 1 30); do
+          attempt=0
+          while [ "$attempt" -lt 30 ]; do
+            attempt=$((attempt + 1))
             sleep 1
             if curl -sf http://localhost:4173/ > /dev/null; then
               ok=1
@@ -47,7 +55,6 @@ jobs:
             fi
           done
           cat /tmp/vite-dev.log
-          kill $DEV_PID 2>/dev/null || true
           if [ "$ok" -ne 1 ]; then
             echo "vite dev server did not respond on http://localhost:4173"
             exit 1
