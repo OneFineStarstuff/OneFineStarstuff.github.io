@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   build:
-    name: provenance tests, build and dev-server smoke test
+    name: npm ci, audit, provenance tests, build and dev-server smoke test
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -31,8 +31,10 @@ jobs:
         uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
         with:
           node-version: '20'
-      - name: Install dependencies (npm install)
-        run: npm install --no-fund --no-audit
+      - name: Install dependencies (npm ci)
+        run: npm ci --no-fund --no-audit
+      - name: Dependency security audit (fail on high and critical)
+        run: npm audit --audit-level=high
       - name: Run provenance contract tests
         run: npm test
       - name: Type-check and build (npm run build)
