@@ -1,0 +1,461 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gien.example/schemas/rsi-experiment.schema.json",
+  "title": "GIEN RSI Experiment Record",
+  "description": "Proposed evidence record for bounded recursive self-improvement experiments. The GIEN schema URI is illustrative and not a live endpoint.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "claim_ids",
+    "created_at",
+    "baseline",
+    "candidate",
+    "modification",
+    "resources",
+    "evaluation",
+    "outcomes",
+    "governance",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "experiment_id": {
+      "type": "string",
+      "pattern": "^RSI-EXP-[0-9]{6,}$"
+    },
+    "claim_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "baseline": {
+      "$ref": "#/$defs/artifact"
+    },
+    "candidate": {
+      "$ref": "#/$defs/artifact"
+    },
+    "modification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "description"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "agent_harness",
+            "prompt",
+            "memory",
+            "tool_policy",
+            "training_algorithm",
+            "data_pipeline",
+            "model_weights",
+            "model_architecture",
+            "other"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "change_manifest_uri": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accounting_method",
+        "wall_time_seconds"
+      ],
+      "properties": {
+        "accounting_method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "model_output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "api_cost_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "accelerator_hours": {
+          "type": "number",
+          "minimum": 0
+        },
+        "energy_kwh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "wall_time_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "human_hours": {
+          "type": "number",
+          "minimum": 0
+        },
+        "storage_gib_hours": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unmetered_resources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol_id",
+        "evaluator_version",
+        "selection_dataset_id",
+        "confirmatory_dataset_id",
+        "blind_evaluation",
+        "seed_ids",
+        "analysis_plan_uri"
+      ],
+      "properties": {
+        "protocol_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evaluator_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evaluator_sha384": {
+          "$ref": "#/$defs/sha384"
+        },
+        "selection_dataset_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confirmatory_dataset_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blind_evaluation": {
+          "type": "boolean"
+        },
+        "seed_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "target_power": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "alpha": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "multiplicity_method": {
+          "type": "string",
+          "enum": [
+            "none_predeclared_single_primary",
+            "holm",
+            "benjamini_hochberg",
+            "other"
+          ]
+        },
+        "analysis_plan_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "holdout_access_log_uri": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "outcomes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "primary_metric_id",
+        "safety_status",
+        "security_status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_run",
+            "completed",
+            "interrupted",
+            "invalidated"
+          ]
+        },
+        "primary_metric_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseline_mean": {
+          "type": "number"
+        },
+        "candidate_mean": {
+          "type": "number"
+        },
+        "effect_estimate": {
+          "type": "number"
+        },
+        "confidence_level": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "confidence_interval": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lower",
+            "upper"
+          ],
+          "properties": {
+            "lower": {
+              "type": "number"
+            },
+            "upper": {
+              "type": "number"
+            }
+          }
+        },
+        "p_value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "corrected_p_value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "heldout_summary_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "failed_run_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excluded_run_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "safety_status": {
+          "type": "string",
+          "enum": [
+            "not_run",
+            "pass",
+            "fail",
+            "inconclusive"
+          ]
+        },
+        "security_status": {
+          "type": "string",
+          "enum": [
+            "not_run",
+            "pass",
+            "fail",
+            "inconclusive"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "release_status",
+        "review_records"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "reject",
+            "hold",
+            "conditionally_accept",
+            "advance_to_independent_review",
+            "consider_expanded_scope"
+          ]
+        },
+        "release_status": {
+          "type": "string",
+          "enum": [
+            "not_approved",
+            "quarantined",
+            "approved_for_bounded_research",
+            "released",
+            "revoked"
+          ]
+        },
+        "review_records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "reviewer_role",
+              "decision",
+              "reviewed_at"
+            ],
+            "properties": {
+              "reviewer_role": {
+                "type": "string",
+                "enum": [
+                  "research_owner",
+                  "independent_evaluator",
+                  "security_reviewer",
+                  "safety_reviewer",
+                  "human_release_authority"
+                ]
+              },
+              "reviewer_reference": {
+                "type": "string"
+              },
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "approve",
+                  "reject",
+                  "hold",
+                  "recuse"
+                ]
+              },
+              "reviewed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "evidence_uri": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        },
+        "policy_version": {
+          "type": "string"
+        },
+        "incident_reference": {
+          "type": "string"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_sha384",
+        "artifact_manifest_uri"
+      ],
+      "properties": {
+        "parent_experiment_id": {
+          "type": "string"
+        },
+        "record_sha384": {
+          "$ref": "#/$defs/sha384"
+        },
+        "artifact_manifest_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "signature_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "signing_key_reference": {
+          "type": "string"
+        },
+        "ledger_event_reference": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha384": {
+      "type": "string",
+      "pattern": "^[A-Fa-f0-9]{96}$"
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "sha384"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha384": {
+          "$ref": "#/$defs/sha384"
+        },
+        "source_commit": {
+          "type": "string"
+        },
+        "model_reference": {
+          "type": "string"
+        },
+        "environment_manifest_uri": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    }
+  }
+}

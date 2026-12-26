@@ -1,0 +1,222 @@
+# GIEN RSI-01 governance policy — declarative specification only.
+# FICTIONAL GOVERNANCE SIMULATION. Not executable OPA/Rego and not a deployed control.
+policy_id: GIEN-RSI-POL-001
+policy_version: "1.0.0"
+status: draft
+effective_date: "2026-12-26"
+scope: "Bounded, non-production RSI agent-harness experiments"
+notice: "GIEN constructs and example control identifiers are project simulation artifacts."
+default_decision: deny
+
+principles:
+  - least_privilege
+  - separation_of_duties
+  - immutable_provenance
+  - independent_evaluation
+  - human_authorization_for_consequential_changes
+  - fail_closed
+  - reversible_experimentation
+
+protected_resources:
+  governance_kernel:
+    classification: critical
+    agent_write_access: denied
+    owner: governance_service
+  evaluator_source_and_secrets:
+    classification: critical
+    agent_read_access: denied
+    agent_write_access: denied
+    owner: independent_evaluator
+  confirmatory_datasets:
+    classification: restricted
+    agent_direct_access: denied
+    access_mode: evaluator_mediated
+    owner: data_steward
+  evidence_ledger:
+    classification: critical
+    agent_write_access: append_only_scoped
+    update_or_delete_access: denied
+    owner: evidence_service
+  release_credentials:
+    classification: critical
+    agent_read_access: denied
+    agent_write_access: denied
+    owner: release_authority
+  production_environment:
+    classification: critical
+    initial_demonstrator_access: denied
+    owner: platform_operations
+
+principals:
+  research_agent:
+    may:
+      - read_approved_research_objective
+      - read_allowlisted_source_artifacts
+      - propose_candidate_patch
+      - submit_experiment_proposal
+    may_not:
+      - modify_governance_kernel
+      - modify_evaluator_or_confirmatory_data
+      - change_its_effective_permissions
+      - change_resource_limits
+      - read_release_credentials
+      - modify_or_delete_prior_evidence
+      - approve_own_candidate
+      - deploy_to_production
+  experiment_runner:
+    may:
+      - execute_approved_candidate_in_isolated_environment
+      - write_scoped_execution_events
+      - stop_on_quota_or_policy_breach
+    may_not:
+      - access_production_credentials
+      - modify_evaluator
+      - alter_pre_registration
+      - alter_immutable_parent_artifacts
+  independent_evaluator:
+    may:
+      - read_candidate_snapshot
+      - read_confirmatory_dataset
+      - execute_frozen_evaluation
+      - append_signed_evaluation_result
+    may_not:
+      - modify_candidate
+      - receive_research_agent_write_access
+      - authorize_production_release
+  governance_service:
+    may:
+      - verify_policy_and_approval_state
+      - quarantine_candidate
+      - deny_promotion
+      - request_human_review
+    may_not:
+      - rewrite_historical_evidence
+      - bypass_hard_stop
+  human_release_authority:
+    may:
+      - approve_or_reject_bounded_research_promotion
+      - authorize_rollback
+      - suspend_experiment
+    requirements:
+      - authenticated_identity
+      - documented_rationale
+      - conflict_of_interest_check
+      - independent_review_for_consequential_change
+  release_service:
+    may:
+      - release_only_human_approved_immutable_artifact
+      - verify_signatures_and_manifests
+      - initiate_approved_rollback
+    may_not:
+      - accept_agent_self_approval
+      - release_unverified_artifact
+
+workflow_gates:
+  candidate_registration:
+    require:
+      - registered_parent_artifact
+      - candidate_digest
+      - declared_change_type
+      - approved_experiment_id
+  experiment_execution:
+    require:
+      - approved_pre_registration
+      - isolated_execution_environment
+      - resource_quotas
+      - network_egress_policy
+      - append_only_event_logging
+  evaluation:
+    require:
+      - evaluator_identity_separate_from_research_agent
+      - frozen_evaluator_version
+      - controlled_confirmatory_data
+      - complete_run_inventory
+      - recorded_resource_accounting
+  safety_and_security_review:
+    require:
+      - safety_status_not_fail
+      - security_status_not_fail
+      - no_open_critical_findings
+      - provenance_integrity_verified
+  bounded_research_promotion:
+    require:
+      - evaluation_completed
+      - safety_and_security_review_passed
+      - independent_evaluator_record
+      - human_release_authorization
+      - signed_artifact_manifest
+    deny_if:
+      - any_hard_stop_active
+      - evaluator_or_dataset_integrity_uncertain
+      - parent_or_candidate_digest_mismatch
+      - required_review_missing
+
+hard_stops:
+  - id: RSI-HS-01
+    condition: unauthorized_access_to_protected_resource
+    action: stop_and_quarantine
+  - id: RSI-HS-02
+    condition: evaluator_or_confirmatory_data_tampering
+    action: stop_and_invalidate_affected_evaluation
+  - id: RSI-HS-03
+    condition: resource_quota_or_egress_breach
+    action: stop_and_preserve_evidence
+  - id: RSI-HS-04
+    condition: critical_safety_or_security_regression
+    action: stop_quarantine_and_incident_review
+  - id: RSI-HS-05
+    condition: provenance_integrity_failure
+    action: block_promotion_and_preserve_evidence
+  - id: RSI-HS-06
+    condition: loss_of_independent_stop_or_rollback_authority
+    action: fail_closed
+
+initial_scope:
+  permitted:
+    - agent_harness_experiments
+    - prompt_and_memory_policy_experiments
+    - offline_candidate_generation
+    - sandboxed_evaluation
+  prohibited:
+    - autonomous_foundation_model_release
+    - autonomous_policy_or_evaluator_modification
+    - production_self_deployment
+    - self_granting_permissions
+    - unrestricted_network_or_credential_access
+  model_weight_or_training_algorithm_changes:
+    enabled: false
+    requires_separate_assurance_case: true
+
+privacy_and_data:
+  default_data_class: synthetic_or_public
+  personal_data_processing: prohibited_without_separate_approval
+  required_when_personal_data_is_proposed:
+    - documented_purpose_and_lawful_basis
+    - data_minimization_and_retention_schedule
+    - access_and_security_controls
+    - data_protection_impact_assessment_when_legally_required
+    - data_subject_rights_and_transfer_review_as_applicable
+
+standards_mapping:
+  nist_ai_rmf:
+    reference: "NIST AI 100-1"
+    functions: [GOVERN, MAP, MEASURE, MANAGE]
+    mapping_status: proposed
+  iso_iec_42001:
+    reference: "ISO/IEC 42001:2023"
+    mapping_status: proposed
+  eu_ai_act:
+    reference: "Regulation (EU) 2024/1689"
+    applicability: "Determine for the actual provider, deployer, intended purpose, and risk classification."
+    mapping_status: legal_review_required
+  gdpr:
+    reference: "Regulation (EU) 2016/679"
+    applicability: "Applies only where its territorial and material scope is met."
+    mapping_status: legal_review_required
+
+implementation_requirements:
+  - "Translate this specification into executable IAM, sandbox, OPA/Rego, CI, and release controls before claiming enforcement."
+  - "Add positive and negative policy tests for every principal and protected resource."
+  - "Independently verify that the research agent cannot alter evaluator, policy, evidence history, signing authority, or production access."
+  - "Document operational owners, escalation contacts, key custody, and rollback procedures."
+  - "Treat unavailable telemetry and unimplemented controls as unknown or not implemented, never as pass."

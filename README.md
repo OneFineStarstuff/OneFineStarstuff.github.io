@@ -21,6 +21,7 @@ simulated data.
 - **Architecture and implementation guidance** — the current 2026–2035 master blueprint is
   [SENTINEL_AI_GOVERNANCE_PLATFORM_MASTER_BLUEPRINT_2026_2035.md](docs/reports/SENTINEL_AI_GOVERNANCE_PLATFORM_MASTER_BLUEPRINT_2026_2035.md)
   (OMNI-REP-BLUEPRINT-001, WP-168); it complements the earlier detailed architecture and dashboard design documents.
+- **RSI evidence and assurance specification** — [docs/rsi/](docs/rsi/README.md) contains the GIEN-RSI-01 taxonomy, controlled experiment protocol, JSON Schema record contract, declarative governance policy, threat model, and blank independent-assurance template. These are draft specifications; the policy is not yet executable, runtime controls are not asserted, and no RSI experiment results are claimed.
 - **Continuous monitoring register** — OMNI_SENTINEL_CONTINUOUS_MONITORING_TASKS.md
   (WP-137) catalogs looping monitoring and alerting tasks, cadence, telemetry sources,
   post-update behavior and remediation ladders.
