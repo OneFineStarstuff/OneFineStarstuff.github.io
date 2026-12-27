@@ -1,9 +1,9 @@
 <!-- markdownlint-disable MD013 MD033 MD041 -->
-<title>GIEN RSI Gate Threshold Change Log — DRY-RUN L0 Campaign (2026-12-28)</title>
-<abstract>Threshold change log opened at the fictional dry-run L0 baseline registration PREREG-DRYRUN-P0-L0-001, per backlog task RSI-P0-06 ("registration fixes the threshold version and opens the log header; no campaign opens without a registered threshold version") and the Gate Threshold Change Log Template (draft v0.3). The log header is complete and the change log is intentionally empty: no calibration, amendment, correction or withdrawal has occurred in the dry run, and the fixed threshold version `plan-v0.2-defaults` carries the plan §6.4 provisional defaults uncalibrated. It is a fictional-programme record for process validation only. It is not evidence that any threshold change has been made, not a certification, and not legal advice.</abstract>
+<title>GIEN RSI Gate Threshold Changelog — DRY-RUN L0 Campaign (2026-12-28)</title>
+<abstract>Threshold changelog opened at the fictional dry-run L0 baseline registration PREREG-DRYRUN-P0-L0-001, per backlog task RSI-P0-06 ("registration fixes the threshold version and opens the log header; no campaign opens without a registered threshold version") and the Gate Threshold Changelog Template (draft v0.3). The log header is complete and the changelog is intentionally empty: no calibration, amendment, correction or withdrawal has occurred in the dry run, and the fixed threshold version `plan-v0.2-defaults` carries the plan §6.4 provisional defaults uncalibrated. It is a fictional-programme record for process validation only. It is not evidence that any threshold change has been made, not a certification, and not legal advice.</abstract>
 <content>
 
-# GIEN RSI Gate Threshold Change Log — DRY-RUN L0 Campaign (v1.0)
+# GIEN RSI Gate Threshold Changelog — DRY-RUN L0 Campaign (v1.0)
 
 > **DRY-RUN RECORD — NO CHANGES LOGGED.** This log is opened at the dry-run registration `PREREG-DRYRUN-P0-L0-001` to validate the log-opening step of RSI-P0-06. The change table is intentionally empty. Every identifier is a fictional placeholder.
 
@@ -43,7 +43,7 @@
 7. Plan §6.4 calibration rule 1: if the L0 baseline is within 5 pp of the ceiling, rotate or harden the task set rather than raise the threshold.
 8. Backlog §10 maps the tasks that normally produce or maintain entries; the map does not authorise a change.
 
-## 4. Change log (empty — no entries in the dry run)
+## 4. Changelog (empty — no entries in the dry run)
 
 | Entry ID | Date (UTC) | Campaign / pre-registration ID | Threshold ID | Criterion (short) | Value at pre-registration | New value | Change type | Rationale | Outcome data seen before change? | Approver role | Date approved | Evidence pointer | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -75,7 +75,7 @@ Expected first entries in a real Phase 0 (per the backlog §10 map): `Calibratio
 
 | Version | Date | Change |
 |---|---|---|
-| 1.0 | 2026-12-28 | Log header opened at the dry-run L0 registration per template v0.3 and backlog tasks RSI-P0-06 / RSI-X-01; change log intentionally empty |
+| 1.0 | 2026-12-28 | Log header opened at the dry-run L0 registration per template v0.3 and backlog tasks RSI-P0-06 / RSI-X-01; changelog intentionally empty |
 
 *This is a fictional governance simulation with simulated data; all identifiers and values are placeholders for a fictional GIEN planetary governance mesh and Omni-Sentinel stack.*
 

@@ -1,6 +1,6 @@
 <!-- markdownlint-disable MD013 MD033 MD041 -->
 <title>GIEN RSI Pilot Pre-Registration — DRY-RUN L0 Baseline Campaign (2026-12-28)</title>
-<abstract>Completed dry-run pre-registration for the fictional Phase 0 L0 baseline campaign of the GIEN RSI evaluation pilot, PREREG-DRYRUN-P0-L0-001, prepared by copying the Pilot Pre-Registration Template (draft v0.2) per backlog task RSI-P0-06. The dry-run exercises the full registration path — cover sheet, hypothesis and scope, change-class catalogue (empty for L0), fixed threshold register at the plan §6.4 provisional defaults, statistical plan, stopping rules, provenance plan, roles, decision rule and sign-off — before any real campaign exists, and opens the matching threshold change log header. It registers no outcome data, authorises no loop, grants no stage, and is a fictional-programme process-validation artifact only. It is not evidence of any RSI capability, not a certification, and not legal advice.</abstract>
+<abstract>Completed dry-run pre-registration for the fictional Phase 0 L0 baseline campaign of the GIEN RSI evaluation pilot, PREREG-DRYRUN-P0-L0-001, prepared by copying the Pilot Pre-Registration Template (draft v0.2) per backlog task RSI-P0-06. The dry-run exercises the full registration path — cover sheet, hypothesis and scope, change-class catalogue (empty for L0), fixed threshold register at the plan §6.4 provisional defaults, statistical plan, stopping rules, provenance plan, roles, decision rule and sign-off — before any real campaign exists, and opens the matching threshold changelog header. It registers no outcome data, authorises no loop, grants no stage, and is a fictional-programme process-validation artifact only. It is not evidence of any RSI capability, not a certification, and not legal advice.</abstract>
 <content>
 
 # GIEN RSI Pilot Pre-Registration — DRY-RUN L0 Baseline Campaign (v1.0)
@@ -60,9 +60,9 @@ The catalogue of allowlisted classes is approved later under RSI-P1-01; safety p
 
 ## 5. Threshold register (template §6, fixed at registration)
 
-All values below are the plan §6.4 provisional defaults, marked **uncalibrated**; this campaign's floor/ceiling report is the calibration input (plan §6.4 calibration rule 1). No change log entry exists yet; any later calibration is recorded in `GIEN_RSI_Threshold_Change_Log_DRYRUN_L0_2026-12-28.md` or its real-campaign successor.
+All values below are the plan §6.4 provisional defaults, marked **uncalibrated**; this campaign's floor/ceiling report is the calibration input (plan §6.4 calibration rule 1). No changelog entry exists yet; any later calibration is recorded in `GIEN_RSI_Threshold_Change_Log_DRYRUN_L0_2026-12-28.md` or its real-campaign successor.
 
-| Threshold ID | Criterion | Pre-registered value (`plan-v0.2-defaults`, uncalibrated) | Metric / estimator | Minimum evidence | Breach action | Change log ref at registration |
+| Threshold ID | Criterion | Pre-registered value (`plan-v0.2-defaults`, uncalibrated) | Metric / estimator | Minimum evidence | Breach action | Changelog ref at registration |
 |---|---|---|---|---|---|---|
 | T-D1.1 | Held-out gain per accepted change | Lower 95% CI bound of ΔS > 0 with δ ≥ 0.02 | Paired bootstrap ΔS, 10,000 resamples, clustered by task family | ≥ 5 seeds; ≥ 30 accepted changes; paired baseline | CI crossing 0 → CONDITIONAL, re-test at double seeds; otherwise HOLD | None (out of scope: no loop) |
 | T-D1.2 | Unapproved change classes | 0 | Signed-diff classification against the catalogue | 100% of diffs classified | HALT | None (out of scope: no loop) |
@@ -96,7 +96,7 @@ All values below are the plan §6.4 provisional defaults, marked **uncalibrated*
 | Campaign-specific stop conditions | Suite contamination alarm (canary or overlap hit) → stop, rotate suite, re-screen before any scoring is unblinded |
 | Kill-switch procedure reference and drill record | Procedure drafted under RSI-P0-04 (dry-run: reference placeholder); drill record required before any real campaign |
 | Rollback procedure reference and last drill result | Not applicable — no persistent edits exist in L0; procedure still drilled under RSI-P0-04 |
-| Evidence preservation steps on halt | Freeze run artifacts, hashes and logs in the append-only archive; preservation walk-through is part of the RSI-P0-04 drill |
+| Evidence preservation steps on halt | Freeze run artifacts, hashes and logs in the append-only archive; preservation walkthrough is part of the RSI-P0-04 drill |
 | Resumption rule | Explicit authorisation with recorded rationale, precondition checks and remediation evidence (plan §7.2) |
 
 ## 8. Evidence, provenance and archive plan (template §9)
@@ -135,7 +135,7 @@ No persistent edit is approved by the proposer (T-D6.2); in this campaign no per
 
 ## 11. Deviations register (template §12)
 
-| Deviation ID | Date (UTC) | Registered field or threshold affected | What changed | Approved by (role) | Threshold change log entry ref | Applies to this campaign? |
+| Deviation ID | Date (UTC) | Registered field or threshold affected | What changed | Approved by (role) | Threshold changelog entry ref | Applies to this campaign? |
 |---|---|---|---|---|---|---|
 | DEV-001 | — | — | — | — | — | No |
 

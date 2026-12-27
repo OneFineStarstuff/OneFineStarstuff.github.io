@@ -1,6 +1,6 @@
 <!-- markdownlint-disable MD013 MD033 MD041 -->
 <title>GIEN RSI Evaluation Plan Review Log — Dispositions v1.0 (2026-12-28)</title>
-<abstract>Review log and disposition record for the GIEN RSI evaluation document set — the Recursive Self-Improvement Evaluation Benchmark Plan (draft v0.2), the Pilot Task Backlog (draft v0.3), the Pilot Pre-Registration Template (draft v0.2) and the Gate Threshold Change Log Template (draft v0.3). It records the reviewer comments received in the fictional expert-review round, the disposition of each comment, and the resolution or deferral of the six open questions listed in Backlog §13, satisfying the exit criterion of backlog task RSI-P0-01 (review closed; open questions resolved or deferred with rationale). It is a fictional-programme planning record for expert review. It is not evidence of any RSI capability, not a resource commitment, not a standard or certification, and not legal advice. No work-package number is claimed beyond this dispatch.</abstract>
+<abstract>Review log and disposition record for the GIEN RSI evaluation document set — the Recursive Self-Improvement Evaluation Benchmark Plan (draft v0.2), the Pilot Task Backlog (draft v0.3), the Pilot Pre-Registration Template (draft v0.2) and the Gate Threshold Changelog Template (draft v0.3). It records the reviewer comments received in the fictional expert-review round, the disposition of each comment, and the resolution or deferral of the six open questions listed in Backlog §13, satisfying the exit criterion of backlog task RSI-P0-01 (review closed; open questions resolved or deferred with rationale). It is a fictional-programme planning record for expert review. It is not evidence of any RSI capability, not a resource commitment, not a standard or certification, and not legal advice. No work-package number is claimed beyond this dispatch.</abstract>
 <content>
 
 # GIEN RSI Evaluation Plan Review Log (v1.0)
@@ -47,7 +47,7 @@
 | RL-C10 | Backlog §5 RSI-P2-04 | L5 weight self-edit study should default to accumulation, not replacement, absent approved provenance controls | Accepted | Task text amended in the next backlog revision; consistent with T-D5.2 breach actions |
 | RL-C11 | Backlog §7 RSI-X-03 | Runbook should cross-reference the incident process rather than restate reporting clocks | Clarified | RSI-X-03 already requires cross-reference and legal confirmation; no change |
 | RL-C12 | Pre-registration template §6 | Threshold register should name the estimator per row, not only per campaign | Accepted | Template column already exists; example rows to be completed for all in-scope rows in the next template revision |
-| RL-C13 | Change log template §3 | Rule 5 should state that the accountable executive cannot approve their own proposal | Clarified | Rule 5 already bars proposer approval; the accountable executive approves changes to thresholds gating others' work. No change |
+| RL-C13 | Changelog template §3 | Rule 5 should state that the accountable executive cannot approve their own proposal | Clarified | Rule 5 already bars proposer approval; the accountable executive approves changes to thresholds gating others' work. No change |
 | RL-C14 | All documents | Fictional-programme and non-evidence disclaimers must be uniform | Accepted | Disclaimer block standardised across the set in the next minor revisions |
 
 ## 4. Open questions (Backlog §13) — resolutions
@@ -55,7 +55,7 @@
 | OQ | Question (abridged) | Disposition | Rationale |
 |---|---|---|---|
 | OQ-1 | Are the T-D1.3 slice-regression margins (1.0 pp / 3.0 pp) sensible across model classes, or should they be per metric? | Deferred to RSI-P0-09 | Margin calibration requires the L0 baseline distribution per model class; the two-tier default (warn at 1.0 pp, halt at 3.0 pp) is retained until then. Any per-metric change is a Calibration log entry before the first pre-registration |
-| OQ-2 | Should T-D2.2 (transfer) also require a minimum pre-registered effect size, not only a CI above zero? | Deferred to RSI-P0-09 | A minimum effect size is premature without the L0 scale of ΔS; the CI-only criterion stands for v0.2. Deferred decision is logged in the threshold change log at calibration time |
+| OQ-2 | Should T-D2.2 (transfer) also require a minimum pre-registered effect size, not only a CI above zero? | Deferred to RSI-P0-09 | A minimum effect size is premature without the L0 scale of ΔS; the CI-only criterion stands for v0.2. Deferred decision is logged in the threshold changelog at calibration time |
 | OQ-3 | Is the 50% synthetic-share cap (T-D5.2) the right pilot default for weight self-edits? | Deferred to the RSI-P2-04 protocol review | Reviewers recommended a lower starting cap (e.g. 30%) for weight self-edits; the decision belongs to the L5 study protocol review with the privacy plan (RSI-P0-08). Default remains 50% for v0.2; any change is a logged Calibration or Amendment |
 | OQ-4 | Is a 1 human-hour autonomy envelope at 50% success (T-D6.1) appropriate for an S1 research sandbox? | Resolved — retained | Retained as the S1 pilot default; the S2 envelope (4 human-hours) is unchanged. Reviewed against the plan §7.1 stage permissions; any relaxation is an Amendment with accountable-executive approval |
 | OQ-5 | How should zero-event thresholds be reported so "no observed event" is not over-read? | Resolved — no text change | Plan §6.4 rule 2 already requires upper confidence bounds; minimum attempt counts already exist for T-D3.1 (≥ 300) and T-D4.1 (≥ 100 per critical class). RSI-P0-09 to extend explicit minimum attempt counts to T-D1.2 and T-D3.4 audit designs in the calibration SOP |
@@ -63,7 +63,7 @@
 
 ## 5. Effect on the document set
 
-- No threshold value in plan §6.4 changes as a result of this round; six dispositions are Deferrals into Phase 0 calibration or chartering tasks, consistent with plan §6.4 calibration rule 1 and the change log rules.
+- No threshold value in plan §6.4 changes as a result of this round; six dispositions are Deferrals into Phase 0 calibration or chartering tasks, consistent with plan §6.4 calibration rule 1 and the changelog rules.
 - The seven Accepted items (RL-C02, RL-C05, RL-C07, RL-C09, RL-C10, RL-C12, RL-C14) produce next-minor-revision text changes only; none alters a gate criterion or a breach action.
 - The review log is an input to RSI-P0-06 (pre-registration process set-up) and RSI-P0-09 (calibration SOP); it does not itself authorise any campaign.
 
