@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ShieldCheck, FileLock, Drill, Scale, GitBranch } from 'lucide-react';
-import { DOSSIER_359 } from '../data/dossier-2026-359';
-import { EVIDENCE_359 } from '../data/evidence-2026-359';
+import { DOSSIER_361 } from '../data/dossier-2026-361';
+import { EVIDENCE_361 } from '../data/evidence-2026-361';
 import { validateEvidenceContract } from '../lib/evidence';
 import { EvidenceIndexId, Role } from '../types/gien';
 import BandBadge from '../components/BandBadge';
@@ -9,12 +9,12 @@ import RoleSelector from '../components/RoleSelector';
 import EvidenceDrawer from '../components/EvidenceDrawer';
 import MerkleInspector from '../components/MerkleInspector';
 
-const CONTRACT = validateEvidenceContract(EVIDENCE_359);
+const CONTRACT = validateEvidenceContract(EVIDENCE_361);
 
 interface Props { role: Role; onRoleChange: (r: Role) => void; }
 
 export default function BriefingViewer({ role, onRoleChange }: Props) {
-  const d = DOSSIER_359;
+  const d = DOSSIER_361;
   const [openDrill, setOpenDrill] = useState<number | null>(null);
   const [openEvidence, setOpenEvidence] = useState<EvidenceIndexId | null>(null);
   const showHashes = role === 'engineer';
@@ -115,14 +115,14 @@ export default function BriefingViewer({ role, onRoleChange }: Props) {
 
       {openEvidence && (
         <EvidenceDrawer
-          payload={EVIDENCE_359[openEvidence]}
+          payload={EVIDENCE_361[openEvidence]}
           schemaErrors={CONTRACT.report[openEvidence] ?? []}
           role={role}
           onClose={() => setOpenEvidence(null)}
         />
       )}
       <p className="flex items-center gap-1.5 text-xs text-slate-400">
-        <GitBranch size={12} /> Evidence contract: {Object.keys(EVIDENCE_359).length} payloads, {CONTRACT.ok ? 'all conforming to' : 'deviations from'} the WP-096 evidence-drawer schema.
+        <GitBranch size={12} /> Evidence contract: {Object.keys(EVIDENCE_361).length} payloads, {CONTRACT.ok ? 'all conforming to' : 'deviations from'} the WP-096 evidence-drawer schema.
       </p>
     </div>
   );

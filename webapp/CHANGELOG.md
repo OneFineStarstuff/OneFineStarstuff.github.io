@@ -1,5 +1,13 @@
 # Changelog
 
+## WP-209 - Dashboard, briefing, evidence, and export provenance upgrade to dossier-2026-361 (2026-12-27)
+
+- New sealed fixture src/data/dossier-2026-361.ts transcribed from GIEN-DOSSIER-2026-361 (WP-208, PR #423, merged 2026-12-27 09:52:10Z): frozen root 0x2bf65ac3dd7c27ea7a144dc020c3e6e48fa866c8ada710d2ab584eb175745539, PQC signature blocks, 13 index tiles, the console domain board with dossier-361 notes, drills, and regimes. ML-DSA is labeled FIPS 204, matching the standing WP-193 corrigendum. Omega-GAR is restated in the sealed Sunday dossier.
+- New src/data/evidence-2026-361.ts: 12 WP-096-contract evidence payloads from the sealed dossier-361 values. Inline G-SRI runs 24.2 -> 22.0 and S_sys runs 0.159 -> 0.137 across GIEN-DOSSIER-2026-338 -> -361. The sealed Saturday dossier-360 repeats the Friday index values and says Friday was unobserved; both sealed points are kept, and the Saturday point is not an interpolation. p(doom) stays 0.05% HELD at the kernel floor. The dossier-339 point remains the flagged pre-window-close provisional filing (WP-144, runbook A-06 flag). Honesty model unchanged (root_recomputable: false; the QUOTE tile stays outside the drawer contract).
+- Dashboard stat cards updated to the dossier-361 values (G-SRI 22.0 new epoch low, 72nd improving window of the last 73; TEE record held at 99.7% with the 42nd window at or above 99.6% and ZTAI-02 at its 73rd closed window; zkML record held at 99.5% with p99 3.4 s, DI 0.949 held with no new Sunday sampling, Stage C day 60). BriefingViewer and export provenance (gien-compliance-2026-361 / gien-drills-2026-361) follow the same sealed root. dossier-2026-359 retained as archive.
+- Fictional-simulation labeling preserved on every view and export.
+
+
 ## WP-204 - Dashboard, briefing, evidence, and export provenance upgrade to dossier-2026-359 (2026-12-25)
 
 - New sealed fixture src/data/dossier-2026-359.ts transcribed from GIEN-DOSSIER-2026-359 (WP-203, PR #416, merged 2026-12-25 09:05:17Z): frozen root 0xf2229b7b2dcb9ab62c2673e997a0f28097d045d7babd6c94d616a6d21f4ec72f, PQC signature blocks, 13 index tiles, the console domain board with dossier-359 notes, drills, and regimes. ML-DSA is labeled FIPS 204, matching the standing WP-193 corrigendum. Omega-GAR and the continuity-protocol streak were not restated in the sealed Friday dossier, so those fields say so instead of repeating Thursday's figures.
