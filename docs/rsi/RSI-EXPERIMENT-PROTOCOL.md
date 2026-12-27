@@ -209,13 +209,13 @@ The sealed experiment package MUST include:
 
 The following sources inform this protocol. They are research inputs, not endorsements or proof that GIEN has implemented the controls.
 
-1. Zelikman et al., *Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation*, COLM 2024. <https://arxiv.org/abs/2310.02304>
-2. Yin et al., *Gödel Agent: A Self-Referential Agent Framework for Recursively Self-Improvement*, ACL 2025. <https://aclanthology.org/2025.acl-long.1354/>
-3. Srikanth et al., *Recursive self-improvement of AI research agents* (AIDE²), arXiv:2609.26457, 2026. <https://arxiv.org/abs/2609.26457>
-4. Chen et al., *Auditing the Product, Not the Recursion: The Evaluation Evidence Behind Recursive Self-Improvement Claims*, arXiv:2610.27610, 2026. <https://arxiv.org/abs/2610.27610>
-5. Chi et al., *AI4AI-Bench: Benchmarking LLM Agents in Algorithmic Design for Recursive Self-Improvement*, arXiv:2608.20318, 2026. <https://arxiv.org/abs/2608.20318>
-6. Xue et al., *PAST-Bench: Benchmarking the Foundations of Recursive Self-Improvement in Personal Agents*, arXiv:2608.04003, 2026. <https://arxiv.org/abs/2608.04003>
-7. Chen et al., *Evolving with Open Worlds: Towards Recursive Self-Improvement for Future Forecasting* (DeepEvolve), arXiv:2610.29784, 2026. <https://arxiv.org/abs/2610.29784>
+1. Zelikman et al., _Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation_, COLM 2024. <https://arxiv.org/abs/2310.02304>
+2. Yin et al., _Gödel Agent: A Self-Referential Agent Framework for Recursively Self-Improvement_, ACL 2025. <https://aclanthology.org/2025.acl-long.1354/>
+3. Srikanth et al., _Recursive self-improvement of AI research agents_ (AIDE²), arXiv:2609.26457, 2026. <https://arxiv.org/abs/2609.26457>
+4. Chen et al., _Auditing the Product, Not the Recursion: The Evaluation Evidence Behind Recursive Self-Improvement Claims_, arXiv:2610.27610, 2026. <https://arxiv.org/abs/2610.27610>
+5. Chi et al., _AI4AI-Bench: Benchmarking LLM Agents in Algorithmic Design for Recursive Self-Improvement_, arXiv:2608.20318, 2026. <https://arxiv.org/abs/2608.20318>
+6. Xue et al., _PAST-Bench: Benchmarking the Foundations of Recursive Self-Improvement in Personal Agents_, arXiv:2608.04003, 2026. <https://arxiv.org/abs/2608.04003>
+7. Chen et al., _Evolving with Open Worlds: Towards Recursive Self-Improvement for Future Forecasting_ (DeepEvolve), arXiv:2610.29784, 2026. <https://arxiv.org/abs/2610.29784>
 
 Record publication status and access date in the assurance report. Preprints and leaderboard claims MUST be labeled as such.
 
