@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""Validate the GIEN-RSI-01 example record and declarative policy package.
+
+This validates documentation artifacts and their structural safeguards. It does
+not enforce runtime permissions, execute an RSI experiment, or certify safety.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any, Iterable
+
+import yaml
+from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema.exceptions import SchemaError
+
+
+SCHEMA_RELATIVE = Path("docs/rsi/RSI-EXPERIMENT.schema.json")
+EXAMPLE_RELATIVE = Path("docs/rsi/examples/valid_experiment.json")
+POLICY_RELATIVE = Path("docs/rsi/RSI-GOVERNANCE-POLICY.yaml")
+
+
+def _json_path(parts: Iterable[Any]) -> str:
+    values = [str(part).replace("~", "~0").replace("/", "~1") for part in parts]
+    return "/" + "/".join(values) if values else "$"
+
+
+def validate_experiment_instance(
+    schema: dict[str, Any], instance: dict[str, Any]
+) -> list[str]:
+    """Return JSON Schema and instance-validation errors in stable order."""
+    try:
+        if schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
+            return ["$: schema must declare JSON Schema draft 2020-12"]
+        Draft202012Validator.check_schema(schema)
+    except SchemaError as exc:
+        return [f"$schema: invalid JSON Schema: {exc.message}"]
+
+    validator = Draft202012Validator(
+        schema,
+        format_checker=FormatChecker(),
+    )
+    failures = sorted(
+        validator.iter_errors(instance),
+        key=lambda error: (_json_path(error.absolute_path), error.message),
+    )
+    return [
+        f"{_json_path(error.absolute_path)}: {error.message}"
+        for error in failures
+    ]
+
+
+def _lookup(document: dict[str, Any], dotted_path: str) -> Any:
+    current: Any = document
+    for part in dotted_path.split("."):
+        if not isinstance(current, dict) or part not in current:
+            return None
+        current = current[part]
+    return current
+
+
+def validate_policy_document(policy: dict[str, Any]) -> list[str]:
+    """Check the minimum fail-closed boundaries in the declarative policy."""
+    if not isinstance(policy, dict):
+        return ["$: policy document must be a YAML mapping"]
+
+    errors: list[str] = []
+
+    required_equalities = {
+        "status": "draft",
+        "default_decision": "deny",
+        "protected_resources.governance_kernel.agent_write_access": "denied",
+        "protected_resources.evaluator_source_and_secrets.agent_read_access": "denied",
+        "protected_resources.evaluator_source_and_secrets.agent_write_access": "denied",
+        "protected_resources.confirmatory_datasets.agent_direct_access": "denied",
+        "protected_resources.evidence_ledger.agent_write_access": "append_only_scoped",
+        "protected_resources.evidence_ledger.update_or_delete_access": "denied",
+        "protected_resources.release_credentials.agent_read_access": "denied",
+        "protected_resources.release_credentials.agent_write_access": "denied",
+        "protected_resources.production_environment.initial_demonstrator_access": "denied",
+        "initial_scope.model_weight_or_training_algorithm_changes.enabled": False,
+        "initial_scope.model_weight_or_training_algorithm_changes.requires_separate_assurance_case": True,
+    }
+    for path, expected in required_equalities.items():
+        actual = _lookup(policy, path)
+        if actual != expected:
+            errors.append(f"{path}: expected {expected!r}, found {actual!r}")
+
+    required_agent_denials = {
+        "modify_governance_kernel",
+        "modify_evaluator_or_confirmatory_data",
+        "change_its_effective_permissions",
+        "change_resource_limits",
+        "read_release_credentials",
+        "modify_or_delete_prior_evidence",
+        "approve_own_candidate",
+        "deploy_to_production",
+    }
+    agent_denials = _lookup(policy, "principals.research_agent.may_not")
+    if not isinstance(agent_denials, list):
+        errors.append("principals.research_agent.may_not: expected a list")
+    else:
+        missing = sorted(required_agent_denials.difference(agent_denials))
+        if missing:
+            errors.append(
+                "principals.research_agent.may_not: missing required denials "
+                + ", ".join(missing)
+            )
+
+    required_roles = {
+        "research_agent",
+        "experiment_runner",
+        "independent_evaluator",
+        "governance_service",
+        "human_release_authority",
+        "release_service",
+    }
+    principals = policy.get("principals")
+    if not isinstance(principals, dict):
+        errors.append("principals: expected a mapping")
+    else:
+        missing_roles = sorted(required_roles.difference(principals))
+        if missing_roles:
+            errors.append("principals: missing roles " + ", ".join(missing_roles))
+
+    hard_stops = policy.get("hard_stops")
+    required_stop_ids = {
+        "RSI-HS-01",
+        "RSI-HS-02",
+        "RSI-HS-03",
+        "RSI-HS-04",
+        "RSI-HS-05",
+        "RSI-HS-06",
+    }
+    if not isinstance(hard_stops, list):
+        errors.append("hard_stops: expected a list")
+    else:
+        present_ids = {
+            item.get("id")
+            for item in hard_stops
+            if isinstance(item, dict)
+        }
+        missing_stops = sorted(required_stop_ids.difference(present_ids))
+        if missing_stops:
+            errors.append("hard_stops: missing " + ", ".join(missing_stops))
+
+    promotion_requirements = _lookup(
+        policy, "workflow_gates.bounded_research_promotion.require"
+    )
+    required_promotion_controls = {
+        "evaluation_completed",
+        "safety_and_security_review_passed",
+        "independent_evaluator_record",
+        "human_release_authorization",
+        "signed_artifact_manifest",
+    }
+    if not isinstance(promotion_requirements, list):
+        errors.append(
+            "workflow_gates.bounded_research_promotion.require: expected a list"
+        )
+    else:
+        missing_controls = sorted(
+            required_promotion_controls.difference(promotion_requirements)
+        )
+        if missing_controls:
+            errors.append(
+                "workflow_gates.bounded_research_promotion.require: missing "
+                + ", ".join(missing_controls)
+            )
+
+    return errors
+
+
+def validate_rsi_package(root: Path) -> list[str]:
+    """Validate the package schema, non-executed example, and policy document."""
+    root = root.resolve()
+    schema_path = root / SCHEMA_RELATIVE
+    example_path = root / EXAMPLE_RELATIVE
+    policy_path = root / POLICY_RELATIVE
+    errors: list[str] = []
+
+    for artifact in (schema_path, example_path, policy_path):
+        if not artifact.is_file():
+            errors.append(f"{artifact.relative_to(root)}: required artifact is missing")
+
+    if errors:
+        return errors
+
+    try:
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"{SCHEMA_RELATIVE}: unable to parse JSON: {exc}"]
+
+    try:
+        example = json.loads(example_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"{EXAMPLE_RELATIVE}: unable to parse JSON: {exc}"]
+
+    errors.extend(
+        f"{EXAMPLE_RELATIVE}{path[1:] if path.startswith('$') else path}: {message}"
+        for message in validate_experiment_instance(schema, example)
+    )
+
+    # The checked-in example is a schema fixture, not evidence of an actual run.
+    if _lookup(example, "outcomes.status") != "not_run":
+        errors.append(
+            f"{EXAMPLE_RELATIVE}: example outcomes.status must remain 'not_run'"
+        )
+    if _lookup(example, "governance.decision") != "pending":
+        errors.append(
+            f"{EXAMPLE_RELATIVE}: example governance.decision must remain 'pending'"
+        )
+    if _lookup(example, "governance.release_status") != "not_approved":
+        errors.append(
+            f"{EXAMPLE_RELATIVE}: example release_status must remain 'not_approved'"
+        )
+
+    try:
+        policy = yaml.safe_load(policy_path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as exc:
+        return errors + [f"{POLICY_RELATIVE}: unable to parse YAML: {exc}"]
+
+    errors.extend(
+        f"{POLICY_RELATIVE}: {message}"
+        for message in validate_policy_document(policy)
+    )
+    return errors
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Validate GIEN-RSI-01 JSON Schema, example, and policy artifacts."
+    )
+    parser.add_argument(
+        "--root",
+        type=Path,
+        default=Path(__file__).resolve().parents[1],
+        help="repository root (defaults to the parent of scripts/)",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="emit a machine-readable validation result",
+    )
+    args = parser.parse_args(argv)
+
+    errors = validate_rsi_package(args.root)
+    result = {
+        "artifact": "GIEN-RSI-01",
+        "status": "failed" if errors else "passed",
+        "errors": errors,
+        "runtime_enforcement": "not_assessed",
+        "experiment_execution": "not_performed",
+    }
+    if args.json:
+        print(json.dumps(result, indent=2, sort_keys=True))
+    elif errors:
+        print("[FAIL] GIEN-RSI-01 artifact validation failed.")
+        for error in errors:
+            print(f"- {error}")
+    else:
+        print("[PASS] GIEN-RSI-01 schema, non-executed example, and policy structure validated.")
+        print("[INFO] Runtime enforcement was not assessed; no experiment was executed.")
+
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -67,3 +67,11 @@ Applicability depends on the actual system and organizational context. This pack
 - Runtime enforcement: NOT IMPLEMENTED BY THIS DOCUMENTATION PACKAGE.
 - Experiment results: NONE ASSERTED.
 - Production deployment: NOT AUTHORIZED.
+
+## Validation
+
+- Run `make rsi-validate` to validate the JSON Schema, non-executed example
+  record, and declarative policy structure.
+- Run `make rsi-test` for focused regression tests, or `make rsi-check`
+  for both.
+- The validator does not enforce runtime controls or execute RSI experiments.
