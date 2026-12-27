@@ -59,9 +59,11 @@ simulated data.
   (GIEN-RSI-EVAL-PLAN-2026-12-27, draft v0.2) defines six measurement domains, evaluation layers L0–L6,
   evidence readiness levels E0–E4, stage gates S0–S4 with red-line halt conditions, and candidate numeric
   gate thresholds (§6.4) for a pilot. [GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md](GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md)
-  (GIEN-RSI-PILOT-BACKLOG-2026-12-27, draft v0.1) drafts the pilot tasks, dependencies and threshold linkage.
+  (GIEN-RSI-PILOT-BACKLOG-2026-12-27, draft v0.2) drafts the pilot tasks, dependencies and threshold linkage, plus an illustrative worked S1 example and a task-to-change-log map.
+  [GIEN_RSI_Pilot_Pre_Registration_Template_2026-12-27.md](GIEN_RSI_Pilot_Pre_Registration_Template_2026-12-27.md)
+  (GIEN-RSI-PILOT-PREREG-TEMPLATE-2026-12-27, draft v0.1) is the campaign pre-registration template.
   [GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md](GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md)
-  (GIEN-RSI-THRESHOLD-LOG-TEMPLATE-2026-12-27, draft v0.1) is the append-only template for recording threshold changes.
+  (GIEN-RSI-THRESHOLD-LOG-TEMPLATE-2026-12-27, draft v0.2) is the append-only template for recording threshold changes.
   These are planning drafts for expert review, not standards, certifications, legal advice, or evidence that
   any RSI capability has been achieved.
 

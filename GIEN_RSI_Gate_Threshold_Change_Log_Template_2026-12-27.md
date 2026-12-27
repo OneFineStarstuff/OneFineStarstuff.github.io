@@ -3,7 +3,7 @@
 <abstract>Blank, append-only template for recording every calibration, amendment, correction or withdrawal of a candidate RSI gate threshold (T-D1.1–T-D6.3) defined in the GIEN RSI Evaluation Benchmark Plan. One log is opened per evaluation campaign at pre-registration and stored with the campaign package. It is a fictional-programme record template for review, not evidence that any threshold change has been made.</abstract>
 <content>
 
-# GIEN RSI Gate Threshold Change Log — Template (v0.1)
+# GIEN RSI Gate Threshold Change Log — Template (v0.2)
 
 > **TEMPLATE — NOT A RECORD.** Copy this file per campaign (suggested name `rsi-threshold-change-log-<campaign-id>.md`) and keep it with the campaign pre-registration package. The single example row in Section 5 is illustrative and is not a threshold change.
 
@@ -12,11 +12,11 @@
 | Field | Value |
 |---|---|
 | Document ID | GIEN-RSI-THRESHOLD-LOG-TEMPLATE-2026-12-27 |
-| Version / status | 0.1 — template, draft for review |
+| Version / status | 0.2 — template, draft for review |
 | Date | 2026-12-27 |
 | Governed by | `GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md` (draft v0.2) §6.4 rules 3–4 |
 | Scope | Threshold identifiers T-D1.1–T-D6.3: calibration, amendment, correction and withdrawal |
-| Related documents | Plan §6.4; `GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md` task RSI-X-01 |
+| Related documents | Plan §6.4; `GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md` (draft v0.2) task RSI-X-01 and §10 task-to-change-log map; `GIEN_RSI_Pilot_Pre_Registration_Template_2026-12-27.md` (draft v0.1) |
 
 ## 2. Log header (complete once per campaign)
 
@@ -39,6 +39,7 @@
 5. Every approved row carries an approver role and date. The proposer cannot approve a change to a threshold that gates the proposer's own work.
 6. Gate decisions cite the threshold version fixed in the campaign pre-registration and in the end-of-campaign summary (Section 7). The log is an evidence pointer; it does not itself prove compliance or safety.
 7. Plan §6.4 calibration rule 1 applies: if the L0 baseline is within 5 pp of the ceiling, rotate or harden the task set rather than raise the threshold.
+8. Tasks in the pilot backlog that normally produce or maintain entries are mapped in `GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md` §10. The map does not authorise a change; an entry takes effect only when its row here is approved.
 
 ## 4. Change log (blank template)
 
@@ -85,4 +86,5 @@ A withdrawn threshold leaves the dependent gate blocked until a replacement thre
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-27 | Initial threshold change log template aligned to plan v0.2 §6.4 |
+| 0.2 | 2026-12-27 | Cross-reference the pilot pre-registration template and the backlog task-to-change-log map (§10); add rule 8 |
 </content>
