@@ -261,7 +261,7 @@ check-regulator-blueprint-artifacts:
 .PHONY: rsi-validate rsi-test rsi-plan-example rsi-check
 
 rsi-validate:
-	python scripts/validate_rsi_package.py --root .
+	python -m scripts.validate_rsi_package --root .
 
 rsi-test:
 	python -m unittest discover -s tests -p 'test_*rsi*.py' -v

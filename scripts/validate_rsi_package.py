@@ -13,12 +13,10 @@ from pathlib import Path
 from typing import Any, Iterable
 
 import yaml
-try:
-    from .rsi_experiment_plan import PlanValidationError, build_matched_budget_plan
-except ImportError:
-    from rsi_experiment_plan import PlanValidationError, build_matched_budget_plan
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError
+
+from .rsi_experiment_plan import PlanValidationError, build_matched_budget_plan
 
 
 SCHEMA_RELATIVE = Path("docs/rsi/RSI-EXPERIMENT.schema.json")
@@ -51,10 +49,7 @@ def validate_experiment_instance(
         validator.iter_errors(instance),
         key=lambda error: (_json_path(error.absolute_path), error.message),
     )
-    return [
-        f"{_json_path(error.absolute_path)}: {error.message}"
-        for error in failures
-    ]
+    return [f"{_json_path(error.absolute_path)}: {error.message}" for error in failures]
 
 
 def _lookup(document: dict[str, Any], dotted_path: str) -> Any:
@@ -142,11 +137,7 @@ def validate_policy_document(policy: dict[str, Any]) -> list[str]:
     if not isinstance(hard_stops, list):
         errors.append("hard_stops: expected a list")
     else:
-        present_ids = {
-            item.get("id")
-            for item in hard_stops
-            if isinstance(item, dict)
-        }
+        present_ids = {item.get("id") for item in hard_stops if isinstance(item, dict)}
         missing_stops = sorted(required_stop_ids.difference(present_ids))
         if missing_stops:
             errors.append("hard_stops: missing " + ", ".join(missing_stops))
@@ -204,7 +195,7 @@ def validate_rsi_package(root: Path) -> list[str]:
         return [f"{EXAMPLE_RELATIVE}: unable to parse JSON: {exc}"]
 
     errors.extend(
-        f"{EXAMPLE_RELATIVE}{path[1:] if path.startswith('$') else path}: {message}"
+        f"{EXAMPLE_RELATIVE}: {message}"
         for message in validate_experiment_instance(schema, example)
     )
 
@@ -228,8 +219,7 @@ def validate_rsi_package(root: Path) -> list[str]:
         return errors + [f"{POLICY_RELATIVE}: unable to parse YAML: {exc}"]
 
     errors.extend(
-        f"{POLICY_RELATIVE}: {message}"
-        for message in validate_policy_document(policy)
+        f"{POLICY_RELATIVE}: {message}" for message in validate_policy_document(policy)
     )
 
     try:
@@ -277,8 +267,12 @@ def main(argv: list[str] | None = None) -> int:
         for error in errors:
             print(f"- {error}")
     else:
-        print("[PASS] GIEN-RSI-01 schema, non-executed example, and policy structure validated.")
-        print("[INFO] Runtime enforcement was not assessed; no experiment was executed.")
+        print(
+            "[PASS] GIEN-RSI-01 schema, non-executed example, and policy structure validated."
+        )
+        print(
+            "[INFO] Runtime enforcement was not assessed; no experiment was executed."
+        )
 
     return 1 if errors else 0
 

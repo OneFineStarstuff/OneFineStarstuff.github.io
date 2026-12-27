@@ -6,17 +6,17 @@ import copy
 import json
 import unittest
 from pathlib import Path
+from typing import Any, ClassVar
 
 import yaml
-
 from scripts.validate_rsi_package import (
     validate_experiment_instance,
     validate_policy_document,
+    validate_rsi_package,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
 RSI_DIR = ROOT / "docs" / "rsi"
-
 
 
 class TestRsiPackageValidation(unittest.TestCase):
@@ -25,15 +25,16 @@ class TestRsiPackageValidation(unittest.TestCase):
 
 
 class TestRsiExperimentSchema(unittest.TestCase):
+    schema: ClassVar[dict[str, Any]]
+    example: ClassVar[dict[str, Any]]
+
     @classmethod
     def setUpClass(cls) -> None:
         cls.schema = json.loads(
             (RSI_DIR / "RSI-EXPERIMENT.schema.json").read_text(encoding="utf-8")
         )
         cls.example = json.loads(
-            (RSI_DIR / "examples" / "valid_experiment.json").read_text(
-                encoding="utf-8"
-            )
+            (RSI_DIR / "examples" / "valid_experiment.json").read_text(encoding="utf-8")
         )
 
     def test_accepts_the_non_executed_example_record(self) -> None:
@@ -66,6 +67,8 @@ class TestRsiExperimentSchema(unittest.TestCase):
 
 
 class TestRsiGovernancePolicy(unittest.TestCase):
+    policy: ClassVar[dict[str, Any]]
+
     @classmethod
     def setUpClass(cls) -> None:
         cls.policy = yaml.safe_load(
@@ -95,7 +98,9 @@ class TestRsiGovernancePolicy(unittest.TestCase):
 
         self.assertTrue(errors)
 
-    def test_rejects_enabling_model_weight_or_training_changes_in_initial_scope(self) -> None:
+    def test_rejects_enabling_model_weight_or_training_changes_in_initial_scope(
+        self,
+    ) -> None:
         policy = copy.deepcopy(self.policy)
         policy["initial_scope"]["model_weight_or_training_algorithm_changes"][
             "enabled"

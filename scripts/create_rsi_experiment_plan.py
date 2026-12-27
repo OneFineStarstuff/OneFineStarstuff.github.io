@@ -17,8 +17,12 @@ def main(argv: list[str] | None = None) -> int:
             "plan-only manifest. This command never launches agents or code."
         )
     )
-    parser.add_argument("--input", type=Path, required=True, help="Study configuration JSON")
-    parser.add_argument("--output", type=Path, help="Output JSON path; defaults to stdout")
+    parser.add_argument(
+        "--input", type=Path, required=True, help="Study configuration JSON"
+    )
+    parser.add_argument(
+        "--output", type=Path, help="Output JSON path; defaults to stdout"
+    )
     args = parser.parse_args(argv)
 
     try:

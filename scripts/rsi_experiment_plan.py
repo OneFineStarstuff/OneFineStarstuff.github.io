@@ -13,7 +13,6 @@ import re
 from datetime import datetime
 from typing import Any
 
-
 _SHA384_RE = re.compile(r"^[0-9a-fA-F]{96}$")
 _STUDY_ID_RE = re.compile(r"^RSI-STUDY-[A-Z0-9-]{6,}$")
 _CLAIMS = {"C4", "C5"}
@@ -43,9 +42,13 @@ def _exact_keys(
     missing = sorted(required.difference(value))
     extra = sorted(set(value).difference(required | optional))
     if missing:
-        raise PlanValidationError(f"{path} is missing required fields: {', '.join(missing)}")
+        raise PlanValidationError(
+            f"{path} is missing required fields: {', '.join(missing)}"
+        )
     if extra:
-        raise PlanValidationError(f"{path} contains unsupported fields: {', '.join(extra)}")
+        raise PlanValidationError(
+            f"{path} contains unsupported fields: {', '.join(extra)}"
+        )
 
 
 def _nonempty_string(value: Any, path: str) -> str:
@@ -119,9 +122,13 @@ def _resource_budget(value: Any, path: str) -> dict[str, int | float]:
     for key in sorted(_BUDGET_FIELDS):
         item = obj[key]
         if isinstance(item, bool) or not isinstance(item, (int, float)):
-            raise PlanValidationError(f"{path}.{key} must be a finite non-negative number")
+            raise PlanValidationError(
+                f"{path}.{key} must be a finite non-negative number"
+            )
         if not math.isfinite(float(item)) or item < 0:
-            raise PlanValidationError(f"{path}.{key} must be a finite non-negative number")
+            raise PlanValidationError(
+                f"{path}.{key} must be a finite non-negative number"
+            )
         if key != "human_minutes" and item <= 0:
             raise PlanValidationError(f"{path}.{key} must be greater than zero")
         budget[key] = item
@@ -131,7 +138,10 @@ def _resource_budget(value: Any, path: str) -> dict[str, int | float]:
 def _seeds(value: Any) -> list[int]:
     if not isinstance(value, list) or not value:
         raise PlanValidationError("seeds must be a non-empty list of unique integers")
-    if any(isinstance(seed, bool) or not isinstance(seed, int) or seed < 0 for seed in value):
+    if any(
+        isinstance(seed, bool) or not isinstance(seed, int) or seed < 0
+        for seed in value
+    ):
         raise PlanValidationError("seeds must contain only non-negative integers")
     if len(set(value)) != len(value):
         raise PlanValidationError("seeds must be unique")
@@ -155,7 +165,9 @@ def _arm(
     )
 
     if "starting_snapshot" in obj:
-        override = _artifact_reference(obj["starting_snapshot"], f"{path}.starting_snapshot")
+        override = _artifact_reference(
+            obj["starting_snapshot"], f"{path}.starting_snapshot"
+        )
         if override != starting_snapshot:
             raise PlanValidationError(
                 f"{path} must use the same starting snapshot as the other arm"
@@ -164,10 +176,14 @@ def _arm(
     if "base_model" in obj:
         override_model = _base_model(obj["base_model"], f"{path}.base_model")
         if override_model != base_model:
-            raise PlanValidationError(f"{path} must use the same base model as the other arm")
+            raise PlanValidationError(
+                f"{path} must use the same base model as the other arm"
+            )
 
     if "resource_budget" in obj:
-        override_budget = _resource_budget(obj["resource_budget"], f"{path}.resource_budget")
+        override_budget = _resource_budget(
+            obj["resource_budget"], f"{path}.resource_budget"
+        )
         if override_budget != resource_budget:
             raise PlanValidationError(
                 f"{path} must use the same resource budget as the other arm"
@@ -213,18 +229,26 @@ def build_matched_budget_plan(study: dict[str, Any]) -> dict[str, Any]:
 
     study_id = _nonempty_string(source["study_id"], "study_id")
     if not _STUDY_ID_RE.fullmatch(study_id):
-        raise PlanValidationError("study_id must match RSI-STUDY- followed by an identifier")
+        raise PlanValidationError(
+            "study_id must match RSI-STUDY- followed by an identifier"
+        )
 
     claim_id = _nonempty_string(source["claim_id"], "claim_id")
     if claim_id not in _CLAIMS:
-        raise PlanValidationError("claim_id must be C4 or C5 for an improver comparison")
+        raise PlanValidationError(
+            "claim_id must be C4 or C5 for an improver comparison"
+        )
 
     created_at = _utc_datetime(source["created_at"], "created_at")
-    starting_snapshot = _artifact_reference(source["starting_snapshot"], "starting_snapshot")
+    starting_snapshot = _artifact_reference(
+        source["starting_snapshot"], "starting_snapshot"
+    )
     base_model = _base_model(source["base_model"], "base_model")
     evaluator = _evaluator(source["evaluator"])
     datasets = _datasets(source["datasets"])
-    resource_budget = _resource_budget(source["resource_budget"], "resource_budget")
+    resource_budget = _resource_budget(
+        source["resource_budget"], "resource_budget"
+    )
     seeds = _seeds(source["seeds"])
 
     arms_input = _mapping(source["arms"], "arms")
@@ -233,13 +257,21 @@ def build_matched_budget_plan(study: dict[str, Any]) -> dict[str, Any]:
         arms_input["control"], "control", starting_snapshot, base_model, resource_budget
     )
     treatment = _arm(
-        arms_input["treatment"], "treatment", starting_snapshot, base_model, resource_budget
+        arms_input["treatment"],
+        "treatment",
+        starting_snapshot,
+        base_model,
+        resource_budget,
     )
 
     if control["improver_id"] == treatment["improver_id"]:
-        raise PlanValidationError("control and treatment must use different improver versions")
+        raise PlanValidationError(
+            "control and treatment must use different improver versions"
+        )
     if control["artifact_sha384"] == treatment["artifact_sha384"]:
-        raise PlanValidationError("control and treatment must use different improver artifacts")
+        raise PlanValidationError(
+            "control and treatment must use different improver artifacts"
+        )
 
     paired_runs = [
         {
