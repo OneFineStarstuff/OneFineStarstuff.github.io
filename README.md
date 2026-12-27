@@ -9,7 +9,8 @@ simulated data.
 ## What lives here
 
 - **Daily supervisory dossiers** — one canonical package per completed 09:00 UTC window.
-  Latest canonical closed-window file on `main` as of 2026-12-19: [GIEN_Daily_Dossier_2026-12-18.md](GIEN_Daily_Dossier_2026-12-18.md) (GIEN-DOSSIER-2026-352). The accompanying [dossier-352 evidence corrigendum](GIEN_Daily_Dossier_2026-12-18_CORRIGENDUM.md) clarifies the FIPS algorithm mapping and the local-only PQC/WORM implementation boundary. Only merged main-branch dossiers are canonical.
+  Latest canonical closed-window file on `main` as of 2026-12-27: [GIEN_Daily_Dossier_2026-12-27.md](GIEN_Daily_Dossier_2026-12-27.md) (GIEN-DOSSIER-2026-361, WP-208). Same-window companions: the [extended supervisory edition](GIEN_Daily_Dossier_2026-12-27_EXTENDED.md) (GIEN-DOSSIER-2026-361-EXT; adds regulatory analysis and repository observations without replacing the canonical record) and the [regulator briefing summary](GIEN_Regulator_Briefing_Summary_2026-12-27.md). Only merged main-branch dossiers are canonical.
+  Reference dossier and corrigendum: [GIEN_Daily_Dossier_2026-12-18.md](GIEN_Daily_Dossier_2026-12-18.md) (GIEN-DOSSIER-2026-352) and the [dossier-352 evidence corrigendum](GIEN_Daily_Dossier_2026-12-18_CORRIGENDUM.md), which clarifies the FIPS algorithm mapping and the local-only PQC/WORM implementation boundary.
   Historical repository/CI reconciliation: [GIEN_Daily_Dossier_2026-12-05_R1.md](GIEN_Daily_Dossier_2026-12-05_R1.md); this reconciliation applies to the 2026-12-05 dossier only.
 - **Governance dashboard prototype** — gien-platform/ is a React 18, TypeScript and Vite
   application for the fictional supervisory simulation. CI builds the app and smoke-tests
@@ -54,6 +55,13 @@ simulated data.
   standards from experimental Falcon/FN-DSA candidates and documents the logger boundary.
 - **Prompt-engineering questionnaire** — Regulator_Ready_Prompt_Engineering_Questionnaire.md
   (GIEN-PEQ-001, WP-142) defines audience, evidence, format and depth settings for reports.
+- **RSI evaluation drafts** — [GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md](GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md)
+  (GIEN-RSI-EVAL-PLAN-2026-12-27, draft v0.2) defines six measurement domains, evaluation layers L0–L6,
+  evidence readiness levels E0–E4, stage gates S0–S4 with red-line halt conditions, and candidate numeric
+  gate thresholds (§6.4) for a pilot. [GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md](GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md)
+  (GIEN-RSI-PILOT-BACKLOG-2026-12-27, draft v0.1) drafts the pilot tasks, dependencies and threshold linkage.
+  Both are planning drafts for expert review, not standards, certifications, legal advice, or evidence that
+  any RSI capability has been achieved.
 
 
 - **GitHub repository federation** — [GIEN_GITHUB_REPOSITORY_FEDERATION_ARCHITECTURE.md](GIEN_GITHUB_REPOSITORY_FEDERATION_ARCHITECTURE.md) defines six dedicated GIEN repositories; [gien-repository-map.yaml](gien-repository-map.yaml) is the machine-readable registry; [scripts/bootstrap-gien-repositories.sh](scripts/bootstrap-gien-repositories.sh) creates the missing repositories as private by default after local GitHub CLI authentication. The six repositories are planned and are not yet created.
