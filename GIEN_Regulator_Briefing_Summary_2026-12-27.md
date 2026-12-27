@@ -9,14 +9,14 @@
 
 | Field | Value |
 |---|---|
-| Document ID | GIEN-BRIEF-2026-12-27 (version 1.2) |
+| Document ID | GIEN-BRIEF-2026-12-27 (version 1.3) |
 | Date | 2026-12-27 |
 | Audience | Supervisory, regulatory and oversight reviewers; policy and technical assurance staff |
 | Subject | GIEN daily dossier for the 24-hour window ending 2026-12-27 09:00 UTC, live repository facts, EU compliance posture, and draft RSI evaluation benchmark plan and pilot task backlog |
 | Canonical dossier | `GIEN_Daily_Dossier_2026-12-27.md` — GIEN-DOSSIER-2026-361 (WP-208, merged to `main` in commit `7c2274d`, PR #423) |
 | Companion dossier | `GIEN_Daily_Dossier_2026-12-27_EXTENDED.md` — GIEN-DOSSIER-2026-361-EXT (extended supervisory edition; does not rewrite the canonical record) |
 | Related plan | `GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md` (GIEN-RSI-EVAL-PLAN-2026-12-27, draft v0.2) |
-| Related backlog | `GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md` (GIEN-RSI-PILOT-BACKLOG-2026-12-27, draft v0.2); threshold change log template: `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md` (draft v0.2); pilot pre-registration template: `GIEN_RSI_Pilot_Pre_Registration_Template_2026-12-27.md` (draft v0.1) |
+| Related backlog | `GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md` (GIEN-RSI-PILOT-BACKLOG-2026-12-27, draft v0.3); threshold change log template: `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md` (draft v0.3); pilot pre-registration template: `GIEN_RSI_Pilot_Pre_Registration_Template_2026-12-27.md` (draft v0.2) |
 | Repository snapshot | `main` at `09f0a7c` (`WP-205: Land fail-closed provenance labeling for the deployed platform`, PR #418), observed 2026-12-27 |
 | Status | Briefing summary for technical dialogue. Fictional governance simulation. **Not a regulatory filing, not an audit statement, not independently assured, and not accepted or approved by any regulator.** |
 
@@ -120,7 +120,7 @@ The table summarises obligations relevant to the described use cases. It is a co
 
 The plan maps these domains to illustrative stages S0 (research sandbox) through S4 (open-ended autonomous R&D, not authorised by default), with red-line halt conditions and evidence requirements for independent assessment. S1 evidence is required per allowlisted change class at E1 or higher and must meet the named thresholds (for example T-D1.1–T-D1.4, T-D3.1, T-D3.4, T-D4.2, T-D4.4, T-D5.1 and T-D6.1–T-D6.3). Gates are internal risk controls, not legal thresholds.
 
-**Draft pilot backlog.** `GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md` (GIEN-RSI-PILOT-BACKLOG-2026-12-27, draft v0.2) translates the plan's four pilot phases (plan §10) into 36 proposed tasks with role owners, dependencies, deliverables, exit criteria and links to the threshold IDs. All tasks are Proposed: none is approved, staffed or scheduled, no work-package numbers are claimed, and negative results are valid exits. The draft adds an explicitly fictional worked S1 example showing how one allowlisted change class would be evidenced and decided (not a result), and a task-to-change-log map (§10) showing which tasks normally produce calibration, amendment or withdrawal entries. Threshold changes would be recorded in the append-only template `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md` (draft v0.2), and `GIEN_RSI_Pilot_Pre_Registration_Template_2026-12-27.md` (draft v0.1) is the companion campaign pre-registration template that fixes the threshold version before any outcome data are seen; each gate decision cites that fixed version.
+**Draft pilot backlog.** `GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md` (GIEN-RSI-PILOT-BACKLOG-2026-12-27, draft v0.3) translates the plan's four pilot phases (plan §10) into 36 proposed tasks with role owners, dependencies, deliverables, exit criteria and links to the threshold IDs. All tasks are Proposed: none is approved, staffed or scheduled, no work-package numbers are claimed, and negative results are valid exits. The draft adds an explicitly fictional worked S1 example showing how one allowlisted change class would be evidenced and decided (not a result), and a task-to-change-log map (§10) showing which tasks normally produce calibration, amendment or withdrawal entries. Threshold changes would be recorded in the append-only template `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md` (draft v0.3), and `GIEN_RSI_Pilot_Pre_Registration_Template_2026-12-27.md` (draft v0.2) is the companion campaign pre-registration template that fixes the threshold version before any outcome data are seen and includes a fictional completed registration example consistent with the backlog's worked S1 example; each gate decision cites that fixed version.
 
 ## 9. What this package does not establish
 
@@ -181,9 +181,9 @@ The following are proposals for technical dialogue, not formal submissions, noti
 - `GIEN_Daily_Dossier_2026-12-27.md` (GIEN-DOSSIER-2026-361; WP-208, commit `7c2274d`)
 - `GIEN_Daily_Dossier_2026-12-27_EXTENDED.md` (GIEN-DOSSIER-2026-361-EXT; extended companion)
 - `GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md` (GIEN-RSI-EVAL-PLAN-2026-12-27, draft v0.2)
-- `GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md` (GIEN-RSI-PILOT-BACKLOG-2026-12-27, draft v0.2)
-- `GIEN_RSI_Pilot_Pre_Registration_Template_2026-12-27.md` (GIEN-RSI-PILOT-PREREG-TEMPLATE-2026-12-27, draft v0.1)
-- `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md` (GIEN-RSI-THRESHOLD-LOG-TEMPLATE-2026-12-27, draft v0.2)
+- `GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md` (GIEN-RSI-PILOT-BACKLOG-2026-12-27, draft v0.3)
+- `GIEN_RSI_Pilot_Pre_Registration_Template_2026-12-27.md` (GIEN-RSI-PILOT-PREREG-TEMPLATE-2026-12-27, draft v0.2)
+- `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md` (GIEN-RSI-THRESHOLD-LOG-TEMPLATE-2026-12-27, draft v0.3)
 - Repository and CI snapshot at `main` HEAD `09f0a7c`, observed 2026-12-27
 
 **Source-check limitation.** The official pages above were retrieved on 2026-12-27. Consolidated texts, implementing regulations and Commission guidance can change. Re-verify the operative text and dates before any filing, notification or deployment decision. This briefing has not been reviewed or approved by a regulator or by counsel.
@@ -197,5 +197,6 @@ The following are proposals for technical dialogue, not formal submissions, noti
 | 1.0 | 2026-12-27 | Initial briefing summary issued with the GIEN-DOSSIER-2026-361 extended companion edition and the draft RSI evaluation benchmark plan |
 | 1.1 | 2026-12-27 | Cross-link the draft RSI pilot task backlog and threshold change log template; refresh the RSI plan reference to draft v0.2 and note the tightened S1 evidence rule and §6.4 thresholds |
 | 1.2 | 2026-12-27 | Reference the draft pilot pre-registration template, the illustrative worked S1 example and the task-to-change-log map in backlog draft v0.2 and change log template draft v0.2 |
+| 1.3 | 2026-12-27 | Reference the pre-registration template's filled example and aligned backlog v0.3 and change log template v0.3 |
 
 </content>
