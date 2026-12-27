@@ -264,6 +264,6 @@ rsi-validate:
 	python scripts/validate_rsi_package.py --root .
 
 rsi-test:
-	python -m unittest discover -s tests -p 'test_validate_rsi_package.py' -v
+	python -m unittest discover -s tests -p 'test_*rsi*.py' -v
 
 rsi-check: rsi-validate rsi-test

@@ -44,4 +44,4 @@ jobs:
         run: python scripts/validate_rsi_package.py --root . --json
 
       - name: Run RSI validator regression tests
-        run: python -m unittest discover -s tests -p 'test_validate_rsi_package.py' -v
+        run: python -m unittest discover -s tests -p 'test_*rsi*.py' -v
