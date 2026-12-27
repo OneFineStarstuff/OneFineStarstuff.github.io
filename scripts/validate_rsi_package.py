@@ -234,7 +234,7 @@ def validate_rsi_package(root: Path) -> list[str]:
 
     try:
         plan_config = json.loads(
-            PLAN_CONFIG_RELATIVE.joinpath(root).read_text(encoding="utf-8")
+            (root / PLAN_CONFIG_RELATIVE).read_text(encoding="utf-8")
         )
         plan = build_matched_budget_plan(plan_config)
         if plan.get("execution_status") != "NOT_EXECUTED":

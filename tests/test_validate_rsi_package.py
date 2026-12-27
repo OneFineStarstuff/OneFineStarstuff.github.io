@@ -18,6 +18,12 @@ ROOT = Path(__file__).resolve().parents[1]
 RSI_DIR = ROOT / "docs" / "rsi"
 
 
+
+class TestRsiPackageValidation(unittest.TestCase):
+    def test_validates_the_complete_package_including_plan_fixture(self) -> None:
+        self.assertEqual(validate_rsi_package(ROOT), [])
+
+
 class TestRsiExperimentSchema(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
