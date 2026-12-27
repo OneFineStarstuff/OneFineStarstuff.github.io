@@ -188,7 +188,9 @@ class TestEvidenceRegistry(unittest.TestCase):
 
         errors = validate_evidence_registry([registration, evaluation, decision])
 
-        self.assertTrue(any("positive independent evaluation" in error for error in errors))
+        self.assertTrue(
+            any("positive independent evaluation" in error for error in errors)
+        )
 
     def test_allows_hold_after_an_inconclusive_assessment(self) -> None:
         registration = build_registration()

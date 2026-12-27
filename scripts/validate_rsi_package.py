@@ -16,13 +16,15 @@ import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError
 
+from .rsi_evidence_registry import validate_evidence_registry
 from .rsi_experiment_plan import PlanValidationError, build_matched_budget_plan
-
 
 SCHEMA_RELATIVE = Path("docs/rsi/RSI-EXPERIMENT.schema.json")
 EXAMPLE_RELATIVE = Path("docs/rsi/examples/valid_experiment.json")
 POLICY_RELATIVE = Path("docs/rsi/RSI-GOVERNANCE-POLICY.yaml")
 PLAN_CONFIG_RELATIVE = Path("docs/rsi/examples/matched_budget_study.json")
+REGISTRY_SCHEMA_RELATIVE = Path("docs/rsi/RSI-EVIDENCE-REGISTRY.schema.json")
+REGISTRY_EXAMPLE_RELATIVE = Path("docs/rsi/examples/evidence_registry.json")
 
 
 def _json_path(parts: Iterable[Any]) -> str:
@@ -175,9 +177,17 @@ def validate_rsi_package(root: Path) -> list[str]:
     schema_path = root / SCHEMA_RELATIVE
     example_path = root / EXAMPLE_RELATIVE
     policy_path = root / POLICY_RELATIVE
+    registry_schema_path = root / REGISTRY_SCHEMA_RELATIVE
+    registry_example_path = root / REGISTRY_EXAMPLE_RELATIVE
     errors: list[str] = []
 
-    for artifact in (schema_path, example_path, policy_path):
+    for artifact in (
+        schema_path,
+        example_path,
+        policy_path,
+        registry_schema_path,
+        registry_example_path,
+    ):
         if not artifact.is_file():
             errors.append(f"{artifact.relative_to(root)}: required artifact is missing")
 
@@ -232,12 +242,52 @@ def validate_rsi_package(root: Path) -> list[str]:
     except (OSError, json.JSONDecodeError, PlanValidationError) as exc:
         errors.append(f"{PLAN_CONFIG_RELATIVE}: {exc}")
 
+    try:
+        registry_schema = json.loads(
+            registry_schema_path.read_text(encoding="utf-8")
+        )
+        registry_records = json.loads(
+            registry_example_path.read_text(encoding="utf-8")
+        )
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(
+            f"{REGISTRY_EXAMPLE_RELATIVE}: unable to parse registry artifacts: {exc}"
+        )
+    else:
+        if not isinstance(registry_records, list):
+            errors.append(
+                f"{REGISTRY_EXAMPLE_RELATIVE}: example must be a list of records"
+            )
+        else:
+            for index, record in enumerate(registry_records):
+                errors.extend(
+                    f"{REGISTRY_EXAMPLE_RELATIVE}[{index}]: {message}"
+                    for message in validate_experiment_instance(registry_schema, record)
+                )
+            errors.extend(
+                f"{REGISTRY_EXAMPLE_RELATIVE}: {message}"
+                for message in validate_evidence_registry(registry_records)
+            )
+            first_payload = (
+                registry_records[0].get("payload")
+                if registry_records and isinstance(registry_records[0], dict)
+                else None
+            )
+            if (
+                len(registry_records) != 1
+                or not isinstance(first_payload, dict)
+                or first_payload.get("registration_status") != "illustrative_only"
+            ):
+                errors.append(
+                    f"{REGISTRY_EXAMPLE_RELATIVE}: fixture must remain illustrative_only"
+                )
+
     return errors
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Validate GIEN-RSI-01 JSON Schema, example, and policy artifacts."
+        description="Validate GIEN-RSI-01 schemas, examples, policy, and evidence registry."
     )
     parser.add_argument(
         "--root",

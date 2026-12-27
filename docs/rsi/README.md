@@ -75,3 +75,17 @@ Applicability depends on the actual system and organizational context. This pack
 - Run `make rsi-test` for focused regression tests, or `make rsi-check`
   for both.
 - The validator does not enforce runtime controls or execute RSI experiments.
+
+
+## Evidence registry (WP-206)
+
+- [RSI-EVIDENCE-REGISTRY.md](RSI-EVIDENCE-REGISTRY.md) describes the
+  hash-chained record contract and its limitations.
+- [RSI-EVIDENCE-REGISTRY.schema.json](RSI-EVIDENCE-REGISTRY.schema.json)
+  defines the record-level schema.
+- [examples/evidence_registry.json](examples/evidence_registry.json) is
+  illustrative-only validation data; it is not evidence of an executed study.
+
+The registry verifier detects edits relative to the presented chain, but does
+not provide WORM storage, signing, identity authentication, or deployment
+authority. Human promotion records cannot authorize production release.

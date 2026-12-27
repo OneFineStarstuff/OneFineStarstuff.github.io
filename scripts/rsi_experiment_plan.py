@@ -246,9 +246,7 @@ def build_matched_budget_plan(study: dict[str, Any]) -> dict[str, Any]:
     base_model = _base_model(source["base_model"], "base_model")
     evaluator = _evaluator(source["evaluator"])
     datasets = _datasets(source["datasets"])
-    resource_budget = _resource_budget(
-        source["resource_budget"], "resource_budget"
-    )
+    resource_budget = _resource_budget(source["resource_budget"], "resource_budget")
     seeds = _seeds(source["seeds"])
 
     arms_input = _mapping(source["arms"], "arms")

@@ -5,7 +5,9 @@ on:
     paths:
       - 'docs/rsi/**'
       - 'scripts/validate_rsi_package.py'
+      - 'scripts/rsi_evidence_registry.py'
       - 'tests/test_validate_rsi_package.py'
+      - 'tests/test_rsi_evidence_registry.py'
       - 'requirements-governance-checks.txt'
       - '.github/workflows/rsi-artifact-validation.yml'
   push:
@@ -13,7 +15,9 @@ on:
     paths:
       - 'docs/rsi/**'
       - 'scripts/validate_rsi_package.py'
+      - 'scripts/rsi_evidence_registry.py'
       - 'tests/test_validate_rsi_package.py'
+      - 'tests/test_rsi_evidence_registry.py'
       - 'requirements-governance-checks.txt'
       - '.github/workflows/rsi-artifact-validation.yml'
 

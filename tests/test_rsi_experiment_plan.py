@@ -5,10 +5,7 @@ from __future__ import annotations
 import copy
 import unittest
 
-from scripts.rsi_experiment_plan import (
-    PlanValidationError,
-    build_matched_budget_plan,
-)
+from scripts.rsi_experiment_plan import PlanValidationError, build_matched_budget_plan
 
 
 def valid_study() -> dict:
