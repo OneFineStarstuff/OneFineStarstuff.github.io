@@ -17,9 +17,9 @@ The first milestone is evidence infrastructure, not increased autonomy.
 | [RSI-EXPERIMENT.schema.json](RSI-EXPERIMENT.schema.json) | Proposed machine-readable experiment-record contract. |
 | [RSI-GOVERNANCE-POLICY.yaml](RSI-GOVERNANCE-POLICY.yaml) | Declarative policy specification; not yet executable or enforced. |
 | [RSI-THREAT-MODEL.md](RSI-THREAT-MODEL.md) | Assets, trust boundaries, threat register, and required controls. |
-| [RSI-ASSURANCE-REPORT-TEMPLATE.md](RSI-ASSURANCE-REPORT-TEMPLATE.md) | Blank report structure for independent evaluation. |
+| [RSI-ASSURANCE-REPORT-TEMPLATE.md](RSI-ASSURANCE-REPORT-TEMPLATE.md) | Blank report structure for independent evaluation. |\n| [examples/matched_budget_study.json](examples/matched_budget_study.json) | Non-executed C4 study fixture for a deterministic matched-budget plan. |\n| `scripts/rsi_experiment_plan.py` and `scripts/create_rsi_experiment_plan.py` | Validates a pre-registration and produces a deterministic plan-only manifest; never executes agents or code. |
 
-## Key engineering decision
+## Create a plan-only manifest\n\nRun the following command from the repository root:\n\n```bash\npython scripts/create_rsi_experiment_plan.py \\\n  --input docs/rsi/examples/matched_budget_study.json \\\n  --output /tmp/gien-rsi-plan.json\n```\n\nThe output records matched starting artifacts, base model, evaluator, resource\nbudget, datasets, and paired seeds. It is a pre-registration artifact only; it\ndoes not execute experiments, launch tools, or authorize candidate promotion.\n\n## Key engineering decision
 
 The research agent may propose candidate changes inside a bounded experiment environment. It MUST NOT have write access to the governance kernel, evaluator, confirmatory datasets, access-control configuration, signing credentials, evidence history, or production deployment authority.
 

@@ -258,7 +258,7 @@ test-regulator-blueprint-artifacts:
 check-regulator-blueprint-artifacts:
 	bash scripts/run_blueprint_artifact_checks.sh --skip-install
 
-.PHONY: rsi-validate rsi-test rsi-check
+.PHONY: rsi-validate rsi-test rsi-plan-example rsi-check
 
 rsi-validate:
 	python scripts/validate_rsi_package.py --root .

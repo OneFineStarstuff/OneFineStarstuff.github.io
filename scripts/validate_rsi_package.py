@@ -13,6 +13,10 @@ from pathlib import Path
 from typing import Any, Iterable
 
 import yaml
+try:
+    from .rsi_experiment_plan import PlanValidationError, build_matched_budget_plan
+except ImportError:
+    from rsi_experiment_plan import PlanValidationError, build_matched_budget_plan
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError
 
@@ -20,6 +24,7 @@ from jsonschema.exceptions import SchemaError
 SCHEMA_RELATIVE = Path("docs/rsi/RSI-EXPERIMENT.schema.json")
 EXAMPLE_RELATIVE = Path("docs/rsi/examples/valid_experiment.json")
 POLICY_RELATIVE = Path("docs/rsi/RSI-GOVERNANCE-POLICY.yaml")
+PLAN_CONFIG_RELATIVE = Path("docs/rsi/examples/matched_budget_study.json")
 
 
 def _json_path(parts: Iterable[Any]) -> str:
@@ -226,6 +231,17 @@ def validate_rsi_package(root: Path) -> list[str]:
         f"{POLICY_RELATIVE}: {message}"
         for message in validate_policy_document(policy)
     )
+
+    try:
+        plan_config = json.loads(
+            PLAN_CONFIG_RELATIVE.joinpath(root).read_text(encoding="utf-8")
+        )
+        plan = build_matched_budget_plan(plan_config)
+        if plan.get("execution_status") != "NOT_EXECUTED":
+            errors.append(f"{PLAN_CONFIG_RELATIVE}: example must remain plan-only")
+    except (OSError, json.JSONDecodeError, PlanValidationError) as exc:
+        errors.append(f"{PLAN_CONFIG_RELATIVE}: {exc}")
+
     return errors
 
 
