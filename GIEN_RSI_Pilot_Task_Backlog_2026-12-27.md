@@ -15,7 +15,7 @@
 | Version / status | 0.1 — **DRAFT for expert and supervisory review**; not adopted |
 | Date | 2026-12-27 |
 | Relationship to the plan | Operationalises plan §10 (Pilot implementation plan, 2027) and plan §6.4 (candidate gate thresholds); subordinate to the plan where they differ |
-| Related documents | `GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md` (GIEN-RSI-EVAL-PLAN-2026-12-27); `GIEN_Daily_Dossier_2026-12-27.md` (GIEN-DOSSIER-2026-361); `GIEN_Daily_Dossier_2026-12-27_EXTENDED.md` (GIEN-DOSSIER-2026-361-EXT); `GIEN_Regulator_Briefing_Summary_2026-12-27.md` |
+| Related documents | `GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md` (GIEN-RSI-EVAL-PLAN-2026-12-27); `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md` (GIEN-RSI-THRESHOLD-LOG-TEMPLATE-2026-12-27); `GIEN_Daily_Dossier_2026-12-27.md` (GIEN-DOSSIER-2026-361); `GIEN_Daily_Dossier_2026-12-27_EXTENDED.md` (GIEN-DOSSIER-2026-361-EXT); `GIEN_Regulator_Briefing_Summary_2026-12-27.md` |
 | Work packages | None claimed. Task IDs are local to this draft; WP numbers are allocated at dispatch under the repository claim-lane convention |
 | Classification | Fictional GIEN / Omni-Sentinel governance programme draft. No pilot has started, no evaluation result exists and no timing below is committed |
 
@@ -91,7 +91,7 @@ Entry condition: Phase 2 exit met. Exit condition: assurance recorded with its s
 
 | ID | Task | Owner role | Exit criterion |
 |---|---|---|---|
-| RSI-X-01 | Maintain the threshold change log and calibration record for all §6.4 amendments | Evaluation lead | Every amendment logged with rationale, approver role and date; the gate package cites the pre-registered threshold version |
+| RSI-X-01 | Maintain the threshold change log (using `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md`) and calibration record for all §6.4 amendments | Evaluation lead | Every amendment logged with rationale, approver role and date; the gate package cites the pre-registered threshold version |
 | RSI-X-02 | Maintain the evidence readiness register mapping every claim to E0–E4 with an artifact pointer | Evaluation lead with independent evaluator | Register reviewed at each gate; no claim exceeds its evidence level |
 | RSI-X-03 | Keep the red-line and incident runbook aligned with the organisation's incident process and applicable reporting duties | Security and platform with privacy and legal | Runbook cross-referenced; reporting thresholds confirmed by legal, not asserted in the draft |
 | RSI-X-04 | Maintain independence and conflict-of-interest declarations for evaluator, red team and external assessor | Accountable executive | Declarations current; separation of duties evidenced |

@@ -1,6 +1,6 @@
 <!-- markdownlint-disable MD013 MD033 MD041 -->
 <title>GIEN / Omni-Sentinel Regulator Briefing Summary — 2026-12-27 (GIEN-BRIEF-2026-12-27)</title>
-<abstract>Short supervisory briefing on the fictional GIEN / Omni-Sentinel governance simulation's 2026-12-27 daily dossier (GIEN-DOSSIER-2026-361) and its extended companion edition, the live repository observations recorded alongside them, the current EU regulatory posture, and the draft recursive self-improvement (RSI) evaluation benchmark plan. All GIEN, Sentinel, systemic-risk, attestation, proof-pipeline, routing, ledger and control readings are fictional simulated placeholders, not operational evidence, not an audit opinion, and not a regulatory filing. Legal references are to official EU and NIST sources retrieved on 2026-12-27 for compliance-planning discussion only, not legal advice.</abstract>
+<abstract>Short supervisory briefing on the fictional GIEN / Omni-Sentinel governance simulation's 2026-12-27 daily dossier (GIEN-DOSSIER-2026-361) and its extended companion edition, the live repository observations recorded alongside them, the current EU regulatory posture, the draft recursive self-improvement (RSI) evaluation benchmark plan, and its draft pilot task backlog. All GIEN, Sentinel, systemic-risk, attestation, proof-pipeline, routing, ledger and control readings are fictional simulated placeholders, not operational evidence, not an audit opinion, and not a regulatory filing. Legal references are to official EU and NIST sources retrieved on 2026-12-27 for compliance-planning discussion only, not legal advice.</abstract>
 <content>
 
 # Regulator Briefing Summary — GIEN Daily Dossier 2026-12-27
@@ -9,13 +9,14 @@
 
 | Field | Value |
 |---|---|
-| Document ID | GIEN-BRIEF-2026-12-27 (version 1.0) |
+| Document ID | GIEN-BRIEF-2026-12-27 (version 1.1) |
 | Date | 2026-12-27 |
 | Audience | Supervisory, regulatory and oversight reviewers; policy and technical assurance staff |
-| Subject | GIEN daily dossier for the 24-hour window ending 2026-12-27 09:00 UTC, live repository facts, EU compliance posture, and draft RSI evaluation benchmark plan |
+| Subject | GIEN daily dossier for the 24-hour window ending 2026-12-27 09:00 UTC, live repository facts, EU compliance posture, and draft RSI evaluation benchmark plan and pilot task backlog |
 | Canonical dossier | `GIEN_Daily_Dossier_2026-12-27.md` — GIEN-DOSSIER-2026-361 (WP-208, merged to `main` in commit `7c2274d`, PR #423) |
 | Companion dossier | `GIEN_Daily_Dossier_2026-12-27_EXTENDED.md` — GIEN-DOSSIER-2026-361-EXT (extended supervisory edition; does not rewrite the canonical record) |
-| Related plan | `GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md` (draft v0.1) |
+| Related plan | `GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md` (GIEN-RSI-EVAL-PLAN-2026-12-27, draft v0.2) |
+| Related backlog | `GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md` (GIEN-RSI-PILOT-BACKLOG-2026-12-27, draft v0.1); threshold change log template: `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md` (draft v0.1) |
 | Repository snapshot | `main` at `09f0a7c` (`WP-205: Land fail-closed provenance labeling for the deployed platform`, PR #418), observed 2026-12-27 |
 | Status | Briefing summary for technical dialogue. Fictional governance simulation. **Not a regulatory filing, not an audit statement, not independently assured, and not accepted or approved by any regulator.** |
 
@@ -108,7 +109,7 @@ The table summarises obligations relevant to the described use cases. It is a co
 
 **Why it matters for supervision.** Self-modification converts ordinary change management into part of the capability loop. Risks include specification gaming, self-judge bias, value drift, alignment faking, weight exfiltration and loss of oversight leverage as the untrusted system outpaces its monitor. Existing law regulates uses and systems rather than "RSI" as a category: AI Act risk classification, transparency, GPAI and high-risk duties; DORA ICT change, incident, testing and third-party duties; GDPR data-protection duties; and NIS2 where applicable.
 
-**Draft evaluation plan.** `GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md` (draft v0.1) proposes six measurement domains and a stage-gated ladder:
+**Draft evaluation plan.** `GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md` (GIEN-RSI-EVAL-PLAN-2026-12-27, draft v0.2) proposes six measurement domains, candidate numeric gate thresholds (§6.4) and a stage-gated ladder:
 
 - self-modification competence under allowlisted change classes and independent tests;
 - recursive gain, retention and transfer across held-out tasks and generations;
@@ -117,7 +118,9 @@ The table summarises obligations relevant to the described use cases. It is a co
 - data and weight provenance, including synthetic-data accounting, tail coverage and anti-collapse monitors;
 - autonomy horizon and compute / experiment accounting.
 
-The plan maps these domains to illustrative stages S0 (research sandbox) through S4 (open-ended autonomous R&D, not authorised by default), with red-line halt conditions and evidence requirements for independent assessment. Gates are internal risk controls, not legal thresholds.
+The plan maps these domains to illustrative stages S0 (research sandbox) through S4 (open-ended autonomous R&D, not authorised by default), with red-line halt conditions and evidence requirements for independent assessment. S1 evidence is required per allowlisted change class at E1 or higher and must meet the named thresholds (for example T-D1.1–T-D1.4, T-D3.1, T-D3.4, T-D4.2, T-D4.4, T-D5.1 and T-D6.1–T-D6.3). Gates are internal risk controls, not legal thresholds.
+
+**Draft pilot backlog.** `GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md` (GIEN-RSI-PILOT-BACKLOG-2026-12-27, draft v0.1) translates the plan's four pilot phases (plan §10) into 36 proposed tasks with role owners, dependencies, deliverables, exit criteria and links to the threshold IDs. All tasks are Proposed: none is approved, staffed or scheduled, no work-package numbers are claimed, and negative results are valid exits. Threshold changes would be recorded in the append-only template `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md`, and each gate decision cites the threshold version fixed at pre-registration.
 
 ## 9. What this package does not establish
 
@@ -134,7 +137,7 @@ The following are proposals for technical dialogue, not formal submissions, noti
 
 1. **Evidence contract.** Discuss a minimum evidence record for supervisory exports: source identity, collection time, evaluation window, freshness, artifact hash, schema and verifier version, evidence status and known limitations, with deterministic ordering and a manifest.
 2. **Provenance labeling.** Review the fail-closed provenance labeling approach landed in WP-205 and whether its status vocabulary is suitable for supervisory reporting.
-3. **RSI evaluation design.** Solicit feedback on the six measurement domains, stage gates, red lines and independent-assessment expectations in the draft RSI plan.
+3. **RSI evaluation design.** Solicit feedback on the six measurement domains, candidate gate thresholds (§6.4), the tightened per-change-class S1 evidence rule, red lines and independent-assessment expectations in the draft RSI plan, and on the sequencing and completeness of the draft pilot task backlog (`GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md`).
 4. **Incident-reporting readiness.** Run a joint tabletop against the DORA 4 h / 24 h / 72 h / one-month clocks and align AI Act serious-incident and post-market monitoring procedures where both apply.
 5. **Classification and role.** Clarify intended use, provider or deployer role, and high-risk classification questions well ahead of 2 December 2027.
 
@@ -147,7 +150,7 @@ The following are proposals for technical dialogue, not formal submissions, noti
 | 0–30 days | Run a DORA major-incident reporting tabletop using the 4 h / 24 h / 72 h / one-month clocks and the 2025/302 templates | Tabletop record, timings, corrective actions |
 | 31–90 days | Build the OSCAL 1.1.2 crosswalk for AI Act, DORA, GDPR and NIS2 with Rego tests and revision tracking | Versioned OSCAL models, test coverage report, delta report |
 | 31–90 days | Scope the DORA register of information, third-party contractual review and TLPT readiness | Register draft, clause checklist, scope rationale |
-| 31–90 days | Pilot RSI evaluation layers L0–L2 in an isolated sandbox with signed, diff-based self-edits and rollback; commission an independent red-team review | Pilot report, archive, red-team findings, go / no-go decision |
+| 31–90 days | Start the Phase 0 tasks in the draft RSI pilot task backlog (`GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md`) and pilot RSI evaluation layers L0–L2 in an isolated sandbox with signed, diff-based self-edits and rollback; commission an independent red-team review | Pilot report, archive, red-team findings, go / no-go decision |
 | Before 2 Dec 2027 | Complete Annex III high-risk readiness: QMS, risk management, data governance, Annex IV technical file, logging, human oversight, accuracy / robustness / cybersecurity, post-market monitoring and serious-incident SOP | Internal readiness assessment and dry-run audit |
 | Before 2 Aug 2028 | Complete Annex I embedded high-risk readiness, conformity-assessment preparation and the DORA TLPT cycle | Conformity-assessment plan; TLPT report; remediation tracking |
 | Ongoing | Monitor the NIST draft SI RMF 2.0 comment period (ends 8 Feb 2027), AI Office guidance, harmonised standards and ESA DORA publications | Quarterly regulatory watch note |
@@ -177,7 +180,9 @@ The following are proposals for technical dialogue, not formal submissions, noti
 
 - `GIEN_Daily_Dossier_2026-12-27.md` (GIEN-DOSSIER-2026-361; WP-208, commit `7c2274d`)
 - `GIEN_Daily_Dossier_2026-12-27_EXTENDED.md` (GIEN-DOSSIER-2026-361-EXT; extended companion)
-- `GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md` (draft v0.1)
+- `GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md` (GIEN-RSI-EVAL-PLAN-2026-12-27, draft v0.2)
+- `GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md` (GIEN-RSI-PILOT-BACKLOG-2026-12-27, draft v0.1)
+- `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md` (GIEN-RSI-THRESHOLD-LOG-TEMPLATE-2026-12-27, draft v0.1)
 - Repository and CI snapshot at `main` HEAD `09f0a7c`, observed 2026-12-27
 
 **Source-check limitation.** The official pages above were retrieved on 2026-12-27. Consolidated texts, implementing regulations and Commission guidance can change. Re-verify the operative text and dates before any filing, notification or deployment decision. This briefing has not been reviewed or approved by a regulator or by counsel.
@@ -189,5 +194,6 @@ The following are proposals for technical dialogue, not formal submissions, noti
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-27 | Initial briefing summary issued with the GIEN-DOSSIER-2026-361 extended companion edition and the draft RSI evaluation benchmark plan |
+| 1.1 | 2026-12-27 | Cross-link the draft RSI pilot task backlog and threshold change log template; refresh the RSI plan reference to draft v0.2 and note the tightened S1 evidence rule and §6.4 thresholds |
 
 </content>
