@@ -243,12 +243,8 @@ def validate_rsi_package(root: Path) -> list[str]:
         errors.append(f"{PLAN_CONFIG_RELATIVE}: {exc}")
 
     try:
-        registry_schema = json.loads(
-            registry_schema_path.read_text(encoding="utf-8")
-        )
-        registry_records = json.loads(
-            registry_example_path.read_text(encoding="utf-8")
-        )
+        registry_schema = json.loads(registry_schema_path.read_text(encoding="utf-8"))
+        registry_records = json.loads(registry_example_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         errors.append(
             f"{REGISTRY_EXAMPLE_RELATIVE}: unable to parse registry artifacts: {exc}"

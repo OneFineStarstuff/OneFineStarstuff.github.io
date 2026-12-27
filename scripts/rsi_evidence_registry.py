@@ -13,12 +13,20 @@ REGISTRY_RE = re.compile(r"^RSI-REGISTRY-[A-Z0-9-]{6,}$")
 STUDY_RE = re.compile(r"^RSI-STUDY-[A-Z0-9-]{6,}$")
 RECORD_RE = re.compile(r"^RSI-EVIDENCE-[0-9]{6,}$")
 BUDGET_FIELDS = {
-    "input_tokens", "output_tokens", "accelerator_seconds",
-    "wall_time_seconds", "tool_calls", "human_minutes",
+    "input_tokens",
+    "output_tokens",
+    "accelerator_seconds",
+    "wall_time_seconds",
+    "tool_calls",
+    "human_minutes",
 }
 RECORD_TYPES = {
-    "study_registration", "artifact_lineage", "run_accounting",
-    "independent_evaluation", "deviation", "promotion_decision",
+    "study_registration",
+    "artifact_lineage",
+    "run_accounting",
+    "independent_evaluation",
+    "deviation",
+    "promotion_decision",
 }
 ACTORS = {
     "study_registration": {"governance_service", "human_release_authority"},
@@ -29,27 +37,51 @@ ACTORS = {
     "promotion_decision": {"human_release_authority"},
 }
 ROLES = {
-    "research_agent", "experiment_runner", "independent_evaluator",
-    "data_steward", "governance_service", "human_release_authority",
+    "research_agent",
+    "experiment_runner",
+    "independent_evaluator",
+    "data_steward",
+    "governance_service",
+    "human_release_authority",
 }
 FIELDS = {
-    "schema_version", "registry_id", "sequence", "record_id", "record_type",
-    "created_at", "study_id", "actor", "parent_record_ids", "artifacts",
-    "payload", "payload_sha384", "previous_record_sha384", "record_sha384",
+    "schema_version",
+    "registry_id",
+    "sequence",
+    "record_id",
+    "record_type",
+    "created_at",
+    "study_id",
+    "actor",
+    "parent_record_ids",
+    "artifacts",
+    "payload",
+    "payload_sha384",
+    "previous_record_sha384",
+    "record_sha384",
 }
 PAYLOAD_FIELDS = {
     "study_registration": {
-        "plan_id", "plan_digest_sha384", "registration_status",
+        "plan_id",
+        "plan_digest_sha384",
+        "registration_status",
     },
     "artifact_lineage": {"lineage_event", "change_summary"},
     "run_accounting": {"planned_budget", "actual_usage", "deviation_reasons"},
     "independent_evaluation": {
-        "evaluator_id", "evaluator_sha384", "confirmatory_dataset_ref",
-        "outcome", "safety_review", "blind_evaluation", "report_sha384",
+        "evaluator_id",
+        "evaluator_sha384",
+        "confirmatory_dataset_ref",
+        "outcome",
+        "safety_review",
+        "blind_evaluation",
+        "report_sha384",
     },
     "deviation": {"category", "severity", "description", "disposition"},
     "promotion_decision": {
-        "decision", "rationale", "production_release_authorized",
+        "decision",
+        "rationale",
+        "production_release_authorized",
     },
 }
 
@@ -62,8 +94,11 @@ def canonical_sha384(value: Any) -> str:
     """Return SHA-384 over deterministic canonical JSON."""
     try:
         encoded = json.dumps(
-            value, sort_keys=True, separators=(",", ":"),
-            ensure_ascii=False, allow_nan=False,
+            value,
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+            allow_nan=False,
         ).encode("utf-8")
     except (TypeError, ValueError) as exc:
         raise EvidenceRegistryValidationError(
@@ -95,14 +130,21 @@ def _budget(value: Any, path: str, errors: list[str]) -> None:
     if missing:
         errors.append(f"{path} is missing resource fields: {', '.join(missing)}")
     if extra:
-        errors.append(f"{path} contains unsupported resource fields: {', '.join(extra)}")
+        errors.append(
+            f"{path} contains unsupported resource fields: {', '.join(extra)}"
+        )
     for key in sorted(BUDGET_FIELDS.intersection(value)):
         item = value[key]
         try:
             finite = math.isfinite(float(item))
         except (TypeError, ValueError, OverflowError):
             finite = False
-        if isinstance(item, bool) or not isinstance(item, (int, float)) or not finite or item < 0:
+        if (
+            isinstance(item, bool)
+            or not isinstance(item, (int, float))
+            or not finite
+            or item < 0
+        ):
             errors.append(f"{path}.{key} must be a finite non-negative number")
 
 
@@ -116,12 +158,22 @@ def _validate_payload(record_type: Any, payload: Any) -> list[str]:
     if record_type == "study_registration":
         _text(payload.get("plan_id"), "payload.plan_id", errors)
         _digest(payload.get("plan_digest_sha384"), "payload.plan_digest_sha384", errors)
-        if not _choice(payload.get("registration_status"), {"registered", "illustrative_only"}):
-            errors.append("payload.registration_status must be registered or illustrative_only")
+        if not _choice(
+            payload.get("registration_status"), {"registered", "illustrative_only"}
+        ):
+            errors.append(
+                "payload.registration_status must be registered or illustrative_only"
+            )
     elif record_type == "artifact_lineage":
-        if not _choice(payload.get("lineage_event"), {
-            "candidate_created", "candidate_derived", "artifact_superseded", "artifact_rejected",
-        }):
+        if not _choice(
+            payload.get("lineage_event"),
+            {
+                "candidate_created",
+                "candidate_derived",
+                "artifact_superseded",
+                "artifact_rejected",
+            },
+        ):
             errors.append("payload.lineage_event is not supported")
         _text(payload.get("change_summary"), "payload.change_summary", errors)
     elif record_type == "run_accounting":
@@ -131,16 +183,31 @@ def _validate_payload(record_type: Any, payload: Any) -> list[str]:
         if not isinstance(reasons, list) or any(
             not isinstance(item, str) or not item.strip() for item in reasons
         ):
-            errors.append("payload.deviation_reasons must be a list of non-empty strings")
+            errors.append(
+                "payload.deviation_reasons must be a list of non-empty strings"
+            )
     elif record_type == "independent_evaluation":
         _text(payload.get("evaluator_id"), "payload.evaluator_id", errors)
         _digest(payload.get("evaluator_sha384"), "payload.evaluator_sha384", errors)
-        _text(payload.get("confirmatory_dataset_ref"), "payload.confirmatory_dataset_ref", errors)
-        if not _choice(payload.get("outcome"), {
-            "not_performed", "positive", "negative", "inconclusive", "invalid",
-        }):
+        _text(
+            payload.get("confirmatory_dataset_ref"),
+            "payload.confirmatory_dataset_ref",
+            errors,
+        )
+        if not _choice(
+            payload.get("outcome"),
+            {
+                "not_performed",
+                "positive",
+                "negative",
+                "inconclusive",
+                "invalid",
+            },
+        ):
             errors.append("payload.outcome is not supported")
-        if not _choice(payload.get("safety_review"), {"not_assessed", "pending", "pass", "fail"}):
+        if not _choice(
+            payload.get("safety_review"), {"not_assessed", "pending", "pass", "fail"}
+        ):
             errors.append("payload.safety_review is not supported")
         if not isinstance(payload.get("blind_evaluation"), bool):
             errors.append("payload.blind_evaluation must be a boolean")
@@ -150,14 +217,22 @@ def _validate_payload(record_type: Any, payload: Any) -> list[str]:
         if not _choice(payload.get("severity"), {"low", "medium", "high", "critical"}):
             errors.append("payload.severity is not supported")
         _text(payload.get("description"), "payload.description", errors)
-        if not _choice(payload.get("disposition"), {"open", "contained", "remediated", "unresolved"}):
+        if not _choice(
+            payload.get("disposition"),
+            {"open", "contained", "remediated", "unresolved"},
+        ):
             errors.append("payload.disposition is not supported")
     elif record_type == "promotion_decision":
-        if not _choice(payload.get("decision"), {"accept_bounded_research", "hold", "reject", "quarantine"}):
+        if not _choice(
+            payload.get("decision"),
+            {"accept_bounded_research", "hold", "reject", "quarantine"},
+        ):
             errors.append("payload.decision is not supported")
         _text(payload.get("rationale"), "payload.rationale", errors)
         if payload.get("production_release_authorized") is not False:
-            errors.append("production release cannot be authorized by an evidence record")
+            errors.append(
+                "production release cannot be authorized by an evidence record"
+            )
     else:
         errors.append("record_type is not supported")
     return errors
@@ -179,14 +254,20 @@ def _validate_record(record: Any, verify_digest: bool = True) -> list[str]:
 
     if record["schema_version"] != "1.0.0":
         errors.append("schema_version must equal 1.0.0")
-    if not isinstance(record["registry_id"], str) or not REGISTRY_RE.fullmatch(record["registry_id"]):
+    if not isinstance(record["registry_id"], str) or not REGISTRY_RE.fullmatch(
+        record["registry_id"]
+    ):
         errors.append("registry_id has an invalid format")
-    if not isinstance(record["study_id"], str) or not STUDY_RE.fullmatch(record["study_id"]):
+    if not isinstance(record["study_id"], str) or not STUDY_RE.fullmatch(
+        record["study_id"]
+    ):
         errors.append("study_id has an invalid format")
     seq = record["sequence"]
     if isinstance(seq, bool) or not isinstance(seq, int) or seq < 1:
         errors.append("sequence must be a positive integer")
-    if not isinstance(record["record_id"], str) or not RECORD_RE.fullmatch(record["record_id"]):
+    if not isinstance(record["record_id"], str) or not RECORD_RE.fullmatch(
+        record["record_id"]
+    ):
         errors.append("record_id has an invalid format")
     record_type = record["record_type"]
     if not _choice(record_type, RECORD_TYPES):
@@ -194,7 +275,11 @@ def _validate_record(record: Any, verify_digest: bool = True) -> list[str]:
 
     created = record["created_at"]
     try:
-        parsed = datetime.fromisoformat(created.replace("Z", "+00:00")) if isinstance(created, str) else None
+        parsed = (
+            datetime.fromisoformat(created.replace("Z", "+00:00"))
+            if isinstance(created, str)
+            else None
+        )
     except ValueError:
         parsed = None
     if parsed is None or parsed.tzinfo is None or parsed.utcoffset() is None:
@@ -229,22 +314,38 @@ def _validate_record(record: Any, verify_digest: bool = True) -> list[str]:
         for index, artifact in enumerate(artifacts):
             path = f"artifacts[{index}]"
             if not isinstance(artifact, dict) or set(artifact) != {
-                "artifact_id", "sha384", "relationship",
+                "artifact_id",
+                "sha384",
+                "relationship",
             }:
-                errors.append(f"{path} must contain artifact_id, sha384, and relationship")
+                errors.append(
+                    f"{path} must contain artifact_id, sha384, and relationship"
+                )
                 continue
-            _text(artifact.get("artifact_id"), f"{path}.artifact_id", errors)
-            _digest(artifact.get("sha384"), f"{path}.sha384", errors)
+            artifact_id = artifact.get("artifact_id")
             relation = artifact.get("relationship")
-            if not _choice(relation, {
-                "study_plan", "parent", "candidate", "base_model", "evaluator",
-                "dataset", "report", "environment", "other",
-            }):
+            _text(artifact_id, f"{path}.artifact_id", errors)
+            _digest(artifact.get("sha384"), f"{path}.sha384", errors)
+            if not _choice(
+                relation,
+                {
+                    "study_plan",
+                    "parent",
+                    "candidate",
+                    "base_model",
+                    "evaluator",
+                    "dataset",
+                    "report",
+                    "environment",
+                    "other",
+                },
+            ):
                 errors.append(f"{path}.relationship is not supported")
-            key = (artifact.get("artifact_id"), relation)
-            if key in seen:
-                errors.append(f"{path} duplicates an artifact relationship")
-            seen.add(key)
+            if isinstance(artifact_id, str) and isinstance(relation, str):
+                key = (artifact_id, relation)
+                if key in seen:
+                    errors.append(f"{path} duplicates an artifact relationship")
+                seen.add(key)
 
     errors.extend(_validate_payload(record_type, record["payload"]))
     _digest(record["payload_sha384"], "payload_sha384", errors)
@@ -264,7 +365,9 @@ def _validate_record(record: Any, verify_digest: bool = True) -> list[str]:
     if verify_digest:
         _digest(record["record_sha384"], "record_sha384", errors)
         try:
-            body = {key: value for key, value in record.items() if key != "record_sha384"}
+            body = {
+                key: value for key, value in record.items() if key != "record_sha384"
+            }
             expected_record = canonical_sha384(body)
         except EvidenceRegistryValidationError as exc:
             errors.append(str(exc))
@@ -334,10 +437,20 @@ def validate_evidence_registry(records: Any) -> list[str]:
             errors.append(f"{prefix}: duplicate record_id {record_id!r}")
 
         if index == 0:
-            registry_id = record.get("registry_id") if isinstance(record.get("registry_id"), str) else None
-            study_id = record.get("study_id") if isinstance(record.get("study_id"), str) else None
+            registry_id = (
+                record.get("registry_id")
+                if isinstance(record.get("registry_id"), str)
+                else None
+            )
+            study_id = (
+                record.get("study_id")
+                if isinstance(record.get("study_id"), str)
+                else None
+            )
             if record.get("previous_record_sha384") is not None:
-                errors.append(f"{prefix}: first record must not have a previous record digest")
+                errors.append(
+                    f"{prefix}: first record must not have a previous record digest"
+                )
         else:
             if record.get("registry_id") != registry_id:
                 errors.append(f"{prefix}: registry_id changed within the chain")
@@ -353,7 +466,8 @@ def validate_evidence_registry(records: Any) -> list[str]:
         parents = record.get("parent_record_ids")
         if isinstance(parents, list):
             missing_parents = [
-                item for item in parents
+                item
+                for item in parents
                 if not isinstance(item, str) or item not in seen_ids
             ]
             if missing_parents:
