@@ -25,6 +25,19 @@ POLICY_RELATIVE = Path("docs/rsi/RSI-GOVERNANCE-POLICY.yaml")
 PLAN_CONFIG_RELATIVE = Path("docs/rsi/examples/matched_budget_study.json")
 REGISTRY_SCHEMA_RELATIVE = Path("docs/rsi/RSI-EVIDENCE-REGISTRY.schema.json")
 REGISTRY_EXAMPLE_RELATIVE = Path("docs/rsi/examples/evidence_registry.json")
+ANCHOR_SCHEMA_RELATIVE = Path("docs/rsi/RSI-EXTERNAL-ANCHOR.schema.json")
+ANCHOR_READINESS_RELATIVE = Path("docs/rsi/examples/external_anchor_readiness.json")
+REQUIRED_ANCHOR_LIMITATIONS = {
+    "provider_not_selected",
+    "identity_not_configured",
+    "deployment_not_deployed",
+    "anchor_not_submitted",
+    "signing_not_provisioned",
+    "trusted_time_not_configured",
+    "retention_not_configured",
+    "verification_not_run",
+    "no_anchor_receipt",
+}
 
 
 def _json_path(parts: Iterable[Any]) -> str:
@@ -171,6 +184,50 @@ def validate_policy_document(policy: dict[str, Any]) -> list[str]:
     return errors
 
 
+def validate_anchor_readiness_document(readiness: dict[str, Any]) -> list[str]:
+    """Require the checked-in external-anchor fixture to remain design-only."""
+    if not isinstance(readiness, dict):
+        return ["$: anchor readiness document must be a JSON object"]
+
+    errors: list[str] = []
+    required_values = {
+        "schema_version": "1.0.0",
+        "artifact_id": "GIEN-RSI-ANCHOR-READINESS-001",
+        "lifecycle_status": "design_only",
+        "provider_selection": "not_selected",
+        "identity_state": "not_configured",
+        "deployment_state": "not_deployed",
+        "anchor_state": "not_submitted",
+        "signing_state": "not_provisioned",
+        "trusted_time_state": "not_configured",
+        "retention_state": "not_configured",
+        "verification_state": "not_run",
+        "anchor_receipt": None,
+    }
+    for field, expected in required_values.items():
+        if readiness.get(field) != expected:
+            errors.append(
+                f"{field}: design-only fixture must remain {expected!r}"
+            )
+
+    if readiness.get("anchor_state") in {"anchored", "verified"} and readiness.get(
+        "anchor_receipt"
+    ) is None:
+        errors.append("anchor_receipt: an anchored or verified state requires a receipt")
+
+    limitations = readiness.get("limitations")
+    if not isinstance(limitations, list):
+        errors.append("limitations: expected a list of explicit non-deployment limits")
+    else:
+        missing = sorted(REQUIRED_ANCHOR_LIMITATIONS.difference(limitations))
+        if missing:
+            errors.append(
+                "limitations: missing required boundaries " + ", ".join(missing)
+            )
+
+    return errors
+
+
 def validate_rsi_package(root: Path) -> list[str]:
     """Validate the package schema, non-executed example, and policy document."""
     root = root.resolve()
@@ -187,6 +244,8 @@ def validate_rsi_package(root: Path) -> list[str]:
         policy_path,
         registry_schema_path,
         registry_example_path,
+        root / ANCHOR_SCHEMA_RELATIVE,
+        root / ANCHOR_READINESS_RELATIVE,
     ):
         if not artifact.is_file():
             errors.append(f"{artifact.relative_to(root)}: required artifact is missing")
@@ -278,6 +337,28 @@ def validate_rsi_package(root: Path) -> list[str]:
                     f"{REGISTRY_EXAMPLE_RELATIVE}: fixture must remain illustrative_only"
                 )
 
+
+    try:
+        anchor_schema = json.loads(
+            (root / ANCHOR_SCHEMA_RELATIVE).read_text(encoding="utf-8")
+        )
+        anchor_readiness = json.loads(
+            (root / ANCHOR_READINESS_RELATIVE).read_text(encoding="utf-8")
+        )
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(
+            f"{ANCHOR_READINESS_RELATIVE}: unable to parse anchor artifacts: {exc}"
+        )
+    else:
+        errors.extend(
+            f"{ANCHOR_READINESS_RELATIVE}: {message}"
+            for message in validate_experiment_instance(anchor_schema, anchor_readiness)
+        )
+        errors.extend(
+            f"{ANCHOR_READINESS_RELATIVE}: {message}"
+            for message in validate_anchor_readiness_document(anchor_readiness)
+        )
+
     return errors
 
 
@@ -314,7 +395,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"- {error}")
     else:
         print(
-            "[PASS] GIEN-RSI-01 schema, non-executed example, and policy structure validated."
+            "[PASS] GIEN-RSI-01 schemas, fixtures, policy, registry, and anchor-readiness contract validated."
         )
         print(
             "[INFO] Runtime enforcement was not assessed; no experiment was executed."
