@@ -10,8 +10,8 @@ from typing import Any, ClassVar
 
 import yaml
 from scripts.validate_rsi_package import (
-    validate_experiment_instance,
     validate_anchor_readiness_document,
+    validate_experiment_instance,
     validate_policy_document,
     validate_rsi_package,
 )
@@ -110,7 +110,6 @@ class TestRsiGovernancePolicy(unittest.TestCase):
         errors = validate_policy_document(policy)
 
         self.assertTrue(errors)
-
 
 
 class TestRsiExternalAnchorReadiness(unittest.TestCase):
