@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Landmark, ShieldCheck, Scale, Activity } from 'lucide-react';
-import { DOSSIER_361 } from '../data/dossier-2026-361';
+import { DOSSIER_362 } from '../data/dossier-2026-362';
 import { Role } from '../types/gien';
 
 interface Props { role: Role; }
 
 export default function Dashboard({ role }: Props) {
-  const d = DOSSIER_361;
+  const d = DOSSIER_362;
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Executive Summary - GIEN Supervisory Console</h1>
@@ -17,17 +17,17 @@ export default function Dashboard({ role }: Props) {
         <div className="rounded-lg border border-green-300 dark:border-green-700 p-4">
           <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Systemic risk</p>
           <p className="text-2xl font-bold font-mono">G-SRI {d.indices[1].value}</p>
-          <p className="text-sm text-slate-600 dark:text-slate-300">New epoch low; 72nd improving window of the last 73.</p>
+          <p className="text-sm text-slate-600 dark:text-slate-300">New epoch low; 73rd improving window of the last 74.</p>
         </div>
         <div className="rounded-lg border border-green-300 dark:border-green-700 p-4">
           <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Attestation</p>
           <p className="text-2xl font-bold font-mono">TEE 52/52</p>
-          <p className="text-sm text-slate-600 dark:text-slate-300">99.7% density (record held; 42nd window at or above 99.6%); ZTAI-02 73rd closed window at 100%.</p>
+          <p className="text-sm text-slate-600 dark:text-slate-300">99.7% density (record held; 43rd window at or above 99.6%); ZTAI-02 74th closed window at 100%.</p>
         </div>
         <div className="rounded-lg border border-green-300 dark:border-green-700 p-4">
           <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">zkML pipeline</p>
           <p className="text-2xl font-bold font-mono">99.5%</p>
-          <p className="text-sm text-slate-600 dark:text-slate-300">Record held; p99 3.4 s; DI 0.949 held (no new Sunday sampling); Stage C day 60.</p>
+          <p className="text-sm text-slate-600 dark:text-slate-300">Record held; p99 3.4 s; DI 0.950 (fresh Monday sampling); Stage C day 61.</p>
         </div>
       </div>
       <div className="flex flex-wrap gap-4">
