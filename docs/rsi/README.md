@@ -89,3 +89,12 @@ Applicability depends on the actual system and organizational context. This pack
 The registry verifier detects edits relative to the presented chain, but does
 not provide WORM storage, signing, identity authentication, or deployment
 authority. Human promotion records cannot authorize production release.
+
+
+## External anchor contract (WP-207)
+
+- [RSI-EXTERNAL-ANCHOR-CONTRACT.md](RSI-EXTERNAL-ANCHOR-CONTRACT.md) specifies a provider-neutral chain-head statement, signing, independent timestamp, external retention receipt, and read-back verification protocol.
+- [RSI-EXTERNAL-ANCHOR.schema.json](RSI-EXTERNAL-ANCHOR.schema.json) defines the design-only readiness record and future receipt envelope.
+- [examples/external_anchor_readiness.json](examples/external_anchor_readiness.json) remains explicitly `design_only`: provider, identity, deployment, signing, timestamp, retention, and verification are not configured.
+
+The contract is a design artifact only. It does not create an external anchor, configure OIDC, store signing keys, enforce WORM retention, or authorize deployment.
