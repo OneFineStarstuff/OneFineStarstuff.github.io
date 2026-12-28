@@ -1,0 +1,471 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gien.example/schemas/rsi-external-anchor.schema.json",
+  "title": "GIEN RSI External Anchor Readiness and Receipt",
+  "description": "Provider-neutral contract for independent chain-head anchoring. The checked-in instance is design-only and contains no live provider receipt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "lifecycle_status",
+    "provider_selection",
+    "identity_state",
+    "deployment_state",
+    "anchor_state",
+    "signing_state",
+    "trusted_time_state",
+    "retention_state",
+    "verification_state",
+    "anchor_receipt",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "artifact_id": {
+      "const": "GIEN-RSI-ANCHOR-READINESS-001"
+    },
+    "lifecycle_status": {
+      "enum": [
+        "design_only",
+        "implementation_planned",
+        "implemented_unverified",
+        "verified",
+        "quarantined"
+      ]
+    },
+    "provider_selection": {
+      "enum": [
+        "not_selected",
+        "selected"
+      ]
+    },
+    "identity_state": {
+      "enum": [
+        "not_configured",
+        "configured",
+        "verified"
+      ]
+    },
+    "deployment_state": {
+      "enum": [
+        "not_deployed",
+        "deployed"
+      ]
+    },
+    "anchor_state": {
+      "enum": [
+        "not_submitted",
+        "submitted",
+        "anchored",
+        "verified",
+        "failed",
+        "quarantined"
+      ]
+    },
+    "signing_state": {
+      "enum": [
+        "not_provisioned",
+        "provisioned",
+        "verified"
+      ]
+    },
+    "trusted_time_state": {
+      "enum": [
+        "not_configured",
+        "configured",
+        "verified"
+      ]
+    },
+    "retention_state": {
+      "enum": [
+        "not_configured",
+        "configured",
+        "verified"
+      ]
+    },
+    "verification_state": {
+      "enum": [
+        "not_run",
+        "failed",
+        "passed"
+      ]
+    },
+    "anchor_receipt": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/anchorReceipt"
+        }
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "lifecycle_status": {
+            "const": "design_only"
+          }
+        },
+        "required": [
+          "lifecycle_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "provider_selection": {
+            "const": "not_selected"
+          },
+          "identity_state": {
+            "const": "not_configured"
+          },
+          "deployment_state": {
+            "const": "not_deployed"
+          },
+          "anchor_state": {
+            "const": "not_submitted"
+          },
+          "signing_state": {
+            "const": "not_provisioned"
+          },
+          "trusted_time_state": {
+            "const": "not_configured"
+          },
+          "retention_state": {
+            "const": "not_configured"
+          },
+          "verification_state": {
+            "const": "not_run"
+          },
+          "anchor_receipt": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lifecycle_status": {
+            "const": "verified"
+          }
+        },
+        "required": [
+          "lifecycle_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "provider_selection": {
+            "const": "selected"
+          },
+          "identity_state": {
+            "const": "verified"
+          },
+          "deployment_state": {
+            "const": "deployed"
+          },
+          "anchor_state": {
+            "const": "verified"
+          },
+          "signing_state": {
+            "const": "verified"
+          },
+          "trusted_time_state": {
+            "const": "verified"
+          },
+          "retention_state": {
+            "const": "verified"
+          },
+          "verification_state": {
+            "const": "passed"
+          },
+          "anchor_receipt": {
+            "$ref": "#/$defs/anchorReceipt"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha384": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{96}$"
+    },
+    "anchorStatement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "registry_id",
+        "sequence",
+        "record_sha384",
+        "previous_anchor_receipt_sha384",
+        "issued_at",
+        "digest_algorithm",
+        "canonicalization_profile"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "registry_id": {
+          "type": "string",
+          "pattern": "^RSI-REGISTRY-[A-Z0-9-]{6,}$"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "record_sha384": {
+          "$ref": "#/$defs/sha384"
+        },
+        "previous_anchor_receipt_sha384": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/sha384"
+            }
+          ]
+        },
+        "issued_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "digest_algorithm": {
+          "const": "SHA-384"
+        },
+        "canonicalization_profile": {
+          "const": "GIEN-JSON-CANON-V1"
+        }
+      }
+    },
+    "anchorReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "receipt_id",
+        "statement",
+        "statement_sha384",
+        "provider",
+        "signature",
+        "trusted_timestamp",
+        "retention",
+        "independent_verification",
+        "receipt_sha384"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "receipt_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statement": {
+          "$ref": "#/$defs/anchorStatement"
+        },
+        "statement_sha384": {
+          "$ref": "#/$defs/sha384"
+        },
+        "provider": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "provider_id",
+            "tenant_boundary_ref",
+            "resource_ref",
+            "object_version_id",
+            "region"
+          ],
+          "properties": {
+            "provider_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tenant_boundary_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "resource_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "object_version_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "region": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "signature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "algorithm_id",
+            "key_id",
+            "key_version",
+            "signature_b64url",
+            "signer_identity",
+            "signed_at"
+          ],
+          "properties": {
+            "algorithm_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "key_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "key_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "signature_b64url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "signer_identity": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "issuer",
+                "subject",
+                "audience"
+              ],
+              "properties": {
+                "issuer": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "subject": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "audience": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "signed_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "trusted_timestamp": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "authority_id",
+            "token_sha384",
+            "gen_time",
+            "verification_status"
+          ],
+          "properties": {
+            "authority_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "token_sha384": {
+              "$ref": "#/$defs/sha384"
+            },
+            "gen_time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "verification_status": {
+              "const": "verified"
+            }
+          }
+        },
+        "retention": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "policy_ref",
+            "mode",
+            "retain_until",
+            "lock_status",
+            "evidence_sha384"
+          ],
+          "properties": {
+            "policy_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mode": {
+              "type": "string",
+              "minLength": 1
+            },
+            "retain_until": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "lock_status": {
+              "const": "verified"
+            },
+            "evidence_sha384": {
+              "$ref": "#/$defs/sha384"
+            }
+          }
+        },
+        "independent_verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "verifier_identity_ref",
+            "verifier_boundary_ref",
+            "verified_at",
+            "result",
+            "observed_head_sha384"
+          ],
+          "properties": {
+            "verifier_identity_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "verifier_boundary_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "verified_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "result": {
+              "const": "pass"
+            },
+            "observed_head_sha384": {
+              "$ref": "#/$defs/sha384"
+            }
+          }
+        },
+        "receipt_sha384": {
+          "$ref": "#/$defs/sha384"
+        }
+      }
+    }
+  }
+}
