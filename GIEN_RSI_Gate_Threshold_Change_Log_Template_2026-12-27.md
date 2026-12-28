@@ -1,9 +1,9 @@
 <!-- markdownlint-disable MD013 MD033 MD041 -->
-<title>GIEN RSI Gate Threshold Change Log — Template (2026-12-27)</title>
+<title>GIEN RSI Gate Threshold Changelog — Template (2026-12-27)</title>
 <abstract>Blank, append-only template for recording every calibration, amendment, correction or withdrawal of a candidate RSI gate threshold (T-D1.1–T-D6.3) defined in the GIEN RSI Evaluation Benchmark Plan. One log is opened per evaluation campaign at pre-registration and stored with the campaign package. It is a fictional-programme record template for review, not evidence that any threshold change has been made.</abstract>
 <content>
 
-# GIEN RSI Gate Threshold Change Log — Template (v0.3)
+# GIEN RSI Gate Threshold Changelog — Template (v0.3)
 
 > **TEMPLATE — NOT A RECORD.** Copy this file per campaign (suggested name `rsi-threshold-change-log-<campaign-id>.md`) and keep it with the campaign pre-registration package. The example rows in Section 5 are illustrative and are not threshold changes.
 
@@ -41,7 +41,7 @@
 7. Plan §6.4 calibration rule 1 applies: if the L0 baseline is within 5 pp of the ceiling, rotate or harden the task set rather than raise the threshold.
 8. Tasks in the pilot backlog that normally produce or maintain entries are mapped in `GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md` §10. The map does not authorise a change; an entry takes effect only when its row here is approved.
 
-## 4. Change log (blank template)
+## 4. Changelog (blank template)
 
 | Entry ID | Date (UTC) | Campaign / pre-registration ID | Threshold ID | Criterion (short) | Value at pre-registration | New value | Change type | Rationale | Outcome data seen before change? | Approver role | Date approved | Evidence pointer | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -88,7 +88,7 @@ A withdrawn threshold leaves the dependent gate blocked until a replacement thre
 
 | Version | Date | Change |
 |---|---|---|
-| 0.1 | 2026-12-27 | Initial threshold change log template aligned to plan v0.2 §6.4 |
+| 0.1 | 2026-12-27 | Initial threshold changelog template aligned to plan v0.2 §6.4 |
 | 0.2 | 2026-12-27 | Cross-reference the pilot pre-registration template and the backlog task-to-change-log map (§10); add rule 8 |
 | 0.3 | 2026-12-27 | Align Section 5 worked example rows with the backlog worked S1 example: CHG-001 (T-D3.1 calibration, 2.5% → 2.0%, included in `cal-v1`) and CHG-002 (T-D1.1 amendment after outcome data seen, rejected, excluded); reference pre-registration template draft v0.2 |
 

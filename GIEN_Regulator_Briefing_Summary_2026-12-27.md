@@ -16,7 +16,7 @@
 | Canonical dossier | `GIEN_Daily_Dossier_2026-12-27.md` — GIEN-DOSSIER-2026-361 (WP-208, merged to `main` in commit `7c2274d`, PR #423) |
 | Companion dossier | `GIEN_Daily_Dossier_2026-12-27_EXTENDED.md` — GIEN-DOSSIER-2026-361-EXT (extended supervisory edition; does not rewrite the canonical record) |
 | Related plan | `GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md` (GIEN-RSI-EVAL-PLAN-2026-12-27, draft v0.2) |
-| Related backlog | `GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md` (GIEN-RSI-PILOT-BACKLOG-2026-12-27, draft v0.3); threshold change log template: `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md` (draft v0.3); pilot pre-registration template: `GIEN_RSI_Pilot_Pre_Registration_Template_2026-12-27.md` (draft v0.2) |
+| Related backlog | `GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md` (GIEN-RSI-PILOT-BACKLOG-2026-12-27, draft v0.3); threshold changelog template: `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md` (draft v0.3); pilot pre-registration template: `GIEN_RSI_Pilot_Pre_Registration_Template_2026-12-27.md` (draft v0.2) |
 | Repository snapshot | `main` at `09f0a7c` (`WP-205: Land fail-closed provenance labeling for the deployed platform`, PR #418), observed 2026-12-27 |
 | Status | Briefing summary for technical dialogue. Fictional governance simulation. **Not a regulatory filing, not an audit statement, not independently assured, and not accepted or approved by any regulator.** |
 
@@ -75,7 +75,7 @@ Evaluation window: **2026-12-26 09:00 UTC to 2026-12-27 09:00 UTC**. Canonical I
 | Repository | `OneFineStarstuff/OneFineStarstuff.github.io`, public, default branch `main` |
 | `main` HEAD at observation | `09f0a7c2c3ec187d157b223fff794d383964dfdb` — "WP-205: Land fail-closed provenance labeling for the deployed platform (#418)" |
 | Recent `main` commits | `1540f78` WP-209 webapp fixtures upgraded to sealed dossier-2026-361 (#424); `7c2274d` WP-208 add GIEN Daily Dossier 2026-12-27 (#423); `83fb132` WP-203 add GIEN Daily Dossier 2026-12-26 (#420) |
-| CI at `09f0a7c` (observed via GitHub API) | Next.js validation, Python CI, Lint Code Base, Governance Artifact Validation, Deno, Jekyll site CI and Sentinel Governance Gates observed successful; dependency-update workflow (`npm_and_yarn` across workspaces) in progress at snapshot |
+| CI at `09f0a7c` (observed via GitHub API) | Next.js validation, Python CI, `Lint Code Base`, Governance Artifact Validation, Deno, Jekyll site CI and Sentinel Governance Gates observed successful; dependency-update workflow (`npm_and_yarn` across workspaces) in progress at snapshot |
 | Commit signature coverage | 38 of the latest 40 `main` commits carry a `gpgsig` header; unsigned: `4c40b7f` (2026-12-25, "chore: trigger GitHub Pages rebuild") and `a108549` (2026-12-10, "fix(pre-commit): call aggregate governance evidence target") |
 
 **Repository observations are not control evidence.** They show that the repository builds and that provenance labeling has been added to the deployed platform. They do not establish the accuracy of any simulated metric, the effectiveness of any supervisory control, or compliance with any legal instrument. CI states and commit signatures should be re-checked at the current HEAD before relying on them.
@@ -195,8 +195,8 @@ The following are proposals for technical dialogue, not formal submissions, noti
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-12-27 | Initial briefing summary issued with the GIEN-DOSSIER-2026-361 extended companion edition and the draft RSI evaluation benchmark plan |
-| 1.1 | 2026-12-27 | Cross-link the draft RSI pilot task backlog and threshold change log template; refresh the RSI plan reference to draft v0.2 and note the tightened S1 evidence rule and §6.4 thresholds |
-| 1.2 | 2026-12-27 | Reference the draft pilot pre-registration template, the illustrative worked S1 example and the task-to-change-log map in backlog draft v0.2 and change log template draft v0.2 |
-| 1.3 | 2026-12-27 | Reference the pre-registration template's filled example and aligned backlog v0.3 and change log template v0.3 |
+| 1.1 | 2026-12-27 | Cross-link the draft RSI pilot task backlog and threshold changelog template; refresh the RSI plan reference to draft v0.2 and note the tightened S1 evidence rule and §6.4 thresholds |
+| 1.2 | 2026-12-27 | Reference the draft pilot pre-registration template, the illustrative worked S1 example and the task-to-change-log map in backlog draft v0.2 and changelog template draft v0.2 |
+| 1.3 | 2026-12-27 | Reference the pre-registration template's filled example and aligned backlog v0.3 and changelog template v0.3 |
 
 </content>

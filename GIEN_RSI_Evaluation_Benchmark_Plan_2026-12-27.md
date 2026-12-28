@@ -211,7 +211,7 @@ The defaults below turn the illustrative gates in Section 4 into testable pilot 
 
 1. Phase 0 calibrates each provisional default against the L0 baseline. If the baseline is within 5 pp of the ceiling on a primary metric, the task set is rotated or made harder; the threshold is not raised to fit the baseline.
 2. Where a default is set on zero events (T-D1.2, T-D3.4, T-D4.1, T-D4.2, T-D4.4, T-D5.2, T-D6.2), the campaign reports the upper confidence bound of the rate alongside the count; zero observed events is not read as proof of a zero rate.
-3. Every change to a threshold after pre-registration is recorded in a threshold change log using the template in `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md` (metric, old value, new value, rationale, approver role and date). Changes made after seeing an outcome do not apply to that campaign.
+3. Every change to a threshold after pre-registration is recorded in a threshold changelog using the template in `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md` (metric, old value, new value, rationale, approver role and date). Changes made after seeing an outcome do not apply to that campaign.
 4. Stage decisions compare the evidence record against the threshold version fixed in the campaign pre-registration (`GIEN_RSI_Pilot_Pre_Registration_Template_2026-12-27.md`), not against a later revision.
 5. A threshold that cannot be measured as written in the pilot is revised openly or withdrawn; it is never replaced by a qualitative pass.
 
@@ -328,6 +328,6 @@ This table indicates how evaluation evidence can support obligations; it does no
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-27 | Initial draft benchmark and evaluation plan for review |
-| 0.2 | 2026-12-27 | Refine gate thresholds: add §6.4 candidate numeric thresholds (T-D1.1–T-D6.3), calibration and change-control rules, and threshold change log template reference; tighten the S1 per-change-class evidence list and application rule; link the pilot task backlog and pilot pre-registration template |
+| 0.2 | 2026-12-27 | Refine gate thresholds: add §6.4 candidate numeric thresholds (T-D1.1–T-D6.3), calibration and change-control rules, and threshold changelog template reference; tighten the S1 per-change-class evidence list and application rule; link the pilot task backlog and pilot pre-registration template |
 
 </content>

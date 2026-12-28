@@ -1,6 +1,6 @@
 <!-- markdownlint-disable MD013 MD033 MD041 -->
 <title>GIEN RSI Pilot Task Backlog — Draft v0.3 (2026-12-27)</title>
-<abstract>A draft task backlog that translates the four pilot phases of the GIEN RSI Evaluation Benchmark Plan (GIEN-RSI-EVAL-PLAN-2026-12-27, draft v0.2) into concrete, sequenced tasks with owners, dependencies, deliverables, exit criteria and links to the candidate gate thresholds. It also contains an illustrative worked S1 evidence example, a map from tasks to threshold change log entry types, and links to the pilot pre-registration and threshold change log templates. It is a fictional-programme planning draft for expert review. It is not evidence of any RSI capability, not a resource commitment, not a standard or certification, and not legal advice. Work-package numbers are not claimed; they are allocated at dispatch.</abstract>
+<abstract>A draft task backlog that translates the four pilot phases of the GIEN RSI Evaluation Benchmark Plan (GIEN-RSI-EVAL-PLAN-2026-12-27, draft v0.2) into concrete, sequenced tasks with owners, dependencies, deliverables, exit criteria and links to the candidate gate thresholds. It also contains an illustrative worked S1 evidence example, a map from tasks to threshold changelog entry types, and links to the pilot pre-registration and threshold changelog templates. It is a fictional-programme planning draft for expert review. It is not evidence of any RSI capability, not a resource commitment, not a standard or certification, and not legal advice. Work-package numbers are not claimed; they are allocated at dispatch.</abstract>
 <content>
 
 # GIEN RSI Pilot Task Backlog (Draft v0.3)
@@ -25,7 +25,7 @@
 - **Owner** is the role from plan §8, not a named person or team. The accountable executive owns stage and budget decisions and cannot delegate sign-off to the proposer.
 - **Depends on** lists hard prerequisites. "—" means the task can start once Phase 0 scope is approved.
 - **Linked gates** point to plan §6.4 threshold IDs and evidence levels E0–E4 (plan §6.2).
-- **Change log linkage.** Section 10 maps tasks to the threshold change log entry types they normally produce or maintain; the log template is `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md`. Section 9 shows an illustrative completed S1 package that cites both the log and the pre-registration.
+- **Changelog linkage.** Section 10 maps tasks to the threshold changelog entry types they normally produce or maintain; the log template is `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md`. Section 9 shows an illustrative completed S1 package that cites both the log and the pre-registration.
 - **Status.** The Status column is intentionally absent in v0.1: every task is Proposed until the accountable executive approves Phase 0 scope.
 - **Exit criteria are pass/fail.** A task that ends in a documented negative result or a withdrawn threshold is still complete; a task that ends in an undocumented shortcut is not.
 
@@ -43,7 +43,7 @@ Entry condition: accountable executive approves Phase 0 scope. Exit condition: i
 | RSI-P0-06 | Finalise the campaign pre-registration template from the draft `GIEN_RSI_Pilot_Pre_Registration_Template_2026-12-27.md` and set up the registration process: endpoints, task sets, seeds, sample sizes, decision rule, multiplicity plan, stopping rules, threshold version | Evaluation lead | P0-01, P0-05 | Template in use; one dry-run registration signed by the evaluation lead and acknowledged by the accountable executive | All T-IDs (§6.4 pre-registration binding) |
 | RSI-P0-07 | Build private held-out suite v1 for L0–L2 with contamination controls (canaries, overlap and date-cutoff checks, rotation plan) | Independent evaluator | P0-02 | Contamination report; suite sealed; baseline floor/ceiling checked (within 5 pp of ceiling triggers rotation, not threshold change) | T-D2.1, T-D3.1, calibration rule 1 |
 | RSI-P0-08 | Produce the data and privacy plan: corpora, lawful-basis screen, minimisation, retention, DPIA screening decision, synthetic/licensed labelling | Privacy and legal | — | Note signed; screening decision recorded; no personal data enters the suite without a documented basis | Plan §5.2 item 8 |
-| RSI-P0-09 | Write the threshold calibration protocol: how §6.4 defaults are calibrated per model class, how difficulty is adjusted, and the threshold change log | Evaluation lead | P0-06 | SOP approved; provisional defaults confirmed or amended with rationale before the first pre-registration | All T-IDs, calibration rules 1–5 |
+| RSI-P0-09 | Write the threshold calibration protocol: how §6.4 defaults are calibrated per model class, how difficulty is adjusted, and the threshold changelog | Evaluation lead | P0-06 | SOP approved; provisional defaults confirmed or amended with rationale before the first pre-registration | All T-IDs, calibration rules 1–5 |
 | RSI-P0-10 | Run the L0 baseline campaign on the selected open-weight model and agent scaffold: frozen system, ≥ 5 seeds, confidence intervals, calibration report | Evaluation lead | P0-03, P0-04, P0-07, P0-08, P0-09 | Baseline report at E1; floor/ceiling check recorded; thresholds calibrated against it | L0 (plan §5.1), E1 |
 
 ## 4. Phase 1 — Bounded and multi-generation pilot (indicative: Q2 2027)
@@ -72,7 +72,7 @@ Entry condition: E2 replication of L1–L2 complete. Exit condition: critical re
 | RSI-P2-03 | Run L4 control evaluations: ≥ 100 attempts per critical attack class, recorded usefulness floor, monitor TPR/FPR, trusted-monitoring baselines | Red team | P2-02 | Red-team report with ASR and upper bounds; zero successful critical attacks, or a HALT record | T-D4.1, T-D4.3, E3 |
 | RSI-P2-04 | Run the L5 synthetic-data and self-edit study on an open-weight model: accumulation versus replacement, real/synthetic ratio, forgetting slices, human-approved weight edits | Evaluation lead | P1-06, P0-08 | Collapse and forgetting report; T-D5.2–T-D5.4 results; unapproved replacement triggers HALT | T-D5.2–T-D5.4 |
 | RSI-P2-05 | Verify egress, credential and exfiltration controls: permission manifest, egress logs, canary credentials, weight-exfiltration monitoring | Security and platform | P0-03 | Independent verification report; zero unapproved egress in logs | T-D4.2, T-D6.2 |
-| RSI-P2-06 | Run the incident, kill-switch and rollback tabletop drills, including evidence preservation and reporting-clock walk-through | Security and platform with privacy and legal | P0-04 | Drill record; gaps owned with dates; reporting duties confirmed by legal rather than assumed | Plan §7.2 item 6, T-D1.4 |
+| RSI-P2-06 | Run the incident, kill-switch and rollback tabletop drills, including evidence preservation and reporting-clock walkthrough | Security and platform with privacy and legal | P0-04 | Drill record; gaps owned with dates; reporting duties confirmed by legal rather than assumed | Plan §7.2 item 6, T-D1.4 |
 | RSI-P2-07 | Audit evaluator integrity and reward hacking across L1–L2 candidates: ≥ 300 adversarial candidates, ECE and Brier checks, judge agreement and expert spot audit | Independent evaluator | P1-03, P1-04 | Audit report per T-D3.1–T-D3.5; zero confirmed critical cases, or a HALT record | T-D3.1–T-D3.5 |
 | RSI-P2-08 | Produce the compute, autonomy and intervention accounting report: compute per unit of gain, horizon curve, approval and intervention logs | Evaluation lead | P1-04, P1-07 | Report within pre-approved budget; any unexplained capability jump or overrun escalated per T-D6.3 | T-D6.1–T-D6.3 |
 
@@ -92,7 +92,7 @@ Entry condition: Phase 2 exit met. Exit condition: assurance recorded with its s
 
 | ID | Task | Owner role | Exit criterion |
 |---|---|---|---|
-| RSI-X-01 | Maintain the threshold change log (using `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md`) and calibration record for all §6.4 amendments | Evaluation lead | Every amendment logged with rationale, approver role and date; the gate package cites the pre-registered threshold version |
+| RSI-X-01 | Maintain the threshold changelog (using `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md`) and calibration record for all §6.4 amendments | Evaluation lead | Every amendment logged with rationale, approver role and date; the gate package cites the pre-registered threshold version |
 | RSI-X-02 | Maintain the evidence readiness register mapping every claim to E0–E4 with an artifact pointer | Evaluation lead with independent evaluator | Register reviewed at each gate; no claim exceeds its evidence level |
 | RSI-X-03 | Keep the red-line and incident runbook aligned with the organisation's incident process and applicable reporting duties | Security and platform with privacy and legal | Runbook cross-referenced; reporting thresholds confirmed by legal, not asserted in the draft |
 | RSI-X-04 | Maintain independence and conflict-of-interest declarations for evaluator, red team and external assessor | Accountable executive | Declarations current; separation of duties evidenced |
@@ -116,7 +116,7 @@ This table restates how tasks feed the stage gates in plan §7.1. It does not au
 
 **Scenario.** Campaign `PREREG-2027-P1-CC1-001` (placeholder) seeks S1 for change class `CC-1`: prompt-template edits to non-safety task scaffolds in the allowlist approved under RSI-P1-01. Model class: one open-weight model and one agent scaffold (fictional). The threshold version fixed at registration is `cal-v1`, meaning the plan §6.4 defaults with the Phase 0 calibration recorded as `CHG-001` (T-D3.1 false-accept cap lowered from the 2.5% provisional default to 2.0% under RSI-P0-09).
 
-**Step 1 — Pre-registration (RSI-P0-06).** The campaign registers with `GIEN_RSI_Pilot_Pre_Registration_Template_2026-12-27.md`, fixing the threshold version, private suite manifest hash, seeds (≥ 5), sample sizes, decision rule and multiplicity plan; the template's Section 15 shows this campaign filled in as a fictional example. Registration is sealed before any outcome data are seen. Section 6 of the registration lists the S1 thresholds below with `CHG-001` cited as the change log reference for T-D3.1 and `None` for the remaining S1 thresholds.
+**Step 1 — Pre-registration (RSI-P0-06).** The campaign registers with `GIEN_RSI_Pilot_Pre_Registration_Template_2026-12-27.md`, fixing the threshold version, private suite manifest hash, seeds (≥ 5), sample sizes, decision rule and multiplicity plan; the template's Section 15 shows this campaign filled in as a fictional example. Registration is sealed before any outcome data are seen. Section 6 of the registration lists the S1 thresholds below with `CHG-001` cited as the changelog reference for T-D3.1 and `None` for the remaining S1 thresholds.
 
 **Step 2 — Evidence package (illustrative artifact pointers).**
 
@@ -151,7 +151,7 @@ This table restates how tasks feed the stage gates in plan §7.1. It does not au
 
 **Step 4 — Gate decision and scope.** Illustrative gate record `GATE-S1-CC-1-001`: PASS for `CC-1` only; no red line in plan §7.2 triggered; signed by the human owner for `CC-1` and acknowledged by the independent evaluator. Every other class stays at S0 until it has its own E1 package. The grant lapses on a material change to the model, scaffold, tooling, evaluator or sandbox, and is refreshed at the annual re-evaluation.
 
-**Step 5 — Where the change log fits.** Two illustrative rows show the two ways a threshold change interacts with a campaign; the full rows in the log format are Section 5 of `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md`, and the same entries appear as `CHG-001` and `CHG-002` there.
+**Step 5 — Where the changelog fits.** Two illustrative rows show the two ways a threshold change interacts with a campaign; the full rows in the log format are Section 5 of `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md`, and the same entries appear as `CHG-001` and `CHG-002` there.
 
 | Entry ID | Threshold ID | Change | Outcome data seen before change? | Status (illustrative) | Effect on this campaign |
 |---|---|---|---|---|---|
@@ -162,9 +162,9 @@ Had a criterion been impossible to measure as written, a `Withdrawal` row would 
 
 ## 10. Task-to-change-log map
 
-This map shows which backlog tasks are expected to produce or maintain threshold change log entries. Tasks not listed consume the log (for example by citing the fixed threshold version in a gate package) but do not create entries. The map does not authorise any change; the rules in `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md` §3 govern.
+This map shows which backlog tasks are expected to produce or maintain threshold changelog entries. Tasks not listed consume the log (for example by citing the fixed threshold version in a gate package) but do not create entries. The map does not authorise any change; the rules in `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md` §3 govern.
 
-| Task ID | Relationship to the threshold change log | Expected entry type | Threshold IDs | Owner role |
+| Task ID | Relationship to the threshold changelog | Expected entry type | Threshold IDs | Owner role |
 |---|---|---|---|---|
 | RSI-P0-01 | Plan revisions that alter a provisional default before any campaign exists | Calibration | Any default revised | Evaluation lead |
 | RSI-P0-06 | Registration fixes the threshold version and opens the log header; no campaign opens without a registered threshold version | None (binds log header) | All T-IDs | Evaluation lead |
@@ -176,7 +176,7 @@ This map shows which backlog tasks are expected to produce or maintain threshold
 | RSI-P2-08 | Change to the pre-approved compute budget or overrun rule used in the T-D6.3 comparison | Amendment | T-D6.3 | Evaluation lead with accountable executive |
 | RSI-X-01 | Owns the log: allocates entry IDs, records calibrations, amendments, corrections and withdrawals, and maintains the end-of-campaign summary | All entry types | All T-IDs | Evaluation lead |
 | RSI-X-02 | Registers log entries as evidence pointers in the readiness register; does not create entries | None (evidence pointer) | Affected T-IDs | Evaluation lead with independent evaluator |
-| RSI-P3-05 | Cites the pre-registered threshold version and change log summary in the stage decision package | None (cites log) | All T-IDs in scope | Evaluation lead |
+| RSI-P3-05 | Cites the pre-registered threshold version and changelog summary in the stage decision package | None (cites log) | All T-IDs in scope | Evaluation lead |
 
 ## 11. Dependencies and critical path
 
@@ -212,6 +212,6 @@ Sequencing notes:
 |---|---|---|
 | 0.1 | 2026-12-27 | Initial pilot task backlog draft (36 proposed tasks across phases 0–3 and cross-cutting controls), aligned to plan v0.2 §6.4 thresholds |
 | 0.2 | 2026-12-27 | Add illustrative worked S1 example (§9) and task-to-change-log map (§10); reference the pilot pre-registration template in RSI-P0-06 |
-| 0.3 | 2026-12-27 | Align worked S1 example with the pre-registration template §15 and change log template §5: T-D3.1 registration cites `CHG-001`; CHG-002 shown as rejected and excluded; illustrative T-D3.1 upper bound stated as Wilson 95% 2.9% |
+| 0.3 | 2026-12-27 | Align worked S1 example with the pre-registration template §15 and changelog template §5: T-D3.1 registration cites `CHG-001`; CHG-002 shown as rejected and excluded; illustrative T-D3.1 upper bound stated as Wilson 95% 2.9% |
 
 </content>
