@@ -11,7 +11,6 @@ from scripts.rsi_evidence_registry import (
     validate_evidence_registry,
 )
 
-
 REGISTRY_ID = "RSI-REGISTRY-20261227"
 STUDY_ID = "RSI-STUDY-000001"
 TIMESTAMP = "2026-12-27T06:00:00Z"
