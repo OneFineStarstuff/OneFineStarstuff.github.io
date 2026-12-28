@@ -4,7 +4,7 @@
  * bundle keeps working without it.
  *
  * WP-176: watermark coverage and provenance refresh. WP-179, WP-188, and WP-199 point the same
- * export provenance at the sealed dossier fixture (currently dossier-2026-361). CSV carries the
+ * export provenance at the sealed dossier fixture (currently dossier-2026-362). CSV carries the
  * full metadata block plus the disclaimer, and every PDF page carries a
  * diagonal SIMULATED DATA - NOT EVIDENCE watermark.
  *
@@ -18,7 +18,7 @@
  */
 import { REGIMES, CATALOG_REV } from '../data/regimes';
 import { DRILLS } from '../data/drills';
-import { DOSSIER_361 } from '../data/dossier-2026-361';
+import { DOSSIER_362 } from '../data/dossier-2026-362';
 import { Role } from '../types/gien';
 
 export const EXPORT_DISCLAIMER =
@@ -29,12 +29,12 @@ export const EXPORT_DISCLAIMER =
 /** Per-page PDF watermark text (WP-176). */
 export const PDF_WATERMARK = 'SIMULATED DATA - NOT EVIDENCE';
 
-/** Sealed corpus provenance, sourced from the sealed dossier-2026-361 fixture (WP-209). */
-const SOURCE_DOSSIER = DOSSIER_361.dossierId;
-const SOURCE_MERKLE_ROOT = DOSSIER_361.merkleRoot;
+/** Sealed corpus provenance, sourced from the sealed dossier-2026-362 fixture (WP-212). */
+const SOURCE_DOSSIER = DOSSIER_362.dossierId;
+const SOURCE_MERKLE_ROOT = DOSSIER_362.merkleRoot;
 
 export interface ExportDataset {
-  /** File stem without extension, e.g. gien-compliance-2026-361. */
+  /** File stem without extension, e.g. gien-compliance-2026-362. */
   name: string;
   title: string;
   columns: string[];
@@ -60,7 +60,7 @@ export function buildComplianceDataset(role: Role): ExportDataset {
     role === 'supervisor' ? r.band + ' - bands and outcomes only' : r.note
   ]);
   return {
-    name: 'gien-compliance-2026-361',
+    name: 'gien-compliance-2026-362',
     title: 'GIEN Compliance Matrix - ' + REGIMES.length + ' regimes (OSCAL 1.1.2 / OPA-Rego)',
     columns,
     rows,
@@ -88,7 +88,7 @@ export function buildDrillsDataset(role: Role): ExportDataset {
     d.note
   ]);
   return {
-    name: 'gien-drills-2026-361',
+    name: 'gien-drills-2026-362',
     title: 'GIEN Supervisory Digital Twin - Drills Register',
     columns,
     rows,
