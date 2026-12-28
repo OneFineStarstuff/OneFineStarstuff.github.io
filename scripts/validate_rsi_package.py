@@ -206,14 +206,15 @@ def validate_anchor_readiness_document(readiness: dict[str, Any]) -> list[str]:
     }
     for field, expected in required_values.items():
         if readiness.get(field) != expected:
-            errors.append(
-                f"{field}: design-only fixture must remain {expected!r}"
-            )
+            errors.append(f"{field}: design-only fixture must remain {expected!r}")
 
-    if readiness.get("anchor_state") in {"anchored", "verified"} and readiness.get(
-        "anchor_receipt"
-    ) is None:
-        errors.append("anchor_receipt: an anchored or verified state requires a receipt")
+    if (
+        readiness.get("anchor_state") in {"anchored", "verified"}
+        and readiness.get("anchor_receipt") is None
+    ):
+        errors.append(
+            "anchor_receipt: an anchored or verified state requires a receipt"
+        )
 
     limitations = readiness.get("limitations")
     if not isinstance(limitations, list):
@@ -336,7 +337,6 @@ def validate_rsi_package(root: Path) -> list[str]:
                 errors.append(
                     f"{REGISTRY_EXAMPLE_RELATIVE}: fixture must remain illustrative_only"
                 )
-
 
     try:
         anchor_schema = json.loads(
