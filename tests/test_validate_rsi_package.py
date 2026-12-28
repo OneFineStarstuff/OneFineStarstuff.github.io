@@ -11,6 +11,7 @@ from typing import Any, ClassVar
 import yaml
 from scripts.validate_rsi_package import (
     validate_experiment_instance,
+    validate_anchor_readiness_document,
     validate_policy_document,
     validate_rsi_package,
 )
@@ -109,6 +110,56 @@ class TestRsiGovernancePolicy(unittest.TestCase):
         errors = validate_policy_document(policy)
 
         self.assertTrue(errors)
+
+
+
+class TestRsiExternalAnchorReadiness(unittest.TestCase):
+    readiness: ClassVar[dict[str, Any]]
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.readiness = json.loads(
+            (RSI_DIR / "examples" / "external_anchor_readiness.json").read_text(
+                encoding="utf-8"
+            )
+        )
+
+    def test_accepts_explicit_design_only_readiness(self) -> None:
+        self.assertEqual(validate_anchor_readiness_document(self.readiness), [])
+
+    def test_rejects_provider_selection_in_design_only_state(self) -> None:
+        readiness = copy.deepcopy(self.readiness)
+        readiness["provider_selection"] = "selected"
+
+        errors = validate_anchor_readiness_document(readiness)
+
+        self.assertTrue(any("provider_selection" in error for error in errors))
+
+    def test_rejects_a_deployment_claim_in_design_only_state(self) -> None:
+        readiness = copy.deepcopy(self.readiness)
+        readiness["deployment_state"] = "deployed"
+
+        errors = validate_anchor_readiness_document(readiness)
+
+        self.assertTrue(any("deployment_state" in error for error in errors))
+
+    def test_rejects_a_verified_anchor_without_a_receipt(self) -> None:
+        readiness = copy.deepcopy(self.readiness)
+        readiness["anchor_state"] = "verified"
+        readiness["verification_state"] = "verified"
+
+        errors = validate_anchor_readiness_document(readiness)
+
+        self.assertTrue(any("anchor_state" in error for error in errors))
+        self.assertTrue(any("anchor_receipt" in error for error in errors))
+
+    def test_requires_explicit_non_deployment_limitations(self) -> None:
+        readiness = copy.deepcopy(self.readiness)
+        readiness["limitations"].remove("provider_not_selected")
+
+        errors = validate_anchor_readiness_document(readiness)
+
+        self.assertTrue(any("limitations" in error for error in errors))
 
 
 if __name__ == "__main__":
