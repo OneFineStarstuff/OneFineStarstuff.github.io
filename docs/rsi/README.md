@@ -98,3 +98,10 @@ authority. Human promotion records cannot authorize production release.
 - [examples/external_anchor_readiness.json](examples/external_anchor_readiness.json) remains explicitly `design_only`: provider, identity, deployment, signing, timestamp, retention, and verification are not configured.
 
 The contract is a design artifact only. It does not create an external anchor, configure OIDC, store signing keys, enforce WORM retention, or authorize deployment.
+
+## Provider selection and adapter acceptance (WP-208)
+
+- [RSI-ADAPTER-SELECTION-AND-ACCEPTANCE.md](RSI-ADAPTER-SELECTION-AND-ACCEPTANCE.md) defines mandatory provider eligibility gates, an evidence-backed weighted scorecard, provider-neutral adapter operations, conformance tests, and staged acceptance ownership.
+- Provider selection remains **NOT SELECTED**. OIDC, signing, trusted time, retention, external verification, and adapter deployment remain unconfigured or unimplemented.
+- The score threshold is a proposed internal project decision rule, not an ISO/IEC 42001, NIST AI RMF, or GDPR requirement.
+- The conformance test plan is specified but **NOT EXECUTED**. No external receipt, WORM control, production deployment, or release authority is claimed.
