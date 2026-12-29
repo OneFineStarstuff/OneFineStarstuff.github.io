@@ -15,7 +15,7 @@
 
 This specification defines a crypto-agile, post-quantum cryptography (PQC) architecture for protecting GIEN evidence, software provenance, service communications, identity assertions, and long-lived supervisory records.
 
-PQC algorithms are designed to run on conventional computing hardware; they do not require a quantum computer or a quantum communications channel. The target architecture therefore uses standardized PQC algorithms and protocol profiles on classical infrastructure. Quantum key distribution (QKD) is not a baseline dependency and is treated as a separately assessed, optional transport technology.
+PQC algorithms are designed to run on conventional computing hardware; they do not require a quantum computer or a quantum communications channel. The target architecture therefore uses finalized NIST PQC algorithms and appropriately scoped IETF protocol specifications on classical infrastructure. Quantum key distribution (QKD) is not a baseline dependency and is treated as a separately assessed, optional transport technology.
 
 The design separates five security properties that must not be conflated:
 
@@ -34,7 +34,7 @@ A digest is not a signature; a signature is not a trusted timestamp; a hash chai
 - Cryptographic inventory and risk-based migration.
 - FIPS 203 ML-KEM for key establishment.
 - FIPS 204 ML-DSA and FIPS 205 SLH-DSA for digital signatures.
-- Standardized post-quantum / traditional hybrid TLS 1.3 key agreement where supported by the selected protocol implementation.
+- Post-quantum / traditional hybrid TLS 1.3 key agreement specified by applicable IETF RFCs, where supported by the selected protocol implementation.
 - Evidence manifests, signatures, digests, registry continuity, key custody, rotation, revocation, verification, and storage-retention receipts.
 - Cryptographic agility, interoperability, negative testing, operational monitoring, and incident recovery.
 - Clear separation of PQC status from QKD and from zero-knowledge proof-system security.
@@ -59,7 +59,7 @@ The implementation owner MUST maintain a versioned standards register and check 
 | NIST FIPS 205 | SLH-DSA stateless hash-based signatures | Final standard for signature generation and verification. |
 | NIST SP 800-227 | Safe implementation and use of KEMs | Final publication, September 2025; use for KEM design and implementation review. |
 | NIST IR 8547 | Transition away from quantum-vulnerable public-key algorithms | Final publication, October 27, 2026; use its final tables and migration guidance, not superseded draft summaries. |
-| RFC 10024 | PQ/T hybrid key agreement for TLS 1.3 | Use only the standardized groups and protocol behavior defined by the RFC and supported by the selected implementation. |
+| RFC 10024 | PQ/T hybrid key agreement for TLS 1.3 | Internet Standards Track RFC, published August 2026 and categorized as Proposed Standard. It defines three hybrid groups; verify current errata and implementation support before deployment. |
 | RFC 9794 | Terminology for post-quantum / traditional hybrid key establishment | Use consistent terminology and avoid describing a hybrid exchange as a pure-PQC exchange. |
 | RFC 9935 | ML-KEM algorithm identifiers in X.509 PKI | Does not make ML-KEM a drop-in replacement for a conventional signature identity certificate. Respect the RFC's protocol applicability limits. |
 | RFC 8785 | JSON Canonicalization Scheme | Candidate canonicalization profile for cross-language signed JSON. Adoption requires test vectors and a versioned migration; never silently reinterpret existing digests. |
@@ -113,7 +113,7 @@ ML-KEM MUST NOT be used as a digital signature. ML-DSA and SLH-DSA MUST NOT be r
 
 ### 5.3 Hybrid TLS 1.3
 
-For supported TLS 1.3 deployments, the implementation SHOULD evaluate the standardized hybrid groups in RFC 10024, including:
+For supported TLS 1.3 deployments, the implementation SHOULD evaluate the three hybrid groups specified in RFC 10024 (an internet Standards Track RFC categorized as Proposed Standard), subject to current errata and implementation support:
 
 - X25519MLKEM768;
 - SecP256r1MLKEM768; and
@@ -121,7 +121,7 @@ For supported TLS 1.3 deployments, the implementation SHOULD evaluate the standa
 
 The preferred group depends on the applicable crypto policy, client and server support, interoperability, performance, and whether the classical component must itself be FIPS-approved. Where policy requires a FIPS-approved traditional component, evaluate the NIST-curve groups rather than assuming X25519 meets that requirement.
 
-The deployment MUST use a protocol implementation that conforms to the relevant RFCs. It MUST NOT create a proprietary hybrid group, custom combiner, or undocumented downgrade path. A successful hybrid key exchange does not automatically make the certificate-authentication scheme post-quantum. Authentication and certificate migration require their own profile and interoperability tests.
+The deployment MUST use a protocol implementation that conforms to the relevant RFCs and their current errata. RFC 10024 is a Proposed Standard, not an IETF internet Standard in the STD series; deployment approval therefore requires explicit protocol-policy acceptance and interoperability evidence. It MUST NOT create a proprietary hybrid group, custom combiner, or undocumented downgrade path. A successful hybrid key exchange does not automatically make the certificate-authentication scheme post-quantum. Authentication and certificate migration require their own profile and interoperability tests.
 
 ### 5.4 PKI and certificates
 
@@ -311,7 +311,7 @@ A document review, schema validation, or passing unit test alone does not satisf
 3. NIST, [FIPS 205 — Stateless Hash-Based Digital Signature Standard](https://csrc.nist.gov/pubs/fips/205/final).
 4. NIST, [SP 800-227 — Recommendations for Key-Encapsulation Mechanisms](https://csrc.nist.gov/pubs/sp/800/227/final).
 5. NIST, [IR 8547 — Transition to Post-Quantum Cryptography Standards, final, October 2026](https://csrc.nist.gov/pubs/ir/8547/final).
-6. IETF, [RFC 10024 — Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3](https://www.ietf.org/ietf-ftp/rfc/rfc10024.html).
+6. IETF, [RFC 10024 — Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3](https://www.rfc-editor.org/rfc/rfc10024.html). Published August 2026 as an internet Standards Track RFC categorized Proposed Standard; check the RFC status and errata before implementation.
 7. IETF, [RFC 9794 — Terminology for Post-Quantum Traditional Hybrid Schemes](https://www.rfc-editor.org/rfc/rfc9794).
 8. IETF, [RFC 9935 — X.509 Algorithm Identifiers for ML-KEM](https://www.ietf.org/ietf-ftp/rfc/rfc9935.pdf).
 9. IETF, [RFC 8785 — JSON Canonicalization Scheme](https://www.rfc-editor.org/rfc/rfc8785).
