@@ -1,5 +1,5 @@
 {
-  "version": "2026.2",
+  "version": "2026.3",
   "report_pack": "institutional_agi_asi_governance",
   "reports": [
     {
@@ -69,6 +69,21 @@
     },
     {
       "path": "docs/reports/SENTINEL_AI_GOVERNANCE_PLATFORM_MASTER_BLUEPRINT_2026_2035_EDITION_2.md",
+      "audience": "multi-audience",
+      "required": true
+    },
+    {
+      "path": "GIEN_Daily_Dossier_2026-12-27_EXTENDED.md",
+      "audience": "regulator",
+      "required": true
+    },
+    {
+      "path": "GIEN_Regulator_Briefing_Summary_2026-12-27.md",
+      "audience": "regulator",
+      "required": true
+    },
+    {
+      "path": "GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md",
       "audience": "multi-audience",
       "required": true
     }

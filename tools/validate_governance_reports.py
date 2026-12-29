@@ -74,6 +74,21 @@ REPORT_RULES = {
         "## 4. Deep Component Specifications — Interface Contracts and Data Models",
         "## 7. Extended Widget Contracts — Component APIs and Interaction Model",
     ],
+    "GIEN_Daily_Dossier_2026-12-27_EXTENDED.md": [
+        "## 4. GIEN Control Domains 01–10 and GIEN-ZTAI-02 remediation",
+        "## 10. OSCAL 1.1.2+ / OPA-Rego compliance-as-code and regulatory matrix",
+        "## 12. GIEN/Sentinel deployment and repository quality update",
+    ],
+    "GIEN_Regulator_Briefing_Summary_2026-12-27.md": [
+        "## 4. Evidence status legend",
+        "## 6. Live repository and CI observations (OBSERVED 2026-12-27)",
+        "## 7. Regulatory context (official sources retrieved 2026-12-27)",
+    ],
+    "GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md": [
+        "## 6. Scoring, evidence levels and decision rules",
+        "## 7. Stage gates and red lines",
+        "## 10. Pilot implementation plan (2027)",
+    ],
 }
 
 REQUIRED_TAGS = (
