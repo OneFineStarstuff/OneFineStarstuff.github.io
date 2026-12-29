@@ -9,7 +9,7 @@ simulated data.
 ## What lives here
 
 - **Daily supervisory dossiers** — one canonical package per completed 09:00 UTC window.
-  Latest canonical closed-window file on `main` as of 2026-12-27: [GIEN_Daily_Dossier_2026-12-27.md](GIEN_Daily_Dossier_2026-12-27.md) (GIEN-DOSSIER-2026-361, WP-208). Same-window companions: the [extended supervisory edition](GIEN_Daily_Dossier_2026-12-27_EXTENDED.md) (GIEN-DOSSIER-2026-361-EXT; adds regulatory analysis and repository observations without replacing the canonical record) and the [regulator briefing summary](GIEN_Regulator_Briefing_Summary_2026-12-27.md). Only merged main-branch dossiers are canonical.
+  Latest canonical closed-window file on `main` as of 2026-12-29: [GIEN_Daily_Dossier_2026-12-29.md](GIEN_Daily_Dossier_2026-12-29.md) (GIEN-DOSSIER-2026-363, WP-214). Earlier 2026-12-27 window companions: the [extended supervisory edition](GIEN_Daily_Dossier_2026-12-27_EXTENDED.md) (GIEN-DOSSIER-2026-361-EXT; adds regulatory analysis and repository observations without replacing the canonical record) and the [regulator briefing summary](GIEN_Regulator_Briefing_Summary_2026-12-27.md). Only merged main-branch dossiers are canonical.
   Reference dossier and corrigendum: [GIEN_Daily_Dossier_2026-12-18.md](GIEN_Daily_Dossier_2026-12-18.md) (GIEN-DOSSIER-2026-352) and the [dossier-352 evidence corrigendum](GIEN_Daily_Dossier_2026-12-18_CORRIGENDUM.md), which clarifies the FIPS algorithm mapping and the local-only PQC/WORM implementation boundary.
   Historical repository/CI reconciliation: [GIEN_Daily_Dossier_2026-12-05_R1.md](GIEN_Daily_Dossier_2026-12-05_R1.md); this reconciliation applies to the 2026-12-05 dossier only.
 - **Governance dashboard prototype** — gien-platform/ is a React 18, TypeScript and Vite
@@ -52,7 +52,8 @@ simulated data.
   Markdown template, JSON schema, manifest template, simulated example and audience guidance.
 - **PQC standards addendum** — GIEN_PQC_STANDARDS_ADDENDUM.md (WP-151) describes FIPS
   203/204/205, parameter sets, crypto-agility and migration. It distinguishes final NIST
-  standards from experimental Falcon/FN-DSA candidates and documents the logger boundary.
+  standards from experimental Falcon/FN-DSA candidates and documents the boundary between
+  the local simulation logger and the local ML-DSA-65 v2 logger; neither is production WORM evidence.
 - **Prompt-engineering questionnaire** — Regulator_Ready_Prompt_Engineering_Questionnaire.md
   (GIEN-PEQ-001, WP-142) defines audience, evidence, format and depth settings for reports.
 - **RSI evaluation drafts** — [GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md](GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md)
@@ -66,7 +67,6 @@ simulated data.
   (GIEN-RSI-THRESHOLD-LOG-TEMPLATE-2026-12-27, draft v0.3) is the append-only template for recording threshold changes.
   These are planning drafts for expert review, not standards, certifications, legal advice, or evidence that
   any RSI capability has been achieved.
-
 
 - **GitHub repository federation** — [GIEN_GITHUB_REPOSITORY_FEDERATION_ARCHITECTURE.md](GIEN_GITHUB_REPOSITORY_FEDERATION_ARCHITECTURE.md) defines six dedicated GIEN repositories; [gien-repository-map.yaml](gien-repository-map.yaml) is the machine-readable registry; [scripts/bootstrap-gien-repositories.sh](scripts/bootstrap-gien-repositories.sh) creates the missing repositories as private by default after local GitHub CLI authentication. The six repositories are planned and are not yet created.
 

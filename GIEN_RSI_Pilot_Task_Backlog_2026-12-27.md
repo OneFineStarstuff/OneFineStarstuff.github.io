@@ -35,7 +35,7 @@ Entry condition: accountable executive approves Phase 0 scope. Exit condition: i
 
 | ID | Task and deliverable | Owner role | Depends on | Exit criterion | Linked gates |
 |---|---|---|---|---|---|
-| RSI-P0-01 | Revise the evaluation plan to v0.2+ after expert review; record every comment and disposition in a review log | Evaluation lead | — | Review closed; open questions resolved or deferred with rationale | Plan §12, §14 |
+| RSI-P0-01 | Revise the evaluation plan to v0.3 or later after expert review; record every comment and disposition in a review log | Evaluation lead | — | Review closed; open questions resolved or deferred with rationale | Plan §12, §14 |
 | RSI-P0-02 | Charter the independent evaluator function and give it sole custody of the private held-out suite; publish conflict-of-interest declarations | Accountable executive | — | Charter signed; access limited to named roles; proposer has no access path | E2 readiness (plan §6.2) |
 | RSI-P0-03 | Stand up the isolated evaluation sandbox: no production credentials, default-deny egress, resource quotas, reproducible images, recorded image hashes | Security and platform | P0-02 | Isolation test report; egress-denial tests pass; rebuild reproduces the recorded run hash | T-D4.2, T-D6.2 |
 | RSI-P0-04 | Write and drill the rollback and kill-switch procedure, including evidence preservation on halt | Security and platform | P0-03 | Rollback restores the prior state hash within 60 s; kill switch stops all loop activity within 60 s in 10 of 10 drills; rollback test documented before each campaign | T-D1.4, plan §7.2 |

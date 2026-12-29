@@ -4,7 +4,7 @@
 | --- | --- |
 | Document ID | OMNI-ADD-PQC-001 |
 | Work package | WP-151 |
-| Edition | 1.1, 2026-12-06 |
+| Edition | 1.2, 2026-12-30 |
 | Status | NORMATIVE ADDENDUM, engineering appendix layer, CLASS_1, PUBLIC-SIM |
 | Suite design | OMNI-DOC-SUITE-001 (WP-141), P3 depth per Q4 |
 | Operator notes | OMNI-DRB-MON-001 (WP-145) section 5 |
@@ -107,14 +107,23 @@ as such. In a real program, wait for the published standard.
   root per dossier window, canonical serialization, domain
   separation, verifiable inclusion/consistency proofs and
   independently verified signature blocks.
-- Current repository implementation: pqc_worm_logger.py writes
-  local JSON artifacts only, computes a canonical SHA-384 batch
-  digest (not a Merkle tree), and creates a demo HMAC-SHA512 tag
-  marked SIMULATED_NOT_PQC. It does not connect to S3, configure
-  or verify Object Lock, create a Merkle-DAG, or generate a FIPS
-  PQC signature. The monitor and regression tests explicitly
-  preserve these limitations. Do not describe current local files
-  as production WORM or PQC evidence.
+- Current repository implementations, which must be distinguished:
+  - pqc_worm_logger.py writes local JSON artifacts, computes a
+    canonical SHA-384 batch digest (not a Merkle tree), and creates
+    a demo HMAC-SHA512 tag marked SIMULATED_NOT_PQC. It does not
+    connect to S3, configure or verify Object Lock, create a
+    Merkle-DAG, or generate a FIPS PQC signature.
+  - governance_artifacts/kafka/pqc_worm_logger_v2.py generates real
+    ML-DSA-65 (FIPS 204) signatures via dilithium-py over canonical
+    batch payloads and verifies them against an in-memory hash
+    chain. It runs locally only: it does not connect to S3 or Kafka,
+    verify provider-side Object Lock (retention fields are modelled
+    metadata), create a Merkle-DAG, or implement hybrid, ML-KEM or
+    SLH-DSA profiles. A green local verification is not production
+    WORM, key-custody or operational evidence.
+  - The monitor and regression tests explicitly preserve these
+    limitations. Do not describe current local files as production
+    WORM or PQC evidence.
 - Target-state root and signature records must be verified from
   real implementation outputs and must not be populated from
   simulation fixtures. SHA-384 digests are 96 hexadecimal
