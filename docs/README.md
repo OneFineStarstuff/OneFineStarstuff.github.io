@@ -30,7 +30,8 @@
 ## Linting
 
 - Markdown linting is enabled by default (.markdownlint.json).
-- Long-form governance policy files are explicitly listed in .markdownlintignore to preserve dense regulatory tables/checklists.
+- Long-form governance policy files are explicitly listed in
+  .markdownlintignore to preserve dense regulatory tables/checklists.
 
 ## Validation Commands
 
