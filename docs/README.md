@@ -5,6 +5,13 @@
 - See `docs/governance/README.md` for the AGI/ASI governance blueprint,
   supporting templates, and linting notes used for G-SIFI policy artifacts.
 
+## Technical specifications
+
+- See [`docs/specifications/README.md`](specifications/README.md) for the GIEN
+  post-quantum cryptographic assurance and RSI cryptographic-binding
+  specifications. These are proposed design artifacts, not proof of deployed
+  controls.
+
 ## Recursive self-improvement research
 
 - See [`docs/rsi/README.md`](rsi/README.md) for GIEN-RSI-01: claim-indexed
@@ -22,9 +29,8 @@
 
 ## Linting
 
-- Markdown linting is enabled by default (`.markdownlint.json`).
-- Long-form governance policy files are explicitly listed in
-  `.markdownlintignore` to preserve dense regulatory tables/checklists.
+- Markdown linting is enabled by default (.markdownlint.json).
+- Long-form governance policy files are explicitly listed in .markdownlintignore to preserve dense regulatory tables/checklists.
 
 ## Validation Commands
 
