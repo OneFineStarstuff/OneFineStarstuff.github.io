@@ -127,8 +127,8 @@ as such. In a real program, wait for the published standard.
 - Target-state root and signature records must be verified from
   real implementation outputs and must not be populated from
   simulation fixtures. SHA-384 digests are 96 hexadecimal
-  characters; do not conflate their length with a 64-hex
-  SHA-256-derived root or assert that a bare digest is a Merkle root.
+  characters; a 96-hex digest is not a 64-hex root, and a bare
+  digest is not a Merkle root.
 
 - Attestation: RTEE/TEE/TPM/vTPM measured-boot chains report
   PCR_MATCH, and the fictional attestation keys are PQC-bound so
@@ -150,10 +150,16 @@ as such. In a real program, wait for the published standard.
 
 ## 6. Operator checks (bridge to the runbook)
 
-Per window: signature blocks present and verifying; root length
-rule (0x, 64 lowercase hex); chain continuity against the prior
-root; Object Lock state unchanged in compliance mode. A failure
-in any check is L3 fail-closed per runbook B-03.
+Target-state checks per window: signature blocks present and
+verifying; root is 0x-prefixed, 64 lowercase hex; chain
+continuity against the prior root; Object Lock state unchanged
+in compliance mode. In the target state, a failure in any check
+is L3 fail-closed per runbook B-03's future-production path. In
+the current local simulation, failures follow B-03's local
+trigger and actions (preserve the artifact, mark the check
+failed, stop claiming success, run regression tests) and are not
+production evidence. The legacy `merkle_root` field is a 96-hex
+SHA-384 batch digest, not a production root.
 
 ## 7. Verification and change control
 
