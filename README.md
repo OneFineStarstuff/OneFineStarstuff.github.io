@@ -40,7 +40,8 @@ simulated data.
 - **Monitoring runbook** — OMNI_SENTINEL_MONITORING_ALERTING_RUNBOOK.md (WP-145) defines
   detection, triage, containment, remediation, verification and escalation. Its simulation
   playbooks must not be represented as live production monitoring.
-- **Platform features and implementation plan** — OMNI_SENTINEL_PLATFORM_FEATURES_AND_IMPLEMENTATION_PLAN.md
+- **Platform features and implementation plan** —
+  OMNI_SENTINEL_PLATFORM_FEATURES_AND_IMPLEMENTATION_PLAN.md
   (WP-157, OMNI-PLAN-OSA-001) consolidates the monitoring and alerting task summary with the
   telemetry-source matrix (G-SRI index family, TEE/TPM PCR_MATCH, pqc_worm_logger verification
   and its local-simulation boundary), prioritizes dashboard and governance features by domain
