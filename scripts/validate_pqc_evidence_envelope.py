@@ -30,13 +30,28 @@ CONTRACT_RELATIVE = Path(
 )
 
 
+def _unique_object_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Build a JSON object while rejecting duplicate member names."""
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON object member: {key!r}")
+        result[key] = value
+    return result
+
+
+def loads_json_no_duplicate_keys(document: str) -> Any:
+    """Parse JSON and reject duplicate keys at every object depth."""
+    return json.loads(document, object_pairs_hook=_unique_object_pairs)
+
+
 def _json_path(parts: Iterable[Any]) -> str:
     values = [str(part).replace("~", "~0").replace("/", "~1") for part in parts]
     return "/" + "/".join(values) if values else "$"
 
 
 def _load_json(path: Path) -> dict[str, Any]:
-    value = json.loads(path.read_text(encoding="utf-8"))
+    value = loads_json_no_duplicate_keys(path.read_text(encoding="utf-8"))
     if not isinstance(value, dict):
         raise ValueError("JSON document must be an object")
     return value
@@ -93,10 +108,17 @@ def validate_profile_registry(
         else:
             seen_ids.add(profile_id)
 
-        pair = (algorithm, parameter_set)
-        if pair in seen_pairs:
-            errors.append(f"{prefix}: duplicate algorithm/parameter-set pair {pair!r}")
-        seen_pairs.add(pair)
+        if isinstance(algorithm, str) and isinstance(parameter_set, str):
+            pair = (algorithm, parameter_set)
+            if pair in seen_pairs:
+                errors.append(
+                    f"{prefix}: duplicate algorithm/parameter-set pair {pair!r}"
+                )
+            seen_pairs.add(pair)
+        else:
+            errors.append(
+                f"{prefix}: signature_algorithm and parameter_set must be strings"
+            )
 
         expected_standard = {"ML-DSA": "FIPS 204", "SLH-DSA": "FIPS 205"}.get(
             algorithm
@@ -118,19 +140,38 @@ def validate_profile_registry(
             "ML-DSA-65",
             "ML-DSA-87",
         }:
-            errors.append(f"{prefix}.parameter_set: not a recognized ML-DSA parameter set")
-        if algorithm == "SLH-DSA" and (
-            not isinstance(parameter_set, str) or not parameter_set.startswith("SLH-DSA-")
-        ):
-            errors.append(f"{prefix}.parameter_set: not a recognized SLH-DSA parameter set")
+            errors.append(
+                f"{prefix}.parameter_set: not a recognized ML-DSA parameter set"
+            )
+        if algorithm == "SLH-DSA" and parameter_set not in {
+            "SLH-DSA-SHA2-128s",
+            "SLH-DSA-SHA2-128f",
+            "SLH-DSA-SHA2-192s",
+            "SLH-DSA-SHA2-192f",
+            "SLH-DSA-SHA2-256s",
+            "SLH-DSA-SHA2-256f",
+            "SLH-DSA-SHAKE-128s",
+            "SLH-DSA-SHAKE-128f",
+            "SLH-DSA-SHAKE-192s",
+            "SLH-DSA-SHAKE-192f",
+            "SLH-DSA-SHAKE-256s",
+            "SLH-DSA-SHAKE-256f",
+        }:
+            errors.append(
+                f"{prefix}.parameter_set: not a recognized SLH-DSA parameter set"
+            )
         if parameter_set == "ML-KEM-768" or algorithm == "ML-KEM":
             errors.append(f"{prefix}: ML-KEM is not a signature algorithm")
 
     separation = registry.get("explicit_separation")
     if not isinstance(separation, dict):
         errors.append("explicit_separation: expected an object")
-    elif "ML-KEM" not in separation.get("not_signature_algorithms", []):
-        errors.append("explicit_separation: ML-KEM must be excluded from signing profiles")
+    else:
+        excluded = separation.get("not_signature_algorithms")
+        if not isinstance(excluded, list) or "ML-KEM" not in excluded:
+            errors.append(
+                "explicit_separation: ML-KEM must be excluded from signing profiles"
+            )
 
     governance = registry.get("governance")
     if not isinstance(governance, dict):
@@ -147,12 +188,31 @@ def validate_profile_registry(
             if governance.get(field) != expected:
                 errors.append(f"governance.{field}: expected {expected!r}")
 
-    header_schema = schema.get("$defs", {}).get("protected_header", {})
-    header_properties = header_schema.get("properties", {})
-    schema_parameter_sets = set(header_properties.get("parameter_set", {}).get("enum", []))
+    definitions = schema.get("$defs", {})
+    header_schema = (
+        definitions.get("protected_header", {})
+        if isinstance(definitions, dict)
+        else {}
+    )
+    header_properties = (
+        header_schema.get("properties", {})
+        if isinstance(header_schema, dict)
+        else {}
+    )
+    parameter_schema = (
+        header_properties.get("parameter_set", {})
+        if isinstance(header_properties, dict)
+        else {}
+    )
+    schema_parameter_sets = (
+        set(parameter_schema.get("enum", []))
+        if isinstance(parameter_schema, dict)
+        and isinstance(parameter_schema.get("enum"), list)
+        else set()
+    )
     registry_parameter_sets = {
         parameter_set
-        for algorithm, parameter_set in seen_pairs
+        for _, parameter_set in seen_pairs
         if isinstance(parameter_set, str)
     }
     if schema_parameter_sets != registry_parameter_sets:
@@ -208,8 +268,13 @@ def validate_pqc_evidence_package(root: Path) -> list[str]:
         if not isinstance(payload, dict):
             errors.append(f"{EXAMPLE_RELATIVE}: payload must be an object")
         else:
-            digest = payload.get("digest", {})
-            if payload.get("byte_length") != 0 or digest.get("value") != hashlib.sha384(b"").hexdigest():
+            digest = payload.get("digest")
+            if not isinstance(digest, dict):
+                errors.append(f"{EXAMPLE_RELATIVE}: payload.digest must be an object")
+            elif (
+                payload.get("byte_length") != 0
+                or digest.get("value") != hashlib.sha384(b"").hexdigest()
+            ):
                 errors.append(
                     f"{EXAMPLE_RELATIVE}: empty fixture payload must use its exact SHA-384 digest"
                 )
@@ -217,7 +282,9 @@ def validate_pqc_evidence_package(root: Path) -> list[str]:
     header = example.get("protected")
     if isinstance(header, dict):
         if header.get("key_id") != "DESIGN_ONLY_NO_KEY_CONFIGURED":
-            errors.append(f"{EXAMPLE_RELATIVE}: key_id must remain an explicit unconfigured sentinel")
+            errors.append(
+                f"{EXAMPLE_RELATIVE}: key_id must remain an explicit unconfigured sentinel"
+            )
         if header.get("public_key_fingerprint_sha384") != "0" * 96:
             errors.append(
                 f"{EXAMPLE_RELATIVE}: public-key fingerprint must remain the documented all-zero sentinel"
