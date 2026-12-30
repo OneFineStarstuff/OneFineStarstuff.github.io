@@ -1,0 +1,46 @@
+"""Regression tests for the assurance qualification of PQC crosswalk evidence."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+OSCAL_DIR = Path(__file__).resolve().parents[1] / "governance_artifacts" / "oscal"
+sys.path.insert(0, str(OSCAL_DIR))
+
+import crosswalk_common as cc  # noqa: E402
+
+
+def test_local_crypto_test_does_not_satisfy_hybrid_worm_control() -> None:
+    entry = {
+        "live_evidence": {
+            "passed": True,
+            "command": "python3 -m pytest governance_artifacts/kafka/test_pqc_worm_logger_v2.py -q",
+            "satisfies_control": False,
+        }
+    }
+
+    assert cc.status_for([entry]) == "PARTIAL"
+
+
+def test_qualifying_runnable_check_can_satisfy_control() -> None:
+    entry = {
+        "live_evidence": {
+            "passed": True,
+            "command": "python3 -m pytest example_test.py -q",
+            "satisfies_control": True,
+        }
+    }
+
+    assert cc.status_for([entry]) == "SATISFIED"
+
+
+def test_failed_runnable_check_remains_partial() -> None:
+    entry = {
+        "live_evidence": {
+            "passed": False,
+            "command": "python3 -m pytest example_test.py -q",
+            "satisfies_control": True,
+        }
+    }
+
+    assert cc.status_for([entry]) == "PARTIAL"
