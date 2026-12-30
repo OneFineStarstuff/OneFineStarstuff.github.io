@@ -127,7 +127,8 @@ def validate_profile_registry(
             errors.append(f"{prefix}.signature_algorithm: unsupported signing family")
         elif profile.get("standard") != expected_standard:
             errors.append(
-                f"{prefix}.standard: {algorithm} profiles must identify {expected_standard}"
+                f"{prefix}.standard: {algorithm} profiles must "
+                f"identify {expected_standard}"
             )
 
         if profile.get("intended_use") != "digital_signature":
@@ -276,18 +277,21 @@ def validate_pqc_evidence_package(root: Path) -> list[str]:
                 or digest.get("value") != hashlib.sha384(b"").hexdigest()
             ):
                 errors.append(
-                    f"{EXAMPLE_RELATIVE}: empty fixture payload must use its exact SHA-384 digest"
+                    f"{EXAMPLE_RELATIVE}: empty fixture payload must use its exact "
+                    "SHA-384 digest"
                 )
 
     header = example.get("protected")
     if isinstance(header, dict):
         if header.get("key_id") != "DESIGN_ONLY_NO_KEY_CONFIGURED":
             errors.append(
-                f"{EXAMPLE_RELATIVE}: key_id must remain an explicit unconfigured sentinel"
+                f"{EXAMPLE_RELATIVE}: key_id must remain an explicit "
+                "unconfigured sentinel"
             )
         if header.get("public_key_fingerprint_sha384") != "0" * 96:
             errors.append(
-                f"{EXAMPLE_RELATIVE}: public-key fingerprint must remain the documented all-zero sentinel"
+                f"{EXAMPLE_RELATIVE}: public-key fingerprint must remain the "
+                "documented all-zero sentinel"
             )
 
     return errors
@@ -330,10 +334,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"- {error}")
     else:
         print(
-            "[PASS] GIEN PQC evidence-envelope schema, profile registry, and design-only fixture validated."
+            "[PASS] GIEN PQC evidence-envelope schema, profile registry, and "
+            "design-only fixture validated."
         )
         print(
-            "[INFO] No cryptographic signature, identity, timestamp, retention, or production control was verified."
+            "[INFO] No cryptographic signature, identity, timestamp, retention, "
+            "or production control was verified."
         )
 
     return 1 if errors else 0
