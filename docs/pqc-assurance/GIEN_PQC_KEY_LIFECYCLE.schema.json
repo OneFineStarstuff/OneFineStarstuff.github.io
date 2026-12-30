@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/blob/main/docs/pqc-assurance/GIEN_PQC_KEY_LIFECYCLE.schema.json",
+  "title": "GIEN PQC Key Lifecycle Registry",
+  "description": "Structural contract for future signing-key inventory and lifecycle evidence. It never contains private-key material and does not establish key custody or operational controls.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "registry_id",
+    "registry_state",
+    "entries",
+    "governance",
+    "assurance_limitations"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "registry_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "registry_state": {"type": "string", "enum": ["design_only", "configured"]},
+    "entries": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/key_entry"},
+      "maxItems": 500
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider_selection",
+        "key_custody",
+        "identity_binding",
+        "revocation_service",
+        "cryptographic_module_validation",
+        "production_approval"
+      ],
+      "properties": {
+        "provider_selection": {"type": "string", "enum": ["not_selected", "selected"]},
+        "key_custody": {"type": "string", "enum": ["not_configured", "configured"]},
+        "identity_binding": {"type": "string", "enum": ["not_configured", "configured"]},
+        "revocation_service": {"type": "string", "enum": ["not_configured", "configured"]},
+        "cryptographic_module_validation": {
+          "type": "string",
+          "enum": ["not_assessed", "not_validated", "validated"]
+        },
+        "production_approval": {"const": false}
+      }
+    },
+    "assurance_limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "design_only_no_key_entries",
+          "no_private_key_material_in_registry",
+          "key_custody_not_implemented",
+          "identity_binding_not_implemented",
+          "revocation_service_not_implemented",
+          "lifecycle_event_authenticity_not_verified",
+          "cryptographic_module_validation_not_assessed",
+          "production_approval_not_granted"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"registry_state": {"const": "design_only"}},
+        "required": ["registry_state"]
+      },
+      "then": {
+        "properties": {
+          "entries": {"maxItems": 0},
+          "governance": {
+            "properties": {
+              "provider_selection": {"const": "not_selected"},
+              "key_custody": {"const": "not_configured"},
+              "identity_binding": {"const": "not_configured"},
+              "revocation_service": {"const": "not_configured"},
+              "cryptographic_module_validation": {"const": "not_assessed"}
+            }
+          },
+          "assurance_limitations": {
+            "allOf": [
+              {"contains": {"const": "design_only_no_key_entries"}},
+              {"contains": {"const": "no_private_key_material_in_registry"}},
+              {"contains": {"const": "key_custody_not_implemented"}},
+              {"contains": {"const": "identity_binding_not_implemented"}},
+              {"contains": {"const": "revocation_service_not_implemented"}},
+              {"contains": {"const": "production_approval_not_granted"}}
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "key_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key_id",
+        "profile_id",
+        "signature_algorithm",
+        "parameter_set",
+        "public_key_fingerprint_sha384",
+        "key_usage",
+        "key_status",
+        "key_owner_principal",
+        "key_provider_reference",
+        "lifecycle_events",
+        "production_approved"
+      ],
+      "properties": {
+        "key_id": {"type": "string", "minLength": 1, "maxLength": 512},
+        "profile_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "signature_algorithm": {"type": "string", "enum": ["ML-DSA", "SLH-DSA"]},
+        "parameter_set": {
+          "type": "string",
+          "enum": [
+            "ML-DSA-44", "ML-DSA-65", "ML-DSA-87",
+            "SLH-DSA-SHA2-128s", "SLH-DSA-SHA2-128f",
+            "SLH-DSA-SHA2-192s", "SLH-DSA-SHA2-192f",
+            "SLH-DSA-SHA2-256s", "SLH-DSA-SHA2-256f",
+            "SLH-DSA-SHAKE-128s", "SLH-DSA-SHAKE-128f",
+            "SLH-DSA-SHAKE-192s", "SLH-DSA-SHAKE-192f",
+            "SLH-DSA-SHAKE-256s", "SLH-DSA-SHAKE-256f"
+          ]
+        },
+        "public_key_fingerprint_sha384": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{96}$"
+        },
+        "key_usage": {"const": "digital_signature"},
+        "key_status": {
+          "type": "string",
+          "enum": ["planned", "generated", "staged", "active", "suspended", "revoked", "expired", "destroyed"]
+        },
+        "key_owner_principal": {"type": "string", "minLength": 1, "maxLength": 512},
+        "key_provider_reference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Non-secret reference to a KMS/HSM key object. Never embed private key bytes, passphrases, or exportable key material."
+        },
+        "created_at_claim": {"type": "string", "format": "date-time"},
+        "not_before": {"type": "string", "format": "date-time"},
+        "not_after": {"type": "string", "format": "date-time"},
+        "revocation": {"$ref": "#/$defs/revocation_record"},
+        "destruction_evidence_ref": {"type": "string", "maxLength": 1024},
+        "lifecycle_events": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/lifecycle_event"},
+          "minItems": 1,
+          "maxItems": 1000
+        },
+        "successor_key_id": {"type": "string", "maxLength": 512},
+        "predecessor_key_id": {"type": "string", "maxLength": 512},
+        "production_approved": {"const": false}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"key_status": {"const": "revoked"}},
+            "required": ["key_status"]
+          },
+          "then": {"required": ["revocation"]}
+        },
+        {
+          "if": {
+            "properties": {"key_status": {"const": "destroyed"}},
+            "required": ["key_status"]
+          },
+          "then": {"required": ["destruction_evidence_ref"]}
+        },
+        {
+          "if": {
+            "properties": {"key_status": {"const": "active"}},
+            "required": ["key_status"]
+          },
+          "then": {"required": ["created_at_claim", "not_before", "not_after"]}
+        },
+        {
+          "if": {
+            "properties": {"signature_algorithm": {"const": "ML-DSA"}},
+            "required": ["signature_algorithm"]
+          },
+          "then": {
+            "properties": {
+              "parameter_set": {"enum": ["ML-DSA-44", "ML-DSA-65", "ML-DSA-87"]}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {"signature_algorithm": {"const": "SLH-DSA"}},
+            "required": ["signature_algorithm"]
+          },
+          "then": {
+            "properties": {
+              "parameter_set": {
+                "enum": [
+                  "SLH-DSA-SHA2-128s", "SLH-DSA-SHA2-128f",
+                  "SLH-DSA-SHA2-192s", "SLH-DSA-SHA2-192f",
+                  "SLH-DSA-SHA2-256s", "SLH-DSA-SHA2-256f",
+                  "SLH-DSA-SHAKE-128s", "SLH-DSA-SHAKE-128f",
+                  "SLH-DSA-SHAKE-192s", "SLH-DSA-SHAKE-192f",
+                  "SLH-DSA-SHAKE-256s", "SLH-DSA-SHAKE-256f"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "revocation_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["revoked_at_claim", "reason", "revocation_evidence_ref"],
+      "properties": {
+        "revoked_at_claim": {"type": "string", "format": "date-time"},
+        "reason": {
+          "type": "string",
+          "enum": [
+            "suspected_compromise",
+            "confirmed_compromise",
+            "routine_rotation",
+            "policy_change",
+            "algorithm_deprecation",
+            "owner_or_provider_change",
+            "other"
+          ]
+        },
+        "revocation_evidence_ref": {"type": "string", "minLength": 1, "maxLength": 1024}
+      }
+    },
+    "lifecycle_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "sequence_number",
+        "action",
+        "previous_status",
+        "resulting_status",
+        "event_time_claim",
+        "actor_principal_id",
+        "evidence_reference"
+      ],
+      "properties": {
+        "event_id": {"type": "string", "format": "uuid"},
+        "sequence_number": {"type": "integer", "minimum": 1},
+        "action": {
+          "type": "string",
+          "enum": ["created", "activated", "suspended", "resumed", "rotated", "revoked", "expired", "destroyed"]
+        },
+        "previous_status": {
+          "type": "string",
+          "enum": ["planned", "generated", "staged", "active", "suspended", "revoked", "expired", "destroyed", "none"]
+        },
+        "resulting_status": {
+          "type": "string",
+          "enum": ["planned", "generated", "staged", "active", "suspended", "revoked", "expired", "destroyed"]
+        },
+        "event_time_claim": {"type": "string", "format": "date-time"},
+        "actor_principal_id": {"type": "string", "minLength": 1, "maxLength": 512},
+        "evidence_reference": {"type": "string", "minLength": 1, "maxLength": 1024},
+        "reason": {"type": "string", "maxLength": 1024},
+        "related_key_id": {"type": "string", "maxLength": 512}
+      }
+    }
+  }
+}

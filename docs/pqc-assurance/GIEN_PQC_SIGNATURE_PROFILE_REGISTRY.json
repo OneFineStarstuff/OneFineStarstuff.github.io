@@ -1,0 +1,32 @@
+{
+  "registry_version": "1.0.0",
+  "registry_status": "proposed_internal_profile_allowlist",
+  "profiles": [
+    {"profile_id":"ML-DSA-44-FIPS204","signature_algorithm":"ML-DSA","parameter_set":"ML-DSA-44","standard":"FIPS 204","intended_use":"digital_signature","production_approved":false},
+    {"profile_id":"ML-DSA-65-FIPS204","signature_algorithm":"ML-DSA","parameter_set":"ML-DSA-65","standard":"FIPS 204","intended_use":"digital_signature","production_approved":false},
+    {"profile_id":"ML-DSA-87-FIPS204","signature_algorithm":"ML-DSA","parameter_set":"ML-DSA-87","standard":"FIPS 204","intended_use":"digital_signature","production_approved":false},
+    {"profile_id":"SLH-DSA-SHA2-128s-FIPS205","signature_algorithm":"SLH-DSA","parameter_set":"SLH-DSA-SHA2-128s","standard":"FIPS 205","intended_use":"digital_signature","production_approved":false},
+    {"profile_id":"SLH-DSA-SHA2-128f-FIPS205","signature_algorithm":"SLH-DSA","parameter_set":"SLH-DSA-SHA2-128f","standard":"FIPS 205","intended_use":"digital_signature","production_approved":false},
+    {"profile_id":"SLH-DSA-SHA2-192s-FIPS205","signature_algorithm":"SLH-DSA","parameter_set":"SLH-DSA-SHA2-192s","standard":"FIPS 205","intended_use":"digital_signature","production_approved":false},
+    {"profile_id":"SLH-DSA-SHA2-192f-FIPS205","signature_algorithm":"SLH-DSA","parameter_set":"SLH-DSA-SHA2-192f","standard":"FIPS 205","intended_use":"digital_signature","production_approved":false},
+    {"profile_id":"SLH-DSA-SHA2-256s-FIPS205","signature_algorithm":"SLH-DSA","parameter_set":"SLH-DSA-SHA2-256s","standard":"FIPS 205","intended_use":"digital_signature","production_approved":false},
+    {"profile_id":"SLH-DSA-SHA2-256f-FIPS205","signature_algorithm":"SLH-DSA","parameter_set":"SLH-DSA-SHA2-256f","standard":"FIPS 205","intended_use":"digital_signature","production_approved":false},
+    {"profile_id":"SLH-DSA-SHAKE-128s-FIPS205","signature_algorithm":"SLH-DSA","parameter_set":"SLH-DSA-SHAKE-128s","standard":"FIPS 205","intended_use":"digital_signature","production_approved":false},
+    {"profile_id":"SLH-DSA-SHAKE-128f-FIPS205","signature_algorithm":"SLH-DSA","parameter_set":"SLH-DSA-SHAKE-128f","standard":"FIPS 205","intended_use":"digital_signature","production_approved":false},
+    {"profile_id":"SLH-DSA-SHAKE-192s-FIPS205","signature_algorithm":"SLH-DSA","parameter_set":"SLH-DSA-SHAKE-192s","standard":"FIPS 205","intended_use":"digital_signature","production_approved":false},
+    {"profile_id":"SLH-DSA-SHAKE-192f-FIPS205","signature_algorithm":"SLH-DSA","parameter_set":"SLH-DSA-SHAKE-192f","standard":"FIPS 205","intended_use":"digital_signature","production_approved":false},
+    {"profile_id":"SLH-DSA-SHAKE-256s-FIPS205","signature_algorithm":"SLH-DSA","parameter_set":"SLH-DSA-SHAKE-256s","standard":"FIPS 205","intended_use":"digital_signature","production_approved":false},
+    {"profile_id":"SLH-DSA-SHAKE-256f-FIPS205","signature_algorithm":"SLH-DSA","parameter_set":"SLH-DSA-SHAKE-256f","standard":"FIPS 205","intended_use":"digital_signature","production_approved":false}
+  ],
+  "explicit_separation": {
+    "not_signature_algorithms": ["ML-KEM"],
+    "note": "ML-KEM is a key-encapsulation mechanism used for key establishment; it is not a digital-signature algorithm and MUST NOT appear as a signed-envelope signature profile."
+  },
+  "governance": {
+    "profile_allowlist_is_not_a_deployment_approval": true,
+    "production_approval_state": "not_granted",
+    "provider_selection": "not_selected",
+    "cryptographic_module_validation": "not_assessed",
+    "key_custody": "not_configured"
+  }
+}

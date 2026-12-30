@@ -1,0 +1,51 @@
+---
+name: GIEN PQC Evidence Envelope Validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/pqc-assurance/**'
+      - 'scripts/validate_pqc_evidence_envelope.py'
+      - 'tests/test_validate_pqc_evidence_envelope.py'
+      - 'Makefile'
+      - '.github/workflows/pqc-evidence-envelope-validation.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/pqc-assurance/**'
+      - 'scripts/validate_pqc_evidence_envelope.py'
+      - 'tests/test_validate_pqc_evidence_envelope.py'
+      - 'Makefile'
+      - '.github/workflows/pqc-evidence-envelope-validation.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pqc-evidence-envelope-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-pqc-evidence-envelope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Set up Python
+        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b
+        with:
+          python-version: '3.12'
+
+      - name: Install validation dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: Validate signed evidence envelope artifacts
+        run: make pqc-envelope-validate
+
+      - name: Run focused negative and regression tests
+        run: make pqc-envelope-test
