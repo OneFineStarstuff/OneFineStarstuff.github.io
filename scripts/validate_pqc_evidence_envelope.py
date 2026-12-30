@@ -32,6 +32,9 @@ KEY_SCHEMA_RELATIVE = Path("docs/pqc-assurance/GIEN_PQC_KEY_LIFECYCLE.schema.jso
 KEY_EXAMPLE_RELATIVE = Path(
     "docs/pqc-assurance/examples/design_only_key_lifecycle_registry.json"
 )
+VECTOR_RELATIVE = Path(
+    "docs/pqc-assurance/examples/signing_input_vector_v1.json"
+)
 
 
 def _unique_object_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -237,6 +240,105 @@ def validate_profile_registry(
 
 
 
+def _is_ascii_jcs_vector_value(value: Any) -> bool:
+    """Restrict the regression vector to the ASCII/integer JCS subset."""
+    if value is None or isinstance(value, bool):
+        return False
+    if isinstance(value, str):
+        return value.isascii()
+    if type(value) is int:
+        return value >= 0
+    if isinstance(value, list):
+        return all(_is_ascii_jcs_vector_value(item) for item in value)
+    if isinstance(value, dict):
+        return all(
+            isinstance(key, str)
+            and key.isascii()
+            and _is_ascii_jcs_vector_value(item)
+            for key, item in value.items()
+        )
+    return False
+
+
+def validate_signing_input_vector(vector: dict[str, Any]) -> list[str]:
+    """Verify a constrained JCS signing-input composition fixture.
+
+    This intentionally is not a general RFC 8785 implementation. The vector
+    restricts keys and strings to ASCII and numbers to non-negative integers.
+    Production implementations must use a conforming JCS library.
+    """
+    errors: list[str] = []
+    if vector.get("vector_scope") != "canonical_signing_input_composition_only":
+        errors.append("vector_scope: unexpected scope")
+    if vector.get("canonicalization_profile") != "RFC8785-JCS":
+        errors.append("canonicalization_profile: expected RFC8785-JCS")
+    if vector.get("signature") is not None:
+        errors.append("signature: composition vector must not contain signature bytes")
+
+    protected = vector.get("protected")
+    statement = vector.get("statement")
+    expected = vector.get("expected")
+    if not isinstance(protected, dict):
+        return errors + ["protected: expected an object"]
+    if not isinstance(statement, dict):
+        return errors + ["statement: expected an object"]
+    if not isinstance(expected, dict):
+        return errors + ["expected: expected an object"]
+
+    if not _is_ascii_jcs_vector_value(protected):
+        errors.append("protected: vector permits only ASCII strings and non-negative integers")
+    if not _is_ascii_jcs_vector_value(statement):
+        errors.append("statement: vector permits only ASCII strings and non-negative integers")
+
+    try:
+        canonical_protected = json.dumps(
+            protected,
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+            allow_nan=False,
+        )
+        canonical_statement = json.dumps(
+            statement,
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+            allow_nan=False,
+        )
+    except (TypeError, ValueError) as exc:
+        return errors + [f"canonicalization: unable to serialize vector: {exc}"]
+
+    if expected.get("canonical_protected_jcs") != canonical_protected:
+        errors.append("expected.canonical_protected_jcs: mismatch")
+    if expected.get("canonical_statement_jcs") != canonical_statement:
+        errors.append("expected.canonical_statement_jcs: mismatch")
+
+    domain_separator = protected.get("domain_separator")
+    signing_profile = protected.get("signing_input_profile")
+    if not isinstance(domain_separator, str) or not isinstance(signing_profile, str):
+        errors.append("protected: domain separator and signing profile must be strings")
+        return errors
+
+    preimage = (
+        domain_separator
+        + "\0"
+        + signing_profile
+        + "\0"
+        + canonical_protected
+        + "\0"
+        + canonical_statement
+    ).encode("utf-8")
+    actual_hex = preimage.hex()
+    actual_digest = hashlib.sha384(preimage).hexdigest()
+
+    if expected.get("signing_input_hex") != actual_hex:
+        errors.append("expected.signing_input_hex: mismatch")
+    if expected.get("signing_input_sha384") != actual_digest:
+        errors.append("expected.signing_input_sha384: mismatch")
+
+    return errors
+
+
 def validate_key_lifecycle_registry(
     registry: dict[str, Any], schema: dict[str, Any]
 ) -> list[str]:
@@ -294,6 +396,7 @@ def validate_pqc_evidence_package(root: Path) -> list[str]:
         CONTRACT_RELATIVE,
         KEY_SCHEMA_RELATIVE,
         KEY_EXAMPLE_RELATIVE,
+        VECTOR_RELATIVE,
     )
     missing = [path for path in paths if not (root / path).is_file()]
     if missing:
@@ -305,6 +408,7 @@ def validate_pqc_evidence_package(root: Path) -> list[str]:
         example = _load_json(root / EXAMPLE_RELATIVE)
         key_schema = _load_json(root / KEY_SCHEMA_RELATIVE)
         key_example = _load_json(root / KEY_EXAMPLE_RELATIVE)
+        vector = _load_json(root / VECTOR_RELATIVE)
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         return [f"unable to load PQC assurance JSON artifact: {exc}"]
 
@@ -320,6 +424,10 @@ def validate_pqc_evidence_package(root: Path) -> list[str]:
     errors.extend(
         f"{KEY_EXAMPLE_RELATIVE}: {message}"
         for message in validate_key_lifecycle_registry(key_example, key_schema)
+    )
+    errors.extend(
+        f"{VECTOR_RELATIVE}: {message}"
+        for message in validate_signing_input_vector(vector)
     )
 
     if example.get("envelope_state") != "design_only":
