@@ -115,7 +115,7 @@ GIEN-DOSSIER-2026-364 is certified submission-ready: 10/10 sections complete, se
 
 | Channel | Destination | Status |
 |---|---|---|
-| Google Drive | Folder 0AIoDPGpK9GFHUk9PVA — docx + pdf pair | delivered |
+| Google Drive | Folder 0AIoDPGpK9GFHUk9PVA — docx + PDF pair | delivered |
 | Notion | Closing Summary — GIEN-DOSSIER-2026-364 under Genspark Integration | delivered |
 | GitHub | WP-217, PR from genspark_ai_developer → main | delivered |
 | Knowledge | projects topic baseline bullet | delivered |
