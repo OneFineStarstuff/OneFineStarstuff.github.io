@@ -16,10 +16,10 @@ Used by:
   generate_nist_rmf_crosswalk.py   (NIST AI RMF profile crosswalk)
 
 Evidence-status semantics (shared honesty model):
-  SATISFIED         - >=1 mapped control whose runnable check passed this run.
-  PARTIAL           - has runnable-backed controls but none passed this run.
-  PENDING-EVIDENCE  - mapped only to organisational/hardware evidence, or no
-                      controls mapped (i.e. a genuine coverage gap).
+  SATISFIED         - every mapped control has qualifying evidence that passed.
+  PARTIAL           - one or more runnable checks exist, but at least one mapped
+                      control is failed, non-qualifying, or still unverified.
+  PENDING-EVIDENCE  - no runnable check exists, or no controls are mapped.
 """
 from __future__ import annotations
 
@@ -192,16 +192,22 @@ def evidence_satisfies_control(live_evidence: dict) -> bool:
 
 
 def status_for(control_entries: list[dict]) -> str:
-    """Shared evidence-status rule given a section/element's resolved controls
-    (each carrying a 'live_evidence' dict). A supporting local test can pass
-    without satisfying the full control claim."""
+    """Return SATISFIED only when every mapped control has qualifying evidence.
+
+    A passing subset is PARTIAL when another mapped control is failed,
+    non-qualifying, or still awaiting organisational/hardware evidence.
+    """
     if not control_entries:
         return "PENDING-EVIDENCE"
-    any_passed = any(
+
+    all_satisfied = all(
         evidence_satisfies_control(c["live_evidence"]) for c in control_entries
     )
-    any_runnable = any(c["live_evidence"]["command"] for c in control_entries)
-    if any_passed:
+    any_runnable = any(
+        c["live_evidence"].get("command") for c in control_entries
+    )
+
+    if all_satisfied:
         return "SATISFIED"
     if any_runnable:
         return "PARTIAL"
