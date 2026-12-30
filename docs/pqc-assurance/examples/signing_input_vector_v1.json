@@ -1,0 +1,45 @@
+{
+  "vector_id": "GIEN-PQC-JCS-VECTOR-001",
+  "vector_version": "1.0.0",
+  "vector_scope": "canonical_signing_input_composition_only",
+  "canonicalization_profile": "RFC8785-JCS",
+  "fixture_constraints": {
+    "object_keys": "ASCII_ONLY",
+    "string_values": "ASCII_ONLY",
+    "numeric_values": "NON_NEGATIVE_INTEGERS_ONLY",
+    "note": "This constrained fixture cross-checks the contract's byte-composition rule. It is not a general-purpose RFC 8785 implementation or a cryptographic signature known-answer test."
+  },
+  "protected": {
+    "domain_separator": "GIEN-PQC-SIGNED-EVIDENCE-V1",
+    "canonicalization_profile": "RFC8785-JCS",
+    "signing_input_profile": "GIEN-JCS-PROTECTED-AND-STATEMENT-V1",
+    "digest_algorithm": "SHA-384",
+    "signature_algorithm": "ML-DSA",
+    "parameter_set": "ML-DSA-65",
+    "profile_registry_version": "1.0.0",
+    "key_usage": "digital_signature",
+    "key_id": "DESIGN_ONLY_NO_KEY_CONFIGURED",
+    "public_key_fingerprint_sha384": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "statement": {
+    "artifact_id": "GIEN-VECTOR-001",
+    "artifact_type": "rsi_study_plan",
+    "claim_status": "DESIGN_ONLY",
+    "purpose": "JCS signing-input composition vector only",
+    "sequence_number": 1
+  },
+  "expected": {
+    "canonical_protected_jcs": "{\"canonicalization_profile\":\"RFC8785-JCS\",\"digest_algorithm\":\"SHA-384\",\"domain_separator\":\"GIEN-PQC-SIGNED-EVIDENCE-V1\",\"key_id\":\"DESIGN_ONLY_NO_KEY_CONFIGURED\",\"key_usage\":\"digital_signature\",\"parameter_set\":\"ML-DSA-65\",\"profile_registry_version\":\"1.0.0\",\"public_key_fingerprint_sha384\":\"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"signature_algorithm\":\"ML-DSA\",\"signing_input_profile\":\"GIEN-JCS-PROTECTED-AND-STATEMENT-V1\"}",
+    "canonical_statement_jcs": "{\"artifact_id\":\"GIEN-VECTOR-001\",\"artifact_type\":\"rsi_study_plan\",\"claim_status\":\"DESIGN_ONLY\",\"purpose\":\"JCS signing-input composition vector only\",\"sequence_number\":1}",
+    "signing_input_hex": "4749454e2d5051432d5349474e45442d45564944454e43452d5631004749454e2d4a43532d50524f5445435445442d414e442d53544154454d454e542d5631007b2263616e6f6e6963616c697a6174696f6e5f70726f66696c65223a22524643383738352d4a4353222c226469676573745f616c676f726974686d223a225348412d333834222c22646f6d61696e5f736570617261746f72223a224749454e2d5051432d5349474e45442d45564944454e43452d5631222c226b65795f6964223a2244455349474e5f4f4e4c595f4e4f5f4b45595f434f4e46494755524544222c226b65795f7573616765223a226469676974616c5f7369676e6174757265222c22706172616d657465725f736574223a224d4c2d4453412d3635222c2270726f66696c655f72656769737472795f76657273696f6e223a22312e302e30222c227075626c69635f6b65795f66696e6765727072696e745f736861333834223a22303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030222c227369676e61747572655f616c676f726974686d223a224d4c2d445341222c227369676e696e675f696e7075745f70726f66696c65223a224749454e2d4a43532d50524f5445435445442d414e442d53544154454d454e542d5631227d007b2261727469666163745f6964223a224749454e2d564543544f522d303031222c2261727469666163745f74797065223a227273695f73747564795f706c616e222c22636c61696d5f737461747573223a2244455349474e5f4f4e4c59222c22707572706f7365223a224a4353207369676e696e672d696e70757420636f6d706f736974696f6e20766563746f72206f6e6c79222c2273657175656e63655f6e756d626572223a317d",
+    "signing_input_sha384": "c6a23358453dec8e1bd5d40b8088d626ed2648a7cd0f3cd87772b2b0fe519962d3e7d00c5bd905d6b354cdb2257cd99c",
+    "signature": null
+  },
+  "assurance_limitations": [
+    "no_cryptographic_signature",
+    "no_key_configured",
+    "not_a_general_jcs_implementation",
+    "not_a_fips_known_answer_test",
+    "cryptographic_verification_not_performed"
+  ]
+}
