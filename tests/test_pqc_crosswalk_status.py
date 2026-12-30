@@ -44,3 +44,24 @@ def test_failed_runnable_check_remains_partial() -> None:
     }
 
     assert cc.status_for([entry]) == "PARTIAL"
+
+
+def test_partial_when_one_mapped_control_is_unverified() -> None:
+    entries = [
+        {
+            "live_evidence": {
+                "passed": True,
+                "command": "python3 -m pytest passing_control.py -q",
+                "satisfies_control": True,
+            }
+        },
+        {
+            "live_evidence": {
+                "passed": None,
+                "command": None,
+                "satisfies_control": False,
+            }
+        },
+    ]
+
+    assert cc.status_for(entries) == "PARTIAL"
