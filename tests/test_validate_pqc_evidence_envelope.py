@@ -38,9 +38,9 @@ class TestPqcEvidenceEnvelopeSchema(unittest.TestCase):
             )
         )
         cls.example = json.loads(
-            (PQC_DIR / "examples" / "design_only_signed_evidence_envelope.json").read_text(
-                encoding="utf-8"
-            )
+            (
+                PQC_DIR / "examples" / "design_only_signed_evidence_envelope.json"
+            ).read_text(encoding="utf-8")
         )
 
     def test_accepts_the_explicit_design_only_fixture(self) -> None:
