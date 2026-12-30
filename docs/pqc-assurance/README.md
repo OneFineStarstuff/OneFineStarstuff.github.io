@@ -8,6 +8,7 @@
 - [Key Lifecycle Schema](GIEN_PQC_KEY_LIFECYCLE.schema.json) defines future key inventory, rotation, suspension, expiry, revocation, and destruction evidence.
 - [Design-only envelope example](examples/design_only_signed_evidence_envelope.json) has no signature, no configured key, no executed RSI study, and no production claim.
 - [Design-only key registry](examples/design_only_key_lifecycle_registry.json) has zero key entries; key custody, identity binding, and revocation service remain unconfigured.
+- [Signing-input composition vector](examples/signing_input_vector_v1.json) pins a constrained RFC 8785-style preimage and SHA-384 digest for regression checks; it contains no signature and is not a cryptographic known-answer test.
 
 ## Validation
 
