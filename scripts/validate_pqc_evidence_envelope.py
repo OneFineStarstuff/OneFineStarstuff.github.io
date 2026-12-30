@@ -92,6 +92,22 @@ def validate_profile_registry(
 
     seen_ids: set[str] = set()
     seen_pairs: set[tuple[str, str]] = set()
+    allowed_mldsa = {"ML-DSA-44", "ML-DSA-65", "ML-DSA-87"}
+    allowed_slhdsa = {
+        "SLH-DSA-SHA2-128s",
+        "SLH-DSA-SHA2-128f",
+        "SLH-DSA-SHA2-192s",
+        "SLH-DSA-SHA2-192f",
+        "SLH-DSA-SHA2-256s",
+        "SLH-DSA-SHA2-256f",
+        "SLH-DSA-SHAKE-128s",
+        "SLH-DSA-SHAKE-128f",
+        "SLH-DSA-SHAKE-192s",
+        "SLH-DSA-SHAKE-192f",
+        "SLH-DSA-SHAKE-256s",
+        "SLH-DSA-SHAKE-256f",
+    }
+
     for index, profile in enumerate(profiles):
         prefix = f"profiles[{index}]"
         if not isinstance(profile, dict):
@@ -101,6 +117,7 @@ def validate_profile_registry(
         profile_id = profile.get("profile_id")
         algorithm = profile.get("signature_algorithm")
         parameter_set = profile.get("parameter_set")
+
         if not isinstance(profile_id, str) or not profile_id:
             errors.append(f"{prefix}.profile_id: expected a non-empty string")
         elif profile_id in seen_ids:
@@ -108,17 +125,19 @@ def validate_profile_registry(
         else:
             seen_ids.add(profile_id)
 
-        if isinstance(algorithm, str) and isinstance(parameter_set, str):
-            pair = (algorithm, parameter_set)
-            if pair in seen_pairs:
-                errors.append(
-                    f"{prefix}: duplicate algorithm/parameter-set pair {pair!r}"
-                )
-            seen_pairs.add(pair)
-        else:
+        if not isinstance(algorithm, str):
+            errors.append(f"{prefix}.signature_algorithm: expected a string")
+        if not isinstance(parameter_set, str):
+            errors.append(f"{prefix}.parameter_set: expected a string")
+        if not isinstance(algorithm, str) or not isinstance(parameter_set, str):
+            continue
+
+        pair = (algorithm, parameter_set)
+        if pair in seen_pairs:
             errors.append(
-                f"{prefix}: signature_algorithm and parameter_set must be strings"
+                f"{prefix}: duplicate algorithm/parameter-set pair {pair!r}"
             )
+        seen_pairs.add(pair)
 
         expected_standard = {"ML-DSA": "FIPS 204", "SLH-DSA": "FIPS 205"}.get(
             algorithm
@@ -136,32 +155,15 @@ def validate_profile_registry(
         if profile.get("production_approved") is not False:
             errors.append(f"{prefix}.production_approved: must remain false")
 
-        if algorithm == "ML-DSA" and parameter_set not in {
-            "ML-DSA-44",
-            "ML-DSA-65",
-            "ML-DSA-87",
-        }:
+        if algorithm == "ML-DSA" and parameter_set not in allowed_mldsa:
             errors.append(
                 f"{prefix}.parameter_set: not a recognized ML-DSA parameter set"
             )
-        if algorithm == "SLH-DSA" and parameter_set not in {
-            "SLH-DSA-SHA2-128s",
-            "SLH-DSA-SHA2-128f",
-            "SLH-DSA-SHA2-192s",
-            "SLH-DSA-SHA2-192f",
-            "SLH-DSA-SHA2-256s",
-            "SLH-DSA-SHA2-256f",
-            "SLH-DSA-SHAKE-128s",
-            "SLH-DSA-SHAKE-128f",
-            "SLH-DSA-SHAKE-192s",
-            "SLH-DSA-SHAKE-192f",
-            "SLH-DSA-SHAKE-256s",
-            "SLH-DSA-SHAKE-256f",
-        }:
+        elif algorithm == "SLH-DSA" and parameter_set not in allowed_slhdsa:
             errors.append(
                 f"{prefix}.parameter_set: not a recognized SLH-DSA parameter set"
             )
-        if parameter_set == "ML-KEM-768" or algorithm == "ML-KEM":
+        elif algorithm == "ML-KEM" or parameter_set.startswith("ML-KEM-"):
             errors.append(f"{prefix}: ML-KEM is not a signature algorithm")
 
     separation = registry.get("explicit_separation")
@@ -205,16 +207,22 @@ def validate_profile_registry(
         if isinstance(header_properties, dict)
         else {}
     )
-    schema_parameter_sets = (
-        set(parameter_schema.get("enum", []))
+    enum_values = (
+        parameter_schema.get("enum")
         if isinstance(parameter_schema, dict)
-        and isinstance(parameter_schema.get("enum"), list)
-        else set()
+        else None
     )
+    if not isinstance(enum_values, list) or not all(
+        isinstance(value, str) for value in enum_values
+    ):
+        errors.append("schema protected_header.parameter_set: expected string enum")
+        schema_parameter_sets: set[str] = set()
+    else:
+        schema_parameter_sets = set(enum_values)
+
     registry_parameter_sets = {
         parameter_set
         for _, parameter_set in seen_pairs
-        if isinstance(parameter_set, str)
     }
     if schema_parameter_sets != registry_parameter_sets:
         errors.append(
