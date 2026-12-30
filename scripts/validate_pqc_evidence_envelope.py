@@ -28,6 +28,10 @@ EXAMPLE_RELATIVE = Path(
 CONTRACT_RELATIVE = Path(
     "docs/pqc-assurance/GIEN_PQC_SIGNED_EVIDENCE_ENVELOPE_CONTRACT.md"
 )
+KEY_SCHEMA_RELATIVE = Path("docs/pqc-assurance/GIEN_PQC_KEY_LIFECYCLE.schema.json")
+KEY_EXAMPLE_RELATIVE = Path(
+    "docs/pqc-assurance/examples/design_only_key_lifecycle_registry.json"
+)
 
 
 def _unique_object_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -232,6 +236,54 @@ def validate_profile_registry(
     return errors
 
 
+
+def validate_key_lifecycle_registry(
+    registry: dict[str, Any], schema: dict[str, Any]
+) -> list[str]:
+    """Validate key inventory structure and enforce the design-only boundary."""
+    errors = validate_envelope_instance(schema, registry)
+    if registry.get("registry_state") == "design_only":
+        if registry.get("entries") != []:
+            errors.append("entries: design-only key registry must remain empty")
+        governance = registry.get("governance")
+        expected = {
+            "provider_selection": "not_selected",
+            "key_custody": "not_configured",
+            "identity_binding": "not_configured",
+            "revocation_service": "not_configured",
+            "cryptographic_module_validation": "not_assessed",
+            "production_approval": False,
+        }
+        if not isinstance(governance, dict):
+            errors.append("governance: expected a design-only governance object")
+        else:
+            for field, value in expected.items():
+                if governance.get(field) != value:
+                    errors.append(
+                        f"governance.{field}: design-only registry requires {value!r}"
+                    )
+
+        limitations = registry.get("assurance_limitations")
+        required = {
+            "design_only_no_key_entries",
+            "no_private_key_material_in_registry",
+            "key_custody_not_implemented",
+            "identity_binding_not_implemented",
+            "revocation_service_not_implemented",
+            "production_approval_not_granted",
+        }
+        if not isinstance(limitations, list):
+            errors.append("assurance_limitations: expected a list")
+        else:
+            missing = sorted(required.difference(limitations))
+            if missing:
+                errors.append(
+                    "assurance_limitations: missing " + ", ".join(missing)
+                )
+
+    return errors
+
+
 def validate_pqc_evidence_package(root: Path) -> list[str]:
     """Validate the schema, profile registry, contract, and design-only example."""
     root = root.resolve()
@@ -240,6 +292,8 @@ def validate_pqc_evidence_package(root: Path) -> list[str]:
         REGISTRY_RELATIVE,
         EXAMPLE_RELATIVE,
         CONTRACT_RELATIVE,
+        KEY_SCHEMA_RELATIVE,
+        KEY_EXAMPLE_RELATIVE,
     )
     missing = [path for path in paths if not (root / path).is_file()]
     if missing:
@@ -249,6 +303,8 @@ def validate_pqc_evidence_package(root: Path) -> list[str]:
         schema = _load_json(root / SCHEMA_RELATIVE)
         registry = _load_json(root / REGISTRY_RELATIVE)
         example = _load_json(root / EXAMPLE_RELATIVE)
+        key_schema = _load_json(root / KEY_SCHEMA_RELATIVE)
+        key_example = _load_json(root / KEY_EXAMPLE_RELATIVE)
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         return [f"unable to load PQC assurance JSON artifact: {exc}"]
 
@@ -260,6 +316,10 @@ def validate_pqc_evidence_package(root: Path) -> list[str]:
     errors.extend(
         f"{REGISTRY_RELATIVE}: {message}"
         for message in validate_profile_registry(registry, schema)
+    )
+    errors.extend(
+        f"{KEY_EXAMPLE_RELATIVE}: {message}"
+        for message in validate_key_lifecycle_registry(key_example, key_schema)
     )
 
     if example.get("envelope_state") != "design_only":
