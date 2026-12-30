@@ -9,11 +9,6 @@
 
 ## Validation
 
-Run:
+Run `make pqc-envelope-check` to execute the structural validator and focused regression suite. The individual targets are `make pqc-envelope-validate` and `make pqc-envelope-test`.
 
-```bash
-python -m scripts.validate_pqc_evidence_envelope --root .
-python -m unittest discover -s tests -p 'test_validate_pqc_evidence_envelope.py' -v
-```
-
-These commands check artifact structure and registry consistency. They do **not** perform cryptographic verification, identity validation, trusted-time validation, retention read-back, or production authorization.
+These checks validate artifact structure and registry consistency. They do **not** perform cryptographic verification, identity validation, trusted-time validation, retention read-back, or production authorization.
