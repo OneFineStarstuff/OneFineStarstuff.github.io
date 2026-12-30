@@ -125,6 +125,15 @@ A production verifier would need to resolve and validate, independently of the e
 
 Key possession does not imply organizational authority. An agent role string in a signed statement is an issuer claim until independently bound to an authenticated identity and authorization decision.
 
+
+### 7.1 Key lifecycle and rotation contract
+
+The machine-readable [GIEN PQC key lifecycle schema](GIEN_PQC_KEY_LIFECYCLE.schema.json) defines the future inventory and event record shape. It covers key creation, staging, activation, suspension, resumption, rotation, revocation, expiry, and destruction. Each event carries a monotonic sequence number, prior and resulting status, an actor-principal reference, an event-time claim, and an evidence reference. A rotation event MUST identify the related successor or predecessor key; key material itself MUST NOT be embedded in the registry.
+
+Revocation records MUST include a claimed revocation time, a controlled reason code, and a separate evidence reference. Destruction records MUST point to destruction evidence. These fields remain claims until independently authenticated and verified against the responsible key service, identity provider, and evidence store. Claimed event times are not trusted timestamps. The structural schema does not enforce real-time revocation, prevent use of a revoked private key, establish key destruction, or validate an HSM/KMS control.
+
+The checked-in [design-only key registry](examples/design_only_key_lifecycle_registry.json) has an empty `entries` array. Provider selection, key custody, identity binding, revocation service, and cryptographic module validation remain unconfigured or unassessed. Its empty state is intentional: no operational key is represented by WP-214.
+
 ## 8. Timestamp, retention, and verification receipts
 
 Timestamp and retention receipts MUST remain separate evidence objects. They MUST bind to the digest of the finalized signed envelope and be independently authenticated by the corresponding service.
