@@ -129,6 +129,68 @@ class TestPqcKeyLifecycleContract(unittest.TestCase):
 
         self.assertTrue(errors)
 
+
+    def _configured_registry(
+        self, key_status: str = "planned", parameter_set: str = "ML-DSA-65"
+    ) -> dict[str, Any]:
+        registry = copy.deepcopy(self.registry)
+        registry["registry_state"] = "configured"
+        registry["governance"] = {
+            "provider_selection": "selected",
+            "key_custody": "configured",
+            "identity_binding": "configured",
+            "revocation_service": "configured",
+            "cryptographic_module_validation": "not_validated",
+            "production_approval": False,
+        }
+        registry["assurance_limitations"] = [
+            "lifecycle_event_authenticity_not_verified"
+        ]
+        registry["entries"] = [
+            {
+                "key_id": "KEY-TEST-001",
+                "profile_id": "ML-DSA-65-FIPS204",
+                "signature_algorithm": "ML-DSA",
+                "parameter_set": parameter_set,
+                "public_key_fingerprint_sha384": "0" * 96,
+                "key_usage": "digital_signature",
+                "key_status": key_status,
+                "key_owner_principal": "test-key-owner",
+                "key_provider_reference": "kms://placeholder/key/001",
+                "lifecycle_events": [
+                    {
+                        "event_id": "00000000-0000-4000-8000-000000000214",
+                        "sequence_number": 1,
+                        "action": "created",
+                        "previous_status": "none",
+                        "resulting_status": key_status,
+                        "event_time_claim": "2026-12-30T00:00:00Z",
+                        "actor_principal_id": "test-key-admin",
+                        "evidence_reference": "urn:design-only:event:001",
+                    }
+                ],
+                "production_approved": False,
+            }
+        ]
+        return registry
+
+    def test_rejects_parameter_set_from_the_wrong_algorithm_family(self) -> None:
+        registry = self._configured_registry(
+            parameter_set="SLH-DSA-SHA2-128s"
+        )
+
+        errors = validate_key_lifecycle_registry(registry, self.schema)
+
+        self.assertTrue(errors)
+
+    def test_revoked_key_requires_a_revocation_record(self) -> None:
+        registry = self._configured_registry(key_status="revoked")
+
+        errors = validate_key_lifecycle_registry(registry, self.schema)
+
+        self.assertTrue(errors)
+
+
 class TestPqcSignatureProfileRegistry(unittest.TestCase):
     def test_registry_and_schema_profiles_are_consistent(self) -> None:
         schema = json.loads(
