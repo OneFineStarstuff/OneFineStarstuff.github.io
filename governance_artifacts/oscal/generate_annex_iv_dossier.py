@@ -223,7 +223,7 @@ def build_dossier(verify_evidence: bool = True) -> dict:
     unknown = []
     for sec in section_cfg["sections"]:
         sec_controls = []
-        any_passed = False
+        all_satisfied = True
         any_runnable = False
         for cid in sec.get("controls", []):
             if cid not in controls:
@@ -235,15 +235,15 @@ def build_dossier(verify_evidence: bool = True) -> dict:
             sec_controls.append(entry)
             if ev["command"]:
                 any_runnable = True
-            if evidence_satisfies_control(ev):
-                any_passed = True
+            if not evidence_satisfies_control(ev):
+                all_satisfied = False
 
         if not sec_controls:
             status = "PENDING-EVIDENCE"
-        elif any_passed:
+        elif all_satisfied:
             status = "SATISFIED"
         elif any_runnable:
-            status = "PARTIAL"  # has runnable checks but none green this run
+            status = "PARTIAL"  # at least one mapped control remains unverified
         else:
             status = "PENDING-EVIDENCE"  # only organisational evidence
 
