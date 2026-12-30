@@ -25,5 +25,5 @@
 
 - `scripts/lint_governance_docs.sh` verifies required ignore entries and lints
   governance index docs (strict, default).
-- `scripts/lint_governance_docs.sh all` lints all governance markdown files
+- `scripts/lint_governance_docs.sh all` lints all governance Markdown files
   while honoring `.markdownlintignore`.
