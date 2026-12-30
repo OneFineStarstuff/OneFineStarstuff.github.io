@@ -1,7 +1,7 @@
 # GIEN / Sentinel — EU Regulatory, Systemic-Risk, PQC and RSI Dossier
 
 **Document ID:** GIEN-EU-SUP-DOSSIER-2026-12-31-INTERIM  
-**Version:** 0.1 — interim internal engineering and governance review  
+**Version:** 0.2 — interim internal engineering and governance review; post-cut-off remediation addendum  
 **Issued:** 31 December 2026  
 **Evidence window:** 30 December 2026 05:18 to 31 December 2026 05:18 Asia/Yangon  
 **UTC window:** 29 December 2026 22:48 to 30 December 2026 22:48 UTC  
@@ -348,3 +348,45 @@ These are questions to answer with repository/runtime evidence, not assumptions.
 **Prepared for:** GIEN / Sentinel internal architecture, engineering, security, privacy and governance review  
 **Programme status:** Fictional GIEN/Sentinel research and demonstrator context; operational claims remain evidence-gated  
 **Approval:** Pending accountable engineering, legal/compliance, privacy and independent-assurance review
+
+
+## 10. Post-cut-off remediation addendum — 31 December 2026
+
+This section records follow-up engineering work after the fixed evidence window above. It does not change the historical repository, deployment or telemetry findings for that window.
+
+### 10.1 Latest branch snapshot
+
+- Draft PR: [#441 — Fix PQC retention metadata integrity and update EU assurance dossier](https://github.com/OneFineStarstuff/OneFineStarstuff.github.io/pull/441)
+- Branch: `fix/pqc-retention-integrity-dossier-2026-12-31`
+- Latest inspected head: `d3b1a700c62b838ac2c14a3dc1221b5e43376bb5`
+- Base / audited main head: `20a16f819ae09e18b3ea508c610add5c7c1393b5`
+- PR state: open, draft, mergeable, not merged; 12 changed files.
+- `main` remains unchanged at the audited head.
+
+### 10.2 Additional assurance-report correction
+
+The Annex IV generator now uses a dedicated `section_evidence_status()` helper that applies the same evidence gate as the shared crosswalk engine: every mapped control must have qualifying passing evidence before a section can be marked `SATISFIED`. A passing subset remains `PARTIAL`; organisational-only or absent evidence remains `PENDING-EVIDENCE`. The emitted integrity statement now describes this exact rule.
+
+Four additional regression cases were added to `tests/test_pqc_crosswalk_status.py` to exercise Annex IV status outcomes: incomplete mapped evidence, the local PQC supporting test, complete qualifying evidence, and organisational-only evidence. Together with the four existing shared-crosswalk cases, the file now contains eight status tests. These tests are committed but their latest workflow execution is still pending; no pass is claimed.
+
+### 10.3 Latest CI and deployment snapshot
+
+At head `d3b1a700c62b838ac2c14a3dc1221b5e43376bb5`:
+
+| Signal | Observed state | Interpretation |
+|---|---|---|
+| Python CI | Queued | No result yet |
+| Runnable Assurance | Queued | No result yet |
+| Governance Artifact Validation | Queued | No result yet |
+| Governance Docs Lint | Pending | No result yet |
+| Lint Code Base | Queued | No result yet |
+| Sentinel Governance Gates / gien-trust-gates | Queued | No result yet |
+| Vercel preview | Success | Branch preview deployment succeeded |
+| Netlify deployment | Failure | Failure status persists; root cause not obtained |
+| AccessLint, pre-commit.ci, CommitCheck | Success | These checks do not replace the pending test matrix |
+
+The pull-request labeler workflow also reported `startup_failure`; no job log was available to establish a cause. The labeler action reference is SHA-pinned, so the earlier suspicion that it failed merely because of a floating action tag is not substantiated.
+
+### 10.4 Release decision
+
+PR #441 remains draft and unmerged. Do not promote it to `main` until the substantive validation workflows finish successfully, the Netlify failure has been understood or explicitly waived by the release owner, and the code/documentation changes receive human review. The branch-only remediation is not evidence of production WORM, deployed hybrid PQC, independent RSI assurance, or legal compliance.
