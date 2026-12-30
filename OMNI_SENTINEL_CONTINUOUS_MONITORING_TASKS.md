@@ -3,8 +3,8 @@
 | Field | Value |
 | --- | --- |
 | Document ID | OMNI-REG-MON-001 |
-| Work package | WP-137, schedule correction WP-200 |
-| Edition | 1.2, 2026-12-21 |
+| Work package | WP-137; correction WP-200; reviews 2026-12-28, 12-30 |
+| Edition | 1.4, 2026-12-30 |
 | Status | NORMATIVE REGISTER, CLASS_1, PUBLIC-SIM |
 | Owner | GIEN Supervisory Automation Cell (fictional) |
 | Review cadence | updated by the work package that changes a loop |
@@ -68,8 +68,12 @@ the ladder.
   (task 97dbc6e8-588e-4ddb-a186-2b7ed9570875). Observed 2026-12-21:
   both were enabled with nextRun stuck at 2026-12-04 17:30 UTC
   (00:00 Asia/Yangon), which is before the 09:00 UTC window close.
-  WP-200 moved both to daily 09:00 UTC. Next run: 2026-12-22
-  09:00 UTC. The older register ID ee980045 was not in the live
+  WP-200 moved both to daily 09:00 UTC, effective 2026-12-22
+  09:00 UTC. As observed on main 2026-12-30, dossiers
+  GIEN-DOSSIER-2026-356 through GIEN-DOSSIER-2026-363 are filed for
+  the windows ending 2026-12-22 through 2026-12-29; the next
+  dispatcher slot is 2026-12-30 09:00 UTC. The older register ID
+  ee980045 was not in the live
   list and is not current configuration. Both dispatchers remain
   enabled; that duplicate is recorded, not silently paused.
   Prompts were not rewritten.
@@ -95,9 +99,11 @@ the ladder.
 - Frequency: daily at 11:00 UTC, one chain link per closed window.
 - Current configuration, added 2026-12-21: one-time safety net
   "Dossier-356 safety net" (task 75325385-40b3-4ac5-bd74-617170413c44),
-  next run 2026-12-22 11:00 UTC. It checks main for
-  GIEN-DOSSIER-2026-356 and files that closed window only if the
-  file is missing. It must not file a later window.
+  scheduled for 2026-12-22 11:00 UTC. It checked main for
+  GIEN-DOSSIER-2026-356 and filed that closed window only if the
+  file was missing. It must not file a later window. The 356 link is
+  closed because GIEN_Daily_Dossier_2026-12-22.md is on main; later
+  links follow the active-slot pattern above.
 - Telemetry sources: GitHub main, Notion workspace search, Google
   Drive folder listing, Knowledge baseline.
 - Expected behavior after planned updates: unchanged. This register
@@ -390,11 +396,15 @@ contract, not evidence of live operation.
 | Queued or landed update | Lever or gate | Loops affected | Expected post-update behavior |
 | --- | --- | --- | --- |
 | Dispatcher clock | WP-200, done 2026-12-21 | A-01, A-02 | daily runs at 09:00 UTC; 356 safety net at 2026-12-22 11:00 UTC |
+| Dossier schedule review | edition 1.4, 2026-12-30 | A-01, A-02 | see note 1 |
 | EGRC e2e CI wiring | still gated on open PR #286 | A-01, A-03 | dispatcher PRs pass the EGRC end-to-end gate; fail-closed on red |
 | Export-path watermark coverage | WP-176, landed 2026-12-13 | B-11, A-05 | exports carry the disclaimer and the PDF watermark |
 | Crosswalk v2 | WP-181, landed 2026-12-14 | B-01, B-10 | 18-regime catalog with a sealed-corpus provenance block |
 | OPA pin-fill quorum ticket | L-Q2027-Q1-01, opened WP-185; pin file still empty | A-04, B-07 | pinned, checksum-verified OPA only after the quorum PR |
 | vkFMv4 key rotation | L-Q2027-Q2-01, PROPOSED, inert | B-03 | five-stage rotation after five-of-five college quorum |
+
+Note 1: windows 356 to 363 were filed on main; the 356 safety net closed; the
+next dispatcher slot is 2026-12-30 09:00 UTC.
 
 ## 6. Verification and change control
 

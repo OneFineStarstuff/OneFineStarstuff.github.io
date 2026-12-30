@@ -4,7 +4,7 @@
 | --- | --- |
 | Document ID | OMNI-ADD-PQC-001 |
 | Work package | WP-151 |
-| Edition | 1.1, 2026-12-06 |
+| Edition | 1.2, 2026-12-30 |
 | Status | NORMATIVE ADDENDUM, engineering appendix layer, CLASS_1, PUBLIC-SIM |
 | Suite design | OMNI-DOC-SUITE-001 (WP-141), P3 depth per Q4 |
 | Operator notes | OMNI-DRB-MON-001 (WP-145) section 5 |
@@ -107,19 +107,28 @@ as such. In a real program, wait for the published standard.
   root per dossier window, canonical serialization, domain
   separation, verifiable inclusion/consistency proofs and
   independently verified signature blocks.
-- Current repository implementation: pqc_worm_logger.py writes
-  local JSON artifacts only, computes a canonical SHA-384 batch
-  digest (not a Merkle tree), and creates a demo HMAC-SHA512 tag
-  marked SIMULATED_NOT_PQC. It does not connect to S3, configure
-  or verify Object Lock, create a Merkle-DAG, or generate a FIPS
-  PQC signature. The monitor and regression tests explicitly
-  preserve these limitations. Do not describe current local files
-  as production WORM or PQC evidence.
+- Current repository implementations, which must be distinguished:
+  - pqc_worm_logger.py writes local JSON artifacts, computes a
+    canonical SHA-384 batch digest (not a Merkle tree), and creates
+    a demo HMAC-SHA512 tag marked SIMULATED_NOT_PQC. It does not
+    connect to S3, configure or verify Object Lock, create a
+    Merkle-DAG, or generate a FIPS PQC signature.
+  - governance_artifacts/kafka/pqc_worm_logger_v2.py generates real
+    ML-DSA-65 (FIPS 204) signatures via dilithium-py over canonical
+    batch payloads and verifies them against an in-memory hash
+    chain. It runs locally only: it does not connect to S3 or Kafka,
+    verify provider-side Object Lock (retention fields are modelled
+    metadata), create a Merkle-DAG, or implement hybrid, ML-KEM or
+    SLH-DSA profiles. A green local verification is not production
+    WORM, key-custody or operational evidence.
+  - The monitor and regression tests explicitly preserve these
+    limitations. Do not describe current local files as production
+    WORM or PQC evidence.
 - Target-state root and signature records must be verified from
   real implementation outputs and must not be populated from
   simulation fixtures. SHA-384 digests are 96 hexadecimal
-  characters; do not conflate their length with a 64-hex
-  SHA-256-derived root or assert that a bare digest is a Merkle root.
+  characters; a 96-hex digest is not a 64-hex root, and a bare
+  digest is not a Merkle root.
 
 - Attestation: RTEE/TEE/TPM/vTPM measured-boot chains report
   PCR_MATCH, and the fictional attestation keys are PQC-bound so
@@ -141,10 +150,16 @@ as such. In a real program, wait for the published standard.
 
 ## 6. Operator checks (bridge to the runbook)
 
-Per window: signature blocks present and verifying; root length
-rule (0x, 64 lowercase hex); chain continuity against the prior
-root; Object Lock state unchanged in compliance mode. A failure
-in any check is L3 fail-closed per runbook B-03.
+Target-state checks per window: signature blocks present and
+verifying; root is 0x-prefixed, 64 lowercase hex; chain
+continuity against the prior root; Object Lock state unchanged
+in compliance mode. In the target state, a failure in any check
+is L3 fail-closed per runbook B-03's future-production path. In
+the current local simulation, failures follow B-03's local
+trigger and actions (preserve the artifact, mark the check
+failed, stop claiming success, run regression tests) and are not
+production evidence. The legacy `merkle_root` field is a 96-hex
+SHA-384 batch digest, not a production root.
 
 ## 7. Verification and change control
 
