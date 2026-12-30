@@ -11,6 +11,7 @@ from typing import Any, ClassVar
 from scripts.validate_pqc_evidence_envelope import (
     loads_json_no_duplicate_keys,
     validate_envelope_instance,
+    validate_key_lifecycle_registry,
     validate_profile_registry,
     validate_pqc_evidence_package,
 )
@@ -92,6 +93,41 @@ class TestPqcEvidenceEnvelopeSchema(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate JSON object member"):
             loads_json_no_duplicate_keys('{"protected":{"key_id":"a","key_id":"b"}}')
 
+
+
+class TestPqcKeyLifecycleContract(unittest.TestCase):
+    def setUp(self) -> None:
+        self.schema = json.loads(
+            (
+                PQC_DIR / "GIEN_PQC_KEY_LIFECYCLE.schema.json"
+            ).read_text(encoding="utf-8")
+        )
+        self.registry = json.loads(
+            (
+                PQC_DIR / "examples" / "design_only_key_lifecycle_registry.json"
+            ).read_text(encoding="utf-8")
+        )
+
+    def test_accepts_design_only_empty_key_registry(self) -> None:
+        self.assertEqual(
+            validate_key_lifecycle_registry(self.registry, self.schema), []
+        )
+
+    def test_rejects_any_key_entry_in_design_only_registry(self) -> None:
+        registry = copy.deepcopy(self.registry)
+        registry["entries"] = [{"key_id": "DEMO-KEY", "key_status": "active"}]
+
+        errors = validate_key_lifecycle_registry(registry, self.schema)
+
+        self.assertTrue(errors)
+
+    def test_rejects_configured_key_custody_claim_in_design_only_registry(self) -> None:
+        registry = copy.deepcopy(self.registry)
+        registry["governance"]["key_custody"] = "configured"
+
+        errors = validate_key_lifecycle_registry(registry, self.schema)
+
+        self.assertTrue(errors)
 
 class TestPqcSignatureProfileRegistry(unittest.TestCase):
     def test_registry_and_schema_profiles_are_consistent(self) -> None:
