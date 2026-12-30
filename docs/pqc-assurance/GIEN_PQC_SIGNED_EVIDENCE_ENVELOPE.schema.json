@@ -14,27 +14,14 @@
     "assurance_limitations"
   ],
   "properties": {
-    "schema_version": {
-      "const": "1.0.0"
-    },
-    "envelope_state": {
-      "type": "string",
-      "enum": ["design_only", "signed"]
-    },
-    "protected": {
-      "$ref": "#/$defs/protected_header"
-    },
-    "statement": {
-      "$ref": "#/$defs/statement"
-    },
+    "schema_version": {"const": "1.0.0"},
+    "envelope_state": {"type": "string", "enum": ["design_only", "signed"]},
+    "protected": {"$ref": "#/$defs/protected_header"},
+    "statement": {"$ref": "#/$defs/statement"},
     "signature": {
       "oneOf": [
-        {
-          "type": "null"
-        },
-        {
-          "$ref": "#/$defs/signature_value"
-        }
+        {"type": "null"},
+        {"$ref": "#/$defs/signature_value"}
       ]
     },
     "assurance_limitations": {
@@ -55,65 +42,13 @@
       "minItems": 1
     }
   },
-  "allOf": [
-    {
-      "if": {
-        "properties": {
-          "envelope_state": {
-            "const": "design_only"
-          }
-        },
-        "required": ["envelope_state"]
-      },
-      "then": {
-        "properties": {
-          "signature": {
-            "type": "null"
-          },
-          "assurance_limitations": {
-            "contains": {
-              "const": "design_only_no_signature"
-            }
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": {
-          "envelope_state": {
-            "const": "signed"
-          }
-        },
-        "required": ["envelope_state"]
-      },
-      "then": {
-        "properties": {
-          "signature": {
-            "$ref": "#/$defs/signature_value"
-          }
-        },
-        "not": {
-          "properties": {
-            "assurance_limitations": {
-              "contains": {
-                "const": "design_only_no_signature"
-              }
-            }
-          }
-        }
-      }
-    }
-  ],
   "$defs": {
     "sha384_digest": {
       "type": "object",
       "additionalProperties": false,
       "required": ["algorithm", "value"],
       "properties": {
-        "algorithm": {
-          "const": "SHA-384"
-        },
+        "algorithm": {"const": "SHA-384"},
         "value": {
           "type": "string",
           "pattern": "^[0-9a-f]{96}$",
@@ -137,53 +72,26 @@
         "public_key_fingerprint_sha384"
       ],
       "properties": {
-        "domain_separator": {
-          "const": "GIEN-PQC-SIGNED-EVIDENCE-V1"
-        },
-        "canonicalization_profile": {
-          "const": "RFC8785-JCS"
-        },
-        "signing_input_profile": {
-          "const": "GIEN-JCS-PROTECTED-AND-STATEMENT-V1"
-        },
-        "digest_algorithm": {
-          "const": "SHA-384"
-        },
-        "signature_algorithm": {
-          "type": "string",
-          "enum": ["ML-DSA", "SLH-DSA"]
-        },
+        "domain_separator": {"const": "GIEN-PQC-SIGNED-EVIDENCE-V1"},
+        "canonicalization_profile": {"const": "RFC8785-JCS"},
+        "signing_input_profile": {"const": "GIEN-JCS-PROTECTED-AND-STATEMENT-V1"},
+        "digest_algorithm": {"const": "SHA-384"},
+        "signature_algorithm": {"type": "string", "enum": ["ML-DSA", "SLH-DSA"]},
         "parameter_set": {
           "type": "string",
           "enum": [
-            "ML-DSA-44",
-            "ML-DSA-65",
-            "ML-DSA-87",
-            "SLH-DSA-SHA2-128s",
-            "SLH-DSA-SHA2-128f",
-            "SLH-DSA-SHA2-192s",
-            "SLH-DSA-SHA2-192f",
-            "SLH-DSA-SHA2-256s",
-            "SLH-DSA-SHA2-256f",
-            "SLH-DSA-SHAKE-128s",
-            "SLH-DSA-SHAKE-128f",
-            "SLH-DSA-SHAKE-192s",
-            "SLH-DSA-SHAKE-192f",
-            "SLH-DSA-SHAKE-256s",
-            "SLH-DSA-SHAKE-256f"
+            "ML-DSA-44", "ML-DSA-65", "ML-DSA-87",
+            "SLH-DSA-SHA2-128s", "SLH-DSA-SHA2-128f",
+            "SLH-DSA-SHA2-192s", "SLH-DSA-SHA2-192f",
+            "SLH-DSA-SHA2-256s", "SLH-DSA-SHA2-256f",
+            "SLH-DSA-SHAKE-128s", "SLH-DSA-SHAKE-128f",
+            "SLH-DSA-SHAKE-192s", "SLH-DSA-SHAKE-192f",
+            "SLH-DSA-SHAKE-256s", "SLH-DSA-SHAKE-256f"
           ]
         },
-        "profile_registry_version": {
-          "const": "1.0.0"
-        },
-        "key_usage": {
-          "const": "digital_signature"
-        },
-        "key_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 512
-        },
+        "profile_registry_version": {"const": "1.0.0"},
+        "key_usage": {"const": "digital_signature"},
+        "key_id": {"type": "string", "minLength": 1, "maxLength": 512},
         "public_key_fingerprint_sha384": {
           "type": "string",
           "pattern": "^[0-9a-f]{96}$"
@@ -194,38 +102,18 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "envelope_id",
-        "artifact_id",
-        "artifact_type",
-        "issuer",
-        "subject",
-        "claim_status",
-        "issued_at_claim",
-        "sequence_number",
-        "payload",
-        "parent_artifact_digests",
-        "purpose"
+        "envelope_id", "artifact_id", "artifact_type", "issuer", "subject",
+        "claim_status", "issued_at_claim", "sequence_number", "payload",
+        "parent_artifact_digests", "purpose"
       ],
       "properties": {
-        "envelope_id": {
-          "type": "string",
-          "format": "uuid"
-        },
-        "artifact_id": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 256
-        },
+        "envelope_id": {"type": "string", "format": "uuid"},
+        "artifact_id": {"type": "string", "minLength": 1, "maxLength": 256},
         "artifact_type": {
           "type": "string",
           "enum": [
-            "rsi_study_plan",
-            "rsi_evidence_record",
-            "candidate_artifact_manifest",
-            "independent_evaluation",
-            "human_governance_decision",
-            "audit_record",
-            "other"
+            "rsi_study_plan", "rsi_evidence_record", "candidate_artifact_manifest",
+            "independent_evaluation", "human_governance_decision", "audit_record", "other"
           ]
         },
         "issuer": {
@@ -233,28 +121,16 @@
           "additionalProperties": false,
           "required": ["issuer_id", "actor_role"],
           "properties": {
-            "issuer_id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 512
-            },
+            "issuer_id": {"type": "string", "minLength": 1, "maxLength": 512},
             "actor_role": {
               "type": "string",
               "enum": [
-                "research_agent",
-                "experiment_runner",
-                "independent_evaluator",
-                "data_steward",
-                "governance_service",
-                "human_release_authority",
-                "audit_service",
-                "other"
+                "research_agent", "experiment_runner", "independent_evaluator",
+                "data_steward", "governance_service", "human_release_authority",
+                "audit_service", "other"
               ]
             },
-            "organization_id": {
-              "type": "string",
-              "maxLength": 256
-            }
+            "organization_id": {"type": "string", "maxLength": 256}
           }
         },
         "subject": {
@@ -262,30 +138,15 @@
           "additionalProperties": false,
           "required": ["subject_id", "scope"],
           "properties": {
-            "subject_id": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 512
-            },
+            "subject_id": {"type": "string", "minLength": 1, "maxLength": 512},
             "scope": {
               "type": "string",
-              "enum": [
-                "design",
-                "simulation",
-                "bounded_research",
-                "internal_assurance"
-              ]
+              "enum": ["design", "simulation", "bounded_research", "internal_assurance"]
             },
-            "study_id": {
-              "type": "string",
-              "maxLength": 256
-            },
+            "study_id": {"type": "string", "maxLength": 256},
             "claim_ids": {
               "type": "array",
-              "items": {
-                "type": "string",
-                "enum": ["C1", "C2", "C3", "C4", "C5"]
-              },
+              "items": {"type": "string", "enum": ["C1", "C2", "C3", "C4", "C5"]},
               "uniqueItems": true
             }
           }
@@ -299,50 +160,24 @@
           "format": "date-time",
           "description": "Signer-supplied claim only; not a trusted timestamp."
         },
-        "sequence_number": {
-          "type": "integer",
-          "minimum": 1
-        },
+        "sequence_number": {"type": "integer", "minimum": 1},
         "payload": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "media_type",
-            "encoding",
-            "byte_length",
-            "digest"
-          ],
+          "required": ["media_type", "encoding", "byte_length", "digest"],
           "properties": {
-            "media_type": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 128
-            },
-            "encoding": {
-              "type": "string",
-              "enum": ["raw_bytes", "RFC8785-JCS"]
-            },
-            "byte_length": {
-              "type": "integer",
-              "minimum": 0
-            },
-            "digest": {
-              "$ref": "#/$defs/sha384_digest"
-            }
+            "media_type": {"type": "string", "minLength": 1, "maxLength": 128},
+            "encoding": {"type": "string", "enum": ["raw_bytes", "RFC8785-JCS"]},
+            "byte_length": {"type": "integer", "minimum": 0},
+            "digest": {"$ref": "#/$defs/sha384_digest"}
           }
         },
         "parent_artifact_digests": {
           "type": "array",
-          "items": {
-            "$ref": "#/$defs/sha384_digest"
-          },
+          "items": {"$ref": "#/$defs/sha384_digest"},
           "maxItems": 128
         },
-        "purpose": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 1024
-        }
+        "purpose": {"type": "string", "minLength": 1, "maxLength": 1024}
       }
     },
     "signature_value": {
@@ -350,9 +185,7 @@
       "additionalProperties": false,
       "required": ["encoding", "value"],
       "properties": {
-        "encoding": {
-          "const": "base64url-no-padding"
-        },
+        "encoding": {"const": "base64url-no-padding"},
         "value": {
           "type": "string",
           "minLength": 1,
@@ -364,13 +197,37 @@
   "allOf": [
     {
       "if": {
+        "properties": {"envelope_state": {"const": "design_only"}},
+        "required": ["envelope_state"]
+      },
+      "then": {
+        "properties": {
+          "signature": {"type": "null"},
+          "assurance_limitations": {
+            "contains": {"const": "design_only_no_signature"}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"envelope_state": {"const": "signed"}},
+        "required": ["envelope_state"]
+      },
+      "then": {
+        "properties": {
+          "signature": {"$ref": "#/$defs/signature_value"},
+          "assurance_limitations": {
+            "not": {"contains": {"const": "design_only_no_signature"}}
+          }
+        }
+      }
+    },
+    {
+      "if": {
         "properties": {
           "protected": {
-            "properties": {
-              "signature_algorithm": {
-                "const": "ML-DSA"
-              }
-            },
+            "properties": {"signature_algorithm": {"const": "ML-DSA"}},
             "required": ["signature_algorithm"]
           }
         },
@@ -380,9 +237,7 @@
         "properties": {
           "protected": {
             "properties": {
-              "parameter_set": {
-                "enum": ["ML-DSA-44", "ML-DSA-65", "ML-DSA-87"]
-              }
+              "parameter_set": {"enum": ["ML-DSA-44", "ML-DSA-65", "ML-DSA-87"]}
             }
           }
         }
@@ -392,11 +247,7 @@
       "if": {
         "properties": {
           "protected": {
-            "properties": {
-              "signature_algorithm": {
-                "const": "SLH-DSA"
-              }
-            },
+            "properties": {"signature_algorithm": {"const": "SLH-DSA"}},
             "required": ["signature_algorithm"]
           }
         },
@@ -408,18 +259,12 @@
             "properties": {
               "parameter_set": {
                 "enum": [
-                  "SLH-DSA-SHA2-128s",
-                  "SLH-DSA-SHA2-128f",
-                  "SLH-DSA-SHA2-192s",
-                  "SLH-DSA-SHA2-192f",
-                  "SLH-DSA-SHA2-256s",
-                  "SLH-DSA-SHA2-256f",
-                  "SLH-DSA-SHAKE-128s",
-                  "SLH-DSA-SHAKE-128f",
-                  "SLH-DSA-SHAKE-192s",
-                  "SLH-DSA-SHAKE-192f",
-                  "SLH-DSA-SHAKE-256s",
-                  "SLH-DSA-SHAKE-256f"
+                  "SLH-DSA-SHA2-128s", "SLH-DSA-SHA2-128f",
+                  "SLH-DSA-SHA2-192s", "SLH-DSA-SHA2-192f",
+                  "SLH-DSA-SHA2-256s", "SLH-DSA-SHA2-256f",
+                  "SLH-DSA-SHAKE-128s", "SLH-DSA-SHAKE-128f",
+                  "SLH-DSA-SHAKE-192s", "SLH-DSA-SHAKE-192f",
+                  "SLH-DSA-SHAKE-256s", "SLH-DSA-SHAKE-256f"
                 ]
               }
             }
