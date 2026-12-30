@@ -105,9 +105,9 @@ class TestPqcSigningInputVector(unittest.TestCase):
 
     def test_rejects_modified_signing_input_digest(self) -> None:
         vector = json.loads(
-            (
-                PQC_DIR / "examples" / "signing_input_vector_v1.json"
-            ).read_text(encoding="utf-8")
+            (PQC_DIR / "examples" / "signing_input_vector_v1.json").read_text(
+                encoding="utf-8"
+            )
         )
         vector["expected"]["signing_input_sha384"] = "0" * 96
 
