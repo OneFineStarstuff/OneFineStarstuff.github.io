@@ -13,6 +13,7 @@ from scripts.validate_pqc_evidence_envelope import (
     validate_envelope_instance,
     validate_key_lifecycle_registry,
     validate_profile_registry,
+    validate_signing_input_vector,
     validate_pqc_evidence_package,
 )
 
@@ -93,6 +94,28 @@ class TestPqcEvidenceEnvelopeSchema(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate JSON object member"):
             loads_json_no_duplicate_keys('{"protected":{"key_id":"a","key_id":"b"}}')
 
+
+
+
+class TestPqcSigningInputVector(unittest.TestCase):
+    def test_validates_reference_signing_input_vector(self) -> None:
+        vector = json.loads(
+            (
+                PQC_DIR / "examples" / "signing_input_vector_v1.json"
+            ).read_text(encoding="utf-8")
+        )
+
+        self.assertEqual(validate_signing_input_vector(vector), [])
+
+    def test_rejects_modified_signing_input_digest(self) -> None:
+        vector = json.loads(
+            (
+                PQC_DIR / "examples" / "signing_input_vector_v1.json"
+            ).read_text(encoding="utf-8")
+        )
+        vector["expected"]["signing_input_sha384"] = "0" * 96
+
+        self.assertTrue(validate_signing_input_vector(vector))
 
 
 class TestPqcKeyLifecycleContract(unittest.TestCase):
