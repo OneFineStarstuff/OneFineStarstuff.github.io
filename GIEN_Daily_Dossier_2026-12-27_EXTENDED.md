@@ -11,7 +11,7 @@
 ## 0. Dossier control strip
 
 | Field | Value |
-|---|---|
+| --- | --- |
 | Dossier ID | GIEN-DOSSIER-2026-361-EXT — extended supervisory companion edition (simulated); canonical record GIEN-DOSSIER-2026-361 (WP-208, commit `7c2274d`) remains unchanged |
 | Companion status | Added as a companion document; the canonical `GIEN_Daily_Dossier_2026-12-27.md` is not rewritten or replaced |
 | Edition | Sunday LIGHT-CYCLE — replay-determinism re-verification only; no DRILL; no college votes (simulated) |
@@ -27,7 +27,7 @@
 ## 1. Executive briefing dashboard
 
 | Dimension | 2026-12-27 reading | Reference / limit | Assessment | Nature |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Systemic risk (G-SRI) | 22.0 (−0.1 vs dossier-360; new epoch low; 72nd improving window of last 73) | Fictional GREEN band; illustrative only | GREEN / improving | Simulated placeholder |
 | Systemic stress (S_sys) | 0.137 (−0.001; new epoch low) | Fictional kernel floor; p(doom) 0.05% held | GREEN | Simulated placeholder |
 | Other risk indices | C-SRI 12.4; G-SRI-VII 24.6; A-SRI 15.6; P-SRI 10.9; CGR-I 15.4; CCR-I 14.0 (all −0.1) | Fictional baselines | GREEN | Simulated placeholder |
@@ -58,7 +58,7 @@
 ## 3. Systemic-risk telemetry and GIEN index analysis
 
 | Index | Reading | Delta vs dossier-360 | Narrative (fictional) |
-|---|---:|---:|---|
+| --- | ---: | ---: | --- |
 | G-SRI | 22.0 | −0.1 | New epoch low; 72nd improving window of the last 73 (simulated) |
 | S_sys | 0.137 | −0.001 | New epoch low; p(doom) 0.05% held at kernel floor (simulated) |
 | C-SRI | 12.4 | −0.1 | Contained (simulated) |
@@ -79,7 +79,7 @@
 **Supporting assurance sub-controls (separate taxonomy — not the dashboard's GIEN Control Domains 01–10).**
 
 | ID | Assurance sub-control (fictional) | Status | Simulated evidence / metric | Verification method (fictional) |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | SC-01 | DevSecOps integrity | GREEN | TRACED-ID-SLSA-L4 | SLSA-style provenance, Sigstore-style signing |
 | SC-02 | G-SRI systemic risk | GREEN | TRACED-ID-GSRI-72.4 | Systemic-contagion threshold check |
 | SC-03 | PQC audit logging | GREEN | TRACED-ID-ML-DSA-65 | Post-quantum WORM / Merkle integrity |
@@ -105,7 +105,7 @@
 ## 6. zk-verified AI controls and zkML / zk-SNARK / STARK / SnarkPack pipeline
 
 | Component | Simulated reading | Fictional acceptance basis | Assessment |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | zkML pipeline health | 99.5% (held) | ≥ 99.0% | GREEN |
 | zkML p99 proof latency | 3.4 s (held) | Latency budget | GREEN |
 | Disparate-impact (DI) attestation | 0.949 (held) | ≥ 0.800 fair-lending floor | GREEN |
@@ -120,7 +120,7 @@
 ### 7.1 Simulated ledger and signature facts
 
 | Item | Simulated value |
-|---|---|
+| --- | --- |
 | Frozen Merkle root | `0x2bf65ac3dd7c27ea7a144dc020c3e6e48fa866c8ada710d2ab584eb175745539` |
 | Chain link | dossier-360 root `0x45c335fe6e4d64946f4d66276c4d616e2a063ffdc6d6274dc5d625bac0d61ddb` |
 | Ledger gaps | 0 (simulated) |
@@ -149,7 +149,7 @@
 ## 9. Kubernetes/GitOps zero-trust deployment posture and ASA drift
 
 | Control (fictional) | Reading | Status |
-|---|---|---|
+| --- | --- | --- |
 | GitOps sync and policy checks | 219/219 checks GREEN | GREEN |
 | Zero-trust deployment posture | Argo-style sync traced; policy-as-code enforced at admission | GREEN |
 | Autonomous Supervisory Agent drift | +0.01σ contained (band ±0.1σ) | GREEN |
@@ -170,7 +170,7 @@
 ### 10.2 Cross-jurisdictional / treaty-grade compliance matrix (official law vs fictional constructs)
 
 | Instrument (official) | Core obligation / timing relevant to this dossier | Simulated GIEN/Sentinel mapping (placeholder) | Important qualification |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **EU AI Act — Regulation (EU) 2024/1689**, as amended by **Regulation (EU) 2026/1744 (Digital Omnibus on AI)** | Risk-based rules. Prohibitions & AI literacy from 2 Feb 2025, with the new Art. 5(1)(ba)–(bb) intimate-image/CSAM prohibitions from **2 Dec 2026**. GPAI obligations & governance from **2 Aug 2025**. General application **2 Aug 2026**; transparency Art. 50 from **2 Aug 2026**. High-risk Chapter III §§1–3 obligations: **2 Dec 2027** for Art. 6(2)/Annex III systems; **2 Aug 2028** for Art. 6(1)/Annex I systems (AI Omnibus). Legacy generative systems: Art. 50(2) compliance by 2 Dec 2026; public-authority high-risk legacy systems by 2 Aug 2030. | Risk register, QMS, technical documentation, logging, human oversight, accuracy/robustness/cybersecurity, GPAI systemic-risk assessment, post-market monitoring, serious-incident workflow; OSCAL/Rego evidence; zkML fairness and attestation evidence; audit ledger; human adjudication. | The GIEN/Sentinel fictional stack is not certified under the AI Act. Compliance depends on intended purpose, role (provider/deployer), whether placed on the EU market or put into service in the EU, and applicable high-risk/GPAI classification. High-risk obligations are **not yet applicable** at this window close (27 Dec 2026). Legal classification is required. |
 | **DORA — Regulation (EU) 2022/2554** | Applies from **17 Jan 2025** to financial entities and to ICT third-party providers designated as critical by the ESAs (which are subject to direct DORA oversight). Financial entities remain responsible for ICT third-party risk across all providers, including non-critical ones (Arts. 28–30). ICT risk management (Arts. 5–16); major ICT incident reporting (Arts. 17–23) with RTS time limits: initial notification within **4 h after classification** and no later than **24 h after awareness**; intermediate report within **72 h of initial**; final report within **1 month of intermediate** (Delegated Regulation (EU) 2025/301, Art. 5); resilience testing under Arts. 24–27, including TLPT at least every **3 years** for financial entities identified by competent authorities under Art. 26(8); ICT third-party risk (Arts. 28–44); information sharing (Art. 45). DORA is *lex specialis* for financial entities vis-à-vis NIS2. | ICT asset/control inventory; incident reporting runbook with 4 h/24 h/72 h/1 month timers; resilience testing program; third-party register and contract clauses; concentration-risk analysis; evidence exports for supervisory requests; kill switch and replay evidence; OSCAL/Rego mapping. | DORA focuses on ICT/operational resilience, not AI model fairness. Direct DORA oversight applies only to designated critical ICT third-party providers; ordinary vendors are not directly regulated, though financial entities must manage their third-party risk. AI-specific controls must be layered from the AI Act, GDPR, model-risk and sectoral rules. Incident reporting timers are strict and require pre-built templates. |
 | **GDPR — Regulation (EU) 2016/679** | Applies since 25 May 2018. Principles (Art. 5), lawful basis (Art. 6), special-category data (Art. 9), automated decision-making (Art. 22), data protection by design/default (Art. 25), records (Art. 30), security (Art. 32), personal-data breach notification within 72 h where feasible (Art. 33), DPIA for high-risk processing (Art. 35). | Data minimization and purpose mapping for model inputs; retention rules for WORM logs containing personal data (consider pseudonymization and separate keys); DPIA for zkML/fair-lending use; human oversight and contestability; audit logs with access controls. | WORM does not override storage-limitation or erasure duties; design holds personal data separately or pseudonymized with lawful retention. The zkML DI attestation is not a substitute for a DPIA or a fairness assessment under the AI Act/GDPR. |
@@ -197,7 +197,7 @@
 ### 12.1 Live repository facts (observed 2026-12-27; not simulated)
 
 | Check | Observed result |
-|---|---|
+| --- | --- |
 | Repository | `OneFineStarstuff/OneFineStarstuff.github.io`, public, default branch `main`, not archived; GitHub API `size` ≈ 18,600 KB; `pushed_at` 2026-12-27T12:12:12Z |
 | Main HEAD at observation (snapshot commit) | `09f0a7c2c3ec187d157b223fff794d383964dfdb` — "WP-205: Land fail-closed provenance labeling for the deployed platform (#418)" (2026-12-27 18:21:17 +0630). All CI and commit-signature observations in this table refer only to this commit. |
 | Recent main commits (ancestors of snapshot `09f0a7c`) | `1540f78` WP-209 webapp fixtures upgraded to sealed dossier-2026-361 (#424); `7c2274d` WP-208 Add GIEN Daily Dossier 2026-12-27 (GIEN-DOSSIER-2026-361) (#423); `83fb132` WP-203 Add GIEN Daily Dossier 2026-12-26 (#420). These are older commits included in the snapshot history, not later revisions. |
@@ -239,7 +239,7 @@
 ### 13.2 Prioritized implementation plan against official EU AI Act and DORA timelines
 
 | Priority | Work item | Official hook / deadline | Deliverable and evidence | Suggested owner |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | P0 | Incident-reporting runbook + automated timers/templates for DORA major ICT incidents | DORA Art. 17–23; Delegated Regulation (EU) 2025/301 Art. 5 (4 h after classification / max 24 h after awareness; intermediate within 72 h; final within 1 month); Implementing Regulation (EU) 2025/302 templates | Tested playbook, classification criteria (Delegated Regulation (EU) 2024/1772), pre-filled templates, contact tree, tabletop evidence | CISO / operational resilience |
 | P0 | Fix CI trust gaps: signed commits enforcement, dependency workflow, provenance verification on deploy | DORA Arts. 8–9 (identification/protection), Art. 28 (third-party); AI Act Art. 15 (robustness/cybersecurity) for high-risk readiness; NIS2 Art. 21 where applicable | Branch protection/ruleset; signed-commit policy; SBOM/provenance/Sigstore verification; CI gate results attached to OSCAL evidence | Platform / DevSecOps |
 | P0 | AI Act scope & role assessment; transparency and GPAI inventory | AI Act general application since 2 Aug 2026; Art. 50 transparency since 2 Aug 2026; GPAI obligations since 2 Aug 2025; new Art. 5(1)(ba)–(bb) since 2 Dec 2026 | System inventory with role (provider/deployer), risk classification, Art. 50 disclosure controls, GPAI dependency register, prohibited-use screening | Legal / AI governance |
@@ -267,24 +267,26 @@
 ## 15. Sources and verification note
 
 **Official EU sources (verified 2026-12-27):**
-- Regulation (EU) 2024/1689 (AI Act), consolidated 27/07/2026: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
-- Regulation (EU) 2026/1744 (Digital Omnibus on AI, 24.7.2026; in force 27 July 2026): https://eur-lex.europa.eu/eli/reg/2026/1744/oj
-- European Commission, AI Act page (last updated 27 Nov 2026): https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
-- Regulation (EU) 2022/2554 (DORA): https://eur-lex.europa.eu/eli/reg/2022/2554/oj
-- Commission Delegated Regulation (EU) 2025/301 (incident reporting time limits/content): https://eur-lex.europa.eu/eli/reg_del/2025/301/oj
-- Commission Implementing Regulation (EU) 2025/302 (incident/cyber-threat templates): https://eur-lex.europa.eu/eli/reg_impl/2025/302/oj
-- Commission Delegated Regulation (EU) 2024/1772 (incident classification/materiality): https://eur-lex.europa.eu/eli/reg_del/2024/1772/oj
-- Regulation (EU) 2016/679 (GDPR): https://eur-lex.europa.eu/eli/reg/2016/679/oj
-- Directive (EU) 2022/2555 (NIS2): https://eur-lex.europa.eu/eli/dir/2022/2555/oj
+
+- Regulation (EU) 2024/1689 (AI Act), consolidated 27/07/2026: <https://eur-lex.europa.eu/eli/reg/2024/1689/oj>
+- Regulation (EU) 2026/1744 (Digital Omnibus on AI, 24.7.2026; in force 27 July 2026): <https://eur-lex.europa.eu/eli/reg/2026/1744/oj>
+- European Commission, AI Act page (last updated 27 Nov 2026): <https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai>
+- Regulation (EU) 2022/2554 (DORA): <https://eur-lex.europa.eu/eli/reg/2022/2554/oj>
+- Commission Delegated Regulation (EU) 2025/301 (incident reporting time limits/content): <https://eur-lex.europa.eu/eli/reg_del/2025/301/oj>
+- Commission Implementing Regulation (EU) 2025/302 (incident/cyber-threat templates): <https://eur-lex.europa.eu/eli/reg_impl/2025/302/oj>
+- Commission Delegated Regulation (EU) 2024/1772 (incident classification/materiality): <https://eur-lex.europa.eu/eli/reg_del/2024/1772/oj>
+- Regulation (EU) 2016/679 (GDPR): <https://eur-lex.europa.eu/eli/reg/2016/679/oj>
+- Directive (EU) 2022/2555 (NIS2): <https://eur-lex.europa.eu/eli/dir/2022/2555/oj>
 
 **Standards and framework sources:**
-- NIST FIPS 203 (ML-KEM, 13 Aug 2024): https://csrc.nist.gov/pubs/fips/203/final
-- NIST FIPS 204 (ML-DSA, 13 Aug 2024): https://csrc.nist.gov/pubs/fips/204/final
-- NIST FIPS 205 (SLH-DSA, 13 Aug 2024): https://csrc.nist.gov/pubs/fips/205/final
-- NIST OSCAL 1.1.2 release (6 Dec 2023): https://github.com/usnistgov/OSCAL/releases/tag/v1.1.2
-- NIST AI Risk Management Framework page (includes notice of draft SI RMF 2.0 dated 9 Dec 2026): https://www.nist.gov/itl/ai-risk-management-framework
-- NIST AI 600-1 Generative AI Profile: https://doi.org/10.6028/NIST.AI.600-1
-- ISO/IEC 42001:2023: https://www.iso.org/standard/42001
+
+- NIST FIPS 203 (ML-KEM, 13 Aug 2024): <https://csrc.nist.gov/pubs/fips/203/final>
+- NIST FIPS 204 (ML-DSA, 13 Aug 2024): <https://csrc.nist.gov/pubs/fips/204/final>
+- NIST FIPS 205 (SLH-DSA, 13 Aug 2024): <https://csrc.nist.gov/pubs/fips/205/final>
+- NIST OSCAL 1.1.2 release (6 Dec 2023): <https://github.com/usnistgov/OSCAL/releases/tag/v1.1.2>
+- NIST AI Risk Management Framework page (includes notice of draft SI RMF 2.0 dated 9 Dec 2026): <https://www.nist.gov/itl/ai-risk-management-framework>
+- NIST AI 600-1 Generative AI Profile: <https://doi.org/10.6028/NIST.AI.600-1>
+- ISO/IEC 42001:2023: <https://www.iso.org/standard/42001>
 
 **Fictional/internal baseline:** GIEN-DOSSIER-2026-361 source corpus, `GIEN_Daily_Dossier_2026-12-27.md` (simulated values), and live repository observations from `gh api` and `git` on 2026-12-27. This companion edition (`GIEN-DOSSIER-2026-361-EXT`) is published beside the canonical record without modifying it. The simulated identifier, metrics, indices, roots, signatures and statuses are placeholders. **This dossier is not a legal opinion, not an audit statement, not an independently assured report, and not a regulatory filing.**
 

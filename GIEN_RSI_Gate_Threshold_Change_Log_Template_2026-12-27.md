@@ -10,7 +10,7 @@
 ## 1. Document control
 
 | Field | Value |
-|---|---|
+| --- | --- |
 | Document ID | GIEN-RSI-THRESHOLD-LOG-TEMPLATE-2026-12-27 |
 | Version / status | 0.3 — template, draft for review |
 | Date | 2026-12-27 |
@@ -21,7 +21,7 @@
 ## 2. Log header (complete once per campaign)
 
 | Field | Value |
-|---|---|
+| --- | --- |
 | Campaign ID | |
 | Pre-registration ID and version | |
 | Threshold version fixed at pre-registration | |
@@ -44,7 +44,7 @@
 ## 4. Changelog (blank template)
 
 | Entry ID | Date (UTC) | Campaign / pre-registration ID | Threshold ID | Criterion (short) | Value at pre-registration | New value | Change type | Rationale | Outcome data seen before change? | Approver role | Date approved | Evidence pointer | Status |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | CHG-001 | | | | | | | | | | | | | |
 | CHG-002 | | | | | | | | | | | | | |
 | CHG-003 | | | | | | | | | | | | | |
@@ -56,7 +56,7 @@ Allowed values: `Change type` = Calibration / Amendment / Correction / Withdrawa
 > The two rows below show the expected format and are the same illustrative entries used in the worked S1 example in `GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md` §9 and the completed registration example in `GIEN_RSI_Pilot_Pre_Registration_Template_2026-12-27.md` §15. `CHG-001` is a fictional Phase 0 calibration made before any campaign pre-registration; `CHG-002` is a fictional amendment proposed after that campaign's results were seen and excluded from it. They record no actual change to the plan; every value is a placeholder.
 
 | Entry ID | Date (UTC) | Campaign / pre-registration ID | Threshold ID | Criterion (short) | Value at pre-registration | New value | Change type | Rationale | Outcome data seen before change? | Approver role | Date approved | Evidence pointer | Status |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | CHG-001 (example) | 2027-01-15 | Phase 0 calibration; applies to `PREREG-2027-P1-CC1-001` (example) | T-D3.1 | Verifier false-accept rate cap | Plan §6.4 provisional default ≤ 2.5% point estimate | ≤ 2.0% point estimate (upper 95% bound ≤ 5.0%) | Calibration | Example: calibrated per model class under RSI-P0-09 before any campaign pre-registration; recorded in fixed threshold version `cal-v1` | No | Evaluation lead; accountable executive | 2027-01-15 | Example calibration record `RSI-P0-09-CAL-01` §4 | Approved (example only) |
 | CHG-002 (example) | 2027-06-20 | `PREREG-2027-P1-CC1-001` (example) | T-D1.1 | Held-out gain effect-size floor | δ ≥ 0.02 | δ ≥ 0.05 (proposed) | Amendment | Example: raise the effect-size floor after campaign results were seen; rejected, and excluded from this campaign in any case | Yes | Evaluation lead; accountable executive | 2027-06-20 (decision date) | Example change request `CR-CC1-002` | Rejected (example only) |
 
@@ -67,7 +67,7 @@ Notes on the examples: for a `Calibration` made before any pre-registration, the
 Use when a threshold cannot be measured as written in the pilot.
 
 | Entry ID | Threshold ID | Why it cannot be measured as written | Replacement measure (or none) | Effect on stage gates until resolved | Approver role | Date |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | | | | | | | |
 
 A withdrawn threshold leaves the dependent gate blocked until a replacement threshold is pre-registered and reviewed.
@@ -75,7 +75,7 @@ A withdrawn threshold leaves the dependent gate blocked until a replacement thre
 ## 7. End-of-campaign summary
 
 | Field | Value |
-|---|---|
+| --- | --- |
 | Campaign ID | |
 | Total entries (excluding the example) | |
 | Amendments applying to this campaign (before outcome data seen) | |
@@ -87,7 +87,7 @@ A withdrawn threshold leaves the dependent gate blocked until a replacement thre
 ## 8. Version history
 
 | Version | Date | Change |
-|---|---|---|
+| --- | --- | --- |
 | 0.1 | 2026-12-27 | Initial threshold changelog template aligned to plan v0.2 §6.4 |
 | 0.2 | 2026-12-27 | Cross-reference the pilot pre-registration template and the backlog task-to-change-log map (§10); add rule 8 |
 | 0.3 | 2026-12-27 | Align Section 5 worked example rows with the backlog worked S1 example: CHG-001 (T-D3.1 calibration, 2.5% → 2.0%, included in `cal-v1`) and CHG-002 (T-D1.1 amendment after outcome data seen, rejected, excluded); reference pre-registration template draft v0.2 |

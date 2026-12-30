@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Document ID | OMNI-REG-MON-001 |
-| Work package | WP-137, schedule correction WP-200, schedule reviews 2026-12-28 and 2026-12-30 |
+| Work package | WP-137; correction WP-200; reviews 2026-12-28, 12-30 |
 | Edition | 1.4, 2026-12-30 |
 | Status | NORMATIVE REGISTER, CLASS_1, PUBLIC-SIM |
 | Owner | GIEN Supervisory Automation Cell (fictional) |
@@ -396,12 +396,15 @@ contract, not evidence of live operation.
 | Queued or landed update | Lever or gate | Loops affected | Expected post-update behavior |
 | --- | --- | --- | --- |
 | Dispatcher clock | WP-200, done 2026-12-21 | A-01, A-02 | daily runs at 09:00 UTC; 356 safety net at 2026-12-22 11:00 UTC |
-| Dossier schedule review | edition 1.4, 2026-12-30 | A-01, A-02 | windows 356 to 363 filed on main; 356 safety net closed; next dispatcher slot 2026-12-30 09:00 UTC |
+| Dossier schedule review | edition 1.4, 2026-12-30 | A-01, A-02 | see note 1 |
 | EGRC e2e CI wiring | still gated on open PR #286 | A-01, A-03 | dispatcher PRs pass the EGRC end-to-end gate; fail-closed on red |
 | Export-path watermark coverage | WP-176, landed 2026-12-13 | B-11, A-05 | exports carry the disclaimer and the PDF watermark |
 | Crosswalk v2 | WP-181, landed 2026-12-14 | B-01, B-10 | 18-regime catalog with a sealed-corpus provenance block |
 | OPA pin-fill quorum ticket | L-Q2027-Q1-01, opened WP-185; pin file still empty | A-04, B-07 | pinned, checksum-verified OPA only after the quorum PR |
 | vkFMv4 key rotation | L-Q2027-Q2-01, PROPOSED, inert | B-03 | five-stage rotation after five-of-five college quorum |
+
+Note 1: windows 356 to 363 were filed on main; the 356 safety net closed; the
+next dispatcher slot is 2026-12-30 09:00 UTC.
 
 ## 6. Verification and change control
 

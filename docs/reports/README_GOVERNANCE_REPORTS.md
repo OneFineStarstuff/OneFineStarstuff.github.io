@@ -16,7 +16,8 @@ This folder includes a multi-audience governance documentation pack:
 - `SENTINEL_AI_GOVERNANCE_PLATFORM_MASTER_BLUEPRINT_2026_2035_EDITION_2.md` (master blueprint Edition 2, deep component contracts and refreshed baselines, Sentinel/GIEN v2.4)
 - `../specifications/GIEN_PHASE_VI_DELTA_TECHNICAL_SPECIFICATION.md` (Phase VI-δ technical specification)
 - `../specifications/SENTINEL_EDITION_1_GOVERNANCE_SPEC.md` (Edition 1 governance specification)
-- `../../GIEN_Daily_Dossier_2026-12-27_EXTENDED.md` (extended supervisory companion to dossier-2026-361)
+- `../../GIEN_Daily_Dossier_2026-12-27_EXTENDED.md` (extended supervisory
+  companion to dossier-2026-361)
 - `../../GIEN_Regulator_Briefing_Summary_2026-12-27.md` (regulator briefing summary)
 - `../../GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md` (draft RSI evaluation benchmark plan)
 - `governance_reports_manifest.json` (machine-readable report inventory)

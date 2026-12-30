@@ -8,7 +8,7 @@
 ## 1. Document control
 
 | Field | Value |
-|---|---|
+| --- | --- |
 | Document ID | GIEN-BRIEF-2026-12-27 (version 1.3) |
 | Date | 2026-12-27 |
 | Audience | Supervisory, regulatory and oversight reviewers; policy and technical assurance staff |
@@ -39,7 +39,7 @@ This briefing translates the daily dossier and its companion into a short superv
 ## 4. Evidence status legend
 
 | Label | Meaning | Use in this package |
-|---|---|---|
+| --- | --- | --- |
 | **DEMONSTRATION DATA** | Deterministic or hand-authored example values | All GIEN / Sentinel indices, domains, proof counts, ledger roots, signatures and statuses |
 | **CONNECTED / OBSERVED** | Data obtained from an identified source, with source identity and collection time | Repository, git and GitHub Actions observations dated 2026-12-27; official-source pages retrieved 2026-12-27 |
 | **VERIFIED** | A named verification procedure ran successfully against identified inputs and produced retained evidence | Not claimed in this briefing; no verification procedure was executed for the simulated readings |
@@ -51,7 +51,7 @@ This briefing translates the daily dossier and its companion into a short superv
 Evaluation window: **2026-12-26 09:00 UTC to 2026-12-27 09:00 UTC**. Canonical ID: GIEN-DOSSIER-2026-361. Companion ID: GIEN-DOSSIER-2026-361-EXT.
 
 | Dimension | Simulated reading | Assessment | Nature |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Systemic risk (G-SRI) | 22.0 (−0.1 vs dossier-360; new epoch low) | GREEN / improving | Simulated placeholder |
 | Systemic stress (S_sys) | 0.137 (−0.001); p(doom) 0.05% held at kernel floor | GREEN | Simulated placeholder |
 | Other risk indices | C-SRI 12.4; G-SRI-VII 24.6; A-SRI 15.6; P-SRI 10.9; CGR-I 15.4; CCR-I 14.0 (all −0.1) | GREEN | Simulated placeholder |
@@ -71,7 +71,7 @@ Evaluation window: **2026-12-26 09:00 UTC to 2026-12-27 09:00 UTC**. Canonical I
 ## 6. Live repository and CI observations (OBSERVED 2026-12-27)
 
 | Check | Observation |
-|---|---|
+| --- | --- |
 | Repository | `OneFineStarstuff/OneFineStarstuff.github.io`, public, default branch `main` |
 | `main` HEAD at observation (snapshot commit) | `09f0a7c2c3ec187d157b223fff794d383964dfdb` — "WP-205: Land fail-closed provenance labeling for the deployed platform (#418)". CI and commit-signature observations below refer only to this commit |
 | Recent `main` commits (ancestors of snapshot `09f0a7c`) | `1540f78` WP-209 webapp fixtures upgraded to sealed dossier-2026-361 (#424); `7c2274d` WP-208 add GIEN Daily Dossier 2026-12-27 (#423); `83fb132` WP-203 add GIEN Daily Dossier 2026-12-26 (#420). These are older commits included in the snapshot history, not later revisions |
@@ -92,7 +92,7 @@ Evaluation window: **2026-12-26 09:00 UTC to 2026-12-27 09:00 UTC**. Canonical I
 The table summarises obligations relevant to the described use cases. It is a compliance-planning navigation aid, not a legal opinion. Applicability requires review of the entity, role (provider or deployer), intended purpose, risk classification and jurisdiction.
 
 | Instrument | Status at 2026-12-27 | Obligations / dates relevant here | What the programme should hold |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **EU AI Act** — Regulation (EU) 2024/1689, as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI) | In application; high-risk obligations phased | Prohibitions and AI literacy since 2 Feb 2025; new Art. 5(1)(ba)–(bb) prohibitions since 2 Dec 2026; GPAI obligations and governance since 2 Aug 2025; general application and Art. 50 transparency since 2 Aug 2026; high-risk Chapter III §§1–3 from 2 Dec 2027 (Art. 6(2) / Annex III) and 2 Aug 2028 (Art. 6(1) / Annex I); legacy generative Art. 50(2) by 2 Dec 2026; public-authority legacy high-risk by 2 Aug 2030 | System inventory with role and risk classification; Art. 50 disclosures; GPAI dependency register; QMS, risk management, data governance, logging, human oversight, accuracy / robustness / cybersecurity; Annex IV technical file; post-market monitoring and serious-incident procedures; registration where applicable |
 | **DORA** — Regulation (EU) 2022/2554 | Applies since 17 Jan 2025 to financial entities and to ICT third-party providers designated as critical for direct oversight | ICT risk management (Arts. 5–16); major ICT-incident reporting (Arts. 17–23) with initial notification within 4 h after classification and no later than 24 h after awareness, intermediate report within 72 h of the initial notification, final report within one month of the intermediate report (Delegated Regulation (EU) 2025/301; templates in Implementing Regulation (EU) 2025/302); resilience testing under Arts. 24–27, including TLPT at least every three years only for financial entities identified by competent authorities under Art. 26(8); ICT third-party risk across all providers (Arts. 28–44) | Incident classification criteria and tested reporting runbook with timers and templates; asset and dependency inventory; third-party register and exit plans; resilience test programme; evidence exports for supervisory requests. Ordinary ICT vendors are not directly regulated; financial entities remain responsible for managing third-party risk across all providers. DORA is *lex specialis* for financial entities vis-à-vis NIS2 |
 | **GDPR** — Regulation (EU) 2016/679 | Applies since 25 May 2018 | Principles (Art. 5), lawful basis (Art. 6), special-category data (Art. 9), automated decision-making (Art. 22), data protection by design and default (Art. 25), records (Art. 30), security (Art. 32), breach notification within 72 h where feasible (Art. 33), DPIA for high-risk processing (Art. 35) | Purpose and retention mapping for model inputs and logs; DPIA scoping; pseudonymisation or separation of personal data in retained evidence; access-control and deletion workflows; human oversight and contestability |
@@ -144,7 +144,7 @@ The following are proposals for technical dialogue, not formal submissions, noti
 ## 11. Recommended next steps
 
 | Horizon | Action | Evidence of completion |
-|---|---|---|
+| --- | --- | --- |
 | 0–30 days | Enforce signed commits on protected `main` through a repository ruleset; resolve the two unsigned commits; track the dependency-update workflow to completion | Ruleset configuration; signed commit history; workflow result |
 | 0–30 days | Add build-failing tests that require placeholder or provenance labels on every user-facing simulated metric | Test code and CI run |
 | 0–30 days | Run a DORA major-incident reporting tabletop using the 4 h / 24 h / 72 h / one-month clocks and the 2025/302 templates | Tabletop record, timings, corrective actions |
@@ -193,7 +193,7 @@ The following are proposals for technical dialogue, not formal submissions, noti
 **Legal notice.** This document is a fictional governance simulation and compliance-planning briefing. It is not legal advice, not a regulatory filing, not an audit opinion and not an assurance report. Fictional constructs (CFE-1.0, Protocol SGR-028, GIEN-ZTAI-02, ICGC/GASO, the Interstellar AI Governance Accord and the Galactic Treaty Framework) are simulation or internal artifacts and must never be represented as law, regulation or treaty.
 
 | Version | Date | Change |
-|---|---|---|
+| --- | --- | --- |
 | 1.0 | 2026-12-27 | Initial briefing summary issued with the GIEN-DOSSIER-2026-361 extended companion edition and the draft RSI evaluation benchmark plan |
 | 1.1 | 2026-12-27 | Cross-link the draft RSI pilot task backlog and threshold changelog template; refresh the RSI plan reference to draft v0.2 and note the tightened S1 evidence rule and §6.4 thresholds |
 | 1.2 | 2026-12-27 | Reference the draft pilot pre-registration template, the illustrative worked S1 example and the task-to-change-log map in backlog draft v0.2 and changelog template draft v0.2 |
