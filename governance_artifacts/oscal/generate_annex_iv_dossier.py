@@ -14,13 +14,14 @@ documentation sections (A-H, per annex_iv_section_map.yaml) it:
      assurance check that exercises it (CONTROL_EVIDENCE) and recording whether
      that check passed in this run;
   4. assigns each section an evidence_status:
-       SATISFIED         - has >=1 control whose backing assurance check passed
-       PARTIAL           - has controls but none currently backed by a green check
-       PENDING-EVIDENCE  - mapped but evidence is organisational / not yet attached
+       SATISFIED         - every mapped control has qualifying evidence that passed
+       PARTIAL           - at least one mapped control is failed, non-qualifying,
+                           or still awaits organisational/hardware evidence
+       PENDING-EVIDENCE  - no runnable evidence check exists or evidence is absent
 
 Honesty constraints (consistent with the rest of the program):
-  - A section is NEVER marked SATISFIED on prose alone; it requires a control
-    whose runnable check passed in THIS run.
+  - A section is NEVER marked SATISFIED on prose or a passing subset alone;
+    every mapped control must have qualifying evidence that passed in THIS run.
   - Controls that are Tier B/C/D or rely on hardware are surfaced as such; their
     evidence_kind is reported truthfully (e.g. "model-checked", "simulated",
     "organisational-record-PENDING").
