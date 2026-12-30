@@ -257,3 +257,13 @@ test-regulator-blueprint-artifacts:
 
 check-regulator-blueprint-artifacts:
 	bash scripts/run_blueprint_artifact_checks.sh --skip-install
+
+.PHONY: pqc-envelope-validate pqc-envelope-test pqc-envelope-check
+
+pqc-envelope-validate:
+	python -m scripts.validate_pqc_evidence_envelope --root .
+
+pqc-envelope-test:
+	python -m unittest discover -s tests -p 'test_validate_pqc_evidence_envelope.py' -v
+
+pqc-envelope-check: pqc-envelope-validate pqc-envelope-test
