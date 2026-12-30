@@ -32,9 +32,7 @@ KEY_SCHEMA_RELATIVE = Path("docs/pqc-assurance/GIEN_PQC_KEY_LIFECYCLE.schema.jso
 KEY_EXAMPLE_RELATIVE = Path(
     "docs/pqc-assurance/examples/design_only_key_lifecycle_registry.json"
 )
-VECTOR_RELATIVE = Path(
-    "docs/pqc-assurance/examples/signing_input_vector_v1.json"
-)
+VECTOR_RELATIVE = Path("docs/pqc-assurance/examples/signing_input_vector_v1.json")
 
 
 def _unique_object_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -141,14 +139,10 @@ def validate_profile_registry(
 
         pair = (algorithm, parameter_set)
         if pair in seen_pairs:
-            errors.append(
-                f"{prefix}: duplicate algorithm/parameter-set pair {pair!r}"
-            )
+            errors.append(f"{prefix}: duplicate algorithm/parameter-set pair {pair!r}")
         seen_pairs.add(pair)
 
-        expected_standard = {"ML-DSA": "FIPS 204", "SLH-DSA": "FIPS 205"}.get(
-            algorithm
-        )
+        expected_standard = {"ML-DSA": "FIPS 204", "SLH-DSA": "FIPS 205"}.get(algorithm)
         if expected_standard is None:
             errors.append(f"{prefix}.signature_algorithm: unsupported signing family")
         elif profile.get("standard") != expected_standard:
@@ -200,14 +194,10 @@ def validate_profile_registry(
 
     definitions = schema.get("$defs", {})
     header_schema = (
-        definitions.get("protected_header", {})
-        if isinstance(definitions, dict)
-        else {}
+        definitions.get("protected_header", {}) if isinstance(definitions, dict) else {}
     )
     header_properties = (
-        header_schema.get("properties", {})
-        if isinstance(header_schema, dict)
-        else {}
+        header_schema.get("properties", {}) if isinstance(header_schema, dict) else {}
     )
     parameter_schema = (
         header_properties.get("parameter_set", {})
@@ -215,9 +205,7 @@ def validate_profile_registry(
         else {}
     )
     enum_values = (
-        parameter_schema.get("enum")
-        if isinstance(parameter_schema, dict)
-        else None
+        parameter_schema.get("enum") if isinstance(parameter_schema, dict) else None
     )
     if not isinstance(enum_values, list) or not all(
         isinstance(value, str) for value in enum_values
@@ -227,17 +215,13 @@ def validate_profile_registry(
     else:
         schema_parameter_sets = set(enum_values)
 
-    registry_parameter_sets = {
-        parameter_set
-        for _, parameter_set in seen_pairs
-    }
+    registry_parameter_sets = {parameter_set for _, parameter_set in seen_pairs}
     if schema_parameter_sets != registry_parameter_sets:
         errors.append(
             "schema/profile registry mismatch: parameter-set enums must match exactly"
         )
 
     return errors
-
 
 
 def _is_ascii_jcs_vector_value(value: Any) -> bool:
@@ -252,9 +236,7 @@ def _is_ascii_jcs_vector_value(value: Any) -> bool:
         return all(_is_ascii_jcs_vector_value(item) for item in value)
     if isinstance(value, dict):
         return all(
-            isinstance(key, str)
-            and key.isascii()
-            and _is_ascii_jcs_vector_value(item)
+            isinstance(key, str) and key.isascii() and _is_ascii_jcs_vector_value(item)
             for key, item in value.items()
         )
     return False
@@ -286,9 +268,13 @@ def validate_signing_input_vector(vector: dict[str, Any]) -> list[str]:
         return errors + ["expected: expected an object"]
 
     if not _is_ascii_jcs_vector_value(protected):
-        errors.append("protected: vector permits only ASCII strings and non-negative integers")
+        errors.append(
+            "protected: vector permits only ASCII strings and non-negative integers"
+        )
     if not _is_ascii_jcs_vector_value(statement):
-        errors.append("statement: vector permits only ASCII strings and non-negative integers")
+        errors.append(
+            "statement: vector permits only ASCII strings and non-negative integers"
+        )
 
     try:
         canonical_protected = json.dumps(
@@ -379,9 +365,7 @@ def validate_key_lifecycle_registry(
         else:
             missing = sorted(required.difference(limitations))
             if missing:
-                errors.append(
-                    "assurance_limitations: missing " + ", ".join(missing)
-                )
+                errors.append("assurance_limitations: missing " + ", ".join(missing))
 
     return errors
 
