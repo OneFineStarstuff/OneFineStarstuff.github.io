@@ -119,5 +119,30 @@ class TestPqcSignatureProfileRegistry(unittest.TestCase):
         self.assertTrue(validate_profile_registry(registry, {}))
 
 
+    def test_registry_rejects_non_string_signature_algorithm(self) -> None:
+        registry = json.loads(
+            (PQC_DIR / "GIEN_PQC_SIGNATURE_PROFILE_REGISTRY.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        registry["profiles"][0]["signature_algorithm"] = []
+
+        errors = validate_profile_registry(registry, {})
+
+        self.assertTrue(errors)
+
+    def test_registry_rejects_non_string_parameter_set(self) -> None:
+        registry = json.loads(
+            (PQC_DIR / "GIEN_PQC_SIGNATURE_PROFILE_REGISTRY.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        registry["profiles"][0]["parameter_set"] = []
+
+        errors = validate_profile_registry(registry, {})
+
+        self.assertTrue(errors)
+
+
 if __name__ == "__main__":
     unittest.main()
