@@ -73,9 +73,14 @@ CONTROL_EVIDENCE = {
                    "governance_artifacts/tla/KillSwitchAbstract.tla",
     },
     "cry-02": {
-        "check": "PQC WORM audit log (ML-DSA-65 sign + hash chain + tamper detect)",
-        "kind": "cryptographically-verified",
+        "check": (
+            "Local in-memory ML-DSA-65 signature/hash-chain test only; this does not "
+            "satisfy the catalog's Ed25519+ML-DSA hybrid, SLH-DSA root anchor, "
+            "ML-KEM transport, Kafka, or S3 Object Lock requirements."
+        ),
+        "kind": "local-software-test-only",
         "command": "python3 -m pytest governance_artifacts/kafka/test_pqc_worm_logger_v2.py -q",
+        "satisfies_control": False,
     },
     "cry-05": {
         "check": "SRC-1 Groth16 systemic-risk concentration bound proof",
@@ -176,6 +181,14 @@ def _run_check(command: str | None) -> bool | None:
     return proc.returncode == 0
 
 
+def evidence_satisfies_control(live_evidence: dict) -> bool:
+    """True only when a passing check is explicitly qualified for its control."""
+    return (
+        live_evidence.get("passed") is True
+        and live_evidence.get("satisfies_control", True) is True
+    )
+
+
 def build_dossier(verify_evidence: bool = True) -> dict:
     section_cfg = yaml.safe_load(SECTION_MAP.read_text())
     catalogs = section_cfg["catalogs"]
@@ -203,6 +216,7 @@ def build_dossier(verify_evidence: bool = True) -> dict:
             "evidence_kind": desc["kind"],
             "command": desc["command"],
             "passed": passed,
+            "satisfies_control": desc.get("satisfies_control", True),
         }
 
     sections_out = []
@@ -221,7 +235,7 @@ def build_dossier(verify_evidence: bool = True) -> dict:
             sec_controls.append(entry)
             if ev["command"]:
                 any_runnable = True
-            if ev["passed"] is True:
+            if evidence_satisfies_control(ev):
                 any_passed = True
 
         if not sec_controls:
