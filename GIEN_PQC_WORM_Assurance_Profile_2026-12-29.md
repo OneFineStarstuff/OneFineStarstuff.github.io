@@ -109,6 +109,7 @@ Every artifact states its actual mechanism and these assumptions; claims must no
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-29 | Initial PQC WORM assurance profile: implementation boundary for `pqc_worm_logger.py`, algorithm and hash conventions, key custody, canonical sealing and verification procedures, trust assumptions, and pilot application |
+| 0.2 | 2026-12-31 | Corrected logger inventory; distinguished local in-memory ML-DSA-65 test harness from target hybrid/WORM design; clarified non-implemented key custody, persistence and retention; updated algorithm standardisation states |
 
 *This is a fictional governance simulation with simulated data; all identifiers, digests and signatures are placeholders for a fictional GIEN planetary governance mesh and Omni-Sentinel stack.*
 
