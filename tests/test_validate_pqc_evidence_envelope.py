@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, ClassVar
 
 from scripts.validate_pqc_evidence_envelope import (
+    loads_json_no_duplicate_keys,
     validate_envelope_instance,
     validate_profile_registry,
     validate_pqc_evidence_package,
@@ -86,6 +87,10 @@ class TestPqcEvidenceEnvelopeSchema(unittest.TestCase):
         envelope["self_approval"] = True
 
         self.assertTrue(validate_envelope_instance(self.schema, envelope))
+
+    def test_rejects_duplicate_json_object_members(self) -> None:
+        with self.assertRaisesRegex(ValueError, "duplicate JSON object member"):
+            loads_json_no_duplicate_keys('{"protected":{"key_id":"a","key_id":"b"}}')
 
 
 class TestPqcSignatureProfileRegistry(unittest.TestCase):
