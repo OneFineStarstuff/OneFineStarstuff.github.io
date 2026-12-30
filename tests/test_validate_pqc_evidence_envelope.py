@@ -1,0 +1,118 @@
+"""Regression tests for the GIEN PQC signed-evidence envelope contract."""
+
+from __future__ import annotations
+
+import copy
+import json
+import unittest
+from pathlib import Path
+from typing import Any, ClassVar
+
+from scripts.validate_pqc_evidence_envelope import (
+    validate_envelope_instance,
+    validate_profile_registry,
+    validate_pqc_evidence_package,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+PQC_DIR = ROOT / "docs" / "pqc-assurance"
+
+
+class TestPqcEvidenceEnvelopePackage(unittest.TestCase):
+    def test_validates_the_design_only_package(self) -> None:
+        self.assertEqual(validate_pqc_evidence_package(ROOT), [])
+
+
+class TestPqcEvidenceEnvelopeSchema(unittest.TestCase):
+    schema: ClassVar[dict[str, Any]]
+    example: ClassVar[dict[str, Any]]
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.schema = json.loads(
+            (PQC_DIR / "GIEN_PQC_SIGNED_EVIDENCE_ENVELOPE.schema.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        cls.example = json.loads(
+            (
+                PQC_DIR
+                / "examples"
+                / "design_only_signed_evidence_envelope.json"
+            ).read_text(encoding="utf-8")
+        )
+
+    def test_accepts_the_explicit_design_only_fixture(self) -> None:
+        self.assertEqual(validate_envelope_instance(self.schema, self.example), [])
+
+    def test_rejects_a_malformed_sha384_payload_digest(self) -> None:
+        envelope = copy.deepcopy(self.example)
+        envelope["statement"]["payload"]["digest"]["value"] = "not-a-digest"
+
+        self.assertTrue(validate_envelope_instance(self.schema, envelope))
+
+    def test_rejects_ml_kem_as_a_signature_algorithm(self) -> None:
+        envelope = copy.deepcopy(self.example)
+        envelope["protected"]["signature_algorithm"] = "ML-KEM"
+        envelope["protected"]["parameter_set"] = "ML-KEM-768"
+
+        self.assertTrue(validate_envelope_instance(self.schema, envelope))
+
+    def test_rejects_a_signature_parameter_set_from_the_wrong_family(self) -> None:
+        envelope = copy.deepcopy(self.example)
+        envelope["protected"]["signature_algorithm"] = "ML-DSA"
+        envelope["protected"]["parameter_set"] = "SLH-DSA-SHA2-128s"
+
+        self.assertTrue(validate_envelope_instance(self.schema, envelope))
+
+    def test_design_only_envelope_must_not_contain_signature_bytes(self) -> None:
+        envelope = copy.deepcopy(self.example)
+        envelope["signature"] = {
+            "encoding": "base64url-no-padding",
+            "value": "c2ltdWxhdGVkLW5vdC1hLXNpZ25hdHVyZQ",
+        }
+
+        self.assertTrue(validate_envelope_instance(self.schema, envelope))
+
+    def test_signed_envelope_requires_a_signature_object(self) -> None:
+        envelope = copy.deepcopy(self.example)
+        envelope["envelope_state"] = "signed"
+        envelope["signature"] = None
+
+        self.assertTrue(validate_envelope_instance(self.schema, envelope))
+
+    def test_rejects_undeclared_top_level_fields(self) -> None:
+        envelope = copy.deepcopy(self.example)
+        envelope["self_approval"] = True
+
+        self.assertTrue(validate_envelope_instance(self.schema, envelope))
+
+
+class TestPqcSignatureProfileRegistry(unittest.TestCase):
+    def test_registry_and_schema_profiles_are_consistent(self) -> None:
+        schema = json.loads(
+            (PQC_DIR / "GIEN_PQC_SIGNED_EVIDENCE_ENVELOPE.schema.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        registry = json.loads(
+            (PQC_DIR / "GIEN_PQC_SIGNATURE_PROFILE_REGISTRY.json").read_text(
+                encoding="utf-8"
+            )
+        )
+
+        self.assertEqual(validate_profile_registry(registry, schema), [])
+
+    def test_registry_rejects_key_establishment_as_signature_use(self) -> None:
+        registry = json.loads(
+            (PQC_DIR / "GIEN_PQC_SIGNATURE_PROFILE_REGISTRY.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        registry["profiles"][0]["intended_use"] = "key_establishment"
+
+        self.assertTrue(validate_profile_registry(registry, {}))
+
+
+if __name__ == "__main__":
+    unittest.main()
