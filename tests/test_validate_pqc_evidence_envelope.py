@@ -12,9 +12,9 @@ from scripts.validate_pqc_evidence_envelope import (
     loads_json_no_duplicate_keys,
     validate_envelope_instance,
     validate_key_lifecycle_registry,
+    validate_pqc_evidence_package,
     validate_profile_registry,
     validate_signing_input_vector,
-    validate_pqc_evidence_package,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,11 +38,9 @@ class TestPqcEvidenceEnvelopeSchema(unittest.TestCase):
             )
         )
         cls.example = json.loads(
-            (
-                PQC_DIR
-                / "examples"
-                / "design_only_signed_evidence_envelope.json"
-            ).read_text(encoding="utf-8")
+            (PQC_DIR / "examples" / "design_only_signed_evidence_envelope.json").read_text(
+                encoding="utf-8"
+            )
         )
 
     def test_accepts_the_explicit_design_only_fixture(self) -> None:
@@ -95,14 +93,12 @@ class TestPqcEvidenceEnvelopeSchema(unittest.TestCase):
             loads_json_no_duplicate_keys('{"protected":{"key_id":"a","key_id":"b"}}')
 
 
-
-
 class TestPqcSigningInputVector(unittest.TestCase):
     def test_validates_reference_signing_input_vector(self) -> None:
         vector = json.loads(
-            (
-                PQC_DIR / "examples" / "signing_input_vector_v1.json"
-            ).read_text(encoding="utf-8")
+            (PQC_DIR / "examples" / "signing_input_vector_v1.json").read_text(
+                encoding="utf-8"
+            )
         )
 
         self.assertEqual(validate_signing_input_vector(vector), [])
@@ -121,9 +117,7 @@ class TestPqcSigningInputVector(unittest.TestCase):
 class TestPqcKeyLifecycleContract(unittest.TestCase):
     def setUp(self) -> None:
         self.schema = json.loads(
-            (
-                PQC_DIR / "GIEN_PQC_KEY_LIFECYCLE.schema.json"
-            ).read_text(encoding="utf-8")
+            (PQC_DIR / "GIEN_PQC_KEY_LIFECYCLE.schema.json").read_text(encoding="utf-8")
         )
         self.registry = json.loads(
             (
@@ -151,7 +145,6 @@ class TestPqcKeyLifecycleContract(unittest.TestCase):
         errors = validate_key_lifecycle_registry(registry, self.schema)
 
         self.assertTrue(errors)
-
 
     def _configured_registry(
         self, key_status: str = "planned", parameter_set: str = "ML-DSA-65"
@@ -198,9 +191,7 @@ class TestPqcKeyLifecycleContract(unittest.TestCase):
         return registry
 
     def test_rejects_parameter_set_from_the_wrong_algorithm_family(self) -> None:
-        registry = self._configured_registry(
-            parameter_set="SLH-DSA-SHA2-128s"
-        )
+        registry = self._configured_registry(parameter_set="SLH-DSA-SHA2-128s")
 
         errors = validate_key_lifecycle_registry(registry, self.schema)
 
@@ -238,7 +229,6 @@ class TestPqcSignatureProfileRegistry(unittest.TestCase):
         registry["profiles"][0]["intended_use"] = "key_establishment"
 
         self.assertTrue(validate_profile_registry(registry, {}))
-
 
     def test_registry_rejects_non_string_signature_algorithm(self) -> None:
         registry = json.loads(
