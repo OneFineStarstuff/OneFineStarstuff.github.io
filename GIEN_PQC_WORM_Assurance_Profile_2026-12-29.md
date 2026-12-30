@@ -3,7 +3,7 @@
 <abstract>Draft v0.2 defines a target sealing and verification profile for RSI assurance evidence and corrects the implementation inventory. The repository contains a legacy local HMAC demonstration and a separate in-memory ML-DSA-65 software test harness. Neither implements Kafka persistence, S3 Object Lock, hardware key custody, hybrid Ed25519 plus ML-DSA signatures, SLH-DSA root anchoring, ML-KEM transport, or a production Merkle-DAG. A branch-only correction now binds local retention metadata into the test harness's signed payload; until independently validated and merged, it is not a main-branch control. This is a fictional-programme specification, not a certification, legal opinion, or regulatory attestation.</abstract>
 <content>
 
-# GIEN PQC WORM Assurance Profile (Draft v0.1)
+# GIEN PQC WORM Assurance Profile (Draft v0.2)
 
 > **DRAFT — FICTIONAL PROGRAMME, WITH AN HONEST IMPLEMENTATION BOUNDARY.** This profile specifies a target assurance architecture. It separately inventories the legacy local HMAC demo and the in-memory ML-DSA-65 software test harness. Neither constitutes a deployed WORM service or an implemented hybrid PQC architecture. Nothing created by either local harness is production WORM, independently validated cryptographic evidence, or a regulatory attestation.
 
@@ -15,7 +15,7 @@
 | Version / status | 0.2 — DRAFT for engineering and supervisory review; not adopted |
 | Date | 2026-12-31 |
 | Governed by | `GIEN_RSI_Assurance_Specification_2026-12-29.md` (draft v0.1) Sections 3 and 5; `GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md` (draft v0.2) §5.3, §6.4 |
-| Companion standards | `GIEN_PQC_STANDARDS_ADDENDUM.md` (algorithm profiles, REAL-CITATION sections); `pqc_worm_logger.py` (simulation logger, honestly labelled) |
+| Companion standards | `GIEN_PQC_STANDARDS_ADDENDUM.md` (algorithm profiles, REAL-CITATION sections); `pqc_worm_logger.py` (legacy HMAC simulation); `governance_artifacts/kafka/pqc_worm_logger_v2.py` (local ML-DSA-65 software test harness) |
 | Related documents | Daily dossier chain sealing convention (frozen Merkle root chain-linked per window); `GIEN_RSI_Pilot_Pre_Registration_DRYRUN_L0_2026-12-28.md` §8 |
 | Work package | WP-215 (allocated at dispatch) |
 | Classification | Fictional GIEN / Omni-Sentinel governance programme draft; no compliance claim |
@@ -67,7 +67,7 @@ The following requirements are design targets. No active vkFMv3 rotation service
 
 The current repository harness generates ephemeral in-process key material for tests. It has no durable key registry or external identity. A public-key fingerprint printed by a local process is not proof of trusted identity, custody, or attestation.
 
-## 5. Sealing procedure (canonical)
+## 5. Target sealing procedure (not yet implemented)
 
 1. **Canonicalise.** Serialize the evidence record with deterministic content ordering (sorted keys, fixed encoding, UTC timestamps); record the canonicalisation version.
 2. **Digest.** Compute the SHA-384 digest of the canonical form.
@@ -77,7 +77,7 @@ The current repository harness generates ephemeral in-process key material for t
 6. **Commit to WORM.** Write the sealed batch to Object Lock storage in compliance mode with the retention period from the applicable privacy plan; the retention cannot be shortened.
 7. **Label and log.** Stamp `trust_label`, sealing-service attestation (PCR set), sealing service version, and the archive pointer into the record and the assurance claim's evidence pointer.
 
-## 6. Verification procedure
+## 6. Target verification procedure (not yet implemented)
 
 - **Record check:** recompute the SHA-384 digest of the canonical form and compare to the stored digest; any mismatch voids the record.
 - **Signature check:** verify all three signatures against the custody chain; verify the root countersignature.
