@@ -49,7 +49,7 @@ The example fixture MUST remain `design_only`, its `signature` MUST remain `null
 
 ## 4. Envelope structure
 
-The schema is [GIEN_PQC_SIGNED_EVIDENCE_ENVELOPE.schema.json](GIEN_PQC_SIGNED_EVIDENCE_ENVELOPE.schema.json). The candidate signature allowlist is [GIEN_PQC_SIGNATURE_PROFILE_REGISTRY.json](GIEN_PQC_SIGNATURE_PROFILE_REGISTRY.json).
+The schema is [GIEN_PQC_SIGNED_EVIDENCE_ENVELOPE.schema.json](GIEN_PQC_SIGNED_EVIDENCE_ENVELOPE.schema.json). The candidate signature allowlist is [GIEN_PQC_SIGNATURE_PROFILE_REGISTRY.json](GIEN_PQC_SIGNATURE_PROFILE_REGISTRY.json). The separate [key lifecycle schema](GIEN_PQC_KEY_LIFECYCLE.schema.json) defines future rotation, suspension, expiry, revocation, and destruction records.
 
 | Element | Function | What it does not prove |
 |---|---|---|
@@ -97,6 +97,8 @@ Where:
 - The algorithm and parameter set are inside the protected header, so they are covered by the signature. A verifier MUST NOT accept an algorithm or parameter-set substitution.
 
 The verifier MUST use the exact profile/version named in the envelope. It MUST NOT silently retry with alternate canonicalization, digest, algorithm, key, or legacy parsing rules.
+
+The repository includes a [deterministic signing-input composition vector](examples/signing_input_vector_v1.json). It pins the canonical protected header, canonical statement, concatenated preimage, and SHA-384 digest for one constrained fixture whose keys and strings are ASCII and whose numeric values are non-negative integers. The regression validator checks only this restricted composition vector; Python's JSON serializer in that test is not a general RFC 8785 implementation. The vector contains no private key or signature and is not a FIPS known-answer test.
 
 ## 6. Signature profile registry
 
