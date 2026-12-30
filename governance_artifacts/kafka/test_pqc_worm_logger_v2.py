@@ -36,6 +36,17 @@ def test_retention_is_compliance_worm():
     assert "retain_until" in batch.retention
 
 
+def test_retention_metadata_tampering_is_detected():
+    log = PQCWormLoggerV2(batch_size_threshold=2)
+    _fill(log, 2)
+    log._chain[0].retention["retain_until"] = "2000-01-01T00:00:00+00:00"
+
+    report = log.verify_chain()
+
+    assert report["status"] == "FAILED"
+    assert any("retention" in error.lower() for error in report["errors"])
+
+
 def test_tamper_entry_detected():
     log = PQCWormLoggerV2(batch_size_threshold=2)
     _fill(log, 4)
