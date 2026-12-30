@@ -1,9 +1,10 @@
 # Runnable Assurance — Sentinel v2.4 Governance Artifacts
 
-This directory upgrades the Sentinel v2.4 governance artifacts from *declarative*
-(schemas, prose controls, policy sketches) to **executable and verifiable**. Where
-the master reference documents assert that a control "holds," the artifacts here
-*prove* it with industry-standard tooling.
+This directory contains runnable checks for selected software and formal-model
+properties in the Sentinel v2.4 governance artifacts. A passing check demonstrates
+only the property exercised by that check in its stated test environment. It does
+not prove that a mapped organisational, hardware, cloud-storage, or production
+control is deployed or effective.
 
 > Scope note. These artifacts implement the standards-grounded core (OSCAL 1.1.2,
 > OPA/Rego, TLA+/TLC, Circom/Groth16, FIPS 203/204/205 references). AGI/ASI
@@ -11,6 +12,18 @@ the master reference documents assert that a control "holds," the artifacts here
 > regime fixtures (ICGC/GACP, GAIRA) remain tagged `feasibility-tier` C/D in the
 > OSCAL catalog and are not claimed as settled practice.
 
+> **PQC evidence boundary.** The current `governance_artifacts/kafka/pqc_worm_logger_v2.py`
+> creates an ephemeral in-process key, signs an in-memory batch, and verifies that
+> local record. It does not connect to Kafka or S3, enforce Object Lock, manage
+> durable keys, perform hybrid Ed25519 + ML-DSA signing, anchor with SLH-DSA, or
+> use ML-KEM for transport. Its retention metadata is descriptive and signed as
+> part of the local payload, but no storage service enforces it. Consequently,
+> a passing local test is not evidence that OSCAL control `cry-02` is satisfied.
+>
+> All checks in this suite are bounded software/model tests. Hardware attestation,
+> key custody, production identity, legal retention, organisational governance,
+> and applicable regulatory conformity require separate evidence and review.
+>
 ## One command
 
 ```bash
@@ -31,7 +44,7 @@ Runs all nineteen checks below and fails fast on any error.
 | 6 | Systemic-risk concentration bound (HHI) zk proof | Circom + Groth16 (snarkjs) | `cry-05` | Basel op-risk, systemic telemetry |
 | 7 | zk-SNARK relayer pipeline — proof → exported Solidity Groth16 verifier (compiles) → ABI calldata for on-chain `verifyProof` | snarkjs + solc 0.8.26 | `cry-05` | Basel op-risk, on-chain settlement |
 | 8 | SARA/ACR MoE routing stabilization invariants (entropy / load balance / drop) | Python simulator + pytest | `rte-01` | EU AI Act Art. 15 robustness, SR 11-7 |
-| 9 | PQC WORM audit log — real CRYSTALS-Dilithium (ML-DSA-65) signatures + tamper-evident hash chain + S3 Object Lock retention | Python (`dilithium-py`) + pytest | `cry-02` | DORA, EU AI Act Art. 12 logging |
+| 9 | Local in-memory ML-DSA-65 software-signature and SHA-256 hash-chain test harness; descriptive retention metadata only, with no Kafka/S3 persistence or Object Lock enforcement | Python (`dilithium-py`) + pytest | supporting test for `cry-02` only; does not satisfy the full hybrid/WORM catalog control | DORA and EU AI Act logging context only |
 | 10 | OmegaActual contract hardening — both contracts compile (0 warnings); 7 logic tests prove original exploitable & hardened blocks SEC-01..06 | solc 0.8.26 + pytest | `con-07` settlement | EU AI Act Art. 14, DORA |
 | 11 | Governance artifact schema validation | Python validator | manifest/schema integrity | OSCAL, evidence logging (EU AI Act Art. 12) |
 | 12 | OSCAL catalog conformance — every control's `tla-spec` / `rego-policy` / `circuit` / `simulator` prop resolves to a real in-repo artifact; every regime `#href` resolves to a back-matter anchor (no dangling references); `feasibility-tier ∈ {A,B,C,D}`; `freshness-sla` is a valid ISO-8601 duration (43 cross-reference checks, falsifiable) | Python (`oscal_conformance.py`) + pytest | all `con-*`, `cry-*`, `env-*`, `rte-*` | OSCAL 1.1.2 compliance-as-code integrity (EU AI Act Annex IV, NIST AI RMF, DORA, Basel, SR 11-7) |
