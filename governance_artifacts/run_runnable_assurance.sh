@@ -117,7 +117,7 @@ fi
 
 echo "[9/19] Local in-memory ML-DSA-65 signature/hash-chain harness (cry-02 supporting test only)"
 if python3 "$GA/kafka/pqc_worm_logger_v2.py" >/tmp/worm_out 2>&1 \
-   && grep -q "tampering detected" /tmp/worm_out; then
+   && grep -q "after retention tamper : FAILED" /tmp/worm_out; then
   pass "local ML-DSA-65 signature/hash checks pass; no Kafka/S3 WORM enforcement"
 else
   cat /tmp/worm_out; fail "local PQC test harness"
