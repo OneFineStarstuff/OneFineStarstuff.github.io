@@ -190,6 +190,23 @@ def evidence_satisfies_control(live_evidence: dict) -> bool:
     )
 
 
+def section_evidence_status(control_evidence: list[dict]) -> str:
+    """Require qualifying evidence for every mapped control before SATISFIED."""
+    if not control_evidence:
+        return "PENDING-EVIDENCE"
+
+    all_satisfied = all(
+        evidence_satisfies_control(item) for item in control_evidence
+    )
+    any_runnable = any(item.get("command") for item in control_evidence)
+
+    if all_satisfied:
+        return "SATISFIED"
+    if any_runnable:
+        return "PARTIAL"
+    return "PENDING-EVIDENCE"
+
+
 def build_dossier(verify_evidence: bool = True) -> dict:
     section_cfg = yaml.safe_load(SECTION_MAP.read_text())
     catalogs = section_cfg["catalogs"]
@@ -224,8 +241,7 @@ def build_dossier(verify_evidence: bool = True) -> dict:
     unknown = []
     for sec in section_cfg["sections"]:
         sec_controls = []
-        all_satisfied = True
-        any_runnable = False
+        section_evidence = []
         for cid in sec.get("controls", []):
             if cid not in controls:
                 unknown.append((sec["id"], cid))
@@ -234,19 +250,9 @@ def build_dossier(verify_evidence: bool = True) -> dict:
             entry = dict(controls[cid])
             entry["live_evidence"] = ev
             sec_controls.append(entry)
-            if ev["command"]:
-                any_runnable = True
-            if not evidence_satisfies_control(ev):
-                all_satisfied = False
+            section_evidence.append(ev)
 
-        if not sec_controls:
-            status = "PENDING-EVIDENCE"
-        elif all_satisfied:
-            status = "SATISFIED"
-        elif any_runnable:
-            status = "PARTIAL"  # at least one mapped control remains unverified
-        else:
-            status = "PENDING-EVIDENCE"  # only organisational evidence
+        status = section_evidence_status(section_evidence)
 
         sections_out.append({
             "id": sec["id"],
@@ -287,10 +293,12 @@ def build_dossier(verify_evidence: bool = True) -> dict:
                 "This dossier is auto-assembled only from OSCAL controls that "
                 "exist in the named catalogs (conformance verified: "
                 f"{conformance['failed']} failures) and from assurance checks "
-                "executed in this run. A section is marked SATISFIED only when a "
-                "mapped control's runnable check passed here. It is an assembly-"
-                "integrity artifact, NOT a conformity assessment, and does not "
-                "assert the institution is compliant with the EU AI Act."
+                "executed in this run. A section is marked SATISFIED only when "
+                "every mapped control has qualifying evidence that passed. A "
+                "passing subset is PARTIAL when any mapped requirement remains "
+                "unverified. It is an assembly-integrity artifact, NOT a "
+                "conformity assessment, and does not assert institutional "
+                "EU AI Act compliance."
             ),
             "sections": sections_out,
         }
