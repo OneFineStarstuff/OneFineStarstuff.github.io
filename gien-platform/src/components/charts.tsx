@@ -6,8 +6,8 @@ export function AttestationHeatmap({ nodes }: { nodes: AttestationNode[] }) {
   const size = 22;
   const rows = Math.ceil(nodes.length / cols);
   return (
-    <svg width={cols * size + 20} height={rows * size + 20} role="img" aria-label="Attestation heatmap">
-      <title>Attestation density heatmap (72 nodes)</title>
+    <svg width={cols * size + 20} height={rows * size + 20} role="img" aria-label="Simulated attestation fixture marker heatmap; not verified hardware status">
+      <title>SIMULATED attestation marker heatmap (72 fixture nodes)</title>
       {nodes.map((n, i) => {
         const x = (i % cols) * size + 10;
         const y = Math.floor(i / cols) * size + 10;
@@ -15,7 +15,7 @@ export function AttestationHeatmap({ nodes }: { nodes: AttestationNode[] }) {
         return (
           <g key={n.id}>
             <rect x={x} y={y} width={size - 3} height={size - 3} rx={3} fill={fill} opacity={n.valid ? 0.9 : 0.6}>
-              <title>{`${n.id} · ${n.region} · ${n.algorithm} · ${n.valid ? 'valid' : 'pending'}`}</title>
+              <title>{`${n.id} · ${n.region} · ${n.algorithm} · ${n.valid ? 'fixture marker: VALID' : 'fixture marker: PENDING'}`}</title>
             </rect>
           </g>
         );
@@ -30,23 +30,23 @@ export function MerkleChainVisualizer({ leaves = 8 }: { leaves?: number }) {
   const yLeaf = 90, yParents = 40, yRoot = 15;
   const parents = leaves / 2;
   const pStep = w / parents;
-  const rnd = (i: number) => `sha3-512:${(i * 131 + 7).toString(16).padStart(6, '0')}…`;
+  const fixtureLabel = (i: number) => `synthetic-node-placeholder-${String(i).padStart(3, '0')}`;
   return (
-    <svg viewBox={`0 0 ${w} 120`} className="w-full" role="img" aria-label="Merkle DAG">
-      <title>Merkle-DAG audit chain — 8 leaves, 4 parents, 1 root</title>
+    <svg viewBox={`0 0 ${w} 120`} className="w-full" role="img" aria-label="Illustrative binary hash-tree topology with synthetic placeholder labels; not cryptographic evidence">
+      <title>Illustrative binary tree topology — synthetic placeholders only</title>
       {Array.from({ length: leaves }).map((_, i) => (
         <g key={`l${i}`}>
-          <circle cx={i * step + step / 2} cy={yLeaf} r={8} fill="#3b82f6"><title>{rnd(i)}</title></circle>
+          <circle cx={i * step + step / 2} cy={yLeaf} r={8} fill="#3b82f6"><title>{fixtureLabel(i)}</title></circle>
           <line x1={i * step + step / 2} y1={yLeaf - 8} x2={Math.floor(i / 2) * pStep + pStep / 2} y2={yParents + 8} stroke="#94a3b8" strokeWidth={1} />
         </g>
       ))}
       {Array.from({ length: parents }).map((_, i) => (
         <g key={`p${i}`}>
-          <circle cx={i * pStep + pStep / 2} cy={yParents} r={8} fill="#0ea5e9"><title>{rnd(i + 100)}</title></circle>
+          <circle cx={i * pStep + pStep / 2} cy={yParents} r={8} fill="#0ea5e9"><title>{fixtureLabel(i + 100)}</title></circle>
           <line x1={i * pStep + pStep / 2} y1={yParents - 8} x2={w / 2} y2={yRoot + 8} stroke="#94a3b8" strokeWidth={1} />
         </g>
       ))}
-      <circle cx={w / 2} cy={yRoot} r={10} fill="#10b981"><title>Root: sha3-512:62af…d18c</title></circle>
+      <circle cx={w / 2} cy={yRoot} r={10} fill="#64748b"><title>Synthetic placeholder root; no content-derived hash was calculated</title></circle>
     </svg>
   );
 }
