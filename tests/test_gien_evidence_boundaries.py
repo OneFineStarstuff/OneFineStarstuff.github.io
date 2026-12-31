@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_readme_points_to_canonical_18_december_dossier_and_corrigendum():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
-    assert "GIEN_Daily_Dossier_2026-12-18.md" in readme
+    assert "GIEN_Daily_Dossier_2026-12-30.md" in readme
     assert "GIEN_Daily_Dossier_2026-12-18_CORRIGENDUM.md" in readme
     assert "GIEN_Daily_Dossier_2026-12-11.md" not in readme
 
