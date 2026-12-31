@@ -3,8 +3,8 @@
 | Field | Value |
 | --- | --- |
 | Document ID | OMNI-DRB-MON-001 |
-| Work package | WP-145 |
-| Edition | 1.1, 2026-12-06 |
+| Work package | WP-145, schedule note WP-200 |
+| Edition | 1.2, 2026-12-21 |
 | Status | NORMATIVE RUNBOOK, CLASS_1, PUBLIC-SIM |
 | Register of record | OMNI-REG-MON-001 (WP-137) |
 | Suite design | OMNI-DOC-SUITE-001 (WP-141) |
@@ -77,7 +77,8 @@ response:
 ### A-01 Daily supervisory dossier dispatcher
 
 - Detect: 09:15 UTC with no dossier PR and no file on main for
-  the window ending 09:00 UTC that day.
+  the window ending 09:00 UTC that day. As of WP-200 the two
+  enabled dispatchers fire at 09:00 UTC, not at 00:00 Asia/Yangon.
 - Steps:
   1. Check main for GIEN_Daily_Dossier_YYYY-MM-DD.md and the
      sealed root block.
@@ -124,7 +125,10 @@ response:
 - Steps:
   1. Classify workflow startup failure, workflow parse/validation
      failure, job execution failure and individual check failure.
-  2. For the 2026-12-05 main-head snapshot, Super Linter run
+  2. The 2026-12-05 main-head snapshot below is historical.
+     On 2026-12-21, gien-trust-gates run 50845635340 succeeded on
+     main commit 56d8aa9. Do not treat the old startup_failure as
+     the current defect. For that historical snapshot, Super Linter run
      47556172670 failed on Markdownlint and textlint; Sentinel
      Governance Gates run 47556172699 succeeded; gien-trust-gates
      run 47556173816 ended in startup_failure with no job records

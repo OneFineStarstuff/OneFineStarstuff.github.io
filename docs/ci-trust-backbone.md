@@ -48,6 +48,9 @@ scripts/validate_crosswalk.mjs.
 Acceptance: npm i -D yaml ajv, then node scripts/validate_crosswalk.mjs exits 0 on the valid
 crosswalk; CI runs it on every compliance/ change; GLOSSARY.md and CONSTITUTION.md are published
 at repository root and cited from the dossier footer sources.
+WP-181 (crosswalk v2): the crosswalk covers the full 18-regime operational catalog with a
+sealed-corpus provenance block (GIEN-DOSSIER-2026-348) and an if/then honesty rule requiring a
+fiction_note on every real: false regime; the validator acceptance is unchanged.
 
 ## Sequencing
 A1 + A5 first (immediate lint/a11y signal), A2 + A3 next (npm i -D @playwright/test), A4 + A6 as CI
