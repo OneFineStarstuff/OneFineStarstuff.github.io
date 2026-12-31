@@ -63,6 +63,8 @@ if [[ -n "$REPO_FILE" ]]; then
 fi
 
 build_payload() {
+  # GitHub rejects null values inside rule parameters (seen on code_coverage),
+  # and rejects rulesets carrying hundreds of Integration bypass actors.
   jq '{
     name: .name,
     target: .target,
@@ -72,8 +74,16 @@ build_payload() {
       .rules[]
       | select(.type != "required_deployments")
       | if .type == "pull_request" then .parameters.required_approving_review_count = 0 else . end
+      | if has("parameters") then .parameters |= with_entries(select(.value != null)) else . end
     ],
-    bypass_actors: [.bypass_actors[]? | {actor_id, actor_type, bypass_mode}]
+    bypass_actors: (
+      (.bypass_actors // []) as $all
+      | (if ($all | length) > 10
+         then [$all[] | select(.actor_type != "Integration")]
+         else $all
+         end)
+      | map({actor_id, actor_type, bypass_mode})
+    )
   }'
 }
 
@@ -126,6 +136,16 @@ while read -r repo id; do
   if gh api -X PUT "repos/$repo/rulesets/$id" --input "$payload" >"$OUT_DIR/${slug}-${id}.result.json" 2>"$OUT_DIR/${slug}-${id}.put.err"; then
     echo "  UPDATED (payload: $payload)"
     ok=$((ok + 1))
+  elif grep -q 'bypass actor limit' "$OUT_DIR/${slug}-${id}.put.err"; then
+    echo "  Bypass actor limit hit; retrying with bypass_actors=[]"
+    jq '.bypass_actors = []' "$payload" >"${payload%.json}.nobypass.json"
+    if gh api -X PUT "repos/$repo/rulesets/$id" --input "${payload%.json}.nobypass.json" >"$OUT_DIR/${slug}-${id}.result.json" 2>"$OUT_DIR/${slug}-${id}.put.err"; then
+      echo "  UPDATED with no bypass actors (${payload%.json}.nobypass.json)"
+      ok=$((ok + 1))
+    else
+      echo "  FAILED: $(head -c 300 "$OUT_DIR/${slug}-${id}.put.err")"
+      failed=$((failed + 1))
+    fi
   else
     echo "  FAILED: $(head -c 300 "$OUT_DIR/${slug}-${id}.put.err")"
     failed=$((failed + 1))
