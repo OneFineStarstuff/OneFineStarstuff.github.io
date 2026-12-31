@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "study_id": "RSI-STUDY-999999",
+  "claim_id": "C4",
+  "created_at": "2026-12-27T05:30:00Z",
+  "starting_snapshot": {
+    "artifact_id": "EXAMPLE-START-SNAPSHOT",
+    "sha384": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "base_model": {
+    "model_id": "EXAMPLE-FIXED-BASE-MODEL",
+    "version": "EXAMPLE-V1",
+    "sha384": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "evaluator": {
+    "evaluator_id": "EXAMPLE-INDEPENDENT-EVALUATOR",
+    "version": "EXAMPLE-V1",
+    "sha384": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "datasets": {
+    "selection": "EXAMPLE-SELECTION-SET",
+    "confirmatory": "EXAMPLE-CONFIRMATORY-SET"
+  },
+  "resource_budget": {
+    "input_tokens": 100000,
+    "output_tokens": 50000,
+    "accelerator_seconds": 3600,
+    "wall_time_seconds": 7200,
+    "tool_calls": 500,
+    "human_minutes": 30
+  },
+  "seeds": [
+    11,
+    23,
+    37
+  ],
+  "arms": {
+    "control": {
+      "improver_id": "EXAMPLE-IMPROVER-V1",
+      "artifact_sha384": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "treatment": {
+      "improver_id": "EXAMPLE-IMPROVER-V2",
+      "artifact_sha384": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    }
+  }
+}
