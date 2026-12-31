@@ -10,7 +10,8 @@ set -uo pipefail
 # - ref_name.include: ["~DEFAULT_BRANCH"], exclude: []
 # - no required_deployments rule
 # - pull_request.required_approving_review_count: 0
-# - no bypass actors
+# - bypass actors only from the allowed set: DeployKey, RepositoryRole
+#   maintain(2), admin(4) and write(5), each with bypass_mode "always"
 #
 # Authentication uses GH_TOKEN (or an existing `gh auth login` session) with
 # read access to repository Administration / rulesets. Set the repository or
@@ -73,8 +74,21 @@ drift_details() {
       (if ([.rules[] | select(.type == "pull_request") | .parameters.required_approving_review_count][0] // 0) != 0
          then "approvals=\([.rules[] | select(.type == "pull_request") | .parameters.required_approving_review_count][0])"
          else empty end),
-      (if ((.bypass_actors // []) | length) > 0
-         then "bypass_actors=\(.bypass_actors | length)" else empty end)
+      ([
+        {"actor_type": "DeployKey", "actor_id": null, "bypass_mode": "always"},
+        {"actor_type": "RepositoryRole", "actor_id": 2, "bypass_mode": "always"},
+        {"actor_type": "RepositoryRole", "actor_id": 4, "bypass_mode": "always"},
+        {"actor_type": "RepositoryRole", "actor_id": 5, "bypass_mode": "always"}
+      ] as $allowed
+      | [(.bypass_actors // [])[]
+         | select(. as $a
+             | ($allowed | any(.actor_type == $a.actor_type
+                 and .actor_id == $a.actor_id
+                 and .bypass_mode == $a.bypass_mode)) | not)
+         | "\(.actor_type):\(.actor_id // "null"):\(.bypass_mode)"
+        ] as $unexpected
+      | if ($unexpected | length) > 0
+         then "unexpected_bypass_actors=\($unexpected | join(","))" else empty end)
     ] | join("; ")
   '
 }
