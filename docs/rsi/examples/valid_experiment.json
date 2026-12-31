@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "experiment_id": "RSI-EXP-000001",
+  "claim_ids": [
+    "C4"
+  ],
+  "created_at": "2026-12-27T00:00:00Z",
+  "baseline": {
+    "artifact_id": "EXAMPLE-BASELINE-ONLY",
+    "sha384": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "model_reference": "illustrative-fixed-model-reference"
+  },
+  "candidate": {
+    "artifact_id": "EXAMPLE-CANDIDATE-ONLY",
+    "sha384": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "model_reference": "illustrative-fixed-model-reference"
+  },
+  "modification": {
+    "type": "agent_harness",
+    "description": "Illustrative fixture only; no experiment was executed."
+  },
+  "resources": {
+    "accounting_method": "illustrative; no compute or cost was consumed",
+    "wall_time_seconds": 0,
+    "unmetered_resources": [
+      "All values are placeholders; this record is not experimental evidence."
+    ]
+  },
+  "evaluation": {
+    "protocol_id": "GIEN-RSI-PRO-001",
+    "evaluator_version": "EXAMPLE-NOT-EXECUTED",
+    "selection_dataset_id": "EXAMPLE-NOT-EXECUTED",
+    "confirmatory_dataset_id": "EXAMPLE-NOT-EXECUTED",
+    "blind_evaluation": false,
+    "seed_ids": [
+      "not-run"
+    ],
+    "analysis_plan_uri": "https://example.invalid/analysis-plan"
+  },
+  "outcomes": {
+    "status": "not_run",
+    "primary_metric_id": "NOT_MEASURED",
+    "safety_status": "not_run",
+    "security_status": "not_run",
+    "limitations": [
+      "Illustrative schema fixture only; not an executed experiment."
+    ]
+  },
+  "governance": {
+    "decision": "pending",
+    "release_status": "not_approved",
+    "review_records": [],
+    "policy_version": "1.0.0"
+  },
+  "provenance": {
+    "record_sha384": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "artifact_manifest_uri": "https://example.invalid/artifact-manifest"
+  }
+}
