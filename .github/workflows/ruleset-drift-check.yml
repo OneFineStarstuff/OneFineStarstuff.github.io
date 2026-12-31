@@ -1,0 +1,53 @@
+name: ruleset-drift-check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"
+  push:
+    branches: [main]
+    paths:
+      - scripts/check_repo_rulesets.sh
+      - scripts/apply_repo_rulesets.sh
+      - .github/workflows/ruleset-drift-check.yml
+  pull_request:
+    paths:
+      - scripts/check_repo_rulesets.sh
+      - scripts/apply_repo_rulesets.sh
+      - .github/workflows/ruleset-drift-check.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ruleset-drift-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  drift-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.RULESET_AUDIT_TOKEN }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check for audit token
+        id: token
+        run: |
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "::warning::RULESET_AUDIT_TOKEN secret is not configured; skipping ruleset drift check."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check ruleset drift
+        if: steps.token.outputs.available == 'true'
+        run: bash scripts/check_repo_rulesets.sh
+      - name: Record skipped check
+        if: steps.token.outputs.available != 'true'
+        run: |
+          {
+            echo "## Ruleset drift check skipped"
+            echo ""
+            echo "The \`RULESET_AUDIT_TOKEN\` secret is not configured. Add a fine-grained PAT with **Administration: Read-only** access to the 14 OneFineStarstuff repositories as a repository or organization secret to enable this check."
+          } >> "$GITHUB_STEP_SUMMARY"
