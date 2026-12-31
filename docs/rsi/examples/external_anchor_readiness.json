@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_id": "GIEN-RSI-ANCHOR-READINESS-001",
+  "lifecycle_status": "design_only",
+  "provider_selection": "not_selected",
+  "identity_state": "not_configured",
+  "deployment_state": "not_deployed",
+  "anchor_state": "not_submitted",
+  "signing_state": "not_provisioned",
+  "trusted_time_state": "not_configured",
+  "retention_state": "not_configured",
+  "verification_state": "not_run",
+  "anchor_receipt": null,
+  "limitations": [
+    "provider_not_selected",
+    "identity_not_configured",
+    "deployment_not_deployed",
+    "anchor_not_submitted",
+    "signing_not_provisioned",
+    "trusted_time_not_configured",
+    "retention_not_configured",
+    "verification_not_run",
+    "no_anchor_receipt"
+  ]
+}
