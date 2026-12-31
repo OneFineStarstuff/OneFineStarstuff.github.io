@@ -30,7 +30,7 @@ const NAV = [
   { to: '/parity', label: 'Parity Dashboard', icon: BarChart3 },
   { to: '/frameworks', label: 'Global Frameworks', icon: Globe },
   { to: '/long-horizon', label: 'Long-Horizon Governance', icon: Gauge },
-  { to: '/export', label: 'Regulator Export', icon: FileText },
+  { to: '/export', label: 'Internal Simulation Export', icon: FileText },
   { to: '/walkthrough', label: 'App Walkthrough', icon: Users },
   { to: '/alerts', label: 'Alert History', icon: AlertTriangle },
 ];
@@ -115,14 +115,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </button>
           </div>
           <div className="px-4 py-1 text-[10px] font-mono bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-t border-amber-200 dark:border-amber-900">
-            FICTIONAL / SIMULATION — NOT REGULATORY ADVICE — All entities, indices, treaties and cryptographic artifacts are synthetic.
+            SIMULATED FIXTURES — NO LIVE TELEMETRY OR EVIDENCE VERIFIER CONNECTED — NOT REGULATORY ADVICE.
           </div>
         </header>
 
         <main className="flex-1 p-4 md:p-6">{children}</main>
 
         <footer className="px-4 py-3 text-xs text-slate-500 border-t border-slate-200 dark:border-slate-800">
-          Window: 2026-10-26T09:00:00Z · Role: {role} · Layer: {layer}
+          Data: SIMULATED fixture corpus · historical baseline 2026-10-26 · Role: {role} · Layer: {layer}
         </footer>
       </div>
 

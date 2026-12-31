@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   build:
-    name: npm install, build and dev-server smoke test
+    name: provenance tests, build and dev-server smoke test
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -33,12 +33,15 @@ jobs:
           node-version: '26'
       - name: Install dependencies (npm install)
         run: npm install --no-fund --no-audit
+      - name: Run provenance contract tests
+        run: npm test
       - name: Type-check and build (npm run build)
         run: npm run build
       - name: Dev server smoke test (npm run dev)
         run: |
           npm run dev -- --port 4173 --strictPort > /tmp/vite-dev.log 2>&1 &
           DEV_PID=$!
+          trap 'kill "$DEV_PID" 2>/dev/null || true' EXIT
           ok=0
           attempt=0
           while [ "$attempt" -lt 30 ]; do
@@ -50,7 +53,6 @@ jobs:
             fi
           done
           cat /tmp/vite-dev.log
-          kill $DEV_PID 2>/dev/null || true
           if [ "$ok" -ne 1 ]; then
             echo "vite dev server did not respond on http://localhost:4173"
             exit 1

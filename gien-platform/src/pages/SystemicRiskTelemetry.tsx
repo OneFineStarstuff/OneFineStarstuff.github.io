@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Page, Card, RiskGauge, Sparkline, StatusBadge, Disclosure, download, toCsv } from '../components/ui';
 import { riskIndices, severityFor } from '../data';
 import type { RiskIndex } from '../types';
+import { getProvenanceStatus } from '../lib/provenance.mjs';
 
 const omegaGar = [
   { id: 'CESI', label: 'CESI', value: 0.526, delta: '+0.001', note: 'Constitutional Entropy Stability Index' },
@@ -17,16 +18,17 @@ export default function SystemicRiskTelemetry() {
     const rows = riskIndices.map(r => ({
       id: r.id, value: r.value, delta: r.delta,
       severity: severityFor(r.value, r.thresholds), fictional: r.fictional,
+      provenance: getProvenanceStatus(r.provenance),
     }));
-    download('risk-indices-2026-10-27.csv', toCsv(rows), 'text/csv');
+    download('risk-indices-simulated-fixture.csv', toCsv(rows), 'text/csv');
   };
   const exportJson = () => {
-    const snapshot = { window: '2026-10-26T09:00:00Z → 2026-10-27T09:00:00Z', baseline: 'GIEN-DOSSIER-2026-300', merkle_root: '0x9c4e1b7d5a2f8c3e6b0d4a7f1c5e9b2d6a8c0f3e5b7d1a9c2e4f6b8d0a2c5e7f', indices: riskIndices.map(r => ({ id: r.id, value: r.value, delta: r.delta, severity: severityFor(r.value, r.thresholds), fictional: r.fictional })) };
-    download('risk-indices-snapshot.json', JSON.stringify(snapshot, null, 2), 'application/json');
+    const snapshot = { data_status: 'SIMULATED', fixture_baseline_date: '2026-10-26', source: 'bundled deterministic demonstration fixtures', indices: riskIndices.map(r => ({ id: r.id, value: r.value, delta: r.delta, severity: severityFor(r.value, r.thresholds), fictional: r.fictional, provenance: getProvenanceStatus(r.provenance) })) };
+    download('risk-indices-simulated-fixture.json', JSON.stringify(snapshot, null, 2), 'application/json');
   };
 
   return (
-    <Page title="Systemic Risk Telemetry" subtitle="24h window ending 2026-10-27 09:00 UTC · RED band transitions open a mandatory acknowledgement flow in enterprise mode">
+    <Page title="Systemic Risk Telemetry" subtitle="Bundled synthetic risk-index fixtures · historical baseline 2026-10-26 · not a current evaluation window">
       <div className="flex flex-wrap gap-2">
         <button onClick={exportCsv} className="px-3 py-1.5 text-sm rounded bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">Export CSV</button>
         <button onClick={exportJson} className="px-3 py-1.5 text-sm rounded border border-slate-300 dark:border-slate-700">Export JSON snapshot</button>
@@ -40,6 +42,7 @@ export default function SystemicRiskTelemetry() {
               <button key={r.id} onClick={() => setSelected(r)} className="text-left rounded-lg border border-slate-200 dark:border-slate-800 p-3 hover:border-sky-400 transition">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-sm">{r.label}</span>
+                  <span className="text-[9px] rounded border border-slate-300 px-1 text-slate-600 dark:border-slate-700 dark:text-slate-300">SIMULATED</span>
                   <StatusBadge status={sev} />
                 </div>
                 <RiskGauge value={r.value} thresholds={r.thresholds} label={r.label} />
@@ -76,7 +79,7 @@ export default function SystemicRiskTelemetry() {
       </Card>
 
       <Card title="Ω-GAR slow-frequency indices">
-        <p className="text-xs text-slate-500 mb-3">Long-horizon epoch 2035–2100+ telemetry — reviewed quarterly, rendered apart from the daily banding engine, never mixed into daily alerts.</p>
+        <p className="text-xs text-slate-500 mb-3">SIMULATED fixture values for a fictional 2035–2100+ design horizon. They are not observed measurements and are not mixed into live alerts.</p>
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
           {omegaGar.map(o => (
             <div key={o.id} className="rounded-lg border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/30 p-3">
@@ -100,9 +103,9 @@ export default function SystemicRiskTelemetry() {
                 </div>
               )}
               <div className="rounded border border-slate-200 dark:border-slate-800 p-3 mt-3">
-                <div className="text-xs uppercase text-slate-500 mb-1">Sealed evidence — STLM-2026-300</div>
-                <div className="text-sm">Quote age: 7 h (window maximum) · evidence-quote floor: 24 h</div>
-                <div className="text-xs text-slate-500 mt-1">Every index value binds to its sealed quote; band transitions emit sealed audit events and feed AlertHistory.</div>
+                <div className="text-xs uppercase text-slate-500 mb-1">Fixture provenance</div>
+                <div className="text-sm font-semibold">SIMULATED — not live-verified</div>
+                <div className="text-xs text-slate-500 mt-1">Values and trend series are generated from bundled deterministic fixtures. No telemetry endpoint, source quote, or independent evidence verifier is connected.</div>
               </div>
             </div>
             <div className="space-y-3">
@@ -113,8 +116,8 @@ export default function SystemicRiskTelemetry() {
               </Disclosure>
               <Disclosure min="crypto">
                 <div className="rounded border border-slate-200 dark:border-slate-800 p-3">
-                  <div className="text-xs uppercase text-slate-500 mb-1">Sealing evidence</div>
-                  <div className="text-xs font-mono break-all">Merkle leaf proof against dossier-300 root 0x9c4e1b7d5a2f8c3e6b0d4a7f1c5e9b2d6a8c0f3e5b7d1a9c2e4f6b8d0a2c5e7f</div>
+                  <div className="text-xs uppercase text-slate-500 mb-1">Cryptographic evidence status</div>
+                  <div className="text-xs">No production Merkle proof or independently verified evidence record is connected to these fixtures.</div>
                 </div>
               </Disclosure>
             </div>
