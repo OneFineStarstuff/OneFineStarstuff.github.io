@@ -11,7 +11,7 @@ on:
       - 'requirements-governance-checks.txt'
       - '.github/workflows/rsi-artifact-validation.yml'
   push:
-    branches: [ main ]
+    branches: [main]
     paths:
       - 'docs/rsi/**'
       - 'scripts/validate_rsi_package.py'
