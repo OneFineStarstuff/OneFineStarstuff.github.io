@@ -1,0 +1,31 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "registry_id": "RSI-REGISTRY-20261227",
+    "sequence": 1,
+    "record_id": "RSI-EVIDENCE-000001",
+    "record_type": "study_registration",
+    "created_at": "2026-12-27T06:00:00Z",
+    "study_id": "RSI-STUDY-000001",
+    "actor": {
+      "principal_id": "governance-01",
+      "role": "governance_service"
+    },
+    "parent_record_ids": [],
+    "artifacts": [
+      {
+        "artifact_id": "RSI-PLAN-0123456789ABCDEF",
+        "sha384": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "relationship": "study_plan"
+      }
+    ],
+    "payload": {
+      "plan_id": "RSI-PLAN-0123456789ABCDEF",
+      "plan_digest_sha384": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "registration_status": "illustrative_only"
+    },
+    "payload_sha384": "b54448e74503a7866fda3b5c6dc825bcff391862c98b5e6130044f0021d23db1b7b52bddd3653d13fe2dca240f75d82b",
+    "previous_record_sha384": null,
+    "record_sha384": "d03932447634d3412ae4dbbf557f05be220f452d364d10e4182f9f6b71472bb633da19775b6e338cd41670ecb5a3cdb6"
+  }
+]

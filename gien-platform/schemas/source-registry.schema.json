@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GIEN Source Registry",
+  "description": "Connector configuration metadata only. A configured or connected state does not authenticate a source, establish a lawful basis, verify evidence, or prove ingestion is running.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "strategyStatus",
+    "connectorStatus",
+    "ingestionEnabled",
+    "sourceSystemId",
+    "endpointReference",
+    "credentialReference",
+    "healthCheckAt",
+    "lastSuccessfulSyncAt",
+    "reason"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "strategyStatus": {
+      "type": "string",
+      "enum": ["NOT_SELECTED", "SELECTED"]
+    },
+    "connectorStatus": {
+      "type": "string",
+      "enum": ["NOT_CONFIGURED", "CONFIGURED", "CONNECTED"]
+    },
+    "ingestionEnabled": { "type": "boolean" },
+    "sourceSystemId": {
+      "anyOf": [
+        { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$" },
+        { "type": "null" }
+      ]
+    },
+    "endpointReference": {
+      "description": "HTTPS endpoint without embedded username, password, query string, or fragment. Runtime validation must also reject userinfo.",
+      "anyOf": [
+        { "type": "string", "format": "uri", "pattern": "^https://[^?#]+$" },
+        { "type": "null" }
+      ]
+    },
+    "credentialReference": {
+      "description": "Opaque secret-manager reference, never a raw credential or token.",
+      "anyOf": [
+        { "type": "string", "pattern": "^secret://[A-Za-z0-9._/-]{2,160}$" },
+        { "type": "null" }
+      ]
+    },
+    "healthCheckAt": {
+      "anyOf": [
+        { "type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$" },
+        { "type": "null" }
+      ]
+    },
+    "lastSuccessfulSyncAt": {
+      "anyOf": [
+        { "type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$" },
+        { "type": "null" }
+      ]
+    },
+    "reason": { "type": "string", "minLength": 1 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "strategyStatus": { "const": "NOT_SELECTED" } } },
+      "then": {
+        "properties": {
+          "connectorStatus": { "const": "NOT_CONFIGURED" },
+          "ingestionEnabled": { "const": false },
+          "sourceSystemId": { "type": "null" },
+          "endpointReference": { "type": "null" },
+          "credentialReference": { "type": "null" },
+          "healthCheckAt": { "type": "null" },
+          "lastSuccessfulSyncAt": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "strategyStatus": { "const": "SELECTED" } } },
+      "then": {
+        "properties": {
+          "sourceSystemId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$" }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "connectorStatus": { "const": "NOT_CONFIGURED" } } },
+            "then": {
+              "properties": {
+                "ingestionEnabled": { "const": false },
+                "endpointReference": { "type": "null" },
+                "credentialReference": { "type": "null" },
+                "healthCheckAt": { "type": "null" },
+                "lastSuccessfulSyncAt": { "type": "null" }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "connectorStatus": { "enum": ["CONFIGURED", "CONNECTED"] } } },
+            "then": {
+              "properties": {
+                "endpointReference": { "type": "string", "format": "uri", "pattern": "^https://[^?#]+$" },
+                "credentialReference": { "type": "string", "pattern": "^secret://[A-Za-z0-9._/-]{2,160}$" }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "connectorStatus": { "const": "CONFIGURED" } } },
+            "then": {
+              "properties": {
+                "ingestionEnabled": { "const": false },
+                "healthCheckAt": { "type": "null" },
+                "lastSuccessfulSyncAt": { "type": "null" }
+              }
+            }
+          },
+          {
+            "if": { "properties": { "connectorStatus": { "const": "CONNECTED" } } },
+            "then": {
+              "properties": {
+                "healthCheckAt": { "type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$" },
+                "lastSuccessfulSyncAt": { "type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$" }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "default": {
+    "schemaVersion": "1.0.0",
+    "strategyStatus": "NOT_SELECTED",
+    "connectorStatus": "NOT_CONFIGURED",
+    "ingestionEnabled": false,
+    "sourceSystemId": null,
+    "endpointReference": null,
+    "credentialReference": null,
+    "healthCheckAt": null,
+    "lastSuccessfulSyncAt": null,
+    "reason": "Source strategy has not been selected; no connector, telemetry backend, or ingestion job is configured."
+  }
+}
