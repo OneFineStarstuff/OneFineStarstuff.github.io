@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gien.example/schemas/rsi-evidence-registry.schema.json",
+  "title": "GIEN RSI Evidence Registry Record",
+  "description": "Proposed hash-chained evidence record for the fictional GIEN RSI research demonstrator. The schema URI is illustrative and not a live endpoint.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "registry_id",
+    "sequence",
+    "record_id",
+    "record_type",
+    "created_at",
+    "study_id",
+    "actor",
+    "parent_record_ids",
+    "artifacts",
+    "payload",
+    "payload_sha384",
+    "previous_record_sha384",
+    "record_sha384"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "registry_id": {
+      "type": "string",
+      "pattern": "^RSI-REGISTRY-[A-Z0-9-]{6,}$"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^RSI-EVIDENCE-[0-9]{6,}$"
+    },
+    "record_type": {
+      "type": "string",
+      "enum": [
+        "study_registration",
+        "artifact_lineage",
+        "run_accounting",
+        "independent_evaluation",
+        "deviation",
+        "promotion_decision"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "study_id": {
+      "type": "string",
+      "pattern": "^RSI-STUDY-[A-Z0-9-]{6,}$"
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "principal_id",
+        "role"
+      ],
+      "properties": {
+        "principal_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "research_agent",
+            "experiment_runner",
+            "independent_evaluator",
+            "data_steward",
+            "governance_service",
+            "human_release_authority"
+          ]
+        }
+      }
+    },
+    "parent_record_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "sha384",
+          "relationship"
+        ],
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha384": {
+            "$ref": "#/$defs/sha384"
+          },
+          "relationship": {
+            "type": "string",
+            "enum": [
+              "study_plan",
+              "parent",
+              "candidate",
+              "base_model",
+              "evaluator",
+              "dataset",
+              "report",
+              "environment",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    "payload": {
+      "type": "object"
+    },
+    "payload_sha384": {
+      "$ref": "#/$defs/sha384"
+    },
+    "previous_record_sha384": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/sha384"
+        }
+      ]
+    },
+    "record_sha384": {
+      "$ref": "#/$defs/sha384"
+    }
+  },
+  "$defs": {
+    "sha384": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{96}$"
+    }
+  }
+}

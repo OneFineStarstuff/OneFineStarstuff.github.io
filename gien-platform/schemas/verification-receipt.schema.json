@@ -1,0 +1,323 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gien:schema:verification-receipt:1.0.0",
+  "title": "GIEN Backend Verification Receipt",
+  "description": "A signed, immutable backend assertion bound to one exact evidence-envelope revision and digest. This schema describes receipt shape only: it does not verify signatures by itself, establish signer trust, enforce nonce consumption, authorize processing, or persist evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "receiptId",
+    "issuer",
+    "audience",
+    "issuedAt",
+    "expiresAt",
+    "requestBinding",
+    "evidenceBinding",
+    "verification",
+    "signature"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "receiptId": {
+      "type": "string",
+      "pattern": "^vrc_[a-z0-9][a-z0-9._-]{2,127}$"
+    },
+    "issuer": {
+      "$ref": "#/$defs/issuer"
+    },
+    "audience": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$"
+      }
+    },
+    "issuedAt": {
+      "$ref": "#/$defs/utcTimestamp"
+    },
+    "expiresAt": {
+      "$ref": "#/$defs/utcTimestamp"
+    },
+    "requestBinding": {
+      "$ref": "#/$defs/requestBinding"
+    },
+    "evidenceBinding": {
+      "$ref": "#/$defs/evidenceBinding"
+    },
+    "verification": {
+      "$ref": "#/$defs/verification"
+    },
+    "signature": {
+      "$ref": "#/$defs/signature"
+    }
+  },
+  "$defs": {
+    "utcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+      "description": "Canonical UTC timestamp with exactly millisecond precision."
+    },
+    "issuer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "serviceId",
+        "trustDomain"
+      ],
+      "properties": {
+        "serviceId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$"
+        },
+        "trustDomain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    },
+    "requestBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requestId",
+        "nonce"
+      ],
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "pattern": "^vrq_[a-z0-9][a-z0-9._-]{2,127}$"
+        },
+        "nonce": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        }
+      },
+      "description": "One-time challenge issued by the verification service and consumed atomically."
+    },
+    "evidenceBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidenceId",
+        "sourceSystemId",
+        "sourceRecordId",
+        "sourceRevision",
+        "digestAlgorithm",
+        "digestValue"
+      ],
+      "properties": {
+        "evidenceId": {
+          "type": "string",
+          "pattern": "^evd_[a-z0-9][a-z0-9._-]{2,127}$"
+        },
+        "sourceSystemId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+        },
+        "sourceRecordId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "sourceRevision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "digestAlgorithm": {
+          "type": "string",
+          "enum": [
+            "SHA-256",
+            "SHA-384"
+          ]
+        },
+        "digestValue": {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{64}|[a-f0-9]{96})$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "digestAlgorithm": {
+                "const": "SHA-256"
+              }
+            },
+            "required": [
+              "digestAlgorithm"
+            ]
+          },
+          "then": {
+            "properties": {
+              "digestValue": {
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "digestAlgorithm": {
+                "const": "SHA-384"
+              }
+            },
+            "required": [
+              "digestAlgorithm"
+            ]
+          },
+          "then": {
+            "properties": {
+              "digestValue": {
+                "pattern": "^[a-f0-9]{96}$"
+              }
+            }
+          }
+        }
+      ],
+      "description": "Must exactly match the immutable evidence-envelope ID, source record revision, digest algorithm, and digest value."
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome",
+        "policyId",
+        "policyVersion",
+        "evaluatedAt",
+        "checks"
+      ],
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "REJECTED",
+            "INDETERMINATE"
+          ]
+        },
+        "policyId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$"
+        },
+        "policyVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "evaluatedAt": {
+          "$ref": "#/$defs/utcTimestamp"
+        },
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "checkId",
+              "result",
+              "checkedAt"
+            ],
+            "properties": {
+              "checkId": {
+                "type": "string",
+                "enum": [
+                  "SOURCE_AUTHORITY",
+                  "SOURCE_PERMISSION",
+                  "CONTENT_DIGEST",
+                  "SOURCE_SIGNATURE",
+                  "MALWARE_SCAN",
+                  "PRIVACY_SCAN",
+                  "RETENTION_POLICY",
+                  "LINEAGE"
+                ]
+              },
+              "result": {
+                "type": "string",
+                "enum": [
+                  "PASS",
+                  "FAIL",
+                  "NOT_RUN",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "checkedAt": {
+                "$ref": "#/$defs/utcTimestamp"
+              },
+              "reasonCode": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$"
+              }
+            }
+          },
+          "description": "Policy-evaluated checks; duplicate check IDs and missing required checks must be rejected by the verifier."
+        }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "payloadCanonicalization",
+        "protectedHeader",
+        "signatureValue"
+      ],
+      "$comment": "The deployment policy must allow-list asymmetric signature algorithms and trusted signing keys; this schema does not verify the signature.",
+      "properties": {
+        "format": {
+          "const": "JWS_COMPACT"
+        },
+        "payloadCanonicalization": {
+          "const": "RFC8785_JCS"
+        },
+        "protectedHeader": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "alg",
+            "kid",
+            "typ"
+          ],
+          "properties": {
+            "alg": {
+              "type": "string",
+              "enum": [
+                "EdDSA",
+                "ES256",
+                "PS256"
+              ]
+            },
+            "kid": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "typ": {
+              "const": "GIEN-Verification-Receipt+JSON"
+            }
+          }
+        },
+        "signatureValue": {
+          "type": "string",
+          "minLength": 40,
+          "maxLength": 2048,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        }
+      }
+    }
+  }
+}

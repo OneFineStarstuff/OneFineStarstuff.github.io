@@ -66,6 +66,11 @@
       "path": "docs/reports/SENTINEL_AI_GOVERNANCE_PLATFORM_MASTER_BLUEPRINT_2026_2035.md",
       "audience": "multi-audience",
       "required": true
+    },
+    {
+      "path": "docs/reports/SENTINEL_AI_GOVERNANCE_PLATFORM_MASTER_BLUEPRINT_2026_2035_EDITION_2.md",
+      "audience": "multi-audience",
+      "required": true
     }
   ]
 }
