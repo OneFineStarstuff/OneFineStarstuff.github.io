@@ -1,11 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "gien-crosswalk.schema.json",
-  "title": "GIEN compliance crosswalk (B7, WP-114)",
+  "title": "GIEN compliance crosswalk (B7, WP-114; v2 WP-181)",
   "type": "object",
   "required": [
     "version",
     "catalog_rev",
+    "provenance",
     "regimes"
   ],
   "additionalProperties": false,
@@ -17,6 +18,33 @@
     "catalog_rev": {
       "type": "string",
       "pattern": "^[0-9]+$"
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "sealed_dossier",
+        "sealed_merkle_root",
+        "verification"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sealed_dossier": {
+          "type": "string",
+          "pattern": "^GIEN-DOSSIER-[0-9]{4}-[0-9]{3}$"
+        },
+        "sealed_merkle_root": {
+          "type": "string",
+          "pattern": "^0x[0-9a-f]{64}$"
+        },
+        "verification": {
+          "type": "string",
+          "minLength": 20
+        },
+        "updated": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      }
     },
     "regimes": {
       "type": "array",
@@ -30,6 +58,27 @@
           "controls"
         ],
         "additionalProperties": false,
+        "if": {
+          "properties": {
+            "real": {
+              "const": false
+            }
+          },
+          "required": [
+            "real"
+          ]
+        },
+        "then": {
+          "required": [
+            "fiction_note"
+          ],
+          "properties": {
+            "fiction_note": {
+              "type": "string",
+              "minLength": 3
+            }
+          }
+        },
         "properties": {
           "id": {
             "type": "string",
@@ -41,6 +90,12 @@
           },
           "real": {
             "type": "boolean"
+          },
+          "fiction_note": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "controls": {
             "type": "array",
@@ -79,12 +134,6 @@
                 }
               }
             }
-          },
-          "fiction_note": {
-            "type": [
-              "string",
-              "null"
-            ]
           }
         }
       }
