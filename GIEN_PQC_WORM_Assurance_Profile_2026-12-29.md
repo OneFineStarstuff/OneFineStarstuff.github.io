@@ -1,21 +1,21 @@
 <!-- markdownlint-disable MD013 MD033 MD041 -->
 <title>GIEN PQC WORM Assurance Profile — Draft v0.1 (2026-12-29)</title>
-<abstract>Sealing and anchoring profile for RSI assurance evidence under the GIEN RSI Assurance Specification (draft v0.1). It fixes the algorithm trio and hash conventions for evidence sealing (ML-DSA-87 per FIPS 204, Falcon-1024, SLH-DSA per FIPS 205, SHA-384 digests, 64-hex Merkle roots, 96-hex signature placeholders), defines the canonical sealing and verification procedures, states the key-custody and rotation model, and — in line with the repository's evidence-honesty conventions — draws an explicit line between the current local simulation logger `pqc_worm_logger.py` (demo HMAC-SHA512, no cloud lock, no real signatures) and the production requirements (S3 Object Lock in compliance mode, FIPS-validated modules, real PQC signatures, a true Merkle-DAG). It is a fictional-programme specification for expert review: not a certification, not legal advice, and its simulated values are not cryptographic evidence.</abstract>
+<abstract>Sealing and anchoring profile for RSI assurance evidence under the GIEN RSI Assurance Specification (draft v0.1). It fixes the algorithm trio and hash conventions for evidence sealing (ML-DSA-87 per FIPS 204, Falcon-1024, SLH-DSA per FIPS 205, SHA-384 digests, 96-hex Merkle roots (legacy dossier display uses 64 hex), 96-hex signature placeholders), defines the canonical sealing and verification procedures, states the key-custody and rotation model, and, in line with the repository's evidence-honesty conventions, draws an explicit line between the current local simulation logger `pqc_worm_logger.py` (demo HMAC-SHA512, no cloud lock, no real signatures) and the production requirements (S3 Object Lock in compliance mode, FIPS-validated modules, real PQC signatures, a true Merkle-DAG). It is a fictional-programme specification for expert review: not a certification, not legal advice, and its simulated values are not cryptographic evidence.</abstract>
 <content>
 
 # GIEN PQC WORM Assurance Profile (Draft v0.1)
 
-> **DRAFT — FICTIONAL PROGRAMME, WITH AN HONEST IMPLEMENTATION BOUNDARY.** This profile specifies how RSI assurance evidence is sealed. The only logger that exists in this repository today is a clearly labelled local simulation; Section 2 states exactly what it does and does not do. Nothing sealed by it is production WORM, FIPS-validated cryptography, or regulatory evidence.
+> **DRAFT: FICTIONAL PROGRAMME, WITH AN HONEST IMPLEMENTATION BOUNDARY.** This profile specifies how RSI assurance evidence is sealed. The only logger that exists in this repository today is a clearly labelled local simulation; Section 2 states exactly what it does and does not do. Nothing sealed by it is production WORM, FIPS-validated cryptography, or regulatory evidence.
 
 ## 1. Document control
 
 | Field | Value |
 |---|---|
 | Document ID | GIEN-PQC-WORM-ASSURANCE-PROFILE-2026-12-29 |
-| Version / status | 0.1 — DRAFT for expert and supervisory review; not adopted |
+| Version / status | 0.1 - DRAFT for expert and supervisory review; not adopted |
 | Date | 2026-12-29 |
 | Governed by | `GIEN_RSI_Assurance_Specification_2026-12-29.md` (draft v0.1) Sections 3 and 5; `GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md` (draft v0.2) §5.3, §6.4 |
-| Companion standards | `GIEN_PQC_STANDARDS_ADDENDUM.md` (algorithm profiles, REAL-CITATION sections); `pqc_worm_logger.py` (simulation logger, honestly labelled) |
+| Companion standards | `GIEN_PQC_STANDARDS_ADDENDUM.md` (algorithm profiles, REAL-CITATION sections); `pqc_worm_logger.py` (simulation logger, honestly labelled); `GIEN-PQC-ASSURE-001` (`docs/specifications/GIEN_POST_QUANTUM_CRYPTOGRAPHIC_ASSURANCE_SPEC.md`, PR #431); `GIEN-RSI-CRYPTO-BIND-001` (`docs/specifications/GIEN_RSI_CRYPTOGRAPHIC_ASSURANCE_BINDING_SPEC.md`, PR #431) |
 | Related documents | Daily dossier chain sealing convention (frozen Merkle root chain-linked per window); `GIEN_RSI_Pilot_Pre_Registration_DRYRUN_L0_2026-12-28.md` §8 |
 | Work package | WP-215 (allocated at dispatch) |
 | Classification | Fictional GIEN / Omni-Sentinel governance programme draft; no compliance claim |
@@ -40,7 +40,7 @@ No upgrade of the simulation to the production column may be claimed in any arti
 | High-throughput signature | Falcon-1024 | NIST-selected; standardisation in progress | Compact signatures for high-volume sealing; use gated on final standard publication |
 | Backstop signature | SLH-DSA-SHA2-256s | FIPS 205 (published) | Hash-based, most conservative assumptions; applied to roots and to Falcon-anchored batches |
 | Record digest | SHA-384 | FIPS 180-4 | Digest of the canonicalised record or artifact |
-| Window root | SHA-384-based Merkle-DAG root, rendered as `0x` + 64 hex | Convention of the dossier chain | One frozen root per evaluation window; roots chain-link to the prior root |
+| Window root | SHA-384-based Merkle-DAG root, rendered as `0x` + 96 hex (legacy dossier display uses 64 hex) | Convention of the dossier chain | One frozen root per evaluation window; roots chain-link to the prior root |
 | Signature field | `0x` + 96 hex | Dossier-chain placeholder convention | In simulation artifacts this is a placeholder, never a real signature |
 
 Rationale for the trio: ML-DSA-87 for margin, Falcon-1024 for size-constrained high-throughput sealing, SLH-DSA as a hash-based fallback whose security reduces to well-studied assumptions. The addendum's size-growth warnings (handshakes, certificate chains, log records) apply to the production design.
@@ -87,7 +87,7 @@ Every artifact states its actual mechanism and these assumptions; claims must no
 
 - Campaign registrations, run manifests, harness digests, provenance-ledger audits, red-team reports and external-assurance reports are sealed per Sections 5–6 before their assurance claims (A1/A2/A3) are entered in the evidence readiness register.
 - The dry-run registration `PREREG-DRYRUN-P0-L0-001` and its changelog header used the simulation-tier conventions; production campaigns re-seal under this profile with `trust_label = production-sealed` only after Section 2's production column is implemented.
-- The daily dossier chain's sealing convention (frozen 64-hex root chain-linked per window, 26 artefacts, SHA-384 across the trio) is the reference pattern for window roots.
+- The daily dossier chain's sealing convention (frozen 96-hex SHA-384 root (legacy dossier display uses 64 hex) chain-linked per window, 26 artefacts, SHA-384 across the trio) is the reference pattern for window roots.
 
 ## 9. Version history
 
