@@ -18,6 +18,7 @@ Wakes the dormant WP-114 backbone scripts into enforceable CI gates. The plan of
 
 - The OPA pin file and any gate threshold change require a PR with TWO approvals (engineering quorum).
 - The workflow_dispatch pin job verifies the proposed checksum against the official OPA download and approves nothing itself; humans approve the PR.
+- WP-185: the pin-fill quorum ticket (lever L-Q2027-Q1-01) is docs/OPA_PIN_FILL_QUORUM_TICKET.md; scripts/opa-pinned.sha256 stays fail-closed (version= / sha256= empty) until the quorum PR lands.
 - Action references in workflows are pinned to immutable SHAs. Floating tags are rejected by the organization policy before a job starts.
 - WP-163 pins gien-trust-gates, runnable-assurance, and opa-pin-proposal. Checkout and setup-node reuse the SHAs already used on main. setup-python v5.6.0 and setup-java v4.7.1 are pinned to their release commits.
 - The reproducible-build gate hashes two Vite outputs of webapp in one job. There is no root package. Same-run equality is not a cross-machine attestation.
