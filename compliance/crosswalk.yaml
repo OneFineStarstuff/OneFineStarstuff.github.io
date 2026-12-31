@@ -1,36 +1,205 @@
-# GIEN compliance crosswalk skeleton (B7, WP-114).
+# GIEN compliance crosswalk v2 (B7, WP-114; v2 WP-181).
 # Validated by schemas/crosswalk.schema.json via scripts/validate_crosswalk.mjs.
-# Fictional governance simulation scaffold: entries are illustrative.
-version: 0.1.0
+# Fictional governance simulation scaffold: entries are illustrative placeholders.
+# v2 (WP-181): full 18-regime operational catalog aligned with webapp/src/data/regimes.ts,
+# a sealed-corpus provenance block, and an honesty rule requiring a fiction_note on
+# every real: false regime. Real standards keep their real-world names; fictional
+# instruments are labeled real: false.
+version: '2.0.0'
 catalog_rev: '1165'
+provenance:
+  sealed_dossier: 'GIEN-DOSSIER-2026-348'
+  sealed_merkle_root: '0x08bf1cc28a840eedeb6e3fec5bde5ae3ef1aa964b91407ec9ee33d083429f970'
+  verification: 'Fictional governance simulation: crosswalk entries are illustrative placeholders verified against the sealed dossier corpus, not live telemetry.'
+  updated: '2026-12-14'
 regimes:
   - id: eu-ai-act
-    name: EU AI Act
+    name: 'EU AI Act (Arts. 15/17/22/35/51, Annex IV; Digital Omnibus (EU) 2026/1744 deferral tracking)'
     real: true
     fiction_note: null
     controls:
       - id: EUAI-01
-        title: Technical documentation (Annex IV)
+        title: 'Technical documentation (Annex IV)'
         oscal: oscal-ccd-11.1
         opa: enforced
         evidence: artefact-digest-required
+      - id: EUAI-02
+        title: 'Digital Omnibus (EU) 2026/1744 deferral tracking'
+        oscal: oscal-ra-01
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: nist-ai-rmf
+    name: 'NIST AI RMF 1.0 / AI 600-1 (GenAI profile)'
+    real: true
+    fiction_note: null
+    controls:
+      - id: NIST-01
+        title: 'Map + Measure + Manage gates in CI'
+        oscal: oscal-sa-11
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: iso-42001-aims
+    name: 'ISO/IEC 42001 AIMS'
+    real: true
+    fiction_note: null
+    controls:
+      - id: ISO-01
+        title: 'AIMS scope covers the governance engine and webapp'
+        oscal: oscal-pl-02
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: basel-iii-iv
+    name: 'Basel III/IV'
+    real: true
+    fiction_note: null
+    controls:
+      - id: BASEL-01
+        title: 'Model-risk capital linkage via SR 11-7 evidence'
+        oscal: oscal-ca-07
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: sr-11-7
+    name: 'SR 11-7'
+    real: true
+    fiction_note: null
+    controls:
+      - id: SR11-7-01
+        title: 'Independent validation and effective-challenge records gate deploys'
+        oscal: oscal-ca-02
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: sr-26-2
+    name: 'SR 26-2'
+    real: true
+    fiction_note: null
+    controls:
+      - id: SR26-2-01
+        title: 'Board-reporting artefacts sealed per window'
+        oscal: oscal-au-06
+        opa: enforced
+        evidence: artefact-digest-required
   - id: dora
-    name: DORA
+    name: 'DORA'
     real: true
     fiction_note: null
     controls:
       - id: DORA-01
-        title: ICT incident reporting hooks
+        title: 'ICT incident reporting hooks wired to AlertHistory'
         oscal: oscal-ir-04
         opa: enforced
         evidence: artefact-digest-required
-  - id: interstellar-accord
-    name: Interstellar AI Governance Accord
+      - id: DORA-02
+        title: 'ICT third-party register checks'
+        oscal: oscal-sr-06
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: nis2
+    name: 'NIS2'
+    real: true
+    fiction_note: null
+    controls:
+      - id: NIS2-01
+        title: 'Reporting timeline checks in the post-deploy stage'
+        oscal: oscal-ir-06
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: gdpr
+    name: 'GDPR'
+    real: true
+    fiction_note: null
+    controls:
+      - id: GDPR-01
+        title: 'PETs thresholds for CCaaS summarization and retention controls'
+        oscal: oscal-pt-02
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: fcra-ecoa
+    name: 'FCRA/ECOA'
+    real: true
+    fiction_note: null
+    controls:
+      - id: FCRA-01
+        title: 'DI floor 0.800 attested via zkML proofs'
+        oscal: oscal-ca-07
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: mas-hkma-feat
+    name: 'MAS/HKMA FEAT + 2025 AI Risk Guidelines'
+    real: true
+    fiction_note: null
+    controls:
+      - id: FEAT-01
+        title: 'Fairness, Ethics, Accountability, Transparency mapping'
+        oscal: oscal-at-02
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: fca-smcr
+    name: 'FCA SMCR & Consumer Duty'
+    real: true
+    fiction_note: null
+    controls:
+      - id: FCA-01
+        title: 'Accountability roles mapped to certification records'
+        oscal: oscal-ps-07
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: hkma-fintech-2030-ai2
+    name: 'HKMA Fintech 2030 AI^2'
+    real: true
+    fiction_note: null
+    controls:
+      - id: HKMA-01
+        title: 'Consumer protection and generative-AI controls'
+        oscal: oscal-sc-08
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: sec-rule-17a-4
+    name: 'SEC Rule 17a-4'
+    real: true
+    fiction_note: null
+    controls:
+      - id: SEC-01
+        title: 'WORM Object Lock retention with zero ledger gaps'
+        oscal: oscal-au-09
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: ansm
+    name: 'ANSM (pharma marketing compliance)'
+    real: true
+    fiction_note: null
+    controls:
+      - id: ANSM-01
+        title: 'Promoted advisory -> enforced via PROMO-R11 college adjudication (2026-11-19, 5/5, zero denies)'
+        oscal: oscal-cm-06
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: icgc-gaso
+    name: 'ICGC/GASO'
     real: false
-    fiction_note: Fictional treaty instrument of the simulation.
+    fiction_note: 'Fictional treaty body of the simulation (supervisory college rota and filing protocol).'
+    controls:
+      - id: ICGC-01
+        title: 'Supervisory college rota and filing protocol alignment'
+        oscal: oscal-ca-02
+        opa: enforced
+        evidence: artefact-digest-required
+  - id: interstellar-accord
+    name: 'Interstellar AI Governance Accord'
+    real: false
+    fiction_note: 'Fictional treaty instrument of the simulation.'
     controls:
       - id: IAGA-01
-        title: College shadow-replay acknowledgement
+        title: 'College shadow-replay acknowledgement'
+        oscal: oscal-ca-02
+        opa: advisory
+        evidence: simulated
+  - id: galactic-treaty-framework
+    name: 'Galactic Treaty Framework'
+    real: false
+    fiction_note: 'Fictional treaty instrument of the simulation.'
+    controls:
+      - id: GTF-01
+        title: 'Galactic treaty filing protocol alignment'
         oscal: oscal-ca-02
         opa: advisory
         evidence: simulated
