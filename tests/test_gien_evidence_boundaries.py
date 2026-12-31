@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_readme_points_to_canonical_18_december_dossier_and_corrigendum():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
-    assert "GIEN_Daily_Dossier_2026-12-18.md" in readme
+    assert "GIEN_Daily_Dossier_2026-12-30.md" in readme
     assert "GIEN_Daily_Dossier_2026-12-18_CORRIGENDUM.md" in readme
     assert "GIEN_Daily_Dossier_2026-12-11.md" not in readme
 
@@ -53,8 +53,9 @@ def test_ci_register_replaces_the_stale_trust_gate_failure_note():
         encoding="utf-8"
     )
 
-    assert "45afcd3220a37f50ae5bbaac61cdd3efa6b79f3c" in register
-    assert "12 completed successful runs" in register
+    assert "56d8aa9be2e9e1fb1efebc903c85a971224762cd" in register
+    assert "representative push-event checks succeeded" in register
+    assert "45afcd32" in register
     assert "do not establish" in register
     assert "trust-gates step currently fails at workflow parse level" not in register
 
