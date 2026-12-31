@@ -50,10 +50,22 @@ jobs:
       - name: Validate governance YAML/JSON artifacts
         run: make governance-validate
 
-      - name: Setup OPA
-        uses: open-policy-agent/setup-opa@34a30e8a924d1b03ce2cf7abe97250bbb1f332b5
-        with:
-          version: v1.15.2
+      - name: Install pinned OPA binary (v1.15.2)
+        env:
+          OPA_SHA256: a9d9481e463e7af8cb1a2cd7c3deb764f0327b3281c54e632546c2f425fc0824
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/opa-bin"
+          curl --fail --location --retry 3 \
+            https://github.com/open-policy-agent/opa/releases/download/v1.15.2/opa_linux_amd64_static \
+            --output "$RUNNER_TEMP/opa-bin/opa"
+          echo "$OPA_SHA256  $RUNNER_TEMP/opa-bin/opa" | sha256sum --check -
+          chmod 0755 "$RUNNER_TEMP/opa-bin/opa"
+          echo "$RUNNER_TEMP/opa-bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/opa-bin/opa" version
+
+      - name: Governance blueprint validation suite
+        run: python3 governance_blueprint/validation/run_validation_suite.py --skip-selftest --quiet
 
       - name: Rego format and tests
         run: make governance-policy-test
