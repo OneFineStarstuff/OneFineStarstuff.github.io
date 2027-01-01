@@ -1547,10 +1547,26 @@ function addEvalHistory(finding) {
   if (!el) return;
   const time = new Date(finding.timestamp).toLocaleTimeString();
   const excerpt = (finding.directiveExcerpt || '').slice(0, 50) + '...';
-  const pathBadge = finding.path === 'PATH_A' ? '<span class="bd bg">A</span>' : '<span class="bd br">B</span>';
   const verdictShort = (finding.verdict || '').slice(0, 60) + '...';
   const row = document.createElement('tr');
-  row.innerHTML = `<td>${time}</td><td style="font-size:.52rem">${excerpt}</td><td><strong>${finding.score}/${finding.maxScore}</strong></td><td>${pathBadge}</td><td style="font-size:.52rem">${verdictShort}</td>`;
+  const timeCell = document.createElement('td');
+  timeCell.textContent = time;
+  const excerptCell = document.createElement('td');
+  excerptCell.style.fontSize = '.52rem';
+  excerptCell.textContent = excerpt;
+  const scoreCell = document.createElement('td');
+  const scoreStrong = document.createElement('strong');
+  scoreStrong.textContent = `${finding.score}/${finding.maxScore}`;
+  scoreCell.appendChild(scoreStrong);
+  const pathCell = document.createElement('td');
+  const pathBadge = document.createElement('span');
+  pathBadge.className = finding.path === 'PATH_A' ? 'bd bg' : 'bd br';
+  pathBadge.textContent = finding.path === 'PATH_A' ? 'A' : 'B';
+  pathCell.appendChild(pathBadge);
+  const verdictCell = document.createElement('td');
+  verdictCell.style.fontSize = '.52rem';
+  verdictCell.textContent = verdictShort;
+  row.append(timeCell, excerptCell, scoreCell, pathCell, verdictCell);
   el.insertBefore(row, el.firstChild);
   // Keep only last 10
   while (el.children.length > 10) el.removeChild(el.lastChild);
