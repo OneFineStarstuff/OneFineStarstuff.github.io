@@ -5,6 +5,7 @@ static pages without a simulated-data notice, dashboard cards hard-coded to an
 older dossier, stale regime counts, and export names not derived from the
 dossier fixture. They are text checks only and do not run the webapp.
 """
+
 from __future__ import annotations
 
 import re
@@ -38,12 +39,16 @@ class SimulatedDataLabelTests(unittest.TestCase):
         self.assertIn("REGIMES.length", text)
 
     def test_fixture_headlines_match_dossier_365(self) -> None:
-        text = (ROOT / "webapp/src/data/dossier-2026-365.ts").read_text(encoding="utf-8")
+        text = (ROOT / "webapp/src/data/dossier-2026-365.ts").read_text(
+            encoding="utf-8"
+        )
         self.assertIn("76th improving window of the last 77", text)
         self.assertIn("Stage C build day 64", text)
         self.assertIn("DI 0.953", text)
         self.assertIn("SIMULATED FIXTURE - NOT LIVE TELEMETRY", text)
-        dossier = (ROOT / "GIEN_Daily_Dossier_2026-12-31.md").read_text(encoding="utf-8")
+        dossier = (ROOT / "GIEN_Daily_Dossier_2026-12-31.md").read_text(
+            encoding="utf-8"
+        )
         self.assertIn("76th improving of last 77", dossier)
         self.assertIn("Stage C build day", dossier)
 
@@ -59,11 +64,16 @@ class SimulatedDataLabelTests(unittest.TestCase):
             self.assertIn("kind: 'standard'", line)
 
     def test_compliance_views_do_not_claim_live_validation(self) -> None:
-        table = (ROOT / "webapp/src/components/ComplianceMatrixTable.tsx").read_text(encoding="utf-8")
+        table = (ROOT / "webapp/src/components/ComplianceMatrixTable.tsx").read_text(
+            encoding="utf-8"
+        )
         self.assertIn("Simulated fixture status only", table)
         self.assertIn("validated (fixture)", table)
         self.assertNotIn("JSON: validated.", table)
-        for rel in ("webapp/src/pages/Compliance.tsx", "webapp/src/components/ComplianceMatrixTable.tsx"):
+        for rel in (
+            "webapp/src/pages/Compliance.tsx",
+            "webapp/src/components/ComplianceMatrixTable.tsx",
+        ):
             text = (ROOT / rel).read_text(encoding="utf-8")
             self.assertNotIn("17 regimes", text)
 

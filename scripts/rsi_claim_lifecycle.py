@@ -14,6 +14,7 @@ register (a list of claim objects) and an ``as_of`` timestamp and returns:
 
 Time is injected by the caller; no wall clock is read here.
 """
+
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -130,7 +131,9 @@ def validate_claim_register(
         claim_class = claim["claim_class"]
         level = claim["readiness_level"]
         if claim_class not in CLAIM_CLASSES:
-            errors.append(f"{prefix}.claim_class must be one of {sorted(CLAIM_CLASSES)}")
+            errors.append(
+                f"{prefix}.claim_class must be one of {sorted(CLAIM_CLASSES)}"
+            )
         if level not in READINESS_LEVELS:
             errors.append(
                 f"{prefix}.readiness_level must be one of {sorted(READINESS_LEVELS)}"
@@ -156,13 +159,18 @@ def validate_claim_register(
                 errors.append(
                     f"{prefix}: the proposer of an A3 claim cannot be an independent assurer"
                 )
-            if claim["approver_role"] not in INDEPENDENT_ROLES | {"human_release_authority"}:
+            if claim["approver_role"] not in INDEPENDENT_ROLES | {
+                "human_release_authority"
+            }:
                 errors.append(f"{prefix}: A3 claims need an independent approver role")
         if not isinstance(claim["statement"], str) or not claim["statement"].strip():
             errors.append(f"{prefix}.statement must be a non-empty string")
         if not isinstance(claim["scope"], str) or not claim["scope"].strip():
             errors.append(f"{prefix}.scope must be a non-empty string")
-        if not isinstance(claim["lapse_condition"], str) or not claim["lapse_condition"].strip():
+        if (
+            not isinstance(claim["lapse_condition"], str)
+            or not claim["lapse_condition"].strip()
+        ):
             errors.append(f"{prefix}.lapse_condition must be a non-empty string")
         if not isinstance(claim["illustrative_only"], bool):
             errors.append(f"{prefix}.illustrative_only must be a boolean")
@@ -178,7 +186,10 @@ def validate_claim_register(
         if expires <= issued:
             errors.append(f"{prefix}.expires_at must be after issued_at")
         if status in {"withdrawn", "superseded"}:
-            if not isinstance(claim.get("status_reason"), str) or not claim["status_reason"].strip():
+            if (
+                not isinstance(claim.get("status_reason"), str)
+                or not claim["status_reason"].strip()
+            ):
                 errors.append(
                     f"{prefix}: status {status!r} requires a non-empty status_reason"
                 )

@@ -12,18 +12,18 @@ Design rules:
   result so a reviewer can change or reject them;
 * missing sub-indices are reported, never silently imputed.
 """
+
 from __future__ import annotations
 
 import argparse
 import json
 import sys
-from pathlib import Path
 from typing import Any
 
 # Fixture values transcribed from GIEN_Daily_Dossier_2026-12-31.md (window
 # 2026-12-30 09:00 UTC -> 2026-12-31 09:00 UTC). Do not edit without a new
 # sealed dossier; the values are the simulated delta from dossier-364.
-FIXTURE_365 = {
+FIXTURE_365: dict[str, Any] = {
     "dossier_id": "GIEN-DOSSIER-2026-365",
     "window": "2026-12-30 09:00 UTC -> 2026-12-31 09:00 UTC",
     "sub_indices": {
@@ -55,7 +55,9 @@ DEFAULT_WEIGHTS = {
 GREEN_CEILING = 20.0  # simulated comfort band used by the dossier fixture style
 
 
-def composite(weights: dict[str, float], fixture: dict[str, Any] = FIXTURE_365) -> dict[str, Any]:
+def composite(
+    weights: dict[str, float], fixture: dict[str, Any] = FIXTURE_365
+) -> dict[str, Any]:
     if not weights:
         raise ValueError("weights must not be empty")
     total_weight = sum(weights.values())
@@ -84,7 +86,13 @@ def composite(weights: dict[str, float], fixture: dict[str, Any] = FIXTURE_365) 
     }
 
 
-def ci_posture(success: int, action_required: int, failure: int, cancelled: int, startup_failure: int) -> dict[str, Any]:
+def ci_posture(
+    success: int,
+    action_required: int,
+    failure: int,
+    cancelled: int,
+    startup_failure: int,
+) -> dict[str, Any]:
     total = success + action_required + failure + cancelled + startup_failure
     if total <= 0:
         raise ValueError("total workflow runs must be positive")
@@ -101,11 +109,15 @@ def ci_posture(success: int, action_required: int, failure: int, cancelled: int,
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
+    parser.add_argument(
+        "--json", action="store_true", help="emit machine-readable JSON"
+    )
     args = parser.parse_args(argv)
     result = {
         "composite": composite(DEFAULT_WEIGHTS),
-        "ci_posture": ci_posture(success=13, action_required=65, failure=17, cancelled=4, startup_failure=1),
+        "ci_posture": ci_posture(
+            success=13, action_required=65, failure=17, cancelled=4, startup_failure=1
+        ),
     }
     if args.json:
         print(json.dumps(result, indent=2, sort_keys=True))
@@ -113,7 +125,10 @@ def main(argv: list[str] | None = None) -> int:
         c = result["composite"]
         print(f"{c['label']}: {c['value']} (delta {c['delta']:+}) band {c['band']}")
         p = result["ci_posture"]
-        print(f"CI runs in window: {p['total_runs']} success {p['success_pct']}% action_required {p['action_required_pct']}%")
+        print(
+            f"CI runs in window: {p['total_runs']} success {p['success_pct']}% "
+            f"action_required {p['action_required_pct']}%"
+        )
     return 0
 
 

@@ -4,6 +4,7 @@
 This validates documentation artifacts and their structural safeguards. It does
 not enforce runtime permissions, execute an RSI experiment, or certify safety.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -312,15 +313,22 @@ def validate_rsi_package(root: Path) -> list[str]:
             (root / CLAIM_REGISTER_RELATIVE).read_text(encoding="utf-8")
         )
     except (OSError, json.JSONDecodeError) as exc:
-        errors.append(f"{CLAIM_REGISTER_RELATIVE}: unable to parse claim register: {exc}")
+        errors.append(
+            f"{CLAIM_REGISTER_RELATIVE}: unable to parse claim register: {exc}"
+        )
     else:
         claim_errors, _statuses = validate_claim_register(
             claim_register, CLAIM_REGISTER_AS_OF
         )
-        errors.extend(f"{CLAIM_REGISTER_RELATIVE}: {message}" for message in claim_errors)
+        errors.extend(
+            f"{CLAIM_REGISTER_RELATIVE}: {message}" for message in claim_errors
+        )
         if isinstance(claim_register, list):
             for index, claim in enumerate(claim_register):
-                if not isinstance(claim, dict) or claim.get("illustrative_only") is not True:
+                if (
+                    not isinstance(claim, dict)
+                    or claim.get("illustrative_only") is not True
+                ):
                     errors.append(
                         f"{CLAIM_REGISTER_RELATIVE}[{index}]: fixture must remain illustrative_only"
                     )

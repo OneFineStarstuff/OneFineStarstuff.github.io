@@ -184,11 +184,11 @@ All edits are on branch `fix/eu-dossier-2027-01-01-r2-labeling-and-rsi-claim-lif
 | # | File(s) | Change | Why |
 |---|---|---|---|
 | 1 | `index.html`, `rag-agentic-dashboard/public/index.html` | Prominent "FICTIONAL GOVERNANCE SIMULATION - SIMULATED DATA, NOT EVIDENCE" notice with `role="note"` at the top of both pages | Live pages presented fictional programmes and compliance tags with no notice |
-| 2 | `webapp/src/data/dossier-2026-365.ts`, `webapp/src/types/gien.ts` | Added `DOSSIER_365_HEADLINES` and `DOSSIER_365_PROVENANCE` (source file, dossier id, window, synthetic flag) | Dashboard showed dossier-364 numbers hard-coded in the page |
+| 2 | `webapp/src/data/dossier-2026-365.ts`, `webapp/src/types/gien.ts` | Added `DOSSIER_365_HEADLINES` and `DOSSIER_365_PROVENANCE` (source file, dossier ID, window, synthetic flag) | Dashboard showed dossier-364 numbers hard-coded in the page |
 | 3 | `webapp/src/pages/Dashboard.tsx` | Cards render from the fixture with a provenance line; warning strip; regime count from `REGIMES.length` | Removes stale 75th/45th/Stage C day 63/DI 0.952/17-regime strings |
 | 4 | `webapp/src/pages/Compliance.tsx`, `webapp/src/components/ComplianceMatrixTable.tsx`, `webapp/src/pages/BriefingViewer.tsx`, `webapp/src/App.tsx` | Count from data (18); statuses labelled "validated (fixture)"; paragraph no longer asserts live validation; Kind column shown | Static table claimed "OSCAL JSON: validated" and "17 regimes" |
 | 5 | `webapp/src/data/regimes.ts` | `standard` kind for NIST AI RMF and ISO/IEC 42001; ICGC/GASO re-labelled `fictional-treaty`; `REGIME_DATA_NOTICE`; simulated-fixture header | Voluntary frameworks were typed "statutory"; a fictional instrument was typed "treaty" |
-| 6 | `webapp/src/lib/export.ts` | Export names and provenance derived from the dossier fixture; "(SIMULATED)" in titles; fixture window and status in metadata | File names were literals and metadata lacked the window |
+| 6 | `webapp/src/lib/export.ts` | Export names and provenance derived from the dossier fixture; "(SIMULATED)" in titles; fixture window and status in metadata | Filenames were literals and metadata lacked the window |
 | 7 | `scripts/rsi_claim_lifecycle.py`, `docs/rsi/examples/claim_register.json`, `tests/test_rsi_claim_lifecycle.py`, `scripts/validate_rsi_package.py` | Claim-lifecycle validator, illustrative register, 12 tests, package validation hook | Turns the spec's expiry and lapse rules into a checkable control |
 | 8 | `GIEN_RSI_Assurance_Specification_2026-12-29.md` | Draft v0.2: new section 7.1 rules R1-R10, implementation boundary, revision row | Records what is machine-checked and what is process-only |
 | 9 | `scripts/reproducible-build.sh` | `npm ci` when `webapp/package-lock.json` exists (previously `npm install`) | Lockfile existed but installs ignored it. Workflow edits to `gien-trust-gates.yml` (e2e `npm ci`) and `rsi-artifact-validation.yml` (path trigger for `scripts/rsi_claim_lifecycle.py`) are prepared but could not be pushed: the connector's GitHub App token lacks the `workflows` permission, so they are pending a manual edit or a token with that scope. The existing RSI workflow test pattern `test_*rsi*.py` already picks up the new tests once triggered |
@@ -207,11 +207,11 @@ Local verification on the branch: `npm run build` in `webapp/` succeeds; `python
 |---|---|---|
 | 1 General description | Intended purpose, provider, version, interactions, hardware, UI | Release tag and digest |
 | 2 Detailed description | Architecture, model and data provenance, training or retrieval sources, human oversight design | SBOM/CBOM digest |
-| 3 Monitoring, functioning and control | Accuracy, robustness, cybersecurity, logging, fail-safes, drift thresholds | Test report ids |
+| 3 Monitoring, functioning and control | Accuracy, robustness, cybersecurity, logging, fail-safes, drift thresholds | Test report IDs |
 | 4 Risk management | Foreseeable risks, mitigations, residual risk, red-team results | Risk register rows |
-| 5 Changes | Change log and impact assessment per release | Commit range and PR |
+| 5 Changes | Changelog and impact assessment per release | Commit range and PR |
 | 6 Standards applied | Harmonised standards or alternatives, deviations | Conformity route |
-| 7 EU declaration | Signed declaration reference (when applicable) | Filing id |
+| 7 EU declaration | Signed declaration reference (when applicable) | Filing ID |
 | 8 Post-market monitoring | Plan, feedback loop, incident route | Monitoring record |
 
 ### T2. DORA register and incident entry (minimal fields)
@@ -230,7 +230,7 @@ Suggested first rows for this app: TLS certificates on the Pages and Vercel host
 
 ### T5. Supervisory submission cover sheet
 
-`submission_id | dossier id and revision | window (UTC) | repository commit and signature status | OSCAL crosswalk rev and diff result | data classification (REAL / SIMULATED / MIXED, per section) | known limitations | open incidents | contact role | date`
+`submission_id | dossier ID and revision | window (UTC) | repository commit and signature status | OSCAL crosswalk rev and diff result | data classification (REAL / SIMULATED / MIXED, per section) | known limitations | open incidents | contact role | date`
 
 ## 10. Prioritized recommendations
 
