@@ -7,14 +7,14 @@
 
 **Determination: HOLD — NOT READY FOR PRODUCTION OR REGULATORY SUBMISSION.**
 
-The repository is on `main` at commit `d694dce22bc16634c0152e8e9ab7b40ec90e9929`, aligned with `origin/main` at the time of inspection. Local governance-report validation, focused validator tests, Markdown governance checks, and generated-artifact checks were previously recorded as passing. The repository contains meaningful OSCAL/OPA, PQC, RSI, and DevSecOps scaffolding, but that scaffolding does not establish legal compliance, production resilience, or systemic-risk measurement.
+The repository is on `main` at commit `c3b888f202318887130fe07678177bccc42611c2`, aligned with `origin/main` at the time of inspection. Local governance-report validation, focused validator tests, Markdown governance checks, generated-artifact checks, Python syntax checks, and the dedicated PQC v2 test were executed locally. The repository contains meaningful OSCAL/OPA, PQC, RSI, and DevSecOps scaffolding, but that scaffolding does not establish legal compliance, production resilience, or systemic-risk measurement.
 
 The principal decision blockers are:
 
 1. No authenticated production telemetry or 24-hour operational feed was supplied.
 2. No authenticated provider deployment log or root-cause record was available for the previously observed deployment-status failure.
 3. `pqc_worm_logger.py` is a local HMAC demonstration; `governance_artifacts/kafka/pqc_worm_logger_v2.py` is an in-memory ML-DSA-65 software harness, not Kafka/S3 Object Lock WORM.
-4. The current mainline v2 harness binds retention metadata into its signed payload (`e44cfff`), but its dedicated test could not run in this sandbox because `pytest` is unavailable. This is a local code/test status, not production assurance.
+4. The current mainline v2 harness binds retention metadata into its signed payload (`e44cfff`), and `python3 -m pytest governance_artifacts/kafka/test_pqc_worm_logger_v2.py -q` passed 7 tests after installing the repository-declared assurance dependencies. This is local code/test evidence only, not production assurance.
 5. RSI materials are a fictional draft/plan. No pilot, independent assurance, citable claim, or production readiness result was evidenced.
 6. Repository OSCAL artifacts remain 1.1.2; OSCAL 1.2.3 is a compatibility target/open gap. A passing local conformance check is not an EU conformity assessment.
 
@@ -26,7 +26,7 @@ The principal decision blockers are:
 | Evaluation window | 2026-12-31T09:00:00Z — 2027-01-01T09:00:00Z |
 | Publication boundary | Approximately 2027-01-01T16:42:01Z; activity after 09:00Z is not backfilled into the window |
 | Repository | `https://github.com/OneFineStarstuff/OneFineStarstuff.github.io` |
-| Branch / revision | `main` / `d694dce22bc16634c0152e8e9ab7b40ec90e9929` |
+| Branch / revision | `main` / `c3b888f202318887130fe07678177bccc42611c2` |
 | Evidence classes | `LOCAL_EXECUTION`, `DESIGN_ONLY`, `SIMULATION_ONLY`, `UNAVAILABLE`, `NOT_CONNECTED` |
 | Production telemetry | `UNAVAILABLE` |
 | Authenticated deployment/provider log | `UNAVAILABLE` |
@@ -61,12 +61,12 @@ This section records real sources. Applicability still depends on the actual leg
 
 | Area | Observation | Evidence classification | Supervisory meaning |
 |---|---|---|---|
-| Branch integrity | Clean `main`, aligned with `origin/main` at inspection; current commit `d694dce`. | `LOCAL_EXECUTION` | Repository state only; not deployment state. |
-| Governance validator | `python3 tools/validate_governance_reports.py --json` previously passed for 14 reports, index, manifest, and schema. | `LOCAL_EXECUTION` | Validates repository artifacts, not legal compliance. |
-| Governance tests | `python3 -m unittest tool_tests.test_validate_governance_reports -v` previously reported 22 passing tests. | `LOCAL_EXECUTION` | Focused validator assurance only. |
-| Markdown/generated checks | `make governance-docs-check` and `make governance-check-generated` previously passed. | `LOCAL_EXECUTION` | Documentation and generation consistency only. |
+| Branch integrity | Clean `main`, aligned with `origin/main` at inspection; current commit `c3b888f`. | `LOCAL_EXECUTION` | Repository state only; not deployment state. |
+| Governance validator | `python3 tools/validate_governance_reports.py --json` passed for 14 reports, index, manifest, and schema. | `LOCAL_EXECUTION` | Validates repository artifacts, not legal compliance. |
+| Governance tests | `python3 -m unittest tool_tests.test_validate_governance_reports -v` reported 22 passing tests. | `LOCAL_EXECUTION` | Focused validator assurance only. |
+| Markdown/generated checks | `make governance-docs-check` and `make governance-check-generated` passed. | `LOCAL_EXECUTION` | Documentation and generation consistency only. |
 | PQC v2 correction | Commit `e44cfff` binds entries, chain linkage, and retention metadata into the signed local payload. | `LOCAL_EXECUTION` / `DESIGN_ONLY` | Corrects a local integrity defect; does not implement WORM. |
-| PQC v2 dedicated test | Test import failed because `pytest` is not installed in this sandbox. | `UNAVAILABLE` | Install declared test dependencies and rerun; do not mark test coverage as passed. |
+| PQC v2 dedicated test | `python3 -m pytest governance_artifacts/kafka/test_pqc_worm_logger_v2.py -q` passed 7 tests after installing `governance_artifacts/requirements-assurance.txt`. | `LOCAL_EXECUTION` | Confirms local harness behavior only; does not implement WORM or production PQC assurance. |
 | Provider deployment | Prior repository snapshot described a failed Vercel deployment signal, but provider log/root cause was not supplied. | `UNAVAILABLE` | Investigate with authenticated provider evidence; do not infer cause. |
 | Runtime telemetry | No live S_sys/G-SRI, model drift, liveness, proof, attestation, or ledger feed. | `UNAVAILABLE` | No live systemic-risk conclusion is supportable. |
 | Dashboard | Managed dashboard process was restored after dependency installation and was reported listening on port 3000 in the prior recovery record. | `LOCAL_EXECUTION` | Local process health only; no public deployment or production telemetry claim. |
@@ -194,7 +194,7 @@ Required next evidence is a preregistered experiment, matched budgets, baseline,
 
 - Keep the dossier and UI in HOLD status until authenticated evidence is connected.
 - Keep the PQC profile's implementation boundary and single draft warning synchronized with the merged main-branch correction (completed in this change set).
-- Install declared test dependencies and run the v2 retention tamper test; record the exact result.
+- ~~Install declared test dependencies and run the v2 retention tamper test; record the exact result.~~ **Completed in this revision:** `governance_artifacts/requirements-assurance.txt` installed; `python3 -m pytest governance_artifacts/kafka/test_pqc_worm_logger_v2.py -q` passed 7 tests (local harness only; see section 4.1).
 - Preserve the distinction between OSCAL 1.1.2 current artifacts and 1.2.3 target.
 - Create an evidence manifest schema that requires source, revision, timestamp, freshness, signer, verification, and classification.
 
@@ -259,7 +259,7 @@ This package transmits a repository-local engineering assessment for a fictional
 |---|---|---:|
 | This daily dossier | `LOCAL_EXECUTION` plus `SIMULATION_ONLY` sections | Yes |
 | Official-source URLs and findings | `EXTERNAL_AUTHORITATIVE_REFERENCE` | Yes |
-| Repository revision `d694dce` | `LOCAL_EXECUTION` | Yes |
+| Repository revision `c3b888f` (base of this change) | `LOCAL_EXECUTION` | Yes |
 | CI/deployment provider logs | `UNAVAILABLE` | No |
 | Production telemetry | `UNAVAILABLE` | No |
 | S3 Object Lock/Kafka receipts | `UNAVAILABLE` | No |
@@ -276,7 +276,7 @@ This package transmits a repository-local engineering assessment for a fictional
 # 17. Next-window checklist
 
 - [ ] Attach authenticated CI and provider deployment logs.
-- [ ] Install dependencies and rerun PQC retention tamper tests.
+- [x] Install declared dependencies and rerun PQC retention tamper tests (7 passed, local harness only).
 - [ ] Produce two immutable normalized OSCAL snapshots and run the diff tool.
 - [ ] Attach signed telemetry, attestation, proof, and ledger envelopes.
 - [ ] Verify WORM readback, retention, legal hold, and deny-delete behavior.
