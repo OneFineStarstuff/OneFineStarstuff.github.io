@@ -32,6 +32,16 @@ export const PDF_WATERMARK = 'SIMULATED DATA - NOT EVIDENCE';
 /** Sealed corpus provenance, sourced from the sealed dossier-2026-365 fixture (WP-218). */
 const SOURCE_DOSSIER = DOSSIER_365.dossierId;
 const SOURCE_MERKLE_ROOT = DOSSIER_365.merkleRoot;
+/** File-stem suffix derived from the dossier id, e.g. GIEN-DOSSIER-2026-365 -> 2026-365. */
+export const SOURCE_DOSSIER_SUFFIX = SOURCE_DOSSIER.replace(/^GIEN-DOSSIER-/, '');
+/** Provenance block shared by every export, so a file always states its fixture and window. */
+function fixtureMeta(): Record<string, string> {
+  return {
+    'Source fixture': DOSSIER_365.dossierId,
+    'Fixture window (UTC)': DOSSIER_365.window,
+    'Fixture status': 'SIMULATED FIXTURE - NOT LIVE TELEMETRY - NOT EVIDENCE'
+  };
+}
 
 export interface ExportDataset {
   /*  * File stem without extension, e.g. gien-compliance-2026-365. */
@@ -60,11 +70,12 @@ export function buildComplianceDataset(role: Role): ExportDataset {
     role === 'supervisor' ? r.band + ' - bands and outcomes only' : r.note
   ]);
   return {
-    name: 'gien-compliance-2026-365',
-    title: 'GIEN Compliance Matrix - ' + REGIMES.length + ' regimes (OSCAL 1.1.2 / OPA-Rego)',
+    name: 'gien-compliance-' + SOURCE_DOSSIER_SUFFIX,
+    title: 'GIEN Compliance Matrix (SIMULATED) - ' + REGIMES.length + ' regimes (OSCAL 1.1.2 / OPA-Rego fixture)',
     columns,
     rows,
     meta: {
+      ...fixtureMeta(),
       'Catalog rev': CATALOG_REV,
       'Sealed corpus': SOURCE_DOSSIER + ' (compliance matrix and drills register)',
       'Sealed Merkle root': SOURCE_MERKLE_ROOT,
@@ -88,11 +99,12 @@ export function buildDrillsDataset(role: Role): ExportDataset {
     d.note
   ]);
   return {
-    name: 'gien-drills-2026-365',
-    title: 'GIEN Supervisory Digital Twin - Drills Register',
+    name: 'gien-drills-' + SOURCE_DOSSIER_SUFFIX,
+    title: 'GIEN Supervisory Digital Twin - Drills Register (SIMULATED)',
     columns,
     rows,
     meta: {
+      ...fixtureMeta(),
       'Sealed corpus': SOURCE_DOSSIER + ' (compliance matrix and drills register)',
       'Sealed Merkle root': SOURCE_MERKLE_ROOT,
       'Export role': roleNote(role)

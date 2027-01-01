@@ -1,4 +1,4 @@
-import { SealedDossier } from '../types/gien';
+import { SealedDossier, DossierHeadlines, DossierProvenance } from '../types/gien';
 
 // Sealed fixture: GIEN-DOSSIER-2026-365
 // Source: GIEN_Daily_Dossier_2026-12-31.md (WP-218).
@@ -53,4 +53,33 @@ export const DOSSIER_365: SealedDossier = {
   continuityProtocols: 'CP-001..CP-010 all GREEN (simulation)',
   alertLevel: 'GREEN (EL-1); simulated BASELINE',
   omegaGar: { cesi: '0.590', ucsi: '0.760', uci: '0.786', cds: '0.074', infinityPillar: '99%' }
+};
+
+/**
+ * Dashboard headline values, transcribed from GIEN_Daily_Dossier_2026-12-31.md
+ * (window 2026-12-30 09:00 UTC -> 2026-12-31 09:00 UTC). Pages must render
+ * these from the fixture instead of hard-coding numbers from older dossiers.
+ */
+export const DOSSIER_365_HEADLINES: DossierHeadlines = {
+  systemicRisk: {
+    label: 'G-SRI ' + DOSSIER_365.indices[1].value,
+    detail: '76th improving window of the last 77 (simulated); S_sys ' + DOSSIER_365.indices[0].value + '.'
+  },
+  attestation: {
+    label: 'TEE 52/52',
+    detail: 'Simulated attestation density 99.7% (record held); vkFM coherent; gVisor nominal.'
+  },
+  zkml: {
+    label: '99.5%',
+    detail: 'Simulated zkML health; p99 3.4 s; DI 0.953 >= 0.800 floor (78th compliant); Stage C build day 64.'
+  }
+};
+
+/** Provenance shown on every dashboard card: static fixture, not live telemetry. */
+export const DOSSIER_365_PROVENANCE: DossierProvenance = {
+  source: 'GIEN_Daily_Dossier_2026-12-31.md',
+  dossierId: DOSSIER_365.dossierId,
+  window: DOSSIER_365.window,
+  synthetic: true,
+  label: 'SIMULATED FIXTURE - NOT LIVE TELEMETRY'
 };
