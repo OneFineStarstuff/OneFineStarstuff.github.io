@@ -28,6 +28,20 @@ export interface SealedDossier {
   alertLevel: string;
   omegaGar: { cesi: string; ucsi: string; uci: string; cds: string; infinityPillar: string };
 }
+/** Headline card values, always sourced from a sealed dossier fixture. */
+export interface DossierHeadlines {
+  systemicRisk: { label: string; detail: string };
+  attestation: { label: string; detail: string };
+  zkml: { label: string; detail: string };
+}
+/** Where a rendered value came from and when it was true. */
+export interface DossierProvenance {
+  source: string;
+  dossierId: string;
+  window: string;
+  synthetic: boolean;
+  label: string;
+}
 
 // --- WP-096 evidence-drawer contract (webapp/phase1/evidence-drawer.schema.json) ---
 

@@ -1,58 +1,74 @@
 <!-- markdownlint-disable MD013 MD033 MD041 -->
-<title>GIEN PQC WORM Assurance Profile — Draft v0.1 (2026-12-29)</title>
-<abstract>Sealing and anchoring profile for RSI assurance evidence under the GIEN RSI Assurance Specification (draft v0.1). It fixes the algorithm trio and hash conventions for evidence sealing (ML-DSA-87 per FIPS 204, Falcon-1024, SLH-DSA per FIPS 205, SHA-384 digests, 96-hex Merkle roots (legacy dossier display uses 64 hex), 96-hex signature placeholders), defines the canonical sealing and verification procedures, states the key-custody and rotation model, and, in line with the repository's evidence-honesty conventions, draws an explicit line between the current local simulation logger `pqc_worm_logger.py` (demo HMAC-SHA512, no cloud lock, no real signatures) and the production requirements (S3 Object Lock in compliance mode, FIPS-validated modules, real PQC signatures, a true Merkle-DAG). It is a fictional-programme specification for expert review: not a certification, not legal advice, and its simulated values are not cryptographic evidence.</abstract>
+<title>GIEN PQC WORM Assurance Profile — Draft v0.2 (2026-12-31)</title>
+<abstract>Draft v0.2 defines a target sealing and verification profile for RSI assurance evidence and corrects the implementation inventory. The repository contains a legacy local HMAC demonstration and a separate in-memory ML-DSA-65 software test harness. Neither implements Kafka persistence, S3 Object Lock, hardware key custody, hybrid Ed25519 plus ML-DSA signatures, SLH-DSA root anchoring, ML-KEM transport, or a production Merkle-DAG. A branch-only correction now binds local retention metadata into the test harness's signed payload; until independently validated and merged, it is not a main-branch control. This is a fictional-programme specification, not a certification, legal opinion, or regulatory attestation.</abstract>
 <content>
 
-# GIEN PQC WORM Assurance Profile (Draft v0.1)
+# GIEN PQC WORM Assurance Profile (Draft v0.2)
 
-> **DRAFT: FICTIONAL PROGRAMME, WITH AN HONEST IMPLEMENTATION BOUNDARY.** This profile specifies how RSI assurance evidence is sealed. The only logger that exists in this repository today is a clearly labelled local simulation; Section 2 states exactly what it does and does not do. Nothing sealed by it is production WORM, FIPS-validated cryptography, or regulatory evidence.
+> **DRAFT — FICTIONAL PROGRAMME, WITH AN HONEST IMPLEMENTATION BOUNDARY.** This profile specifies a target assurance architecture. It separately inventories the legacy local HMAC demo and the in-memory ML-DSA-65 software test harness. Neither constitutes a deployed WORM service or an implemented hybrid PQC architecture. Nothing created by either local harness is production WORM, independently validated cryptographic evidence, or a regulatory attestation.
+> **DRAFT — FICTIONAL PROGRAMME, WITH AN HONEST IMPLEMENTATION BOUNDARY.** This profile specifies a target assurance architecture. It separately inventories the legacy local HMAC demo and the in-memory ML-DSA-65 software test harness. Neither constitutes a deployed WORM service or an implemented hybrid PQC architecture. Nothing created by either local harness is production WORM, independently validated cryptographic evidence, or a regulatory attestation.
 
 ## 1. Document control
 
 | Field | Value |
 |---|---|
 | Document ID | GIEN-PQC-WORM-ASSURANCE-PROFILE-2026-12-29 |
-| Version / status | 0.1 - DRAFT for expert and supervisory review; not adopted |
-| Date | 2026-12-29 |
+| Version / status | 0.2 — DRAFT for engineering and supervisory review; not adopted |
+| Date | 2026-12-31 |
 | Governed by | `GIEN_RSI_Assurance_Specification_2026-12-29.md` (draft v0.1) Sections 3 and 5; `GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md` (draft v0.2) §5.3, §6.4 |
-| Companion standards | `GIEN_PQC_STANDARDS_ADDENDUM.md` (algorithm profiles, REAL-CITATION sections); `pqc_worm_logger.py` (simulation logger, honestly labelled); `GIEN-PQC-ASSURE-001` (`docs/specifications/GIEN_POST_QUANTUM_CRYPTOGRAPHIC_ASSURANCE_SPEC.md`, PR #431); `GIEN-RSI-CRYPTO-BIND-001` (`docs/specifications/GIEN_RSI_CRYPTOGRAPHIC_ASSURANCE_BINDING_SPEC.md`, PR #431) |
+| Companion standards | `GIEN_PQC_STANDARDS_ADDENDUM.md` (algorithm profiles, REAL-CITATION sections); `pqc_worm_logger.py` (legacy HMAC simulation); `governance_artifacts/kafka/pqc_worm_logger_v2.py` (local ML-DSA-65 software test harness) |
 | Related documents | Daily dossier chain sealing convention (frozen Merkle root chain-linked per window); `GIEN_RSI_Pilot_Pre_Registration_DRYRUN_L0_2026-12-28.md` §8 |
 | Work package | WP-215 (allocated at dispatch) |
 | Classification | Fictional GIEN / Omni-Sentinel governance programme draft; no compliance claim |
 
-## 2. Implementation boundary (what exists vs what is specified)
+## 2. Implementation boundary (observed code vs target specification)
 
-| Aspect | Current repository state | Production requirement specified here |
+The following inventory distinguishes source code on the repository's `main` branch from target architecture requirements. It is not a runtime deployment inventory.
+
+| Aspect | Observed repository implementation | Target requirement specified here |
 |---|---|---|
-| Storage | `pqc_worm_logger.py` writes local JSON batches with simulated lock metadata | Immutable object storage with Object Lock in compliance mode (no root bypass, no shortened retention), versioning on, replication to a second jurisdictional partition |
-| Integrity tag | Demo HMAC-SHA512 with a default "demo-only" key | Real PQC signatures produced by FIPS-validated modules; keys in HSM-backed custody |
-| Digest semantics | Flat canonical batch digest, explicitly "not a Merkle tree" | True Merkle-DAG over evidence records with per-window frozen roots |
-| Signature scheme | None (placeholder labels only) | ML-DSA-87 primary, Falcon-1024 high-throughput, SLH-DSA backstop (Section 3) |
-| Trust label | Every artifact carries `trust_label = simulation` | `trust_label = production-sealed` only after Section 5 verification passes on the production stack |
+| Legacy logger | Root `pqc_worm_logger.py`: local JSON output, SHA-384 digesting and a demo HMAC-SHA512 placeholder; no remote object-lock service | Persistent audit transport and storage with independently verifiable write/read/retention receipts |
+| Newer logger harness | `governance_artifacts/kafka/pqc_worm_logger_v2.py`: local in-memory Python batches, ML-DSA-65 software signatures, SHA-256 previous-batch linkage; no Kafka/S3 client or durable persistence | Hybrid signatures, versioned evidence envelopes, durable event delivery, and independently verified archive |
+| Retention | On `main`, the v2 retention dictionary is local metadata and was not included in its signed payload; a tamper test reproduced a false `VERIFIED` result. A feature-branch change now signs this metadata, but is not yet part of `main` | Cloud-enforced Object Lock in compliance mode, policy-controlled retention, legal hold, readback, and provider-side receipts |
+| Key custody | v2 generates a key pair in process; there is no durable key registry, managed key provider, hardware root of trust, rotation service, or revocation proof | HSM/KMS-backed key generation and custody, dual control, rotation, revocation, and independently bound identity |
+| Signature profile | v2 exercises ML-DSA-65 only. The code does not implement Ed25519 dual signing, SLH-DSA root signing, or ML-KEM key establishment | Explicitly versioned hybrid migration profile; ML-KEM only for key establishment, ML-DSA/SLH-DSA for signatures |
+| Merkle structure | A SHA-256 previous-batch hash link; not a Merkle tree or Merkle-DAG | Merkle-DAG or tree with canonical leaves, deterministic root construction, root signing, and chain anchoring |
+| Trust status | Local software tests only; no production trust label or independently verifiable service attestation | `production-sealed` only after external verification, key identity, trusted time, retention, and lineage checks pass |
 
-No upgrade of the simulation to the production column may be claimed in any artifact until the production controls exist and pass Section 5 verification. Re-labeling simulation output is a red-line violation under the assurance specification.
+The main-branch retention-binding defect was confirmed by a regression test on 2026-12-30: changing `retain_until` did not make `verify_chain()` fail. A feature-branch correction places the retention object inside the canonical local signing payload and reconstructs it during verification. This is a narrow local integrity correction, not evidence of cloud retention enforcement. The feature branch also marks the current local harness as insufficient to satisfy the full OSCAL `cry-02` control. The branch remains subject to CI and review.
 
-## 3. Algorithm and hash conventions (REAL-CITATION profiles)
+No upgrade from either local harness to the target architecture may be claimed until each production requirement has implementation evidence, negative testing, independent verification, and the relevant operational records. A test passing in process must never be treated as proof of a storage, identity, hardware, or organisational control.
 
-| Role | Algorithm / parameter set | Standardisation status | Notes |
+## 3. Algorithm and hash conventions (standardised vs target profiles)
+
+| Role | Algorithm / parameter set | Standardisation status | Repository implementation boundary |
 |---|---|---|---|
-| Primary signature | ML-DSA-87 | FIPS 204 (published) | Highest-margin lattice signature; 2,592 B public key, 4,627 B signature |
-| High-throughput signature | Falcon-1024 | NIST-selected; standardisation in progress | Compact signatures for high-volume sealing; use gated on final standard publication |
-| Backstop signature | SLH-DSA-SHA2-256s | FIPS 205 (published) | Hash-based, most conservative assumptions; applied to roots and to Falcon-anchored batches |
-| Record digest | SHA-384 | FIPS 180-4 | Digest of the canonicalised record or artifact |
-| Window root | SHA-384-based Merkle-DAG root, rendered as `0x` + 96 hex (legacy dossier display uses 64 hex) | Convention of the dossier chain | One frozen root per evaluation window; roots chain-link to the prior root |
-| Signature field | `0x` + 96 hex | Dossier-chain placeholder convention | In simulation artifacts this is a placeholder, never a real signature |
+| Primary signature target | ML-DSA-87 | FIPS 204 (published) | Not implemented in the current local harness; v2 tests ML-DSA-65 |
+| Local signature test | ML-DSA-65 | FIPS 204 family | Exercised by the local `dilithium-py` software test harness; this does not establish FIPS 140 module validation or production key custody |
+| High-throughput signature candidate | Falcon-1024 / FN-DSA | Selected for NIST standardisation as FIPS 206; the FIPS 206 publication remains in development | Not production-approved or implemented by the local harness |
+| Backstop signature target | SLH-DSA-SHA2-256s | FIPS 205 (published) | Not implemented by the local harness |
+| Key establishment / transport | ML-KEM-768 or ML-KEM-1024, selected by security/performance assessment | FIPS 203 (published) | A KEM is for establishing shared keys, not a digital-signature algorithm; not implemented by the local logger |
+| Record digest target | SHA-384 | FIPS 180-4 | The legacy and v2 logger code paths have their own local digest constructions; do not infer profile conformance from this target |
+| Local batch linkage | SHA-256 previous-batch digest | General hash function; local code convention | Not a Merkle-DAG and not proof of durable or external anchoring |
+| Signature field convention | `0x` + 96 hex | GIEN placeholder convention only | Never interpret placeholder bytes as a real ML-DSA, SLH-DSA, or Falcon signature |
 
-Rationale for the trio: ML-DSA-87 for margin, Falcon-1024 for size-constrained high-throughput sealing, SLH-DSA as a hash-based fallback whose security reduces to well-studied assumptions. The addendum's size-growth warnings (handshakes, certificate chains, log records) apply to the production design.
+FIPS 203 specifies ML-KEM, a key-encapsulation mechanism for shared-secret establishment. FIPS 204 specifies ML-DSA, and FIPS 205 specifies SLH-DSA digital-signature schemes. These roles must not be interchanged. NIST has selected Falcon for standardisation as FIPS 206, but the standard remains in development; do not treat Falcon-1024 as an already published FIPS signature standard.
 
-## 4. Key custody and rotation
+The algorithm names above describe either published standards or future-state candidates. They do not attest to the cryptographic strength, correctness, certification status, side-channel resistance, or validation status of a particular library or deployment. The exact provider, module, version, implementation validation, key sizes, encoding, hybrid negotiation and downgrade protections must be recorded before operational use.
 
-- vkFM (virtual key-and-functional-modelling) rotation runs in steady state on vkFMv3; rotation events are themselves evidence records, sealed in the same window as they occur.
-- Production private keys for the trio are generated and held in HSMs under dual control; no signing key exists in any repository, image or environment variable. The simulation logger's environment-sourced demo key is never used outside `trust_label = simulation` artifacts.
-- Root-of-trust: window roots are countersigned by the SLH-DSA backstop key; the signing chain anchors to TEE/TPM attestation of the sealing service (PCR_MATCH at seal time is recorded as part of the sealing record).
-- Compromise response: key compromise freezes the affected sealing lane (fail-closed), triggers the incident process, and requires re-sealing of the affected windows under a new key with a changelog entry in the affected campaigns' threshold logs where gate evidence is re-anchored.
+## 4. Key custody and rotation — target requirements, not observed deployment
 
-## 5. Sealing procedure (canonical)
+The following requirements are design targets. No active vkFMv3 rotation service, HSM/KMS-backed custody, production signer, or enclave-bound evidence signer was verified in the repository deployment.
+
+- Generate and hold private signing keys within an approved HSM/KMS or equivalent managed hardware boundary under documented dual control; never place private keys in source control, images, browser bundles, or unprotected environment variables.
+- Keep a key registry containing immutable identifiers, algorithm/profile, public-key fingerprint, owner/principal, provider reference, activation and expiry dates, permitted uses, status, rotation history, revocation evidence, and destruction evidence. Never store private key material in this registry.
+- Bind signer identity to the workload identity and the relevant TEE/TPM attestation only after the attestation verifier and trust roots are independently configured and tested.
+- Require documented rotation, suspension, compromise response, revocation propagation, and re-anchoring procedures. Record each transition in a separately verifiable evidence stream.
+- Treat key compromise, untrusted time, failed attestation, unavailable revocation status, or failed retention readback as fail-closed conditions for use of the affected evidence.
+
+The current repository harness generates ephemeral in-process key material for tests. It has no durable key registry or external identity. A public-key fingerprint printed by a local process is not proof of trusted identity, custody, or attestation.
+
+## 5. Target sealing procedure (not yet implemented)
 
 1. **Canonicalise.** Serialize the evidence record with deterministic content ordering (sorted keys, fixed encoding, UTC timestamps); record the canonicalisation version.
 2. **Digest.** Compute the SHA-384 digest of the canonical form.
@@ -62,7 +78,7 @@ Rationale for the trio: ML-DSA-87 for margin, Falcon-1024 for size-constrained h
 6. **Commit to WORM.** Write the sealed batch to Object Lock storage in compliance mode with the retention period from the applicable privacy plan; the retention cannot be shortened.
 7. **Label and log.** Stamp `trust_label`, sealing-service attestation (PCR set), sealing service version, and the archive pointer into the record and the assurance claim's evidence pointer.
 
-## 6. Verification procedure
+## 6. Target verification procedure (not yet implemented)
 
 - **Record check:** recompute the SHA-384 digest of the canonical form and compare to the stored digest; any mismatch voids the record.
 - **Signature check:** verify all three signatures against the custody chain; verify the root countersignature.
@@ -94,6 +110,7 @@ Every artifact states its actual mechanism and these assumptions; claims must no
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-29 | Initial PQC WORM assurance profile: implementation boundary for `pqc_worm_logger.py`, algorithm and hash conventions, key custody, canonical sealing and verification procedures, trust assumptions, and pilot application |
+| 0.2 | 2026-12-31 | Corrected logger inventory; distinguished local in-memory ML-DSA-65 test harness from target hybrid/WORM design; clarified non-implemented key custody, persistence and retention; updated algorithm standardisation states |
 
 *This is a fictional governance simulation with simulated data; all identifiers, digests and signatures are placeholders for a fictional GIEN planetary governance mesh and Omni-Sentinel stack.*
 
