@@ -74,6 +74,11 @@ REPORT_RULES = {
         "## 4. Deep Component Specifications — Interface Contracts and Data Models",
         "## 7. Extended Widget Contracts — Component APIs and Interaction Model",
     ],
+    "docs/reports/GIEN_EU_PQC_RSI_DOSSIER_2027-01-02_INTRADAY.md": [
+        "# 1. Executive determination",
+        "# 9. EU and multi-jurisdictional applicability matrix",
+        "# 11. Prioritized remediation, CI trust backbone and knowledge backbone plan",
+    ],
 }
 
 REQUIRED_TAGS = (
