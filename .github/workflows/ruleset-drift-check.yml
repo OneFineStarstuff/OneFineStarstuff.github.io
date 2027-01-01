@@ -9,11 +9,15 @@ on:
     paths:
       - scripts/check_repo_rulesets.sh
       - scripts/apply_repo_rulesets.sh
+      - scripts/check_fork_repo_rulesets.sh
+      - scripts/reconcile_public_fork_rulesets.sh
       - .github/workflows/ruleset-drift-check.yml
   pull_request:
     paths:
       - scripts/check_repo_rulesets.sh
       - scripts/apply_repo_rulesets.sh
+      - scripts/check_fork_repo_rulesets.sh
+      - scripts/reconcile_public_fork_rulesets.sh
       - .github/workflows/ruleset-drift-check.yml
 
 permissions:
@@ -41,13 +45,17 @@ jobs:
             echo "available=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Check ruleset drift
+        id: repo_check
         if: steps.token.outputs.available == 'true'
         run: bash scripts/check_repo_rulesets.sh
+      - name: Check fork ruleset drift
+        if: always() && steps.token.outputs.available == 'true'
+        run: bash scripts/check_fork_repo_rulesets.sh
       - name: Record skipped check
         if: steps.token.outputs.available != 'true'
         run: |
           {
             echo "## Ruleset drift check skipped"
             echo ""
-            echo "The \`RULESET_AUDIT_TOKEN\` secret is not configured. Add a fine-grained PAT with **Administration: Read-only** access to the 14 OneFineStarstuff repositories as a repository or organization secret to enable this check."
+            echo "The \`RULESET_AUDIT_TOKEN\` secret is not configured. Add a fine-grained PAT with **Administration: Read-only** access to the 14 OneFineStarstuff repositories and 41 public forks as a repository or organization secret to enable this check."
           } >> "$GITHUB_STEP_SUMMARY"
