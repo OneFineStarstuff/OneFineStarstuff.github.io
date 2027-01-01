@@ -130,6 +130,7 @@ def validate_claim_register(
     errors: list[str] = []
     statuses: dict[str, str] = {}
     seen_ids: set[str] = set()
+    duplicate_ids: set[str] = set()
 
     # First pass: ids, so supersession references can be checked in any order.
     for index, claim in enumerate(claims):
@@ -141,6 +142,7 @@ def validate_claim_register(
             errors.append(f"claims[{index}].claim_id must be a non-empty string")
         elif claim_id in seen_ids:
             errors.append(f"claims[{index}]: duplicate claim_id {claim_id!r}")
+            duplicate_ids.add(claim_id)
         else:
             seen_ids.add(claim_id)
 
@@ -243,9 +245,12 @@ def validate_claim_register(
             errors.append(
                 f"{prefix}: declared active but expires_at {claim['expires_at']} is not after as_of"
             )
-        # Fail closed: a claim that failed any rule above is never citable,
-        # even when its dates would otherwise make it look active.
-        if effective == "active" and len(errors) > errors_before:
+        # Fail closed: a claim that failed any rule above, or whose id is
+        # duplicated in the register, is never citable even when its dates
+        # would otherwise make it look active.
+        if effective == "active" and (
+            len(errors) > errors_before or claim_id in duplicate_ids
+        ):
             effective = "rejected"
         if isinstance(claim_id, str) and claim_id:
             statuses[claim_id] = effective
@@ -275,16 +280,25 @@ def citable_claim_ids(claims: Any, statuses: dict[str, str]) -> list[str]:
     A claim is citable only when its effective status is ``active`` and it is
     explicitly not illustrative (``illustrative_only`` must be ``False``).
     Lapsed, withdrawn, superseded, scheduled, invalid, rejected (validation
-    failed) and illustrative claims are history only.
+    failed) and illustrative claims are history only, as are claims whose id
+    appears more than once in the register.
     """
     if not isinstance(claims, list):
         return []
+    counts: dict[str, int] = {}
+    for claim in claims:
+        if isinstance(claim, dict):
+            claim_id = claim.get("claim_id")
+            if isinstance(claim_id, str) and claim_id:
+                counts[claim_id] = counts.get(claim_id, 0) + 1
     citable: set[str] = set()
     for claim in claims:
         if not isinstance(claim, dict):
             continue
         claim_id = claim.get("claim_id")
         if not isinstance(claim_id, str) or not claim_id:
+            continue
+        if counts.get(claim_id, 0) != 1:
             continue
         if claim.get("illustrative_only") is not False:
             continue

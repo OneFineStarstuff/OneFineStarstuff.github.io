@@ -187,9 +187,17 @@ class ClaimLifecycleTests(unittest.TestCase):
 
     def test_duplicate_ids_and_non_list_rejected(self) -> None:
         claims = load_example()
-        claims.append(copy.deepcopy(claims[0]))
-        errors, _ = lifecycle.validate_claim_register(claims, REFERENCE_TIME)
+        claims[0]["illustrative_only"] = False
+        twin = copy.deepcopy(claims[0])
+        claims.append(twin)
+        errors, statuses = lifecycle.validate_claim_register(claims, REFERENCE_TIME)
         self.assertTrue(any("duplicate claim_id" in e for e in errors))
+        self.assertEqual(statuses["RSI-CLAIM-0001"], "rejected")
+        self.assertEqual(lifecycle.citable_claim_ids(claims, statuses), [])
+        # Even if a caller passes hand-built statuses, duplicates stay uncitable.
+        self.assertEqual(
+            lifecycle.citable_claim_ids(claims, {"RSI-CLAIM-0001": "active"}), []
+        )
         errors, statuses = lifecycle.validate_claim_register(
             {"not": "a list"}, REFERENCE_TIME
         )
