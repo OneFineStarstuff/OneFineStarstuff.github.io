@@ -11,7 +11,11 @@ if [ ! -f webapp/package.json ]; then
   exit 2
 fi
 
-npm install --prefix webapp --no-audit --no-fund
+if [ -f webapp/package-lock.json ]; then
+  npm ci --prefix webapp --no-audit --no-fund
+else
+  npm install --prefix webapp --no-audit --no-fund
+fi
 rm -rf webapp/dist-a webapp/dist-b webapp/dist
 (cd webapp && npx tsc --noEmit)
 
