@@ -3,13 +3,7 @@
  * Exits non-zero on any compilation ERROR (warnings are tolerated/reported). */
 const fs = require("fs");
 const path = require("path");
-let solc;
-try {
-  solc = require("solc");
-} catch (e) {
-  // CI installs the assurance dependencies under governance_artifacts/zk.
-  solc = require("../../governance_artifacts/zk/node_modules/solc");
-}
+const solc = require("solc");
 
 const targets = [
   { name: "OmegaActualTreatyEngineHardened.sol", file: path.join(__dirname, "OmegaActualTreatyEngineHardened.sol") },

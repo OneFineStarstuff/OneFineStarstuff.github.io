@@ -39,6 +39,12 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GA="$ROOT/governance_artifacts"
 export PATH="$PATH:$HOME/.local/bin"
+# Steps 7 and 10 compile Solidity with the pinned solc in the contracts package.
+# Install it on demand so a clean CI checkout can run the suite end to end.
+if [ ! -d "$ROOT/governance_blueprint/contracts/node_modules/solc" ]; then
+  ( cd "$ROOT/governance_blueprint/contracts" && npm ci --ignore-scripts --no-audit --no-fund >/tmp/contracts_npm.log 2>&1 ) \
+    || { cat /tmp/contracts_npm.log; fail "contracts npm ci (solc)"; }
+fi
 
 pass() { printf "  \033[32mPASS\033[0m  %s\n" "$1"; }
 fail() { printf "  \033[31mFAIL\033[0m  %s\n" "$1"; exit 1; }

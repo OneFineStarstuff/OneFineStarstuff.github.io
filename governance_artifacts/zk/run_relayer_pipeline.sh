@@ -45,12 +45,7 @@ echo "==> [4/4] Compile exported verifier with solc"
 node - "$BUILD" <<'NODE'
 const fs = require("fs");
 const path = require("path");
-let solc;
-try {
-  solc = require("solc");
-} catch (e) {
-  solc = require("../../governance_blueprint/contracts/node_modules/solc");
-}
+const solc = require("../../governance_blueprint/contracts/node_modules/solc");
 const build = process.argv[2];
 const src = fs.readFileSync(path.join(build, "SRC1Verifier.sol"), "utf8");
 const input = {
