@@ -1,5 +1,13 @@
 # Changelog
 
+## WP-222 - Dashboard, briefing, evidence, and export provenance upgrade to GIEN-DOSSIER-2027-001 (2027-01-01)
+
+- New sealed fixture src/data/dossier-2027-001.ts transcribed from GIEN-DOSSIER-2027-001 (WP-220, PR #446, merged 2027-01-01 09:33Z): frozen root 0xfdbcf0980b979f83c6c56fa071d5ae0c2158d13ae27c3f16374061e5e32eb953, PQC signature blocks, 13 index tiles, the console domain board with Friday notes, drills, and regimes. ML-DSA is labeled FIPS 204. Omega-GAR is restated in the sealed Friday dossier.
+- New src/data/evidence-2027-001.ts overlays the Thursday evidence and appends the sealed Thursday close (S_sys 0.133, G-SRI 21.6) and the sealed Friday close (S_sys 0.132, G-SRI 21.5). p(doom) stays 0.05% HELD at the kernel floor. Honesty model unchanged (root_recomputable stays false on the underlying payloads).
+- Dashboard headlines, briefing viewer, and export provenance now resolve to GIEN-DOSSIER-2027-001. dossier-2026-365 retained as archive.
+- Fictional-simulation labeling preserved on every view and export. GIEN-DOSSIER-2027-002 is not filed; its window is still open.
+
+
 ## WP-220 - Dashboard, briefing, evidence, and export provenance upgrade to dossier-2026-364 (2026-12-30)
 
 - New sealed fixture src/data/dossier-2026-364.ts transcribed from GIEN-DOSSIER-2026-364 (WP-217, PR #436, merged 2026-12-30 09:34:55Z): frozen root 0x7c0d4dac35d99ab094406b56daf9919e4758fe92881e765cf108ee9b9efdc248, PQC signature blocks, 13 index tiles, the console domain board with dossier-364 notes, drills, and regimes. ML-DSA is labeled FIPS 204, matching the standing WP-193 corrigendum. Omega-GAR is restated in the sealed Wednesday dossier.
