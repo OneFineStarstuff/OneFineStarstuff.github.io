@@ -281,7 +281,7 @@ Primary EUR-Lex and Commission URLs re-verified at preparation (2026-12-30 22:00
 
 | Channel | Destination | Status |
 |---|---|---|
-| Google Drive | Programme folder 0AIoDPGpK9GFHUk9PVA, docx + pdf pair | delivered |
+| Google Drive | Programme folder 0AIoDPGpK9GFHUk9PVA, docx + PDF pair | delivered |
 | GitHub | WP-221, PR from workspace dispatch → main | delivered |
 | Notion | Closing summary page for the companion edition | planned at dispatch |
 | Knowledge | Projects topic baseline bullet | planned at dispatch |
