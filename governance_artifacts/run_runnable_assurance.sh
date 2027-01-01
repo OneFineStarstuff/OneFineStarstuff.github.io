@@ -288,7 +288,7 @@ assert all(c["passed"] for c in r["results"])
 '; then
   pass "MultiJurisdictionOverrideConsistency holds ($(grep -oE '[0-9]+ distinct states' /tmp/tlc_mjo | head -1)); SGI v6.0 index truthful (24 artifacts, 8/8 checks)"
 else
-  cat /tmp/tlc_mjo 2>/dev/null | tail -20; cat /tmp/sgi_out 2>/dev/null | tail -30
+  tail -20 /tmp/tlc_mjo 2>/dev/null; tail -30 /tmp/sgi_out 2>/dev/null
   fail "multi-jurisdiction override / governance index check"
 fi
 
