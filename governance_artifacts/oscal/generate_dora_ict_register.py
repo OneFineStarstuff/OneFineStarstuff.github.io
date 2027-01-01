@@ -15,7 +15,7 @@ silently dropped.
 
 Honesty constraints:
   - refuses to assemble on a non-conformant catalog or an unknown control id;
-  - a pillar is SATISFIED only when a mapped control's runnable check passed;
+  - a pillar is SATISFIED only when every mapped control has qualifying evidence that passed;
   - the register embeds a scope note and an integrity statement (it is a scoped
     register, NOT a DORA conformity attestation).
 
@@ -88,7 +88,7 @@ def build_register(verify_evidence: bool = True) -> dict:
                 "This is a scoped ICT-risk register auto-assembled from OSCAL "
                 "controls that exist in the named catalogs (conformance verified: "
                 f"{conformance['failed']} failures) and assurance checks executed "
-                "in this run. A pillar is SATISFIED only when a mapped control's "
+                "in this run. A pillar is SATISFIED only when every mapped control's "
                 "runnable check passed here. Pillars P4/P5 are reported as coverage "
                 "gaps for this control surface. It is NOT a DORA conformity "
                 "attestation and does not assert institutional DORA compliance."

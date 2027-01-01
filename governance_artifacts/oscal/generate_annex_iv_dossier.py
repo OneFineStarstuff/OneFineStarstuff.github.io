@@ -14,13 +14,14 @@ documentation sections (A-H, per annex_iv_section_map.yaml) it:
      assurance check that exercises it (CONTROL_EVIDENCE) and recording whether
      that check passed in this run;
   4. assigns each section an evidence_status:
-       SATISFIED         - has >=1 control whose backing assurance check passed
-       PARTIAL           - has controls but none currently backed by a green check
-       PENDING-EVIDENCE  - mapped but evidence is organisational / not yet attached
+       SATISFIED         - every mapped control has qualifying evidence that passed
+       PARTIAL           - at least one mapped control is failed, non-qualifying,
+                           or still awaits organisational/hardware evidence
+       PENDING-EVIDENCE  - no runnable evidence check exists or evidence is absent
 
 Honesty constraints (consistent with the rest of the program):
-  - A section is NEVER marked SATISFIED on prose alone; it requires a control
-    whose runnable check passed in THIS run.
+  - A section is NEVER marked SATISFIED on prose or a passing subset alone;
+    every mapped control must have qualifying evidence that passed in THIS run.
   - Controls that are Tier B/C/D or rely on hardware are surfaced as such; their
     evidence_kind is reported truthfully (e.g. "model-checked", "simulated",
     "organisational-record-PENDING").
@@ -73,9 +74,14 @@ CONTROL_EVIDENCE = {
                    "governance_artifacts/tla/KillSwitchAbstract.tla",
     },
     "cry-02": {
-        "check": "PQC WORM audit log (ML-DSA-65 sign + hash chain + tamper detect)",
-        "kind": "cryptographically-verified",
+        "check": (
+            "Local in-memory ML-DSA-65 signature/hash-chain test only; this does not "
+            "satisfy the catalog's Ed25519+ML-DSA hybrid, SLH-DSA root anchor, "
+            "ML-KEM transport, Kafka, or S3 Object Lock requirements."
+        ),
+        "kind": "local-software-test-only",
         "command": "python3 -m pytest governance_artifacts/kafka/test_pqc_worm_logger_v2.py -q",
+        "satisfies_control": False,
     },
     "cry-05": {
         "check": "SRC-1 Groth16 systemic-risk concentration bound proof",
@@ -176,6 +182,31 @@ def _run_check(command: str | None) -> bool | None:
     return proc.returncode == 0
 
 
+def evidence_satisfies_control(live_evidence: dict) -> bool:
+    """True only when a passing check is explicitly qualified for its control."""
+    return (
+        live_evidence.get("passed") is True
+        and live_evidence.get("satisfies_control", True) is True
+    )
+
+
+def section_evidence_status(control_evidence: list[dict]) -> str:
+    """Require qualifying evidence for every mapped control before SATISFIED."""
+    if not control_evidence:
+        return "PENDING-EVIDENCE"
+
+    all_satisfied = all(
+        evidence_satisfies_control(item) for item in control_evidence
+    )
+    any_runnable = any(item.get("command") for item in control_evidence)
+
+    if all_satisfied:
+        return "SATISFIED"
+    if any_runnable:
+        return "PARTIAL"
+    return "PENDING-EVIDENCE"
+
+
 def build_dossier(verify_evidence: bool = True) -> dict:
     section_cfg = yaml.safe_load(SECTION_MAP.read_text())
     catalogs = section_cfg["catalogs"]
@@ -203,14 +234,14 @@ def build_dossier(verify_evidence: bool = True) -> dict:
             "evidence_kind": desc["kind"],
             "command": desc["command"],
             "passed": passed,
+            "satisfies_control": desc.get("satisfies_control", True),
         }
 
     sections_out = []
     unknown = []
     for sec in section_cfg["sections"]:
         sec_controls = []
-        any_passed = False
-        any_runnable = False
+        section_evidence = []
         for cid in sec.get("controls", []):
             if cid not in controls:
                 unknown.append((sec["id"], cid))
@@ -219,19 +250,9 @@ def build_dossier(verify_evidence: bool = True) -> dict:
             entry = dict(controls[cid])
             entry["live_evidence"] = ev
             sec_controls.append(entry)
-            if ev["command"]:
-                any_runnable = True
-            if ev["passed"] is True:
-                any_passed = True
+            section_evidence.append(ev)
 
-        if not sec_controls:
-            status = "PENDING-EVIDENCE"
-        elif any_passed:
-            status = "SATISFIED"
-        elif any_runnable:
-            status = "PARTIAL"  # has runnable checks but none green this run
-        else:
-            status = "PENDING-EVIDENCE"  # only organisational evidence
+        status = section_evidence_status(section_evidence)
 
         sections_out.append({
             "id": sec["id"],
@@ -272,10 +293,12 @@ def build_dossier(verify_evidence: bool = True) -> dict:
                 "This dossier is auto-assembled only from OSCAL controls that "
                 "exist in the named catalogs (conformance verified: "
                 f"{conformance['failed']} failures) and from assurance checks "
-                "executed in this run. A section is marked SATISFIED only when a "
-                "mapped control's runnable check passed here. It is an assembly-"
-                "integrity artifact, NOT a conformity assessment, and does not "
-                "assert the institution is compliant with the EU AI Act."
+                "executed in this run. A section is marked SATISFIED only when "
+                "every mapped control has qualifying evidence that passed. A "
+                "passing subset is PARTIAL when any mapped requirement remains "
+                "unverified. It is an assembly-integrity artifact, NOT a "
+                "conformity assessment, and does not assert institutional "
+                "EU AI Act compliance."
             ),
             "sections": sections_out,
         }
