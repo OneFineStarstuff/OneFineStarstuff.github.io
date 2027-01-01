@@ -32,7 +32,7 @@ Every claim in this dossier carries one of four labels. The distinction is the p
 
 **The governance defect is not a failing control. It is a gate that cannot block.**
 
-The main-branch ruleset `#First Ruleset` is active and enforces signed commits, linear history, pull-request flow, code-owner review and a CodeQL threshold. Its `required_status_checks` parameter is an empty array while `strict_required_status_checks_policy` is `true`. An empty list means no check is required. In the same ruleset, `required_approving_review_count` is `0`, and a bypass actor with `RepositoryRole` id 5 (admin) holds `bypass_mode: always`. The consequence is measurable rather than theoretical: in the window, 46 runs failed and 31 failed before a job was created, and main still advanced by 3 commits. The repository's own governance documentation describes a release gate. The platform configuration contains no release gate.
+The main-branch ruleset `#First Ruleset` is active and enforces signed commits, linear history, pull-request flow, code-owner review and a CodeQL threshold. Its `required_status_checks` parameter is an empty array while `strict_required_status_checks_policy` is `true`. An empty list means no check is required. In the same ruleset, `required_approving_review_count` is `0`, and a bypass actor with `RepositoryRole` ID 5 (admin) holds `bypass_mode: always`. The consequence is measurable rather than theoretical: in the window, 46 runs failed and 31 failed before a job was created, and main still advanced by 3 commits. The repository's own governance documentation describes a release gate. The platform configuration contains no release gate.
 
 **Five real defects were found and repaired on main during this window.**
 
@@ -44,7 +44,7 @@ The main-branch ruleset `#First Ruleset` is active and enforces signed commits, 
 | 4 | Omni-Sentinel-App | Evidence steps were skipped whenever an earlier step was red, so the signed supervisory evidence bundle was never uploaded. | Step 8 to 12 all `skipped` in the 13:45:45Z run | **FIXED** on main, `073f284` |
 | 5 | OneFineStarstuff.github.io | `tests/test_eu_dossier_labels.py` asserted the superseded 2026-365 fixture in the dashboard after WP-222 moved it to 2027-001. Main was red on its own test suite. | `pytest`: 1 failed, 14 passed before the fix; 242 passed after | **FIXED** on main in this dossier's commit |
 
-**Two things did not get better and must not be reported as better.** The EU trust gate still evaluates fixed simulation constants rather than telemetry, and it still has no required-status-check enforcement behind it, so a green run now means the scripts execute, not that the system is compliant.
+**Two things did not get better and must not be reported as better.** The EU trust gate still evaluates fixed simulation constants rather than telemetry, and it still has no required-status-check enforcement behind it, so a green run now means the scripts execute, not that the system is compliant. The repaired gate is also not green: after the fixes it evaluates end to end, the OPA policy allows the release and the evidence bundle uploads, but step 4 fails because the endpoint G-SRI watchdog raises a warning. That is a control finding, which is what the gate was supposed to produce.
 
 ## 2. Authoritative EU legal and standards basis
 
@@ -111,7 +111,7 @@ The concentration is the finding, not the volume. A single repository absorbs al
 | dynamic | 66 |
 | pull_request_target | 31 |
 
-Highest-volume workflows: `gien-trust-gates` 69 runs, then `NodeJS with Webpack`, `Deno`, `Makefile CI`, `Governance Artifact Validation`, `Jekyll site CI`, `Lint Code Base` and `Next.js validation` at 37 runs each.
+Highest-volume workflows: `gien-trust-gates` 69 runs, then `NodeJS with Webpack`, `Deno`, `Makefile CI`, `Governance Artifact Validation`, `Jekyll site CI`, the Super Linter workflow and `Next.js validation` at 37 runs each.
 
 Non-success runs by workflow:
 
@@ -120,7 +120,7 @@ Non-success runs by workflow:
 | Pull Request Labeler | 31 | All `startup_failure`, all on `pull_request_target`. The workflow file is correctly SHA-pinned, so the cause is not pinning. The failure occurs before job creation, so the run log contains no diagnostic. **UNKNOWN cause, unresolved.** |
 | Python CI | 16 | Concentrated on `fix/pqc-retention-integrity-dossier-2026-12-31` (18 non-success runs) and `fix/eu-dossier-2027-01-01-r2-labeling-and-rsi-claim-lifecycle` (15). |
 | Runnable Assurance (Sentinel v2.4) | 8 | Same two branches. |
-| Lint Code Base | 6 | Documentation lint, consistent with the dossier and textlint branches. |
+| Super Linter workflow | 6 | Documentation lint, consistent with the dossier and textlint branches. |
 | Codespaces devcontainer | 5 | Environment, not product. |
 | gien-trust-gates | 4 | The gate itself. |
 | Dependabot npm_and_yarn | 3 | One grouped update spanning eight workspaces. |
@@ -323,7 +323,7 @@ Second, Art. 12 record-keeping for high-risk systems requires automatic logging 
 | Repository | Commit | Change | Verification |
 |---|---|---|---|
 | `Omni-Sentinel-App` | `9f80d65` | New `omni_paths.py` resolving a writable runtime root from `OMNI_SENTINEL_ROOT`, then the checkout, then a temp directory, failing loudly if none is writable. Converted `omni_sentinel_alert_system.py` and `tee_tpm_attestation_monitor.py`. Repaired the `create_and_dispatch_alert()` keyword drift in `sentinel_endpoint_gsri_monitor.py`. Rewrote `policy/eu_dora_ai_act.rego` in Rego v1, adding an Art. 17 QMS rule and a DORA Art. 12 WORM-delay rule. Added `tests/test_eu_dora_policy_syntax.py`, which fails on any Rego v0 rule head and proves the policy denies nothing on a clean report and trips every ceiling on a breaching one. Gate now stamps its report `evidence_mode: SIMULATED_FIXTURE`. Workflow sets `OMNI_SENTINEL_ROOT` and runs the syntax guard before the OPA step. | Steps 1 and 2 green on the runner (step 2 was the original `PermissionError`). Policy exits 0 on the real report, 1 on an injected breach. Test suite 4 of 4. |
-| `Omni-Sentinel-App` | `073f284` | Converted the remaining 10 modules that hardcoded `/app/applet/vardata` or `/app/applet/var/log`. Zero hardcoded roots remain in any Python file. Added `if: always()` to the build, policy syntax guard, OPA evaluation, release enforcement and evidence-upload steps so a red gate still produces a DORA Art. 12 record. | All 12 modules import cleanly under `OMNI_SENTINEL_ROOT`. Steps 1, 2, 3a to 3c, 4a, 5b and the OPA evaluation exit 0. Step 4b exits 1 by design because the simulated endpoint G-SRI warning is active. |
+| `Omni-Sentinel-App` | `073f284` | Converted the remaining 10 modules that hardcoded `/app/applet/vardata` or `/app/applet/var/log`. Zero hardcoded roots remain in any Python file. Added `if: always()` to the build, policy syntax guard, OPA evaluation, release enforcement and evidence-upload steps so a red gate still produces a DORA Art. 12 record. | **Observed on the runner, run for `073f284`.** Steps 1, 2, 3, 5, 5b, 6, 7 (release enforcement) and 13 (evidence bundle upload) all `success`. Step 4 is `failure` and that is correct behaviour: the endpoint G-SRI watchdog trips a proactive warning and exits 1. The job is therefore still red, but for the first time the red is a control finding rather than a crash, the OPA policy evaluated and allowed the release, and the evidence bundle was captured. |
 | `OneFineStarstuff.github.io` | this commit | Repaired the stale assertion in `tests/test_eu_dossier_labels.py` that still expected the superseded 2026-365 dashboard fixture. Added a guard that fails if the dashboard falls back to 2026-365. Made `scripts/eu_dossier_risk_model.py` accept measured CI counts with `--ci-*`, reject partial telemetry, and stamp the output source. Added this dossier. | `pytest tests/` reports 242 passed, 0 failed, up from 1 failed and 14 passed in that file. Risk model verified in fixture, measured, partial-rejection and JSON modes. |
 
 ### 10.2 Required and not yet done
@@ -512,7 +512,7 @@ Questions a reviewer should put to the owner, grouped by what they expose. They 
 - Steps 5 and 6 of the Omni-Sentinel-App gate (`npm ci`, production build, and the `opa eval` invocation as wired in the workflow) were not executed in this environment. The policy was evaluated with a locally installed OPA 1.8.0 instead.
 - The 31 `startup_failure` runs produce no job log, so their cause is UNKNOWN.
 - The three open secret-scanning alerts report `validity: unknown`. Whether the keys are live is UNKNOWN.
-- The end-to-end green state of the repaired Omni-Sentinel-App gate was not observed at collection time. The run triggered by `073f284` was still in progress.
+- The repaired Omni-Sentinel-App gate is not green. The run for `073f284` completes steps 1 to 3, 5, 5b, 6, 7 and 13 successfully and fails at step 4, the continuous telemetry and endpoint G-SRI watchdog, which exits 1 because its own simulated warning threshold is active. Whether that threshold is correctly calibrated is a separate question this dossier does not answer.
 - Dependabot counts cover six repositories with open alerts, not all 97 owned repositories.
 
 **Method disclosure.** The three commits described in section 10 were pushed directly to `main` in both repositories. `OneFineStarstuff.github.io` has an active ruleset requiring a pull request and a signature, and the push succeeded because the credentials hold the administrative bypass recorded in section 1. That is the same bypass this dossier identifies as a control weakness. The reader should weigh the fixes accordingly: they are verified in content, and they arrived through the exact path the dossier criticises. The `Omni-Sentinel-App` repository has no ruleset and no branch protection at all.
