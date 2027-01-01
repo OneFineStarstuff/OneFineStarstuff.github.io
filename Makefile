@@ -267,3 +267,13 @@ rsi-test:
 	python -m unittest discover -s tests -p 'test_*rsi*.py' -v
 
 rsi-check: rsi-validate rsi-test
+
+.PHONY: pqc-envelope-validate pqc-envelope-test pqc-envelope-check
+
+pqc-envelope-validate:
+	python -m scripts.validate_pqc_evidence_envelope --root .
+
+pqc-envelope-test:
+	python -m unittest discover -s tests -p 'test_validate_pqc_evidence_envelope.py' -v
+
+pqc-envelope-check: pqc-envelope-validate pqc-envelope-test

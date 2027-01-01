@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "GIEN-PQC-KEY-REGISTRY-214",
+  "registry_state": "design_only",
+  "entries": [],
+  "governance": {
+    "provider_selection": "not_selected",
+    "key_custody": "not_configured",
+    "identity_binding": "not_configured",
+    "revocation_service": "not_configured",
+    "cryptographic_module_validation": "not_assessed",
+    "production_approval": false
+  },
+  "assurance_limitations": [
+    "design_only_no_key_entries",
+    "no_private_key_material_in_registry",
+    "key_custody_not_implemented",
+    "identity_binding_not_implemented",
+    "revocation_service_not_implemented",
+    "lifecycle_event_authenticity_not_verified",
+    "cryptographic_module_validation_not_assessed",
+    "production_approval_not_granted"
+  ]
+}

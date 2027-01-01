@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "envelope_state": "design_only",
+  "protected": {
+    "domain_separator": "GIEN-PQC-SIGNED-EVIDENCE-V1",
+    "canonicalization_profile": "RFC8785-JCS",
+    "signing_input_profile": "GIEN-JCS-PROTECTED-AND-STATEMENT-V1",
+    "digest_algorithm": "SHA-384",
+    "signature_algorithm": "ML-DSA",
+    "parameter_set": "ML-DSA-65",
+    "profile_registry_version": "1.0.0",
+    "key_usage": "digital_signature",
+    "key_id": "DESIGN_ONLY_NO_KEY_CONFIGURED",
+    "public_key_fingerprint_sha384": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "statement": {
+    "envelope_id": "00000000-0000-4000-8000-000000000214",
+    "artifact_id": "GIEN-RSI-DESIGN-ENVELOPE-214",
+    "artifact_type": "rsi_study_plan",
+    "issuer": {
+      "issuer_id": "gien-simulation-issuer-not-authenticated",
+      "actor_role": "governance_service",
+      "organization_id": "GIEN-SIMULATION"
+    },
+    "subject": {
+      "subject_id": "GIEN-RSI-01-DESIGN-STUDY",
+      "scope": "design",
+      "study_id": "GIEN-RSI-DESIGN-STUDY-214",
+      "claim_ids": ["C4"]
+    },
+    "claim_status": "DESIGN_ONLY",
+    "issued_at_claim": "2026-12-30T00:00:00Z",
+    "sequence_number": 1,
+    "payload": {
+      "media_type": "application/octet-stream",
+      "encoding": "raw_bytes",
+      "byte_length": 0,
+      "digest": {
+        "algorithm": "SHA-384",
+        "value": "38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b"
+      }
+    },
+    "parent_artifact_digests": [],
+    "purpose": "Illustrative contract fixture only. The payload is empty; no RSI study was executed and no production or supervisory evidence is asserted."
+  },
+  "signature": null,
+  "assurance_limitations": [
+    "design_only_no_signature",
+    "identity_not_independently_verified",
+    "trusted_time_not_independently_verified",
+    "retention_not_independently_verified",
+    "cryptographic_verification_not_performed",
+    "schema_validation_is_not_cryptographic_verification",
+    "production_authorization_not_granted"
+  ]
+}
