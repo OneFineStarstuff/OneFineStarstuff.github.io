@@ -8,8 +8,9 @@ This index packages the regulator-ready documentation suite for the fictional GI
 2. [Reusable 09:00 UTC dossier template](DAILY_GIEN_SUPERVISORY_DOSSIER_TEMPLATE_0900_UTC.md) — canonical schema for recurring daily dossiers.
 3. [Simulated 24-hour example ending 09:00 UTC on 2026-12-05](DAILY_GIEN_SUPERVISORY_DOSSIER_EXAMPLE_2026-12-05_0900_UTC_SIMULATED.md) — fully populated example with placeholder labels on every metric, status, proof, attestation, hash, and index.
 4. [Simulated daily dossier ending 09:00 UTC on 2026-12-06](DAILY_GIEN_SUPERVISORY_DOSSIER_2026-12-06_0900_UTC_SIMULATED.md) — current 24-hour supervisory package with ten-domain verification, PQC migration, replay scenarios, submission certificate, transmittal, and manifest.
-5. [Audience tailoring and package guide](GIEN_AUDIENCE_TAILORING_AND_PACKAGE_GUIDE_2026_2035.md) — regulator, board, engineering, and research packaging guidance.
-6. [Research notes and authoritative source findings](UNIFIED_GIEN_RESEARCH_NOTES_2026-12-05.md) — source trail and deliberate qualifications.
+5. [Daily EU/PQC/RSI dossier for 2027-01-01](GIEN_EU_PQC_RSI_DOSSIER_2027-01-01_DAILY.md) — current 09:00 UTC window, EU source register, evidence boundary, simulated proxy, PQC/RSI gaps, rollout plan, certificate, transmittal, manifest, and probing questions.
+6. [Audience tailoring and package guide](GIEN_AUDIENCE_TAILORING_AND_PACKAGE_GUIDE_2026_2035.md) — regulator, board, engineering, and research packaging guidance.
+7. [Research notes and authoritative source findings](UNIFIED_GIEN_RESEARCH_NOTES_2026-12-05.md) — source trail and deliberate qualifications.
 
 ## Existing operational references
 
