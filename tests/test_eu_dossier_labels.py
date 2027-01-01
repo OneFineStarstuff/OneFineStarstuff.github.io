@@ -27,16 +27,35 @@ class SimulatedDataLabelTests(unittest.TestCase):
         text = (ROOT / "webapp/src/pages/Dashboard.tsx").read_text(encoding="utf-8")
         for stale in (
             "75th improving",
+            "76th improving",
             "45th window",
             "ZTAI-02 76th",
             "Stage C day 63",
+            "Stage C day 64",
             "DI 0.952",
+            "DI 0.953",
             "17 regimes",
+            "DOSSIER_365_HEADLINES",
+            "DOSSIER_365_PROVENANCE",
         ):
             self.assertNotIn(stale, text)
-        self.assertIn("DOSSIER_365_HEADLINES", text)
-        self.assertIn("DOSSIER_365_PROVENANCE", text)
+        self.assertIn("DOSSIER_2027_001_HEADLINES", text)
+        self.assertIn("DOSSIER_2027_001_PROVENANCE", text)
         self.assertIn("REGIMES.length", text)
+
+    def test_fixture_headlines_match_dossier_2027_001(self) -> None:
+        text = (ROOT / "webapp/src/data/dossier-2027-001.ts").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("77th improving window of the last 78", text)
+        self.assertIn("Stage C build day 65", text)
+        self.assertIn("DI 0.954", text)
+        self.assertIn("SIMULATED FIXTURE - NOT LIVE TELEMETRY", text)
+        dossier = (ROOT / "GIEN_Daily_Dossier_2027-01-01.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("77th improving of last 78", dossier)
+        self.assertIn("Stage C build day", dossier)
 
     def test_fixture_headlines_match_dossier_365(self) -> None:
         text = (ROOT / "webapp/src/data/dossier-2026-365.ts").read_text(

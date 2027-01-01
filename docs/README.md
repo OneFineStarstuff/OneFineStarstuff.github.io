@@ -20,6 +20,11 @@
 - See [GIEN / Sentinel EU Regulatory, Systemic-Risk, PQC and RSI Dossier — 31 December 2026](reports/GIEN_EU_PQC_RSI_DOSSIER_2026-12-31_INTERIM.md) for the interim 24-hour repository/CI review, EU legal-source register, PQC and RSI assurance gaps, simulated repository-priority proxy, remediation plan, templates and app-review questions.
 - The dossier is an internal evidence-labelled assessment, not a legal opinion, conformity assessment, certification or regulatory filing. GIEN indices and synthetic dashboard values are explicitly simulated.
 
+## Post-quantum signed evidence envelope
+
+- See [docs/pqc-assurance/README.md](pqc-assurance/README.md) for the proposed GIEN signed-evidence envelope, signature-profile registry, schema, design-only example, and validation commands.
+- The envelope contract separates content integrity, signature verification, signer identity and authority, trusted time, lineage, and retention evidence. This package does not implement cryptographic signing or verification, configure key custody, or establish WORM retention. The checked-in example carries no digital signature.
+
 ## Linting
 
 - Markdown linting is enabled by default (`.markdownlint.json`).
