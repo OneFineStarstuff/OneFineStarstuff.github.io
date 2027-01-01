@@ -85,7 +85,7 @@ Window 2026-12-29 22:00 UTC → 2026-12-30 22:00 UTC (preparation cutoff). Repos
 
 Strongest control: branch-level platform CI (npm ci, high-severity npm audit, Node provenance and dependency test suite 83/83 passing at the last recorded head, TypeScript/Vite production build, dev-server smoke test; zero audit vulnerabilities). Netlify is degraded by account capacity (previews skipped: build usage exceeded) and the root netlify.toml still targets next-app rather than the canonical gien-platform (PR #414 open). Quality-gate debt: Codacy reported 770 new issues against a zero-new-issues threshold; the vulnerability-analysis integration needs reinstallation (integration blocker, not a code finding). Vercel preview checks remained active.
 
-**Deployment-bot evidence and P0-P5 disposition.** A later `vercel[bot]` PR comment (2027-01-01; outside the dossier's 2026-12-30 22:00 UTC measurement cutoff) reports a preview deployment as `Ready` and live-feedback counts of 0 resolved, 0 unresolved and 0 total. It is a deployment-status receipt, not a P0-P5 compliance findings feed. Accordingly, this dossier does not attribute a defect backlog to Vercel. The following priority grouping is a programme-owner triage of the evidence-backed gap register in §6.4: **P0:** no P0 defect is established by the cited bot receipt or this snapshot; **P1:** G-01 through G-04; **P2:** G-05 through G-08; **P3:** G-09 and G-10; **P4-P5:** no separately evidenced open defects are assigned at this cutoff. The implementation plan's P0-P5 labels in `GIEN_Governance_Webapp_Implementation_Plan_2026_2035.md` are roadmap phases, not a Vercel-generated defect list.
+**Post-cutoff dossier disposition (2027-01-01).** PR #438 was closed without merge; replacement PR #446 (WP-220) merged to `main` at 2027-01-01 09:33:38 UTC. The open-work inventory in §4.2 remains a faithful snapshot at the 2026-12-30 22:00 UTC cutoff. A later `vercel[bot]` PR comment (2027-01-01; outside that measurement window) reports a preview deployment as `Ready` and live-feedback counts of 0 resolved, 0 unresolved and 0 total. It is a deployment-status receipt, not a P0-P5 compliance findings feed. Accordingly, this dossier does not attribute a defect backlog to Vercel. The following priority grouping is a programme-owner triage of the evidence-backed gap register in §6.4: **P0:** no P0 defect is established by the cited bot receipt or this snapshot; **P1:** G-01 through G-04; **P2:** G-05 through G-08; **P3:** G-09 and G-10; **P4-P5:** no separately evidenced open defects are assigned at this cutoff. The implementation plan's P0-P5 labels in `GIEN_Governance_Webapp_Implementation_Plan_2026_2035.md` are roadmap phases, not a Vercel-generated defect list.
 
 ## 5. Simulated systemic-risk indices and OSCAL delta (Step 3)
 
@@ -188,7 +188,7 @@ Verification is fail-closed at five points (record, signature, chain, lock, fres
 
 | Priority | Action | Vehicle | Owner | Window |
 |---|---|---|---|---|
-| P1 | After the canonical window closes 2026-12-31 09:00 UTC, complete and merge PR #438 to seal dossier-365, root chain-linked to dossier-364 | #438 | Supervisory workflow | 24 h |
+| P1 | At the 2026-12-30 22:00 UTC cutoff, PR #438 was the planned dossier-365 vehicle; post-cutoff it closed unmerged and was superseded by PR #446 (WP-220), merged 2027-01-01 09:33:38 UTC. The main-branch dossier remains a simulated-data artefact; its displayed root is not independent proof of a cryptographic seal. | #438 → #446 | Supervisory workflow | Published 2027-01-01 09:33:38 UTC |
 | P1 | Land the PQC signed evidence envelope contract after review against the WORM profile | #435 | Governance engineering | 72 h |
 | P1 | Merge dependency advisory remediation; restore a clean audit on main | #415 | Platform security | 7 d |
 | P2 | Advance the crosswalk to revision 1166 after expert review (eu-pqc-transition, rsi-assurance) | new WP (draft diff exists) | Governance engineering | 30 d |
@@ -260,7 +260,7 @@ The daily EU companion template fixes eleven fields filled from the same sources
 | ML-DSA-87 primary signature (simulated) | 0x16333588e7c7c681e8cc5177a7edfa843192a3a08986aaee9fdd033c65b7bc5c33faf0a92009ec3f51a4d387d3380e52 |
 | Falcon-1024 high-throughput signature (simulated) | 0x16da3d7fdddea8b8d3469efbf80d9177d898ec5d7df58eba16d12d14127309f484815f9b5315c4d09092db2916f9acc7 |
 | SLH-DSA backstop signature (simulated) | 0x67a6b2243d5fa49323907bd0edb4caadb3fd11110ccd6b5786db73a8da58ad3a917303717fe27c68048f4db9f99d9dd7 |
-| Artefacts sealed | Companion edition only; the dossier-365 corpus is sealed by PR #438 at dispatch |
+| Artefact publication | Companion edition only; dossier-365 was published to main through PR #446 (WP-220), merged 2027-01-01 09:33:38 UTC. Its 64-hex root remains a simulated display identifier, not a complete SHA-384 verification root or proof of a production seal. |
 
 **Editorial status.** The twelve sections are populated as a fictional-programme companion draft. The legacy display identifiers and simulated signature placeholders are not cryptographically verified and do not establish a sealed evidence chain. This document is not certified or regulator-submission-ready; no live telemetry or evidence verifier is connected, and no legal-compliance determination, conformity assessment, independent assurance or regulator approval is claimed or implied.
 
@@ -281,7 +281,7 @@ Primary EUR-Lex and Commission URLs re-verified at preparation (2026-12-30 22:00
 | European Commission, 2025 PQC roadmap announcement (23 June 2025) | https://digital-strategy.ec.europa.eu/en/news/eu-reinforces-its-cybersecurity-post-quantum-cryptography |
 | NIST OSCAL blog, v1.2.3 patch release (13 August 2026) | https://pages.nist.gov/OSCAL/about/blog/ |
 | Repository | https://github.com/OneFineStarstuff/OneFineStarstuff.github.io (branch main) |
-| Key PRs | #401 (closed unmerged), #418, #422, #433, #436, #438 (open), #435, #415, #414, #419, #400 (all open or as cited) |
+| Key PRs | #401 (closed unmerged), #418, #422, #433, #436, #438 (open at cutoff; later closed unmerged), #446 (replacement dossier PR, merged 2027-01-01 09:33:38 UTC), #435, #415, #414, #419, #400 (states as of their cited cutoffs) |
 | Specifications on main | GIEN_RSI_Assurance_Specification_2026-12-29.md; GIEN_PQC_WORM_Assurance_Profile_2026-12-29.md |
 | Sealed baseline | GIEN_Daily_Dossier_2026-12-30.md (dossier-364) |
 
