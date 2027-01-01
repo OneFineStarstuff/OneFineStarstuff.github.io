@@ -11,7 +11,7 @@ control is deployed or effective.
 > *containment* is modelled as a control-and-invariant discipline; speculative
 > regime fixtures (ICGC/GACP, GAIRA) remain tagged `feasibility-tier` C/D in the
 > OSCAL catalog and are not claimed as settled practice.
-
+>
 > **PQC evidence boundary.** The current `governance_artifacts/kafka/pqc_worm_logger_v2.py`
 > creates an ephemeral in-process key, signs an in-memory batch, and verifies that
 > local record. It does not connect to Kafka or S3, enforce Object Lock, manage
