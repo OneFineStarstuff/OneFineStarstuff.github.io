@@ -38,7 +38,7 @@ class SimulatedDataLabelTests(unittest.TestCase):
         self.assertIn("DOSSIER_2027_001_PROVENANCE", text)
         self.assertIn("REGIMES.length", text)
 
-    def test_fixture_headlines_match_dossier_2027_001(self) -> None:
+    def test_latest_fixture(self) -> None:
         text = (ROOT / "webapp/src/data/dossier-2027-001.ts").read_text(
             encoding="utf-8"
         )
