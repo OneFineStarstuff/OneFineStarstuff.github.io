@@ -159,3 +159,9 @@
 - Role-based progressive disclosure: Supervisor/Regulator (summary + bands), Governance Engineer (full telemetry + hashes), Educational (definitions inline).
 - Systemic-risk telemetry table with GREEN/AMBER/RED band badges (12 indices + evidence quote age).
 - Vite dev server reliability: pinned plugin versions; host flag documented for containerized dev; build verified target es2020.
+## WP-218 - Dashboard, briefing, evidence, and export provenance upgrade to dossier-2026-365 (2027-01-01)
+
+- Added sealed fixture `src/data/dossier-2026-365.ts` and evidence payload `src/data/evidence-2026-365.ts`.
+- Dashboard, briefing viewer, and export provenance now resolve to GIEN-DOSSIER-2026-365.
+- Export stems changed to `gien-compliance-2026-365` and `gien-drills-2026-365`.
+- All fixture values remain explicitly simulated and are not live telemetry or regulatory evidence.

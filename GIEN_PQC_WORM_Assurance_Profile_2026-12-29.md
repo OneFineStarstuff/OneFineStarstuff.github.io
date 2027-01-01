@@ -6,6 +6,7 @@
 # GIEN PQC WORM Assurance Profile (Draft v0.2)
 
 > **DRAFT — FICTIONAL PROGRAMME, WITH AN HONEST IMPLEMENTATION BOUNDARY.** This profile specifies a target assurance architecture. It separately inventories the legacy local HMAC demo and the in-memory ML-DSA-65 software test harness. Neither constitutes a deployed WORM service or an implemented hybrid PQC architecture. Nothing created by either local harness is production WORM, independently validated cryptographic evidence, or a regulatory attestation.
+> **DRAFT — FICTIONAL PROGRAMME, WITH AN HONEST IMPLEMENTATION BOUNDARY.** This profile specifies a target assurance architecture. It separately inventories the legacy local HMAC demo and the in-memory ML-DSA-65 software test harness. Neither constitutes a deployed WORM service or an implemented hybrid PQC architecture. Nothing created by either local harness is production WORM, independently validated cryptographic evidence, or a regulatory attestation.
 
 ## 1. Document control
 
@@ -102,7 +103,7 @@ Every artifact states its actual mechanism and these assumptions; claims must no
 
 - Campaign registrations, run manifests, harness digests, provenance-ledger audits, red-team reports and external-assurance reports are sealed per Sections 5–6 before their assurance claims (A1/A2/A3) are entered in the evidence readiness register.
 - The dry-run registration `PREREG-DRYRUN-P0-L0-001` and its changelog header used the simulation-tier conventions; production campaigns re-seal under this profile with `trust_label = production-sealed` only after Section 2's production column is implemented.
-- The daily dossier chain's sealing convention (frozen 64-hex root chain-linked per window, 26 artefacts, SHA-384 across the trio) is the reference pattern for window roots.
+- The daily dossier chain's sealing convention (frozen 96-hex SHA-384 root (legacy dossier display uses 64 hex) chain-linked per window, 26 artefacts, SHA-384 across the trio) is the reference pattern for window roots.
 
 ## 9. Version history
 

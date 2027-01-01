@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Landmark, ShieldCheck, Scale, Activity } from 'lucide-react';
-import { DOSSIER_364 } from '../data/dossier-2026-364';
+import { DOSSIER_365 } from '../data/dossier-2026-365';
 import { Role } from '../types/gien';
 
 interface Props { role: Role; }
 
 export default function Dashboard({ role }: Props) {
-  const d = DOSSIER_364;
+  const d = DOSSIER_365;
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Executive Summary - GIEN Supervisory Console</h1>

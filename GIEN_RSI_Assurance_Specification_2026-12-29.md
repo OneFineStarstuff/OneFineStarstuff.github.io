@@ -5,17 +5,17 @@
 
 # GIEN RSI Assurance Specification (Draft v0.1)
 
-> **DRAFT — FICTIONAL PROGRAMME.** This specification governs how assurance claims about the RSI pilot are constructed, evidenced, sealed and retired. All roles, identifiers and artifacts are placeholders of a fictional governance programme. No pilot has started and no assurance result exists.
+> **DRAFT: FICTIONAL PROGRAMME.** This specification governs how assurance claims about the RSI pilot are constructed, evidenced, sealed and retired. All roles, identifiers and artifacts are placeholders of a fictional governance programme. No pilot has started and no assurance result exists.
 
 ## 1. Document control
 
 | Field | Value |
 |---|---|
 | Document ID | GIEN-RSI-ASSURANCE-SPEC-2026-12-29 |
-| Version / status | 0.1 — DRAFT for expert and supervisory review; not adopted |
+| Version / status | 0.1: DRAFT for expert and supervisory review; not adopted |
 | Date | 2026-12-29 |
 | Governed by | `GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md` (draft v0.2) §6.2, §7, §7.2; `GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md` (draft v0.3) tasks RSI-P3-01/P3-02, RSI-X-02 |
-| Companion specification | `GIEN_PQC_WORM_Assurance_Profile_2026-12-29.md` (sealing and anchoring of assurance evidence) |
+| Companion specification | `GIEN_PQC_WORM_Assurance_Profile_2026-12-29.md` (`GIEN-PQC-WORM-ASSURANCE-PROFILE-2026-12-29`); `GIEN-RSI-CRYPTO-BIND-001` (`docs/specifications/GIEN_RSI_CRYPTOGRAPHIC_ASSURANCE_BINDING_SPEC.md`, PR #431); `GIEN-PQC-ASSURE-001` (`docs/specifications/GIEN_POST_QUANTUM_CRYPTOGRAPHIC_ASSURANCE_SPEC.md`, PR #431) |
 | Related documents | `GIEN_RSI_Pilot_Pre_Registration_Template_2026-12-27.md`; `GIEN_RSI_Gate_Threshold_Change_Log_Template_2026-12-27.md`; `GIEN_RSI_Evaluation_Plan_Review_Log_2026-12-28.md`; `GIEN_RSI_Pilot_Pre_Registration_DRYRUN_L0_2026-12-28.md` |
 | Work package | WP-215 (allocated at dispatch) |
 | Classification | Fictional GIEN / Omni-Sentinel governance programme draft; no compliance claim |
@@ -34,13 +34,13 @@ Every assurance claim belongs to exactly one class; mixing classes in one claim 
 
 | Class | Definition | Who stands behind it | Minimum evidence | Seal requirement |
 |---|---|---|---|---|
-| A1 — Self-attestation | An assertion by the owning role that a control or process is in place | Owning role (e.g. system owner) | Signed statement with scope, date and expiry | Sealed per the PQC WORM profile; weakest tier, never sufficient alone for a gate |
-| A2 — Automated test evidence | Machine-produced results from a pre-registered procedure | Evaluation lead; producer tool pinned by version and digest | Run record: procedure version, inputs, seeds, environment digest, output, timestamp | Sealed per the PQC WORM profile with the run manifest |
-| A3 — Independent assurance | Verification performed by a role independent of the proposer (independent evaluator, red team, external assessor) | Independent role named in the registration | Verification report with scope statement, method, limitations, and signer role | Sealed per the PQC WORM profile; the only class that can satisfy E2–E4 claims |
+| A1: Self-attestation | An assertion by the owning role that a control or process is in place | Owning role (e.g. system owner) | Signed statement with scope, date and expiry | Sealed per the PQC WORM profile; weakest tier, never sufficient alone for a gate |
+| A2: Automated test evidence | Machine-produced results from a pre-registered procedure | Evaluation lead; producer tool pinned by version and digest | Run record: procedure version, inputs, seeds, environment digest, output, timestamp | Sealed per the PQC WORM profile with the run manifest |
+| A3: Independent assurance | Verification performed by a role independent of the proposer (independent evaluator, red team, external assessor) | Independent role named in the registration | Verification report with scope statement, method, limitations, and signer role | Sealed per the PQC WORM profile; the only class that can satisfy E2–E4 claims |
 
 Rules. (1) A gate decision (plan §7.1) may cite A1 claims only as context; PASS/CONDITIONAL/HOLD/HALT determinations rest on A2 and A3 evidence. (2) The proposer cannot author or approve an A3 claim about their own work (T-D6.2 discipline). (3) Every claim record carries an expiry date and a lapse condition (Section 7).
 
-## 4. Evidence readiness levels (E0–E4) — operational rules
+## 4. Evidence readiness levels (E0–E4): operational rules
 
 | Level | Operational meaning | Claim classes permitted | Register entry requires |
 |---|---|---|---|
@@ -91,7 +91,7 @@ A claim whose threshold reference does not match the registered threshold versio
 
 | Regime / framework | Information the pilot assurance pack is designed to supply |
 |---|---|
-| EU AI Act (high-risk readiness horizon; plan §9) | Risk-management documentation, logging and record-keeping practices, human-oversight measures, robustness and cybersecurity test evidence — as evidence inputs only; the mapping is not a conformity assessment |
+| EU AI Act (high-risk readiness horizon; plan §9) | Risk-management documentation, logging and record-keeping practices, human-oversight measures, robustness and cybersecurity test evidence: as evidence inputs only; the mapping is not a conformity assessment |
 | DORA / NIS2 | Incident and rollback drill records, ICT change-management evidence, testing and monitoring artefacts |
 | NIST AI RMF 1.0 / AI 600-1 | MEASURE and MANAGE function artefacts: pre-registered metrics, independent testing, TEVV records, negative results |
 | ISO/IEC 42001 | AI-system change control records, impact-assessment inputs, documented roles and accountabilities |
