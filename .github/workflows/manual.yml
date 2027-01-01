@@ -1,5 +1,8 @@
 name: Manual workflow
 
+permissions:
+  contents: read
+
 on:
   workflow_dispatch:
     inputs:
