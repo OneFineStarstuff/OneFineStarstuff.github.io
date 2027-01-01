@@ -12,7 +12,7 @@
 | Field | Value |
 |---|---|
 | Document ID | GIEN-RSI-ASSURANCE-SPEC-2026-12-29 |
-| Version / status | 0.1: DRAFT for expert and supervisory review; not adopted |
+| Version / status | 0.2: DRAFT for expert and supervisory review; not adopted (v0.2 adds the machine-checkable claim-lifecycle rules in section 7.1) |
 | Date | 2026-12-29 |
 | Governed by | `GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md` (draft v0.2) §6.2, §7, §7.2; `GIEN_RSI_Pilot_Task_Backlog_2026-12-27.md` (draft v0.3) tasks RSI-P3-01/P3-02, RSI-X-02 |
 | Companion specification | `GIEN_PQC_WORM_Assurance_Profile_2026-12-29.md` (`GIEN-PQC-WORM-ASSURANCE-PROFILE-2026-12-29`); `GIEN-RSI-CRYPTO-BIND-001` (`docs/specifications/GIEN_RSI_CRYPTOGRAPHIC_ASSURANCE_BINDING_SPEC.md`, PR #431); `GIEN-PQC-ASSURE-001` (`docs/specifications/GIEN_POST_QUANTUM_CRYPTOGRAPHIC_ASSURANCE_SPEC.md`, PR #431) |
@@ -87,6 +87,25 @@ A claim whose threshold reference does not match the registered threshold versio
 | Red-line HALT (plan §7.2) | All dependent campaign claims freeze; preservation evidence is sealed per the PQC WORM profile; resumption requires recorded authorisation |
 | Claim expiry | Status moves to lapsed in the register; lapsed claims may be cited only as history, never as active assurance |
 
+### 7.1 Claim-lifecycle register rules (v0.2, machine-checked where marked)
+
+The rules below make the section 7 table testable. A claim-lifecycle register is a list of claim records validated by `scripts/rsi_claim_lifecycle.py` against an explicit `as_of` timestamp. The validator never reads the wall clock; a gate or report supplies `as_of`. Passing the validator is a documentation control, not assurance and not runtime enforcement.
+
+| Rule | Requirement | Checked by |
+|---|---|---|
+| R1 Required fields | Every claim carries `claim_id`, `statement`, `claim_class`, `readiness_level`, `owner_role`, `reviewer_role`, `approver_role`, `issued_at`, `expires_at`, `lapse_condition`, `status`, `scope`, `illustrative_only` | validator |
+| R2 Class ceiling | A single claim may carry at most the level its class supports: A1 -> E0 (context only), A2 -> E1, A3 -> E2-E4. Higher levels require A3 independent assurance | validator |
+| R3 Independence | `owner_role` differs from `reviewer_role` and `approver_role`; an A3 claim cannot be proposed by an independent assurer role and needs an independent approver (`independent_evaluator`, `external_assessor`) or `human_release_authority` | validator |
+| R4 Clock expiry | A claim is lapsed at `as_of >= expires_at` even if its declared status is still `active`; a claim whose `issued_at` is after `as_of` is `scheduled`, not citable. A declared-active expired claim is reported as an error | validator |
+| R5 Terminal status | `withdrawn` and `superseded` claims require a non-empty `status_reason` and a timezone-aware `status_changed_at` | validator |
+| R6 Supersession | `superseded_by` names another claim in the register, never itself, and the supersession graph has no cycles | validator |
+| R7 Citable set | Only claims whose effective status at `as_of` is `active` may be cited as active assurance; lapsed, withdrawn, superseded and scheduled claims are history only | validator (`citable_claim_ids`) |
+| R8 Refresh ownership | Re-issuing a lapsed claim creates a new record with a new `issued_at`/`expires_at`; the old record is marked `superseded` with `superseded_by` pointing at the successor. Silent extension of an expiry date is a deviation | process; review |
+| R9 Fixture honesty | Checked-in example claims set `illustrative_only: true` and are validated at a fixed reference time (`2027-01-01T09:00:00Z`) so the package stays reproducible | validator + package validator |
+| R10 Revocation at source | When a material change, threshold change or HALT event occurs, the governance service marks affected claims `lapsed` or `withdrawn` in the same record chain; automated detection of affected claims is a target control, not yet implemented | process; target |
+
+**Implementation status (honest boundary).** On `main` at 2027-01-01: `scripts/rsi_claim_lifecycle.py` implements R1-R7 and R9 and is exercised by `tests/test_rsi_claim_lifecycle.py` and the RSI package validator. R8 and R10 are process controls with no runtime automation. No production register exists; `docs/rsi/examples/claim_register.json` is an illustrative fixture.
+
 ## 8. Regulator information mapping (not a compliance claim)
 
 | Regime / framework | Information the pilot assurance pack is designed to supply |
@@ -103,6 +122,7 @@ The pack is assembled with a manifest, artifact digests, schema version, evaluat
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-29 | Initial RSI assurance specification: claim classes A1–A3, E0–E4 operational rules, assurance-case structure, independence rules, lapse/deviation/halt handling, regulator information mapping |
+| 0.2 | 2027-01-01 | Section 7.1 claim-lifecycle register rules R1-R10; reference to `scripts/rsi_claim_lifecycle.py` and illustrative claim register; explicit statement of what is machine-checked versus process-only |
 
 *This is a fictional governance simulation with simulated data; all roles, claims and artifacts are placeholders for a fictional GIEN planetary governance mesh and Omni-Sentinel stack.*
 

@@ -165,3 +165,10 @@
 - Dashboard, briefing viewer, and export provenance now resolve to GIEN-DOSSIER-2026-365.
 - Export stems changed to `gien-compliance-2026-365` and `gien-drills-2026-365`.
 - All fixture values remain explicitly simulated and are not live telemetry or regulatory evidence.
+
+## EU dossier 2027-01-01 Rev 2 - fixture-driven dashboard, honest labels, dynamic counts (2027-01-01)
+- Dashboard cards now render from `DOSSIER_365_HEADLINES` / `DOSSIER_365_PROVENANCE` in `src/data/dossier-2026-365.ts` instead of hard-coded dossier-364 text; each card shows its source file, dossier id and window, and a "SIMULATED FIXTURE - NOT LIVE TELEMETRY" strip sits above the cards.
+- Compliance, briefing and dashboard regime counts come from `REGIMES.length` (18, not 17); matrix status is shown as "validated (fixture)"; NIST AI RMF and ISO/IEC 42001 are typed `standard`; ICGC/GASO is typed `fictional-treaty`.
+- Export file names and metadata derive from the dossier fixture (`SOURCE_DOSSIER_SUFFIX`, fixture window and status).
+- `scripts/reproducible-build.sh` now uses `npm ci` when the webapp lockfile exists.
+

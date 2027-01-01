@@ -104,7 +104,7 @@ export default function BriefingViewer({ role, onRoleChange }: Props) {
       </section>
 
       <section className="rounded-lg border border-slate-200 dark:border-slate-700 p-4">
-        <h2 className="flex items-center gap-2 font-semibold mb-3"><Scale size={18} /> Regulatory alignment (17 regimes, all GREEN)</h2>
+        <h2 className="flex items-center gap-2 font-semibold mb-3"><Scale size={18} /> Regulatory alignment (simulated fixture: all GREEN)</h2>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-sm list-disc list-inside">
           {d.regimes.map((r) => <li key={r}>{r}</li>)}
         </ul>

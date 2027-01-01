@@ -68,7 +68,7 @@ function About() {
       <p className="text-sm">
         Phase 2 is delivered through the CI trust and knowledge backbone. M4 (WP-110) delivered
         regulator-ready exports and the OPA-Rego promotion gate policy; M3 (WP-108) the compliance
-        matrix (17 regimes) and the drills register; M2 (WP-106) evidence drawers with honest
+        matrix (18 simulated regimes) and the drills register; M2 (WP-106) evidence drawers with honest
         root-recomputability semantics and the Merkle inspector; M1 (WP-102) the static shell and
         briefing viewer. WP-114 added the CI trust and knowledge backbone (determinism lint and
         Playwright invariants, bands-bound p(doom) test, reproducible build gate, accessible

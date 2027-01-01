@@ -16,6 +16,7 @@ import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError
 
+from .rsi_claim_lifecycle import validate_claim_register
 from .rsi_evidence_registry import validate_evidence_registry
 from .rsi_experiment_plan import PlanValidationError, build_matched_budget_plan
 
@@ -27,6 +28,10 @@ REGISTRY_SCHEMA_RELATIVE = Path("docs/rsi/RSI-EVIDENCE-REGISTRY.schema.json")
 REGISTRY_EXAMPLE_RELATIVE = Path("docs/rsi/examples/evidence_registry.json")
 ANCHOR_SCHEMA_RELATIVE = Path("docs/rsi/RSI-EXTERNAL-ANCHOR.schema.json")
 ANCHOR_READINESS_RELATIVE = Path("docs/rsi/examples/external_anchor_readiness.json")
+CLAIM_REGISTER_RELATIVE = Path("docs/rsi/examples/claim_register.json")
+# Fixed reference time for the illustrative claim register: the validator never
+# reads the wall clock, so the package stays reproducible on any day.
+CLAIM_REGISTER_AS_OF = "2027-01-01T09:00:00Z"
 REQUIRED_ANCHOR_LIMITATIONS = {
     "provider_not_selected",
     "identity_not_configured",
@@ -302,6 +307,23 @@ def validate_rsi_package(root: Path) -> list[str]:
     except (OSError, json.JSONDecodeError, PlanValidationError) as exc:
         errors.append(f"{PLAN_CONFIG_RELATIVE}: {exc}")
 
+    try:
+        claim_register = json.loads(
+            (root / CLAIM_REGISTER_RELATIVE).read_text(encoding="utf-8")
+        )
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(f"{CLAIM_REGISTER_RELATIVE}: unable to parse claim register: {exc}")
+    else:
+        claim_errors, _statuses = validate_claim_register(
+            claim_register, CLAIM_REGISTER_AS_OF
+        )
+        errors.extend(f"{CLAIM_REGISTER_RELATIVE}: {message}" for message in claim_errors)
+        if isinstance(claim_register, list):
+            for index, claim in enumerate(claim_register):
+                if not isinstance(claim, dict) or claim.get("illustrative_only") is not True:
+                    errors.append(
+                        f"{CLAIM_REGISTER_RELATIVE}[{index}]: fixture must remain illustrative_only"
+                    )
     try:
         registry_schema = json.loads(registry_schema_path.read_text(encoding="utf-8"))
         registry_records = json.loads(registry_example_path.read_text(encoding="utf-8"))
