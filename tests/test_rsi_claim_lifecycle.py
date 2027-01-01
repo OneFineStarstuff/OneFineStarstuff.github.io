@@ -148,6 +148,15 @@ class ClaimLifecycleTests(unittest.TestCase):
         self.assertTrue(any("cannot support readiness level E2" in e for e in errors))
         self.assertTrue(any("E2-E4 require A3" in e for e in errors))
 
+    def test_validation_failed_claim_is_never_citable(self) -> None:
+        claim = copy.deepcopy(load_example()[0])
+        claim["illustrative_only"] = False
+        claim["readiness_level"] = "E4"  # A1 can carry at most E0
+        errors, statuses = lifecycle.validate_claim_register([claim], REFERENCE_TIME)
+        self.assertTrue(any("cannot support readiness level E4" in e for e in errors))
+        self.assertEqual(statuses["RSI-CLAIM-0001"], "rejected")
+        self.assertEqual(lifecycle.citable_claim_ids([claim], statuses), [])
+
     def test_withdrawn_requires_reason_and_timestamp(self) -> None:
         claim = copy.deepcopy(load_example()[2])
         claim.pop("status_reason")

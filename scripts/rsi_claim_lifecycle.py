@@ -10,8 +10,9 @@ register (a list of claim objects) and an ``as_of`` timestamp and returns:
 
 * structural and rule errors (list of strings), and
 * the effective status of each claim at ``as_of`` (active, lapsed, withdrawn,
-  superseded, scheduled, or ``invalid`` for an unrecognised declared status),
-  so a gate or report can refuse to cite stale or malformed claims.
+  superseded, scheduled, ``invalid`` for an unrecognised declared status, or
+  ``rejected`` when the claim failed a validation rule), so a gate or report
+  can refuse to cite stale or malformed claims.
 
 Illustrative-only claims are never citable: ``citable_claim_ids`` requires an
 explicit ``illustrative_only: false``.
@@ -147,6 +148,7 @@ def validate_claim_register(
         prefix = f"claims[{index}]"
         if not isinstance(claim, dict):
             continue
+        errors_before = len(errors)
         missing = sorted(REQUIRED_FIELDS.difference(claim))
         if missing:
             errors.append(f"{prefix} is missing fields: {', '.join(missing)}")
@@ -241,6 +243,10 @@ def validate_claim_register(
             errors.append(
                 f"{prefix}: declared active but expires_at {claim['expires_at']} is not after as_of"
             )
+        # Fail closed: a claim that failed any rule above is never citable,
+        # even when its dates would otherwise make it look active.
+        if effective == "active" and len(errors) > errors_before:
+            effective = "rejected"
         if isinstance(claim_id, str) and claim_id:
             statuses[claim_id] = effective
 
@@ -268,8 +274,8 @@ def citable_claim_ids(claims: Any, statuses: dict[str, str]) -> list[str]:
 
     A claim is citable only when its effective status is ``active`` and it is
     explicitly not illustrative (``illustrative_only`` must be ``False``).
-    Lapsed, withdrawn, superseded, scheduled, invalid and illustrative claims
-    are history only.
+    Lapsed, withdrawn, superseded, scheduled, invalid, rejected (validation
+    failed) and illustrative claims are history only.
     """
     if not isinstance(claims, list):
         return []
