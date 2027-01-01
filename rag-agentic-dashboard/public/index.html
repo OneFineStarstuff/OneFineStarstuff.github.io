@@ -1009,30 +1009,30 @@ function updateAgentCard(key, finding) {
   let summary = '';
   switch(finding.type) {
     case 'GOVERNANCE_SCAN':
-      summary = `<strong>Compliance ${finding.overallCompliance}%</strong> · ${finding.gapCount} gaps (${finding.criticalGaps} critical)`;
+      summary = `Compliance ${finding.overallCompliance}% · ${finding.gapCount} gaps (${finding.criticalGaps} critical)`;
       break;
     case 'RISK_ANALYSIS':
-      summary = `<strong>Risk Score: ${finding.compositeRiskScore}</strong> · ${finding.anomalyCount} anomalies · ${finding.escalationCount} escalations`;
+      summary = `Risk Score: ${finding.compositeRiskScore} · ${finding.anomalyCount} anomalies · ${finding.escalationCount} escalations`;
       break;
     case 'PERFORMANCE_TELEMETRY':
-      summary = `P95: <strong>${finding.telemetry.p95_latency_ms.toFixed(0)}ms</strong> · QPS: ${finding.telemetry.queries_per_second.toFixed(1)} · GPU: ${finding.telemetry.gpu_utilization.toFixed(0)}%`;
+      summary = `P95: ${finding.telemetry.p95_latency_ms.toFixed(0)}ms · QPS: ${finding.telemetry.queries_per_second.toFixed(1)} · GPU: ${finding.telemetry.gpu_utilization.toFixed(0)}%`;
       break;
     case 'COMPLIANCE_AUDIT':
-      summary = `<strong>${finding.controlsPassing}/${finding.controlsValidated}</strong> controls passing · ${finding.driftDetections} drifts`;
+      summary = `${finding.controlsPassing}/${finding.controlsValidated} controls passing · ${finding.driftDetections} drifts`;
       break;
     case 'FORECAST':
-      summary = `Burn: <strong>$${(finding.weeklyBurnRate/1000).toFixed(0)}K/wk</strong> · ${finding.weeksRemaining} wks left · Headroom: ${finding.capacityForecast.headroom}%`;
+      summary = `Burn: $${(finding.weeklyBurnRate/1000).toFixed(0)}K/wk · ${finding.weeksRemaining} wks left · Headroom: ${finding.capacityForecast.headroom}%`;
       break;
     case 'ASI_SYNTHESIS':
-      summary = `<strong>${finding.insightCount} insights</strong> (${finding.criticalInsights} critical) · ${finding.chainOfThought.length}-step reasoning`;
+      summary = `${finding.insightCount} insights (${finding.criticalInsights} critical) · ${finding.chainOfThought.length}-step reasoning`;
       break;
     case 'DIRECTIVE_EVALUATION':
-      summary = `Score: <strong>${finding.score}/${finding.maxScore}</strong> · Path: ${finding.path} · ${(finding.verdict || '').slice(0, 60)}...`;
+      summary = `Score: ${finding.score}/${finding.maxScore} · Path: ${finding.path} · ${(finding.verdict || '').slice(0, 60)}...`;
       break;
     default:
       summary = JSON.stringify(finding).slice(0, 120);
   }
-  findEl.textContent = summary.replace(/<[^>]+>/g, '');
+  findEl.textContent = summary;
 }
 
 // ── Charts (Canvas) ──
