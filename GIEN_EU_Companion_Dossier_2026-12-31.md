@@ -8,7 +8,7 @@
 - [x] Step 2 — trailing-24h repository and deployment aggregation (5 merges; 96 open pull requests; account-level 35-repository scan)
 - [x] Step 3 — simulated systemic-risk indices continued from the sealed dossier-364 baseline; OSCAL rev 1165, delta 0
 - [x] Step 4 — governance, DevSecOps and cryptographic controls assessed against the mapped EU instruments
-- [x] Step 5 — regulator-ready dossier: PQC/RSI assurance specifications, main-branch fixes, recommendations, rollout plan, template, probing questions
+- [x] Step 5 — regulator-readiness materials: PQC/RSI assurance specifications, main-branch fixes, recommendations, rollout plan, template and probing questions (fictional-programme draft; not submission-ready)
 
 ## 1. Executive summary
 
@@ -120,7 +120,7 @@ The crosswalk on main stands at catalog revision 1165 with a delta of zero: 18 t
 
 | ID | Area | Gap | Priority | Target |
 |---|---|---|---|---|
-| G-01 | Dossier integrity | dossier-365 not sealed; PR #438 open, canonical window still open at preparation | P1 | 24 hours |
+| G-01 | Dossier integrity | At the 2026-12-30 22:00 UTC cutoff, dossier-365 was not yet published and PR #438 was open; #438 later closed unmerged and #446 published the successor dossier. The simulation root remains display-only and is not a verified seal. | P1 | Completed publication via #446; independently verify integrity before any assurance claim |
 | G-02 | Assurance evidence | All RSI claims at E0; no A2 pre-registered run, no A3 engagement | P1 | 30 days |
 | G-03 | PQC production column | HSM custody, Object Lock compliance mode, FIPS-validated modules, true Merkle-DAG unimplemented | P1 | 60 days |
 | G-04 | Security | Dependency advisory remediation (#415) unmerged; vulnerability-analysis app needs reinstall | P1 | 30 days |
@@ -201,7 +201,7 @@ Rules: no fix may re-label simulated values as production-sealed; the superseded
 
 ## 9. Recommendations and rollout plan (Step 5b)
 
-**Next 24 hours.** Governance engineering completes PR #438 once the canonical window closes (root chain-linked to dossier-364) and holds Stage C instrumentation at its reference mark. The secretariat closes the superseded pulls. Platform security merges the dependency remediation after a clean audit and re-installs the vulnerability-analysis integration. The supervisory workflow dispatches this companion through the standing transmission manifest and records the WP ledger entry. No escalation: alert GREEN at EL-1, OSCAL delta zero, no gap-register item deteriorating.
+**Next 24 hours (plan as of the 2026-12-30 22:00 UTC cutoff; superseded by the post-cutoff dispatch).** The cutoff-time plan expected governance engineering to complete PR #438 after the canonical window closed. The later recorded outcome is that #438 closed unmerged and replacement PR #446 (WP-220) merged to `main` at 2027-01-01 09:33:38 UTC (§4.3 and §8). Stage C instrumentation remains a separate programme follow-up; the simulation root printed in this companion is not evidence of a verified cryptographic chain. The secretariat should close any still-open superseded pulls. Platform security should address the dependency remediation after a clean audit and restore the vulnerability-analysis integration. No escalation was recorded at the preparation cutoff: alert GREEN at EL-1, OSCAL delta zero, no gap-register item deteriorating.
 
 | Horizon | Milestones | Success criteria |
 |---|---|---|
