@@ -4,7 +4,7 @@
  * bundle keeps working without it.
  *
  * WP-176: watermark coverage and provenance refresh. WP-179, WP-188, and WP-199 point the same
- * export provenance at the sealed dossier fixture (currently dossier-2026-364). CSV carries the
+ * export provenance at the sealed dossier fixture (currently dossier-2027-001). CSV carries the
  * full metadata block plus the disclaimer, and every PDF page carries a
  * diagonal SIMULATED DATA - NOT EVIDENCE watermark.
  *
@@ -18,7 +18,7 @@
  */
 import { REGIMES, CATALOG_REV } from '../data/regimes';
 import { DRILLS } from '../data/drills';
-import { DOSSIER_364 } from '../data/dossier-2026-364';
+import { DOSSIER_2027_001 } from '../data/dossier-2027-001';
 import { Role } from '../types/gien';
 
 export const EXPORT_DISCLAIMER =
@@ -29,12 +29,22 @@ export const EXPORT_DISCLAIMER =
 /** Per-page PDF watermark text (WP-176). */
 export const PDF_WATERMARK = 'SIMULATED DATA - NOT EVIDENCE';
 
-/** Sealed corpus provenance, sourced from the sealed dossier-2026-364 fixture (WP-220). */
-const SOURCE_DOSSIER = DOSSIER_364.dossierId;
-const SOURCE_MERKLE_ROOT = DOSSIER_364.merkleRoot;
+/** Sealed corpus provenance, sourced from the sealed dossier-2027-001 fixture (WP-222). */
+const SOURCE_DOSSIER = DOSSIER_2027_001.dossierId;
+const SOURCE_MERKLE_ROOT = DOSSIER_2027_001.merkleRoot;
+/** File-stem suffix derived from the dossier id, e.g. GIEN-DOSSIER-2027-001 -> 2027-001. */
+export const SOURCE_DOSSIER_SUFFIX = SOURCE_DOSSIER.replace(/^GIEN-DOSSIER-/, '');
+/** Provenance block shared by every export, so a file always states its fixture and window. */
+function fixtureMeta(): Record<string, string> {
+  return {
+    'Source fixture': DOSSIER_2027_001.dossierId,
+    'Fixture window (UTC)': DOSSIER_2027_001.window,
+    'Fixture status': 'SIMULATED FIXTURE - NOT LIVE TELEMETRY - NOT EVIDENCE'
+  };
+}
 
 export interface ExportDataset {
-  /** File stem without extension, e.g. gien-compliance-2026-364. */
+  /*  * File stem without extension, e.g. gien-compliance-2027-001. */
   name: string;
   title: string;
   columns: string[];
@@ -60,11 +70,12 @@ export function buildComplianceDataset(role: Role): ExportDataset {
     role === 'supervisor' ? r.band + ' - bands and outcomes only' : r.note
   ]);
   return {
-    name: 'gien-compliance-2026-364',
-    title: 'GIEN Compliance Matrix - ' + REGIMES.length + ' regimes (OSCAL 1.1.2 / OPA-Rego)',
+    name: 'gien-compliance-' + SOURCE_DOSSIER_SUFFIX,
+    title: 'GIEN Compliance Matrix (SIMULATED) - ' + REGIMES.length + ' regimes (OSCAL 1.1.2 / OPA-Rego fixture)',
     columns,
     rows,
     meta: {
+      ...fixtureMeta(),
       'Catalog rev': CATALOG_REV,
       'Sealed corpus': SOURCE_DOSSIER + ' (compliance matrix and drills register)',
       'Sealed Merkle root': SOURCE_MERKLE_ROOT,
@@ -88,11 +99,12 @@ export function buildDrillsDataset(role: Role): ExportDataset {
     d.note
   ]);
   return {
-    name: 'gien-drills-2026-364',
-    title: 'GIEN Supervisory Digital Twin - Drills Register',
+    name: 'gien-drills-' + SOURCE_DOSSIER_SUFFIX,
+    title: 'GIEN Supervisory Digital Twin - Drills Register (SIMULATED)',
     columns,
     rows,
     meta: {
+      ...fixtureMeta(),
       'Sealed corpus': SOURCE_DOSSIER + ' (compliance matrix and drills register)',
       'Sealed Merkle root': SOURCE_MERKLE_ROOT,
       'Export role': roleNote(role)
