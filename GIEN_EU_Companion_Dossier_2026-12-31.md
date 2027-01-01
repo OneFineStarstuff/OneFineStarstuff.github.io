@@ -29,23 +29,26 @@ The EU baseline has hardened: the AI Act is generally applicable since 2 August 
 
 ## 3. Authoritative EU legal baseline (Step 1)
 
-**AI Act (Regulation (EU) 2024/1689).** In force 2024-08-01; generally applicable 2026-08-02; GPAI systemic-risk duties (Article 55) since 2025-08-02; Annex I high-risk regime phases in 2028-08-02. Operative articles for the GIEN evidence chain: Art. 9 risk management ↔ RSI stage gates S0-S2 with default-not-authorised S4; Art. 11-12 documentation and logging ↔ hash-chained evidence registry; Art. 14 human oversight ↔ the A3 independence rule; Art. 15 accuracy/robustness/cybersecurity ↔ E3 adversarial evidence; Art. 55 GPAI systemic-risk evaluation ↔ the telemetry design; Art. 72 post-market monitoring ↔ lapse and refresh rules.
+**AI Act (Regulation (EU) 2024/1689, as amended by Regulation (EU) 2026/1744).** In force 2024-08-01 and generally applicable from 2026-08-02; GPAI systemic-risk duties under Article 55 have applied since 2025-08-02. The consolidated Article 113 timeline distinguishes two high-risk categories: systems under Article 6(2) and Annex III apply from **2027-12-02**; systems under Article 6(1) and Annex I apply from **2028-08-02**. The 2028 date for Annex I is retained; it must not be conflated with the Annex III date. Operative provisions for the evidence design: Article 9 risk management ↔ RSI stage gates S0-S2 with default-not-authorised S4; Articles 11-12 technical documentation and logging ↔ evidence registry; Article 14 human oversight ↔ operating controls and records for natural-person oversight (not A3 assessor independence); Article 15 accuracy, robustness and cybersecurity ↔ adversarial evidence; Article 55 GPAI systemic-risk evaluation ↔ telemetry design; Article 72 post-market monitoring ↔ lapse and refresh rules.
 
-**Cyber Resilience Act (Regulation (EU) 2024/2847).** In force 2024-12-10; Article 14 reporting cascade in application since 2026-09-11 (24-hour early warning, 72-hour main notification, 14-day/one-month final reports to the CSIRT and ENISA); full essential requirements with CE marking from 2027-12-11. No ENISA-platform connector exists yet — a design-stage gap (G-06), not a violation: the programme places no product on the EU market.
+**Cyber Resilience Act (Regulation (EU) 2024/2847).** In force 2024-12-10; Article 14 reporting obligations apply from 2026-09-11 (24-hour early warning, 72-hour notification and subsequent final reporting to the CSIRT and ENISA); the main product requirements apply from 2027-12-11, subject to the Regulation's specific transitional provisions. No ENISA-platform connector exists yet — a design-stage gap (G-06), not a finding of a breach: this companion does not evidence a product placed on the EU market.
 
-**NIS2 (Directive (EU) 2022/2555).** Articles 20-23: management-body approval, proportionate risk-management measures, 24h/72h/one-month incident sequence; transposition under way since 2024-10-17. The RSI specification already maps incident and rollback drill records to the DORA/NIS2 information needs.
+**NIS2 (Directive (EU) 2022/2555).** Member States were required to transpose the Directive into national law by **2024-10-17**; the national measures were to apply from 2024-10-18. Articles 20-23 cover management-body accountability, proportionate cybersecurity risk-management measures and incident reporting. Treat 24-hour early warning, 72-hour notification and a one-month final report as the Directive's incident-reporting sequence, subject to national transposition and applicable-sector scope. The programme must identify the relevant jurisdiction and verify its national implementing law rather than describe the transposition deadline as the start of transposition. The RSI specification maps incident and rollback drill records to DORA/NIS2 evidence needs.
 
-**EU PQC Recommendation (Commission Recommendation (EU) 2024/1101, 2024-04-11).** Coordinated implementation roadmap for the transition to post-quantum cryptography: Member States should begin transitioning by end-2026, high-risk use cases prioritised — the policy anchor for the PQC WORM algorithm trio and migration plan.
+**Digital Operational Resilience Act (DORA, Regulation (EU) 2022/2554).** Applies from **2025-01-17**. Its core framework covers ICT risk management, ICT-related incident management and reporting, digital operational resilience testing, ICT third-party risk, and information-sharing. Scope is entity-specific: the direct DORA obligations principally attach to the financial entities listed in Article 2; a software supplier or governance platform is not automatically a DORA financial entity merely because it serves financial institutions. Assess the regulated entity's classification, contractual allocation of controls, and any applicable critical ICT third-party oversight status before assigning duties. The dossier's DORA references are a control-mapping baseline, not a determination that this repository owner is directly regulated.
+
+**EU PQC policy (Commission Recommendation (EU) 2024/1101 and the coordinated roadmap announced 2025-06-23).** The 2024 Recommendation called for a coordinated transition roadmap; the Commission's 2025 announcement of the Member-State roadmap states that Member States should start transitioning to PQC by the end of 2026, with critical infrastructure transitioned as soon as possible and no later than the end of 2030. Attribute those dates to the 2025 roadmap announcement, not solely to the 2024 Recommendation. These are policy milestones, not proof that this programme has deployed PQC.
 
 | Instrument | Reference | Key dates | Status for the programme |
 |---|---|---|---|
-| EU AI Act | Regulation (EU) 2024/1689 | In force 2024-08-01; generally applicable 2026-08-02; Annex I from 2028-08-02 | Design baseline for assurance-evidence structure |
-| Cyber Resilience Act | Regulation (EU) 2024/2847 | In force 2024-12-10; Art. 14 since 2026-09-11; full application 2027-12-11 | Incident-cascade design target; no product placed on market |
-| NIS2 Directive | Directive (EU) 2022/2555 | Transposition from 2024-10-17 | Management-body and supply-chain evidence mapping |
-| EU PQC Recommendation | Commission Recommendation (EU) 2024/1101 | Adopted 2024-04-11; transition to begin by end-2026 | Policy anchor for the PQC WORM algorithm trio |
+| EU AI Act | Regulation (EU) 2024/1689, as amended by Regulation (EU) 2026/1744 | Generally applicable 2026-08-02; Annex III / Article 6(2) from 2027-12-02; Annex I / Article 6(1) from 2028-08-02 | Distinct category dates; applicability depends on system classification |
+| Cyber Resilience Act | Regulation (EU) 2024/2847 | In force 2024-12-10; Art. 14 reporting from 2026-09-11; main product requirements from 2027-12-11 | Incident-cascade design target; no product placed on market evidenced |
+| NIS2 Directive | Directive (EU) 2022/2555 | Member-State transposition deadline 2024-10-17; national measures apply from 2024-10-18 | Verify domestic transposition and entity/sector scope |
+| DORA | Regulation (EU) 2022/2554 | Applies from 2025-01-17 | Conditional on Article 2 financial-entity scope and contractual role |
+| EU PQC policy | Recommendation (EU) 2024/1101; coordinated roadmap announced 2025-06-23 | Member States start transition by end-2026; critical infrastructure no later than end-2030 | Roadmap milestone; not evidence of implementation |
 | ISO/IEC 42001 | ISO/IEC 42001:2023 | Published 2023 | AI management-system control set for the crosswalk |
 | NIST AI RMF | AI RMF 1.0 / AI 600-1 | Published 2023-2024 | MEASURE/MANAGE artefact structure for E-levels |
-| OSCAL | OSCAL 1.1.2 | Current tooling release | Crosswalk format; rev 1165 at cutoff, rev 1166 proposed |
+| OSCAL | OSCAL 1.1.2 (repository compatibility pin); upstream v1.2.3 | 1.2.3 is the latest upstream patch release identified by NIST (2026-08-13) | 1.1.2 retained as a compatibility target pending schema/toolchain compatibility testing and an explicit migration decision; crosswalk rev 1165 at cutoff |
 
 ## 4. Trailing 24-hour aggregation (Step 2)
 
@@ -82,6 +85,8 @@ Window 2026-12-29 22:00 UTC → 2026-12-30 22:00 UTC (preparation cutoff). Repos
 
 Strongest control: branch-level platform CI (npm ci, high-severity npm audit, Node provenance and dependency test suite 83/83 passing at the last recorded head, TypeScript/Vite production build, dev-server smoke test; zero audit vulnerabilities). Netlify is degraded by account capacity (previews skipped: build usage exceeded) and the root netlify.toml still targets next-app rather than the canonical gien-platform (PR #414 open). Quality-gate debt: Codacy reported 770 new issues against a zero-new-issues threshold; the vulnerability-analysis integration needs reinstallation (integration blocker, not a code finding). Vercel preview checks remained active.
 
+**Deployment-bot evidence and P0-P5 disposition.** A later `vercel[bot]` PR comment (2027-01-01; outside the dossier's 2026-12-30 22:00 UTC measurement cutoff) reports a preview deployment as `Ready` and live-feedback counts of 0 resolved, 0 unresolved and 0 total. It is a deployment-status receipt, not a P0-P5 compliance findings feed. Accordingly, this dossier does not attribute a defect backlog to Vercel. The following priority grouping is a programme-owner triage of the evidence-backed gap register in §6.4: **P0:** no P0 defect is established by the cited bot receipt or this snapshot; **P1:** G-01 through G-04; **P2:** G-05 through G-08; **P3:** G-09 and G-10; **P4-P5:** no separately evidenced open defects are assigned at this cutoff. The implementation plan's P0-P5 labels in `GIEN_Governance_Webapp_Implementation_Plan_2026_2035.md` are roadmap phases, not a Vercel-generated defect list.
+
 ## 5. Simulated systemic-risk indices and OSCAL delta (Step 3)
 
 All values are fictional simulated placeholders continued from the sealed dossier-364 baseline under the series trend model. No live telemetry is connected.
@@ -101,11 +106,11 @@ All values are fictional simulated placeholders continued from the sealed dossie
 | OSCAL delta | 0 at rev 1165 | 0 at rev 1165 | no crosswalk drift; rev 1166 proposed |
 | Evidence quote age | 12 h | 10 h | at seal, simulated |
 
-The crosswalk on main stands at catalog revision 1165 with a delta of zero: the 18 mapped regimes (15 real instruments and 3 fictional treaty constructs) are stable. The revision-1166 advance (eu-pqc-transition and rsi-assurance regimes) exists only as a proposed diff pending expert review; its merge will be the next non-zero delta. Alert level GREEN at EL-1.
+The crosswalk on main stands at catalog revision 1165 with a delta of zero: 18 top-level regime records are present in `compliance/crosswalk.yaml` (15 real instruments/standards and 3 explicitly fictional constructs), consistent with the frontend regime inventory and its 18-entry regression assertion. Proposed revision-1166 additions (eu-pqc-transition and rsi-assurance) are excluded from this current count pending review. Alert level GREEN at EL-1.
 
 ## 6. Control assessment against EU standards (Step 4)
 
-**6.1 Governance.** The RSI Assurance Specification's three claim classes are well-formed for EU evidentiary purposes; the E0-E4 ladder operationalises how much trust each claim can carry, and its rules (zero-event results reported with upper confidence bounds at pre-registered attempt counts; level claims per change class and per stage) anticipate exactly the objections a notified body would raise under an AI Act conformity assessment. All claims today sit at E0; no A3 engagement exists (gap G-02).
+**6.1 Governance and human oversight.** The RSI Assurance Specification's A1/A2/A3 claim classes and E0-E4 ladder organize evidence maturity; they do not themselves establish regulatory conformity. For AI Act Article 14, the relevant control is effective oversight by natural persons during use: assigned oversight roles, sufficient competence and training, operating instructions, the ability to interpret outputs, decide not to use an output, override or interrupt the system, and records of monitoring and intervention. This operational oversight is distinct from A3 independent assurance. An A3 assessor may independently examine the oversight design and records but cannot substitute for the humans performing oversight. No deployment-specific Article 14 operating procedure or oversight log is evidenced in this companion; that is an evidence/design gap to assess against each system's actual classification and deployment context, not a conclusion that this repository is itself an Article 14 high-risk system. All RSI assurance claims remain at E0; no A3 engagement exists (G-02).
 
 **6.2 DevSecOps.** Genuinely fail-closed where it counts: the provenance model landed via WP-205 makes simulated data impossible to mistake for verified evidence; the verification-service contract specifies JWS receipts over RFC 8785 canonical claims with server-managed trust stores and nonce replay detection; the dependency policy is enforced in CI (pinned ranges, lockfile-manifest match, high-severity audit gate). Gaps: no ENISA Single Reporting Platform connector for the CRA Article 14 duty and no management-body approval record for NIS2 Article 20 (G-06, G-07).
 
@@ -125,6 +130,7 @@ The crosswalk on main stands at catalog revision 1165 with a delta of zero: the 
 | G-08 | Accessibility | Console UX/a11y fixes (#419) open | P2 | 60 days |
 | G-09 | Quality gate | Codacy 770-issue backlog | P3 | 90 days |
 | G-10 | Housekeeping | Superseded dossier PRs and specification PR awaiting closure (of 96 open) | P3 | 24 hours |
+| G-11 | Human oversight evidence | No deployment-specific Article 14 operating procedure, named oversight roles or use-time oversight/intervention records are attached; applicability must be assessed per system and deployment | P2 | 60 days |
 
 ## 7. PQC and RSI assurance specifications (Step 5 focus)
 
@@ -156,7 +162,7 @@ Rules: a claim may never exceed the level its artifacts support; zero-event resu
 | High-throughput signature | Falcon-1024 | NIST-selected; standardisation in progress | Compact high-volume sealing; gated on final standard publication |
 | Backstop signature | SLH-DSA-SHA2-256s | FIPS 205 (published) | Hash-based backstop on roots and Falcon-anchored batches |
 | Record digest | SHA-384 | FIPS 180-4 | Digest of the canonicalised record |
-| Window root | SHA-384 Merkle-DAG root (0x + 64 hex) | Dossier-chain convention | One frozen root per window, chain-linked |
+| Window root | SHA-384 Merkle-DAG root: 48 bytes / 96 hexadecimal characters (excluding optional `0x`) | FIPS 180-4 digest output / profile convention | Canonical verification value; 64-hex legacy dossier strings are display-only and not complete SHA-384 roots |
 
 | Aspect | Current repository state | Production requirement |
 |---|---|---|
@@ -246,17 +252,17 @@ Anchored to the standing in-depth webapp review (GIEN-OPS-APPREV, 2026-12-22, WP
 
 The daily EU companion template fixes eleven fields filled from the same sources each day (header block; Step 1 legal baseline; Step 2 aggregation; Step 3 indices; Step 4 control assessment; specifications summary; Step 5a fix list; Step 5b recommendations; probing questions; Step 5c sealing block; transmission manifest; submission certificate), which is what makes the series comparable across windows.
 
-**Evidence sealing (simulated).** Window root chain-linked to the sealed dossier-364 root 0x7c0d4dac35d99ab094406b56daf9919e4758fe92881e765cf108ee9b9efdc248:
+**Evidence sealing (simulated; not cryptographically verified).** The 64-hex values below are legacy display identifiers preserved for dossier-series continuity. They are not complete SHA-384 digests (a SHA-384 digest requires 96 hexadecimal characters, excluding an optional `0x`) and must not be used as verification roots. This companion contains no canonical 96-hex SHA-384 root, verifiable signature bytes, trusted timestamp or external retention receipt. The stated chain linkage is a simulated lineage assertion only:
 
 | Field | Value |
 |---|---|
-| This window root (simulated) | 0x1472c8f8f48d7ddac30899310d12daa8ae9fe15b2dfec46dabccd7cd010c6590 |
+| Legacy window-root display identifier (simulated; 64-hex; display-only) | 0x1472c8f8f48d7ddac30899310d12daa8ae9fe15b2dfec46dabccd7cd010c6590 |
 | ML-DSA-87 primary signature (simulated) | 0x16333588e7c7c681e8cc5177a7edfa843192a3a08986aaee9fdd033c65b7bc5c33faf0a92009ec3f51a4d387d3380e52 |
 | Falcon-1024 high-throughput signature (simulated) | 0x16da3d7fdddea8b8d3469efbf80d9177d898ec5d7df58eba16d12d14127309f484815f9b5315c4d09092db2916f9acc7 |
 | SLH-DSA backstop signature (simulated) | 0x67a6b2243d5fa49323907bd0edb4caadb3fd11110ccd6b5786db73a8da58ad3a917303717fe27c68048f4db9f99d9dd7 |
 | Artefacts sealed | Companion edition only; the dossier-365 corpus is sealed by PR #438 at dispatch |
 
-**Submission readiness.** All twelve sections complete; sealed values consistent; chain-link to dossier-364 stated; gap register and fix list consistent with the open-PR inventory. Certified submission-ready within the fictional programme, with the standing disclosure: no live telemetry or evidence verifier is connected, and no legal-compliance determination, conformity assessment, independent assurance or regulator approval is claimed or implied.
+**Editorial status.** The twelve sections are populated as a fictional-programme companion draft. The legacy display identifiers and simulated signature placeholders are not cryptographically verified and do not establish a sealed evidence chain. This document is not certified or regulator-submission-ready; no live telemetry or evidence verifier is connected, and no legal-compliance determination, conformity assessment, independent assurance or regulator approval is claimed or implied.
 
 ## 12. References
 
@@ -264,14 +270,16 @@ Primary EUR-Lex and Commission URLs re-verified at preparation (2026-12-30 22:00
 
 | Source | Reference |
 |---|---|
-| EUR-Lex, Regulation (EU) 2024/1689 (AI Act) | https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng |
+| EUR-Lex, consolidated AI Act (27 July 2026) | https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng |
+| EUR-Lex, Regulation (EU) 2026/1744 (Digital Omnibus amendment) | https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1744 |
 | AI Act Service Desk, Article 51 | https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-51 |
 | European Commission, AI Act framework | https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai |
 | EUR-Lex, Regulation (EU) 2022/2554 (DORA) | https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng |
 | EUR-Lex, Directive (EU) 2022/2555 (NIS2) | https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555 |
 | EUR-Lex, Regulation (EU) 2024/2847 (CRA) | https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202402847 |
 | EUR-Lex, Commission Recommendation (EU) 2024/1101 (PQC) | https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:L_202401101 |
-| European Commission, PQC policy and roadmap | https://digital-strategy.ec.europa.eu/en/policies/post-quantum-cryptography |
+| European Commission, 2025 PQC roadmap announcement (23 June 2025) | https://digital-strategy.ec.europa.eu/en/news/eu-reinforces-its-cybersecurity-post-quantum-cryptography |
+| NIST OSCAL blog, v1.2.3 patch release (13 August 2026) | https://pages.nist.gov/OSCAL/about/blog/ |
 | Repository | https://github.com/OneFineStarstuff/OneFineStarstuff.github.io (branch main) |
 | Key PRs | #401 (closed unmerged), #418, #422, #433, #436, #438 (open), #435, #415, #414, #419, #400 (all open or as cited) |
 | Specifications on main | GIEN_RSI_Assurance_Specification_2026-12-29.md; GIEN_PQC_WORM_Assurance_Profile_2026-12-29.md |
