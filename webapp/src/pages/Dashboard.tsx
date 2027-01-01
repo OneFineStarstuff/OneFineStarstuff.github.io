@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Landmark, ShieldCheck, Scale, Activity } from 'lucide-react';
-import { DOSSIER_365, DOSSIER_365_HEADLINES, DOSSIER_365_PROVENANCE } from '../data/dossier-2026-365';
+import { DOSSIER_2027_001, DOSSIER_2027_001_HEADLINES, DOSSIER_2027_001_PROVENANCE } from '../data/dossier-2027-001';
 import { REGIMES } from '../data/regimes';
 import { Role } from '../types/gien';
 
 interface Props { role: Role; }
 
 export default function Dashboard({ role }: Props) {
-  const d = DOSSIER_365;
-  const h = DOSSIER_365_HEADLINES;
-  const p = DOSSIER_365_PROVENANCE;
+  const d = DOSSIER_2027_001;
+  const h = DOSSIER_2027_001_HEADLINES;
+  const p = DOSSIER_2027_001_PROVENANCE;
   const provenanceLine = `Source: ${p.source} | ${p.dossierId} | Window: ${p.window} | ${p.label}`;
   return (
     <div className="space-y-6">
