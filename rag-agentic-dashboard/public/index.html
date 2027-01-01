@@ -1032,9 +1032,7 @@ function updateAgentCard(key, finding) {
     default:
       summary = JSON.stringify(finding).slice(0, 120);
   }
-  findEl.innerHTML = summary.replace(/<strong>(.*?)<\/strong>/g, (_match, text) =>
-    `<strong>${escapeHTML(text)}</strong>`
-  );
+  findEl.textContent = summary.replace(/<[^>]+>/g, '');
 }
 
 // ── Charts (Canvas) ──
@@ -1343,21 +1341,24 @@ function handleDirectiveEvalResult(data) {
 function renderThinking(steps) {
   const el = document.getElementById('evalThinking');
   if (!el) return;
-  el.innerHTML = steps.map(step => {
+  el.replaceChildren();
+  steps.forEach(step => {
     const passMatch = step.match(/(PASS|FAIL|Success|Failure)/i);
-    let resultClass = '';
-    if (passMatch) {
-      resultClass = /PASS|Success/i.test(passMatch[0]) ? 'step-pass' : 'step-fail';
-    }
     const stepNum = step.match(/\[STEP (\d+)\]/);
     const num = stepNum ? stepNum[1] : '';
     const text = step.replace(/\[STEP \d+\]\s*/, '');
-    let highlighted = text.replace(/(PASS)/gi, '<span class="step-result step-pass">PASS</span>')
-                          .replace(/(FAIL)/gi, '<span class="step-result step-fail">FAIL</span>')
-                          .replace(/(PATH A \(Success\))/gi, '<span class="step-result step-pass">PATH A (Success)</span>')
-                          .replace(/(PATH B \(Failure\))/gi, '<span class="step-result step-fail">PATH B (Failure)</span>');
-    return `<div class="think-step"><span class="step-num">[${num}]</span>${highlighted}</div>`;
-  }).join('');
+    const row = document.createElement('div');
+    row.className = 'think-step';
+    const number = document.createElement('span');
+    number.className = 'step-num';
+    number.textContent = `[${num}]`;
+    row.appendChild(number);
+    row.append(document.createTextNode(text));
+    if (passMatch) {
+      row.classList.add(/PASS|Success/i.test(passMatch[0]) ? 'step-pass' : 'step-fail');
+    }
+    el.appendChild(row);
+  });
 }
 
 function renderScoreCards(criteria, score, maxScore, path) {
@@ -1409,7 +1410,7 @@ function renderPathAReport(report) {
     sumEl.innerHTML = `
       <div class="flex jcsb aic" style="margin-bottom:.35rem">
         <div style="font-size:.65rem;font-weight:800;color:#fff">${escapeHTML(es.title || 'AI Governance Directive Assessment')}</div>
-        <span class="report-feasibility ${feasCls}">Feasibility: ${es.feasibility || 'N/A'}</span>
+        <span class="report-feasibility ${feasCls}">Feasibility: ${escapeHTML(es.feasibility || 'N/A')}</span>
       </div>
       <div style="font-size:.58rem;color:var(--tx2);line-height:1.6;margin-bottom:.3rem">${escapeHTML(es.strategicAlignment || '')}</div>
       <div style="font-size:.58rem;line-height:1.5"><strong style="color:var(--g)">Recommendation:</strong> <span style="color:var(--tx)">${escapeHTML(es.recommendation || '')}</span></div>`;
@@ -1421,12 +1422,12 @@ function renderPathAReport(report) {
     riskEl.innerHTML = report.riskComplianceMatrix.map(r => {
       const lMap = { LOW: 'bg', MEDIUM: 'by', HIGH: 'br', CRITICAL: 'br' };
       return `<tr>
-        <td class="fw" style="font-size:.52rem">${r.risk}</td>
-        <td style="font-size:.5rem"><span class="bd bp">${r.isoControl}</span></td>
-        <td style="font-size:.5rem"><span class="bd bb">${r.nistFunction}</span></td>
-        <td><span class="bd ${lMap[r.likelihood] || 'bb'}">${r.likelihood}</span></td>
-        <td><span class="bd ${lMap[r.impact] || 'bb'}">${r.impact}</span></td>
-        <td style="font-size:.52rem">${r.mitigation}</td>
+        <td class="fw" style="font-size:.52rem">${escapeHTML(r.risk)}</td>
+        <td style="font-size:.5rem"><span class="bd bp">${escapeHTML(r.isoControl)}</span></td>
+        <td style="font-size:.5rem"><span class="bd bb">${escapeHTML(r.nistFunction)}</span></td>
+        <td><span class="bd ${lMap[r.likelihood] || 'bb'}">${escapeHTML(r.likelihood)}</span></td>
+        <td><span class="bd ${lMap[r.impact] || 'bb'}">${escapeHTML(r.impact)}</span></td>
+        <td style="font-size:.52rem">${escapeHTML(r.mitigation)}</td>
       </tr>`;
     }).join('');
   }
@@ -1441,10 +1442,16 @@ function renderPathAReport(report) {
 
     report.raciMatrix.forEach(r => {
       const roleMap = { R: 'rR', A: 'rA', C: 'rC', I: 'rI' };
-      raciEl.innerHTML += `<div class="rl">${r.activity}</div>` +
-        ['dataSci','compliance','audit','business','engineering'].map(k =>
-          `<div class="rc ${roleMap[r[k]] || 'rI'}">${r[k] || '-'}</div>`
-        ).join('');
+      const activity = document.createElement('div');
+      activity.className = 'rl';
+      activity.textContent = r.activity;
+      raciEl.appendChild(activity);
+      ['dataSci','compliance','audit','business','engineering'].forEach(k => {
+        const role = document.createElement('div');
+        role.className = `rc ${roleMap[r[k]] || 'rI'}`;
+        role.textContent = r[k] || '-';
+        raciEl.appendChild(role);
+      });
     });
   }
 
@@ -1491,12 +1498,12 @@ function renderPathAReport(report) {
       internal: 'ab-ve', external_vendor: 'ab-ll'
     };
     let nodesHtml = ad.nodes.map(n =>
-      `<div class="abx ${nodeColorMap[n.zone] || 'ab-co'}"><div class="abt">${n.label}</div><div class="abs">${n.zone.replace(/_/g, ' ')}</div></div>`
+      `<div class="abx ${nodeColorMap[n.zone] || 'ab-co'}"><div class="abt">${escapeHTML(n.label)}</div><div class="abs">${escapeHTML(n.zone.replace(/_/g, ' '))}</div></div>`
     ).join('<div class="aarr">&#10132;</div>');
 
     archEl.innerHTML = `<div class="arch-flow" style="min-width:auto;flex-wrap:wrap;gap:.4rem;justify-content:center">${nodesHtml}</div>
       <div style="margin-top:.35rem;font-size:.46rem;color:var(--tx3);text-align:center">
-        ${ad.flows.map(f => `<span style="margin:0 .3rem"><strong>${f.from}</strong> &rarr; <strong>${f.to}</strong>: ${f.label}</span>`).join(' | ')}
+        ${ad.flows.map(f => `<span style="margin:0 .3rem"><strong>${escapeHTML(f.from)}</strong> &rarr; <strong>${escapeHTML(f.to)}</strong>: ${escapeHTML(f.label)}</span>`).join(' | ')}
       </div>`;
   }
 
@@ -1506,11 +1513,11 @@ function renderPathAReport(report) {
     artEl.innerHTML = report.implementationArtifacts.map(a => {
       const priMap = { P0: 'br', P1: 'bo', P2: 'bb' };
       return `<tr>
-        <td class="fw">${a.name}</td>
-        <td><span class="bd bp" style="font-size:.46rem">${a.framework}</span></td>
-        <td><span class="bd ${priMap[a.priority] || 'bb'}">${a.priority}</span></td>
-        <td style="font-size:.52rem">${a.status}</td>
-        <td style="font-size:.52rem">${a.estimatedEffort}</td>
+        <td class="fw">${escapeHTML(a.name)}</td>
+        <td><span class="bd bp" style="font-size:.46rem">${escapeHTML(a.framework)}</span></td>
+        <td><span class="bd ${priMap[a.priority] || 'bb'}">${escapeHTML(a.priority)}</span></td>
+        <td style="font-size:.52rem">${escapeHTML(a.status)}</td>
+        <td style="font-size:.52rem">${escapeHTML(a.estimatedEffort)}</td>
       </tr>`;
     }).join('');
   }
