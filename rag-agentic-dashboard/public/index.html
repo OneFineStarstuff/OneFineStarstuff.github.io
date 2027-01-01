@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'">
 <title>RAG Agentic AI — Executive Governance Command Center</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -905,7 +906,7 @@ function updateAdoption() {
   el.innerHTML = state.adoption.map(d => {
     const color = d.rate >= 70 ? 'pfg' : 'pfy';
     const cval = d.rate >= 70 ? 'var(--g)' : 'var(--y)';
-    return `<div class="flex jcsb aic" style="margin-bottom:.18rem"><span style="font-size:.58rem">${d.dept}</span><span style="font-size:.58rem;font-weight:700;color:${cval}">${d.rate}%</span></div><div class="prg" style="margin-bottom:.28rem"><div class="pf ${color}" style="width:${d.rate}%"></div></div>`;
+    return `<div class="flex jcsb aic" style="margin-bottom:.18rem"><span style="font-size:.58rem">${escapeHTML(d.dept)}</span><span style="font-size:.58rem;font-weight:700;color:${cval}">${escapeHTML(d.rate)}%</span></div><div class="prg" style="margin-bottom:.28rem"><div class="pf ${color}" style="width:${escapeHTML(d.rate)}%"></div></div>`;
   }).join('');
 }
 
@@ -916,7 +917,7 @@ function renderISO() {
   body.innerHTML = state.compliance.iso42001.controls.slice(0, 6).map(c => {
     const badge = c.status === 'DONE' ? 'bg' : c.status === 'IN_PROGRESS' ? 'bb' : 'by';
     const label = c.status === 'DONE' ? 'Done' : c.status === 'IN_PROGRESS' ? 'In Prog' : 'Planned';
-    return `<tr><td class="fw">${c.id}</td><td>${c.name}</td><td><span class="bd ${badge}">${label}</span></td></tr>`;
+    return `<tr><td class="fw">${escapeHTML(c.id)}</td><td>${escapeHTML(c.name)}</td><td><span class="bd ${badge}">${escapeHTML(label)}</span></td></tr>`;
   }).join('');
 }
 
@@ -927,7 +928,7 @@ function renderNIST() {
   el.innerHTML = state.compliance.nistAiRmf.functions.map(f => {
     const color = f.score >= 75 ? 'pfg' : 'pfy';
     const cval = f.score >= 75 ? 'var(--g)' : 'var(--y)';
-    return `<div style="margin-bottom:.28rem"><div class="flex jcsb aic" style="margin-bottom:.15rem"><span style="font-size:.56rem;font-weight:600">${f.name}</span><span style="font-size:.56rem;font-weight:700;color:${cval}">${f.score}%</span></div><div class="prg"><div class="pf ${color}" style="width:${f.score}%"></div></div></div>`;
+    return `<div style="margin-bottom:.28rem"><div class="flex jcsb aic" style="margin-bottom:.15rem"><span style="font-size:.56rem;font-weight:600">${escapeHTML(f.name)}</span><span style="font-size:.56rem;font-weight:700;color:${cval}">${escapeHTML(f.score)}%</span></div><div class="prg"><div class="pf ${color}" style="width:${escapeHTML(f.score)}%"></div></div></div>`;
   }).join('');
 }
 
@@ -941,10 +942,10 @@ function renderWorkstreams() {
     const tMap = { up: 'tu', down: 'td', flat: 'tf', done: 'tu' };
     const tl = { up: 'Improving', down: 'Needs Help', flat: 'Stable', done: 'Done' };
     const pColor = w.completion >= 100 ? 'pfg' : w.status === 'AT_RISK' ? 'pfy' : 'pfb';
-    return `<tr><td class="fw">${w.name}</td><td>${w.owner}</td>
-      <td><div class="flex aic gap8"><div class="prg"><div class="pf ${pColor}" style="width:${w.completion}%"></div></div><span style="font-size:.56rem;font-weight:700">${w.completion}%</span></div></td>
-      <td><span class="bd ${bc}">${bl}</span></td><td style="text-align:center">${w.utilization || '—'}${w.utilization ? '%' : ''}</td>
-      <td class="${tMap[w.trend]||'tf'}" style="font-size:.56rem">${tl[w.trend]||w.trend}</td></tr>`;
+    return `<tr><td class="fw">${escapeHTML(w.name)}</td><td>${escapeHTML(w.owner)}</td>
+      <td><div class="flex aic gap8"><div class="prg"><div class="pf ${pColor}" style="width:${escapeHTML(w.completion)}%"></div></div><span style="font-size:.56rem;font-weight:700">${escapeHTML(w.completion)}%</span></div></td>
+      <td><span class="bd ${bc}">${escapeHTML(bl)}</span></td><td style="text-align:center">${escapeHTML(w.utilization || '—')}${w.utilization ? '%' : ''}</td>
+      <td class="${tMap[w.trend]||'tf'}" style="font-size:.56rem">${escapeHTML(tl[w.trend]||w.trend)}</td></tr>`;
   }).join('');
 }
 
@@ -956,9 +957,9 @@ function renderRisks() {
     const sMap = { HIGH: 'br', MEDIUM: 'by', LOW: 'bb' };
     const tMap = { up: 'tu', down: 'td', flat: 'tf' };
     const tl = { up: 'Improving', down: 'Declining', flat: 'Stable' };
-    return `<tr><td class="fw">${r.id}</td><td>${r.category}</td><td style="font-size:.52rem">${r.framework}</td>
-      <td><span class="bd ${sMap[r.severity]||'bb'}">${r.severity}</span></td><td>${r.probability}%</td>
-      <td style="font-size:.52rem">${r.mitigation}</td><td class="${tMap[r.trend]||'tf'}" style="font-size:.54rem">${tl[r.trend]||r.trend}</td></tr>`;
+    return `<tr><td class="fw">${escapeHTML(r.id)}</td><td>${escapeHTML(r.category)}</td><td style="font-size:.52rem">${escapeHTML(r.framework)}</td>
+      <td><span class="bd ${sMap[r.severity]||'bb'}">${escapeHTML(r.severity)}</span></td><td>${escapeHTML(r.probability)}%</td>
+      <td style="font-size:.52rem">${escapeHTML(r.mitigation)}</td><td class="${tMap[r.trend]||'tf'}" style="font-size:.54rem">${escapeHTML(tl[r.trend]||r.trend)}</td></tr>`;
   }).join('');
 }
 
@@ -971,9 +972,9 @@ function renderActions() {
     const tMap = { up: 'tu', down: 'td', flat: 'tf' };
     const tl = { up: 'Improving', down: 'Declining', flat: 'Stable' };
     const label = a.status.replace(/_/g, ' ');
-    return `<tr><td class="fw">${a.item}</td><td>${a.owner}</td><td><strong>${new Date(a.due).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</strong></td>
-      <td><span class="bd ${sMap[a.status]||'bb'}">${label}</span></td><td class="${tMap[a.trend]||'tf'}" style="font-size:.54rem">${tl[a.trend]||a.trend}</td>
-      <td style="font-size:.52rem">${a.followUp}</td></tr>`;
+    return `<tr><td class="fw">${escapeHTML(a.item)}</td><td>${escapeHTML(a.owner)}</td><td><strong>${escapeHTML(new Date(a.due).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</strong></td>
+      <td><span class="bd ${sMap[a.status]||'bb'}">${escapeHTML(label)}</span></td><td class="${tMap[a.trend]||'tf'}" style="font-size:.54rem">${escapeHTML(tl[a.trend]||a.trend)}</td>
+      <td style="font-size:.52rem">${escapeHTML(a.followUp)}</td></tr>`;
   }).join('');
 }
 
@@ -1031,7 +1032,9 @@ function updateAgentCard(key, finding) {
     default:
       summary = JSON.stringify(finding).slice(0, 120);
   }
-  findEl.innerHTML = summary;
+  findEl.innerHTML = summary.replace(/<strong>(.*?)<\/strong>/g, (_match, text) =>
+    `<strong>${escapeHTML(text)}</strong>`
+  );
 }
 
 // ── Charts (Canvas) ──
@@ -1265,6 +1268,15 @@ function setText(sel, text) {
   if (el) el.textContent = text;
 }
 
+function escapeHTML(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;');
+}
+
 // ── Boot ──
 connect();
 
@@ -1385,7 +1397,7 @@ function renderVerdict(verdict, path) {
   if (!el) return;
   el.className = 'cd ' + (path === 'PATH_A' ? 'verdict-a' : 'verdict-b');
   el.style.borderRadius = 'var(--rad)';
-  el.innerHTML = verdict;
+  el.textContent = verdict;
 }
 
 function renderPathAReport(report) {
@@ -1396,11 +1408,11 @@ function renderPathAReport(report) {
     const feasCls = es.feasibility === 'HIGH' ? 'feas-high' : es.feasibility === 'MEDIUM' ? 'feas-med' : 'feas-low';
     sumEl.innerHTML = `
       <div class="flex jcsb aic" style="margin-bottom:.35rem">
-        <div style="font-size:.65rem;font-weight:800;color:#fff">${es.title || 'AI Governance Directive Assessment'}</div>
+        <div style="font-size:.65rem;font-weight:800;color:#fff">${escapeHTML(es.title || 'AI Governance Directive Assessment')}</div>
         <span class="report-feasibility ${feasCls}">Feasibility: ${es.feasibility || 'N/A'}</span>
       </div>
-      <div style="font-size:.58rem;color:var(--tx2);line-height:1.6;margin-bottom:.3rem">${es.strategicAlignment || ''}</div>
-      <div style="font-size:.58rem;line-height:1.5"><strong style="color:var(--g)">Recommendation:</strong> <span style="color:var(--tx)">${es.recommendation || ''}</span></div>`;
+      <div style="font-size:.58rem;color:var(--tx2);line-height:1.6;margin-bottom:.3rem">${escapeHTML(es.strategicAlignment || '')}</div>
+      <div style="font-size:.58rem;line-height:1.5"><strong style="color:var(--g)">Recommendation:</strong> <span style="color:var(--tx)">${escapeHTML(es.recommendation || '')}</span></div>`;
   }
 
   // A2: Risk & Compliance Matrix
@@ -1514,19 +1526,19 @@ function renderPathBDiagnostic(diagnostic) {
   // Missing elements
   const missEl = document.getElementById('pathB-missing');
   if (missEl && diagnostic.missing_elements) {
-    missEl.innerHTML = diagnostic.missing_elements.map(m => `<li class="crit"><strong>${m}</strong></li>`).join('');
+    missEl.innerHTML = diagnostic.missing_elements.map(m => `<li class="crit"><strong>${escapeHTML(m)}</strong></li>`).join('');
   }
 
   // Questions
   const qEl = document.getElementById('pathB-questions');
   if (qEl && diagnostic.clarifying_questions) {
-    qEl.innerHTML = diagnostic.clarifying_questions.map(q => `<li>${q}</li>`).join('');
+    qEl.innerHTML = diagnostic.clarifying_questions.map(q => `<li>${escapeHTML(q)}</li>`).join('');
   }
 
   // Recommendations
   const recEl = document.getElementById('pathB-recommendations');
   if (recEl && diagnostic.recommendations) {
-    recEl.innerHTML = diagnostic.recommendations.map(r => `<li>${r}</li>`).join('');
+    recEl.innerHTML = diagnostic.recommendations.map(r => `<li>${escapeHTML(r)}</li>`).join('');
   }
 }
 
