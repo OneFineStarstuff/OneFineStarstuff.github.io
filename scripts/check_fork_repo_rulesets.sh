@@ -10,8 +10,10 @@ set -uo pipefail
 # - pull_request: 1 required approval, stale reviews dismissed on push,
 #   code-owner review off, merge/squash/rebase allowed, no extra reviewers
 # - enforcement active on ~DEFAULT_BRANCH (exclude empty)
-# - bypass_actors only from the allowed set: DeployKey (null), RepositoryRole
-#   2, 4, 5, each with bypass_mode "always". Any other actor or mode is drift.
+# - bypass_actors exactly the standard set: DeployKey (null), RepositoryRole
+#   2, 4, 5, each with bypass_mode "always". Missing actors are reported as
+#   missing_bypass_actors and any extra actor or wrong mode as
+#   unexpected_bypass_actors.
 #
 # Target list comes from scripts/reconcile_public_fork_rulesets.sh --list-targets.
 # Override with --repo-file <file> (one owner/repo per line).
@@ -70,6 +72,13 @@ jq_drift='
               and .actor_id == $a.actor_id
               and .bypass_mode == $a.bypass_mode)) | not)
       | "\(.actor_type):\(.actor_id // "null"):\(.bypass_mode)"];
+  def missing_bypass:
+    (.bypass_actors // []) as $current
+    | [allowed_bypass[] as $expected
+       | select($current | any(.actor_type == $expected.actor_type
+           and .actor_id == $expected.actor_id
+           and .bypass_mode == $expected.bypass_mode) | not)
+       | "\($expected.actor_type):\($expected.actor_id // "null"):\($expected.bypass_mode)"];
   [
     (if .name != "Default branch protection" then "name=\(.name)" else empty end),
     (if .target != "branch" then "target=\(.target)" else empty end),
@@ -96,6 +105,8 @@ jq_drift='
            then "require_last_push_approval=\($pr.require_last_push_approval)" else empty end),
         (if $pr.required_review_thread_resolution != false
            then "required_review_thread_resolution=\($pr.required_review_thread_resolution)" else empty end)),
+    (if ((missing_bypass) | length) > 0
+       then "missing_bypass_actors=\(missing_bypass | join(","))" else empty end),
     (if ((unexpected_bypass) | length) > 0
        then "unexpected_bypass_actors=\(unexpected_bypass | join(","))" else empty end)
   ] | join("; ")
