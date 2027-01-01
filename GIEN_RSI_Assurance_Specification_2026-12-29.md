@@ -1,9 +1,9 @@
 <!-- markdownlint-disable MD013 MD033 MD041 -->
-<title>GIEN RSI Assurance Specification — Draft v0.1 (2026-12-29)</title>
+<title>GIEN RSI Assurance Specification — Draft v0.2 (2026-12-29)</title>
 <abstract>Assurance specification for the GIEN Recursive Self-Improvement (RSI) evaluation pilot, subordinate to the RSI Evaluation Benchmark Plan (draft v0.2) and its Pilot Task Backlog (draft v0.3). It defines the three claim classes (self-attestation, automated test evidence, independent assurance), the operational rules for evidence readiness levels E0–E4, the assurance-case structure every claim must follow, independence and conflict-of-interest requirements, the scope rules for external assurance, lapse and refresh conditions, and the mapping of pilot evidence to EU AI Act, DORA, NIST AI RMF and ISO/IEC 42001 information needs. Sealing and anchoring of assurance evidence is specified in the companion PQC WORM assurance profile. It is a fictional-programme planning specification for expert review. It is not a certification, not a conformity assessment, not legal advice, and not evidence that any RSI capability exists.</abstract>
 <content>
 
-# GIEN RSI Assurance Specification (Draft v0.1)
+# GIEN RSI Assurance Specification (Draft v0.2)
 
 > **DRAFT: FICTIONAL PROGRAMME.** This specification governs how assurance claims about the RSI pilot are constructed, evidenced, sealed and retired. All roles, identifiers and artifacts are placeholders of a fictional governance programme. No pilot has started and no assurance result exists.
 
@@ -95,16 +95,16 @@ The rules below make the section 7 table testable. A claim-lifecycle register is
 |---|---|---|
 | R1 Required fields | Every claim carries `claim_id`, `statement`, `claim_class`, `readiness_level`, `owner_role`, `reviewer_role`, `approver_role`, `issued_at`, `expires_at`, `lapse_condition`, `status`, `scope`, `illustrative_only` | validator |
 | R2 Class ceiling | A single claim may carry at most the level its class supports: A1 -> E0 (context only), A2 -> E1, A3 -> E2-E4. Higher levels require A3 independent assurance | validator |
-| R3 Independence | `owner_role` differs from `reviewer_role` and `approver_role`; an A3 claim cannot be proposed by an independent assurer role and needs an independent approver (`independent_evaluator`, `external_assessor`) or `human_release_authority` | validator |
-| R4 Clock expiry | A claim is lapsed at `as_of >= expires_at` even if its declared status is still `active`; a claim whose `issued_at` is after `as_of` is `scheduled`, not citable. A declared-active expired claim is reported as an error | validator |
+| R3 Independence | `owner_role` differs from `reviewer_role` and `approver_role`; an A3 claim cannot be proposed by an independent assurer role and needs an independent reviewer (`independent_evaluator`, `external_assessor`) and an independent approver (`independent_evaluator`, `external_assessor`) or `human_release_authority` | validator |
+| R4 Clock expiry | A claim is lapsed at `as_of >= expires_at` even if its declared status is still `active`; a claim whose `issued_at` is after `as_of` is `scheduled`, not citable. A declared-active expired claim is reported as an error. A terminal status applies from its `status_changed_at` onwards, so a historical `as_of` sees the claim as it stood then. An unrecognised declared status yields `invalid` and is never citable | validator |
 | R5 Terminal status | `withdrawn` and `superseded` claims require a non-empty `status_reason` and a timezone-aware `status_changed_at` | validator |
 | R6 Supersession | `superseded_by` names another claim in the register, never itself, and the supersession graph has no cycles | validator |
-| R7 Citable set | Only claims whose effective status at `as_of` is `active` may be cited as active assurance; lapsed, withdrawn, superseded and scheduled claims are history only | validator (`citable_claim_ids`) |
+| R7 Citable set | Only claims whose effective status at `as_of` is `active` and whose `illustrative_only` is explicitly `false` may be cited as active assurance; lapsed, withdrawn, superseded, scheduled, invalid and illustrative claims are history only | validator (`citable_claim_ids`) |
 | R8 Refresh ownership | Re-issuing a lapsed claim creates a new record with a new `issued_at`/`expires_at`; the old record is marked `superseded` with `superseded_by` pointing at the successor. Silent extension of an expiry date is a deviation | process; review |
-| R9 Fixture honesty | Checked-in example claims set `illustrative_only: true` and are validated at a fixed reference time (`2027-01-01T09:00:00Z`) so the package stays reproducible | validator + package validator |
+| R9 Fixture honesty | Checked-in example claims set `illustrative_only: true`, are excluded from the citable set, and are validated at a fixed reference time (`2027-01-01T09:00:00Z`) so the package stays reproducible | validator + package validator |
 | R10 Revocation at source | When a material change, threshold change or HALT event occurs, the governance service marks affected claims `lapsed` or `withdrawn` in the same record chain; automated detection of affected claims is a target control, not yet implemented | process; target |
 
-**Implementation status (honest boundary).** On `main` at 2027-01-01: `scripts/rsi_claim_lifecycle.py` implements R1-R7 and R9 and is exercised by `tests/test_rsi_claim_lifecycle.py` and the RSI package validator. R8 and R10 are process controls with no runtime automation. No production register exists; `docs/rsi/examples/claim_register.json` is an illustrative fixture.
+**Implementation status (honest boundary).** On the EU-dossier branch at 2027-01-01: `scripts/rsi_claim_lifecycle.py` implements R1-R7 and R9 and is exercised by `tests/test_rsi_claim_lifecycle.py` (17 tests) and the RSI package validator. Malformed enum values (arrays, objects) are reported as validation errors rather than raising. R8 and R10 are process controls with no runtime automation, and the RSI workflow path filter does not yet list the lifecycle module (connector token lacks `workflows` permission; pending manual edit). No production register exists; `docs/rsi/examples/claim_register.json` is an illustrative fixture and none of its claims is citable.
 
 ## 8. Regulator information mapping (not a compliance claim)
 

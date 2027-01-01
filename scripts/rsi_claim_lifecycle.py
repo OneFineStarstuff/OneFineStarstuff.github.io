@@ -10,7 +10,11 @@ register (a list of claim objects) and an ``as_of`` timestamp and returns:
 
 * structural and rule errors (list of strings), and
 * the effective status of each claim at ``as_of`` (active, lapsed, withdrawn,
-  superseded, scheduled), so a gate or report can refuse to cite stale claims.
+  superseded, scheduled, or ``invalid`` for an unrecognised declared status),
+  so a gate or report can refuse to cite stale or malformed claims.
+
+Illustrative-only claims are never citable: ``citable_claim_ids`` requires an
+explicit ``illustrative_only: false``.
 
 Time is injected by the caller; no wall clock is read here.
 """
@@ -30,6 +34,7 @@ LEVEL_ORDER = {level: rank for rank, level in enumerate(["E0", "E1", "E2", "E3",
 # Roles that may act as the independent assurer for A3 claims.
 INDEPENDENT_ROLES = {"independent_evaluator", "external_assessor"}
 DECLARED_STATUSES = {"active", "lapsed", "withdrawn", "superseded"}
+TERMINAL_STATUSES = {"withdrawn", "superseded", "lapsed"}
 ROLES = {
     "research_agent",
     "experiment_runner",
@@ -73,15 +78,34 @@ def _parse_ts(value: Any, path: str) -> datetime:
     return parsed.astimezone(timezone.utc)
 
 
-def effective_status(claim: dict[str, Any], as_of: datetime) -> str:
-    """Return the status a claim has at ``as_of`` (declared status wins if terminal).
+def _is_member(value: Any, allowed: set[str]) -> bool:
+    """Membership test that never raises on unhashable JSON values."""
+    return isinstance(value, str) and value in allowed
 
-    A claim declared active past its expiry is reported as lapsed: expiry is a
-    clock event, not a data-entry event.
+
+def effective_status(claim: dict[str, Any], as_of: datetime) -> str:
+    """Return the status a claim has at ``as_of``.
+
+    * An unrecognised declared status yields ``invalid`` (never citable).
+    * A terminal status (withdrawn, superseded, lapsed) applies from its
+      ``status_changed_at`` onwards; before that timestamp the claim is
+      evaluated by the clock, so a historical ``as_of`` sees it as it was.
+    * Expiry is a clock event: a claim declared active past ``expires_at`` is
+      reported as lapsed even if nobody edited the register.
     """
     declared = claim.get("status")
-    if declared in {"withdrawn", "superseded", "lapsed"}:
-        return declared
+    if not _is_member(declared, DECLARED_STATUSES):
+        return "invalid"
+    if declared in TERMINAL_STATUSES:
+        changed: datetime | None = None
+        changed_raw = claim.get("status_changed_at")
+        if isinstance(changed_raw, str):
+            try:
+                changed = _parse_ts(changed_raw, "status_changed_at")
+            except ClaimLifecycleError:
+                changed = None
+        if changed is None or as_of >= changed:
+            return str(declared)
     issued = _parse_ts(claim.get("issued_at"), "issued_at")
     expires = _parse_ts(claim.get("expires_at"), "expires_at")
     if as_of < issued:
@@ -130,15 +154,17 @@ def validate_claim_register(
         claim_id = claim["claim_id"]
         claim_class = claim["claim_class"]
         level = claim["readiness_level"]
-        if claim_class not in CLAIM_CLASSES:
+        if not _is_member(claim_class, CLAIM_CLASSES):
             errors.append(
                 f"{prefix}.claim_class must be one of {sorted(CLAIM_CLASSES)}"
             )
-        if level not in READINESS_LEVELS:
+        if not _is_member(level, READINESS_LEVELS):
             errors.append(
                 f"{prefix}.readiness_level must be one of {sorted(READINESS_LEVELS)}"
             )
-        if claim_class in MAX_LEVEL_BY_CLASS and level in LEVEL_ORDER:
+        if _is_member(claim_class, CLAIM_CLASSES) and _is_member(
+            level, READINESS_LEVELS
+        ):
             ceiling = MAX_LEVEL_BY_CLASS[claim_class]
             if LEVEL_ORDER[level] > LEVEL_ORDER[ceiling]:
                 errors.append(
@@ -146,8 +172,7 @@ def validate_claim_register(
                     f" (maximum {ceiling}); E2-E4 require A3 independent assurance"
                 )
         for role_field in ("owner_role", "reviewer_role", "approver_role"):
-            role = claim[role_field]
-            if role not in ROLES:
+            if not _is_member(claim[role_field], ROLES):
                 errors.append(f"{prefix}.{role_field} is not a recognised role")
         # Independence: the proposer cannot review or approve their own claim.
         if claim["owner_role"] == claim["reviewer_role"]:
@@ -155,13 +180,18 @@ def validate_claim_register(
         if claim["owner_role"] == claim["approver_role"]:
             errors.append(f"{prefix}: approver_role must differ from owner_role")
         if claim_class == "A3":
-            if claim["owner_role"] in INDEPENDENT_ROLES:
+            if _is_member(claim["owner_role"], INDEPENDENT_ROLES):
                 errors.append(
                     f"{prefix}: the proposer of an A3 claim cannot be an independent assurer"
                 )
-            if claim["approver_role"] not in INDEPENDENT_ROLES | {
-                "human_release_authority"
-            }:
+            if not _is_member(claim["reviewer_role"], INDEPENDENT_ROLES):
+                errors.append(
+                    f"{prefix}: A3 claims need an independent reviewer role"
+                    f" ({', '.join(sorted(INDEPENDENT_ROLES))})"
+                )
+            if not _is_member(
+                claim["approver_role"], INDEPENDENT_ROLES | {"human_release_authority"}
+            ):
                 errors.append(f"{prefix}: A3 claims need an independent approver role")
         if not isinstance(claim["statement"], str) or not claim["statement"].strip():
             errors.append(f"{prefix}.statement must be a non-empty string")
@@ -175,8 +205,9 @@ def validate_claim_register(
         if not isinstance(claim["illustrative_only"], bool):
             errors.append(f"{prefix}.illustrative_only must be a boolean")
         status = claim["status"]
-        if status not in DECLARED_STATUSES:
+        if not _is_member(status, DECLARED_STATUSES):
             errors.append(f"{prefix}.status must be one of {sorted(DECLARED_STATUSES)}")
+            status = "invalid"
         try:
             issued = _parse_ts(claim["issued_at"], f"{prefix}.issued_at")
             expires = _parse_ts(claim["expires_at"], f"{prefix}.expires_at")
@@ -185,7 +216,7 @@ def validate_claim_register(
             continue
         if expires <= issued:
             errors.append(f"{prefix}.expires_at must be after issued_at")
-        if status in {"withdrawn", "superseded"}:
+        if status in {"withdrawn", "superseded"}:  # validated above
             if (
                 not isinstance(claim.get("status_reason"), str)
                 or not claim["status_reason"].strip()
@@ -232,6 +263,25 @@ def validate_claim_register(
     return errors, statuses
 
 
-def citable_claim_ids(statuses: dict[str, str]) -> list[str]:
-    """Return the claim ids a gate may cite as active assurance at ``as_of``."""
-    return sorted(cid for cid, status in statuses.items() if status == "active")
+def citable_claim_ids(claims: Any, statuses: dict[str, str]) -> list[str]:
+    """Return the claim ids a gate may cite as active assurance at ``as_of``.
+
+    A claim is citable only when its effective status is ``active`` and it is
+    explicitly not illustrative (``illustrative_only`` must be ``False``).
+    Lapsed, withdrawn, superseded, scheduled, invalid and illustrative claims
+    are history only.
+    """
+    if not isinstance(claims, list):
+        return []
+    citable: set[str] = set()
+    for claim in claims:
+        if not isinstance(claim, dict):
+            continue
+        claim_id = claim.get("claim_id")
+        if not isinstance(claim_id, str) or not claim_id:
+            continue
+        if claim.get("illustrative_only") is not False:
+            continue
+        if statuses.get(claim_id) == "active":
+            citable.add(claim_id)
+    return sorted(citable)

@@ -10,12 +10,16 @@ Design rules:
 * no wall clock, no randomness, no network - same input gives the same output;
 * weights are explicit analyst choices that sum to 1.0 and are printed with the
   result so a reviewer can change or reject them;
-* missing sub-indices are reported, never silently imputed.
+* weights must be non-negative and cover every fixture sub-index, so a partial
+  or sign-flipped weighting can never be reported as the six-index composite;
+* missing sub-indices are reported, never silently imputed;
+* returned structures are deep copies, so a caller cannot mutate the fixture.
 """
 
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import sys
 from typing import Any
@@ -60,24 +64,30 @@ def composite(
 ) -> dict[str, Any]:
     if not weights:
         raise ValueError("weights must not be empty")
+    negative = sorted(k for k, v in weights.items() if v < 0)
+    if negative:
+        raise ValueError("weights must be non-negative: " + ", ".join(negative))
     total_weight = sum(weights.values())
     if abs(total_weight - 1.0) > 1e-9:
         raise ValueError(f"weights must sum to 1.0, got {total_weight}")
-    missing = [k for k in weights if k not in fixture["sub_indices"]]
+    unknown = sorted(k for k in weights if k not in fixture["sub_indices"])
+    if unknown:
+        raise KeyError("unknown sub-index values: " + ", ".join(unknown))
+    missing = sorted(k for k in fixture["sub_indices"] if k not in weights)
     if missing:
-        raise KeyError("missing sub-index values: " + ", ".join(missing))
+        raise KeyError("missing sub-index weights: " + ", ".join(missing))
     value = sum(weights[k] * fixture["sub_indices"][k]["value"] for k in weights)
     delta = sum(weights[k] * fixture["sub_indices"][k]["delta"] for k in weights)
     return {
         "label": "SIMULATED EU supervisory composite (weighted mean of six fixture sub-indices)",
         "is_simulated": True,
         "weights": {k: round(v, 6) for k, v in weights.items()},
-        "components": {k: fixture["sub_indices"][k] for k in weights},
+        "components": copy.deepcopy({k: fixture["sub_indices"][k] for k in weights}),
         "value": round(value, 4),
         "delta": round(delta, 4),
         "band": "GREEN" if value < GREEN_CEILING else "AMBER_OR_HIGHER",
         "band_rule": f"GREEN if composite < {GREEN_CEILING} (simulated rule)",
-        "headline": fixture["headline"],
+        "headline": copy.deepcopy(fixture["headline"]),
         "source": {
             "dossier_id": fixture["dossier_id"],
             "window": fixture["window"],
