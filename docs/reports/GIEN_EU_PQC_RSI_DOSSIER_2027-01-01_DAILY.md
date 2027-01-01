@@ -194,7 +194,7 @@ Required next evidence is a preregistered experiment, matched budgets, baseline,
 
 - Keep the dossier and UI in HOLD status until authenticated evidence is connected.
 - Keep the PQC profile's implementation boundary and single draft warning synchronized with the merged main-branch correction (completed in this change set).
-- Install declared test dependencies and run the v2 retention tamper test; record the exact result.
+- ~~Install declared test dependencies and run the v2 retention tamper test; record the exact result.~~ **Completed in this revision:** `governance_artifacts/requirements-assurance.txt` installed; `python3 -m pytest governance_artifacts/kafka/test_pqc_worm_logger_v2.py -q` passed 7 tests (local harness only; see section 4.1).
 - Preserve the distinction between OSCAL 1.1.2 current artifacts and 1.2.3 target.
 - Create an evidence manifest schema that requires source, revision, timestamp, freshness, signer, verification, and classification.
 
@@ -259,7 +259,7 @@ This package transmits a repository-local engineering assessment for a fictional
 |---|---|---:|
 | This daily dossier | `LOCAL_EXECUTION` plus `SIMULATION_ONLY` sections | Yes |
 | Official-source URLs and findings | `EXTERNAL_AUTHORITATIVE_REFERENCE` | Yes |
-| Repository revision `d694dce` | `LOCAL_EXECUTION` | Yes |
+| Repository revision `c3b888f` (base of this change) | `LOCAL_EXECUTION` | Yes |
 | CI/deployment provider logs | `UNAVAILABLE` | No |
 | Production telemetry | `UNAVAILABLE` | No |
 | S3 Object Lock/Kafka receipts | `UNAVAILABLE` | No |
@@ -276,7 +276,7 @@ This package transmits a repository-local engineering assessment for a fictional
 # 17. Next-window checklist
 
 - [ ] Attach authenticated CI and provider deployment logs.
-- [ ] Install dependencies and rerun PQC retention tamper tests.
+- [x] Install declared dependencies and rerun PQC retention tamper tests (7 passed, local harness only).
 - [ ] Produce two immutable normalized OSCAL snapshots and run the diff tool.
 - [ ] Attach signed telemetry, attestation, proof, and ledger envelopes.
 - [ ] Verify WORM readback, retention, legal hold, and deny-delete behavior.

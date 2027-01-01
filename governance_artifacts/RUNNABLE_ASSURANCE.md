@@ -179,7 +179,7 @@ batch reordering, and signature forgery are all detected.
 
 ```bash
 python3 governance_artifacts/kafka/pqc_worm_logger_v2.py
-pytest governance_artifacts/kafka/test_pqc_worm_logger_v2.py -q  # 6 tests
+pytest governance_artifacts/kafka/test_pqc_worm_logger_v2.py -q  # 7 tests
 ```
 
 > ML-DSA-65 here is provided by the pure-Python `dilithium-py` reference
