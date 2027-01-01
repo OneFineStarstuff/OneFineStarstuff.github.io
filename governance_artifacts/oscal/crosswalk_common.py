@@ -16,10 +16,10 @@ Used by:
   generate_nist_rmf_crosswalk.py   (NIST AI RMF profile crosswalk)
 
 Evidence-status semantics (shared honesty model):
-  SATISFIED         - >=1 mapped control whose runnable check passed this run.
-  PARTIAL           - has runnable-backed controls but none passed this run.
-  PENDING-EVIDENCE  - mapped only to organisational/hardware evidence, or no
-                      controls mapped (i.e. a genuine coverage gap).
+  SATISFIED         - every mapped control has qualifying evidence that passed.
+  PARTIAL           - one or more runnable checks exist, but at least one mapped
+                      control is failed, non-qualifying, or still unverified.
+  PENDING-EVIDENCE  - no runnable check exists, or no controls are mapped.
 """
 from __future__ import annotations
 
@@ -57,9 +57,14 @@ CONTROL_EVIDENCE = {
                    "governance_artifacts/tla/KillSwitchAbstract.tla",
     },
     "cry-02": {
-        "check": "PQC WORM audit log (ML-DSA-65 sign + hash chain + tamper detect)",
-        "kind": "cryptographically-verified",
+        "check": (
+            "Local in-memory ML-DSA-65 signature/hash-chain test only; this does not "
+            "satisfy the catalog's Ed25519+ML-DSA hybrid, SLH-DSA root anchor, "
+            "ML-KEM transport, Kafka, or S3 Object Lock requirements."
+        ),
+        "kind": "local-software-test-only",
         "command": "python3 -m pytest governance_artifacts/kafka/test_pqc_worm_logger_v2.py -q",
+        "satisfies_control": False,
     },
     "cry-05": {
         "check": "SRC-1 Groth16 systemic-risk concentration bound proof",
@@ -174,17 +179,35 @@ class EvidenceRunner:
             "evidence_kind": desc["kind"],
             "command": desc["command"],
             "passed": self._cache[control_id],
+            "satisfies_control": desc.get("satisfies_control", True),
         }
 
 
+def evidence_satisfies_control(live_evidence: dict) -> bool:
+    """True only when a passing check is explicitly qualified for its control."""
+    return (
+        live_evidence.get("passed") is True
+        and live_evidence.get("satisfies_control", True) is True
+    )
+
+
 def status_for(control_entries: list[dict]) -> str:
-    """Shared evidence-status rule given a section/element's resolved controls
-    (each carrying a 'live_evidence' dict)."""
+    """Return SATISFIED only when every mapped control has qualifying evidence.
+
+    A passing subset is PARTIAL when another mapped control is failed,
+    non-qualifying, or still awaiting organisational/hardware evidence.
+    """
     if not control_entries:
         return "PENDING-EVIDENCE"
-    any_passed = any(c["live_evidence"]["passed"] is True for c in control_entries)
-    any_runnable = any(c["live_evidence"]["command"] for c in control_entries)
-    if any_passed:
+
+    all_satisfied = all(
+        evidence_satisfies_control(c["live_evidence"]) for c in control_entries
+    )
+    any_runnable = any(
+        c["live_evidence"].get("command") for c in control_entries
+    )
+
+    if all_satisfied:
         return "SATISFIED"
     if any_runnable:
         return "PARTIAL"
