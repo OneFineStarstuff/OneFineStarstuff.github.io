@@ -149,7 +149,7 @@ Other open pull requests are stale or conflicting and were left untouched; the A
 
 | Result | Count | Contexts |
 |---|---:|---|
-| SUCCESS | 33 | `run-lint`, `runnable-assurance` (19:16:49Z), Sentinel Governance Gates, `gien-trust-gates` determinism / crosswalk / reproducible-build / e2e / release-gate, CodeQL actions, go, js-ts, python, Python CI, Makefile CI, Docker Image CI, Governance Artifact Validation, Governance Docs Lint, Jekyll, Next.js, Deno, Webpack, `pages-build-deployment` deploy, and status contexts DeepSource JavaScript / Python / Shell, pre-commit.ci, GStraccini Checks Commit, Socket Security |
+| SUCCESS | 33 | `run-lint`, `runnable-assurance` (19:16:49Z), Sentinel Governance Gates, `gien-trust-gates` determinism / crosswalk / reproducible-build / e2e / release-gate, CodeQL actions, go, js-ts, python, Python CI, Makefile CI, Docker Image CI, Governance Artifact Validation, Governance Docs Lint, Jekyll, Next.js, Deno, webpack, `pages-build-deployment` deploy, and status contexts DeepSource JavaScript / Python / Shell, pre-commit.ci, GStraccini Checks Commit, Socket Security |
 | SKIPPED | 1 | `oscal-diff` |
 | ACTION_REQUIRED | 1 | Debricked "Vulnerability analysis" (19:15:15Z) — broken app installation, repository-wide, pre-existing, not caused by the commit |
 | FAILURE | 1 status | Vercel commit status |
