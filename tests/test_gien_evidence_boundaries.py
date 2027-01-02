@@ -9,10 +9,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_readme_points_to_canonical_18_december_dossier_and_corrigendum():
+def test_readme_points_to_current_canonical_dossier_and_corrigendum():
+    # Updated 2027-01-01: README advanced to dossier 365 (2026-12-31) in f6c3169
+    # before this pin was updated, so Python CI failed on main. Pin the current
+    # canonical dossier instead of a superseded one.
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
-    assert "GIEN_Daily_Dossier_2026-12-30.md" in readme
+    assert "GIEN_Daily_Dossier_2026-12-31.md" in readme
     assert "GIEN_Daily_Dossier_2026-12-18_CORRIGENDUM.md" in readme
     assert "GIEN_Daily_Dossier_2026-12-11.md" not in readme
 

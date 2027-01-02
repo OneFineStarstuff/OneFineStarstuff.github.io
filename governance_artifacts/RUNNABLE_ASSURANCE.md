@@ -1,16 +1,29 @@
 # Runnable Assurance — Sentinel v2.4 Governance Artifacts
 
-This directory upgrades the Sentinel v2.4 governance artifacts from *declarative*
-(schemas, prose controls, policy sketches) to **executable and verifiable**. Where
-the master reference documents assert that a control "holds," the artifacts here
-*prove* it with industry-standard tooling.
+This directory contains runnable checks for selected software and formal-model
+properties in the Sentinel v2.4 governance artifacts. A passing check demonstrates
+only the property exercised by that check in its stated test environment. It does
+not prove that a mapped organisational, hardware, cloud-storage, or production
+control is deployed or effective.
 
 > Scope note. These artifacts implement the standards-grounded core (OSCAL 1.1.2,
 > OPA/Rego, TLA+/TLC, Circom/Groth16, FIPS 203/204/205 references). AGI/ASI
 > *containment* is modelled as a control-and-invariant discipline; speculative
 > regime fixtures (ICGC/GACP, GAIRA) remain tagged `feasibility-tier` C/D in the
 > OSCAL catalog and are not claimed as settled practice.
-
+>
+> **PQC evidence boundary.** The current `governance_artifacts/kafka/pqc_worm_logger_v2.py`
+> creates an ephemeral in-process key, signs an in-memory batch, and verifies that
+> local record. It does not connect to Kafka or S3, enforce Object Lock, manage
+> durable keys, perform hybrid Ed25519 + ML-DSA signing, anchor with SLH-DSA, or
+> use ML-KEM for transport. Its retention metadata is descriptive and signed as
+> part of the local payload, but no storage service enforces it. Consequently,
+> a passing local test is not evidence that OSCAL control `cry-02` is satisfied.
+>
+> All checks in this suite are bounded software/model tests. Hardware attestation,
+> key custody, production identity, legal retention, organisational governance,
+> and applicable regulatory conformity require separate evidence and review.
+>
 ## One command
 
 ```bash
@@ -31,11 +44,11 @@ Runs all nineteen checks below and fails fast on any error.
 | 6 | Systemic-risk concentration bound (HHI) zk proof | Circom + Groth16 (snarkjs) | `cry-05` | Basel op-risk, systemic telemetry |
 | 7 | zk-SNARK relayer pipeline — proof → exported Solidity Groth16 verifier (compiles) → ABI calldata for on-chain `verifyProof` | snarkjs + solc 0.8.26 | `cry-05` | Basel op-risk, on-chain settlement |
 | 8 | SARA/ACR MoE routing stabilization invariants (entropy / load balance / drop) | Python simulator + pytest | `rte-01` | EU AI Act Art. 15 robustness, SR 11-7 |
-| 9 | PQC WORM audit log — real CRYSTALS-Dilithium (ML-DSA-65) signatures + tamper-evident hash chain + S3 Object Lock retention | Python (`dilithium-py`) + pytest | `cry-02` | DORA, EU AI Act Art. 12 logging |
+| 9 | Local in-memory ML-DSA-65 software-signature and SHA-256 hash-chain test harness; descriptive retention metadata only, with no Kafka/S3 persistence or Object Lock enforcement | Python (`dilithium-py`) + pytest | supporting test for `cry-02` only; does not satisfy the full hybrid/WORM catalog control | DORA and EU AI Act logging context only |
 | 10 | OmegaActual contract hardening — both contracts compile (0 warnings); 7 logic tests prove original exploitable & hardened blocks SEC-01..06 | solc 0.8.26 + pytest | `con-07` settlement | EU AI Act Art. 14, DORA |
 | 11 | Governance artifact schema validation | Python validator | manifest/schema integrity | OSCAL, evidence logging (EU AI Act Art. 12) |
 | 12 | OSCAL catalog conformance — every control's `tla-spec` / `rego-policy` / `circuit` / `simulator` prop resolves to a real in-repo artifact; every regime `#href` resolves to a back-matter anchor (no dangling references); `feasibility-tier ∈ {A,B,C,D}`; `freshness-sla` is a valid ISO-8601 duration (43 cross-reference checks, falsifiable) | Python (`oscal_conformance.py`) + pytest | all `con-*`, `cry-*`, `env-*`, `rte-*` | OSCAL 1.1.2 compliance-as-code integrity (EU AI Act Annex IV, NIST AI RMF, DORA, Basel, SR 11-7) |
-| 13 | Annex IV dossier auto-assembly — builds an OSCAL-native 8-section (A–H) EU AI Act technical-documentation dossier from the conformant catalog + live assurance evidence; refuses to run on a non-conformant catalog or unknown control id; never marks a section SATISFIED without a green runnable check | Python (`generate_annex_iv_dossier.py`) + pytest | all controls → Annex IV §A–H | EU AI Act Annex IV technical documentation (auto-assembled deliverable) |
+| 13 | Annex IV dossier auto-assembly — builds an OSCAL-native 8-section (A–H) EU AI Act technical-documentation dossier from the conformant catalog + live assurance evidence; refuses to run on a non-conformant catalog or unknown control ID; marks a section SATISFIED only when every mapped control has qualifying passing evidence; partial and organisational evidence remain PARTIAL or PENDING-EVIDENCE | Python (`generate_annex_iv_dossier.py`) + pytest | all controls → Annex IV §A–H | EU AI Act Annex IV technical documentation (auto-assembled deliverable) |
 | 14 | DORA ICT-risk register auto-assembly — builds a 5-pillar (P1–P5) DORA register from the same catalog + live evidence; reports P4/P5 as honest coverage gaps; same refusal/honesty guarantees | Python (`generate_dora_ict_register.py`) + pytest | `env-*`, `cry-02`, `con-04/07` → DORA pillars | DORA (Reg. (EU) 2022/2554) ICT-risk register (auto-assembled deliverable) |
 | 15 | NIST AI RMF profile crosswalk auto-assembly — builds a 4-function (GOVERN/MAP/MEASURE/MANAGE) crosswalk with per-function coverage analysis from the same catalog + live evidence; same refusal/honesty guarantees | Python (`generate_nist_rmf_crosswalk.py`) + pytest | all controls → NIST AI RMF functions | NIST AI RMF 1.0 coverage crosswalk (auto-assembled deliverable) |
 | 16 | Verified distribution-bundle packaging — collects all three regulator deliverables (6 artifacts) into a `dist/` bundle and emits a `MANIFEST.json` with **two** digests per artifact and per bundle: a **`bundle_sha256`** (byte-exact provenance fingerprint of this build — changes each run with the `generated_at` timestamp) and a **`content_digest`** (timestamp-normalized — **stable/reproducible** across regenerations for a given catalog + evidence state). Both recompute from the sorted per-artifact digests; refuses to package on any catalog-conformance failure; reports coverage gaps (DORA P4/P5), never inflates them | Python (`package_distribution_bundle.py`) + pytest | all deliverables → one auditable bundle | Regulator-facing distribution package (assembly-integrity + reproducibility, not a certification) |
@@ -166,7 +179,7 @@ batch reordering, and signature forgery are all detected.
 
 ```bash
 python3 governance_artifacts/kafka/pqc_worm_logger_v2.py
-pytest governance_artifacts/kafka/test_pqc_worm_logger_v2.py -q  # 6 tests
+pytest governance_artifacts/kafka/test_pqc_worm_logger_v2.py -q  # 7 tests
 ```
 
 > ML-DSA-65 here is provided by the pure-Python `dilithium-py` reference
