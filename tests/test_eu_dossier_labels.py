@@ -34,9 +34,17 @@ class SimulatedDataLabelTests(unittest.TestCase):
             "17 regimes",
         ):
             self.assertNotIn(stale, text)
-        self.assertIn("DOSSIER_365_HEADLINES", text)
-        self.assertIn("DOSSIER_365_PROVENANCE", text)
+        # WP-222 moved the dashboard onto the sealed 2027-001 fixture. The guard
+        # must track the current fixture, and must also fail if the dashboard
+        # falls back to the superseded 2026-365 one.
+        self.assertIn("DOSSIER_2027_001_HEADLINES", text)
+        self.assertIn("DOSSIER_2027_001_PROVENANCE", text)
+        self.assertNotIn("DOSSIER_365_HEADLINES", text)
+        self.assertNotIn("DOSSIER_365_PROVENANCE", text)
         self.assertIn("REGIMES.length", text)
+        # The notice must be rendered from the fixture provenance label, not a
+        # literal that can drift away from the sealed dossier.
+        self.assertIn("p.label", text)
 
     def test_fixture_headlines_match_dossier_365(self) -> None:
         text = (ROOT / "webapp/src/data/dossier-2026-365.ts").read_text(
