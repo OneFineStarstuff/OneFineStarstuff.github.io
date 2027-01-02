@@ -12,6 +12,7 @@ Covers:
 
 import os
 from pathlib import Path
+from urllib.parse import urlparse
 
 import pytest
 import yaml
@@ -203,7 +204,8 @@ class TestAlibabaCloudWorkflow:
     def test_env_registry_set(self):
         env = self.doc.get("env", {})
         assert "REGISTRY" in env
-        assert "aliyuncs.com" in env["REGISTRY"]
+        registry = urlparse(env["REGISTRY"])
+        assert registry.hostname == "registry.cn-hangzhou.aliyuncs.com"
 
     def test_permissions_contents_read(self):
         perms = self.doc.get("permissions", {})

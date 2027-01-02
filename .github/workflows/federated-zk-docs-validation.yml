@@ -1,5 +1,8 @@
 name: Federated ZK Docs Validation
 
+permissions:
+  contents: read
+
 on:
   push:
     paths:
