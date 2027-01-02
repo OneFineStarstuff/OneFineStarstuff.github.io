@@ -1,0 +1,51 @@
+[
+  {
+    "claim_id": "RSI-CLAIM-0001",
+    "statement": "The RSI pilot sandbox blocks network egress from the evaluation harness.",
+    "claim_class": "A1",
+    "readiness_level": "E0",
+    "owner_role": "system_owner",
+    "reviewer_role": "governance_service",
+    "approver_role": "human_release_authority",
+    "issued_at": "2026-12-28T09:00:00Z",
+    "expires_at": "2027-03-31T09:00:00Z",
+    "lapse_condition": "Any change to sandbox network policy or harness tooling.",
+    "status": "active",
+    "scope": "Pilot sandbox only; not a production containment claim.",
+    "illustrative_only": true
+  },
+  {
+    "claim_id": "RSI-CLAIM-0002",
+    "statement": "Illustrative lapsed example: a pre-registered harness integrity test passed once.",
+    "claim_class": "A2",
+    "readiness_level": "E1",
+    "owner_role": "experiment_runner",
+    "reviewer_role": "independent_evaluator",
+    "approver_role": "human_release_authority",
+    "issued_at": "2026-11-01T09:00:00Z",
+    "expires_at": "2026-12-01T09:00:00Z",
+    "lapse_condition": "Harness version change or expiry of the 30-day validity window.",
+    "status": "lapsed",
+    "scope": "Illustrative only; demonstrates that expiry overrides a declared active status.",
+    "illustrative_only": true,
+    "status_reason": "Validity window elapsed; refresh requires a new run.",
+    "status_changed_at": "2026-12-01T09:00:00Z"
+  },
+  {
+    "claim_id": "RSI-CLAIM-0003",
+    "statement": "Illustrative withdrawn example: an earlier containment statement was withdrawn after a deviation.",
+    "claim_class": "A1",
+    "readiness_level": "E0",
+    "owner_role": "system_owner",
+    "reviewer_role": "governance_service",
+    "approver_role": "human_release_authority",
+    "issued_at": "2026-11-15T09:00:00Z",
+    "expires_at": "2027-02-15T09:00:00Z",
+    "lapse_condition": "Withdrawn on deviation RSI-DEV-0007.",
+    "status": "withdrawn",
+    "status_reason": "Deviation recorded against the sandbox configuration.",
+    "status_changed_at": "2026-12-20T12:00:00Z",
+    "scope": "Illustrative only; not assurance.",
+    "illustrative_only": true
+  }
+]
