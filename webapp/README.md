@@ -54,15 +54,16 @@ All rendered values derive from the latest sealed dossier lineage. Dashboard hea
 
 ## Generated dossier data (build-time pipeline)
 
-`src/data/generated/` is produced by `scripts/generate-data.mjs` from the sealed dossier Markdown corpus:
+`src/data/generated/` (`latest.ts`, `manifest.ts`, `latest.json`) is produced by `scripts/generate-data.mjs` from the sealed dossier Markdown corpus and **committed to the repository** so any tool (tsc, Vite, Playwright, Netlify) can consume it without running codegen:
 
-    npm run generate:data     # regenerate src/data/generated/
-    npm test                  # parser unit tests + integration checks against the latest sealed dossiers
+    npm run generate:data         # regenerate src/data/generated/ after dossier changes
+    npm run generate:data:check   # fail if committed generated files are stale
+    npm test                      # parser unit tests + freshness + integration checks
 
 - The parser extracts the dossier ID, evaluation window, frozen Merkle root, PQC signature blocks, dashboard-checklist headlines (G-SRI / TEE / zkML), continuity status, and alert level.
-- **Strict sealed-anchor gate:** the *latest* dossier must yield all required fields or `generate:data` exits non-zero and the build fails — a format regression can never silently render stale or missing data.
-- Older dossiers are listed in `src/data/generated/manifest.ts` with warnings instead of failures (historical formats vary).
-- Generated files are gitignored. `predev` and `prebuild` run generation automatically; run `npm run generate:data` before standalone `tsc`.
+- **Strict sealed-anchor gate:** the *latest* dossier must yield all required fields or generation exits non-zero — a format regression can never silently render stale or missing data.
+- **Freshness gate:** `npm run build` runs `generate:data:check` first, so a new dossier committed without regenerating fails the build. Older dossiers are listed in `manifest.ts` with warnings instead of failures (historical formats vary).
+- `latest.json` mirrors the latest dossier as plain JSON for tests and tooling (e.g. `tests/e2e/watermark.spec.ts` derives its provenance assertions from it).
 - Netlify builds `webapp/` from the repository root (`netlify.toml`), so the deployed site is the same app CI builds and tests.
 
 ## Shared band thresholds

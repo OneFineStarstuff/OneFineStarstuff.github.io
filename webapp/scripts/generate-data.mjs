@@ -9,6 +9,7 @@ const outDir = path.join(webappDir, 'src/data/generated');
 
 const DOSSIER_FILE_RE = /^GIEN_Daily_Dossier_\d{4}-\d{2}-\d{2}\.md$/;
 const HEADER = '// GENERATED FILE - DO NOT EDIT. Regenerate with: npm run generate:data\n';
+const checkMode = process.argv.includes('--check');
 
 const files = readdirSync(repoRoot)
   .filter((f) => DOSSIER_FILE_RE.test(f))
@@ -99,19 +100,50 @@ const manifestTs =
   JSON.stringify(manifest, null, 2) +
   ';\n';
 
-mkdirSync(outDir, { recursive: true });
-writeFileSync(path.join(outDir, 'latest.ts'), latestTs);
-writeFileSync(path.join(outDir, 'manifest.ts'), manifestTs);
+const latestJson = JSON.stringify(latestDossier, null, 2) + '\n';
 
-const warned = manifest.filter((m) => m.status !== 'ok').length;
-console.log(
-  'Generated dossier data: ' +
-    entries.length +
-    ' dossier(s) scanned, latest=' +
-    latestDossier.dossierId +
-    ' (' +
-    latestDossier.source +
-    '), ' +
-    warned +
-    ' older dossier(s) with warnings.',
-);
+const outputs = [
+  { name: 'latest.ts', content: latestTs },
+  { name: 'manifest.ts', content: manifestTs },
+  { name: 'latest.json', content: latestJson },
+];
+
+if (checkMode) {
+  let stale = false;
+  for (const output of outputs) {
+    const target = path.join(outDir, output.name);
+    let current = null;
+    try {
+      current = readFileSync(target, 'utf8');
+    } catch {
+      current = null;
+    }
+    if (current !== output.content) {
+      console.error(
+        'STALE GENERATED FILE: src/data/generated/' +
+          output.name +
+          ' is missing or out of date. Run "npm run generate:data" and commit the result.',
+      );
+      stale = true;
+    }
+  }
+  if (stale) process.exit(1);
+  console.log('Generated dossier data is up to date (' + latestDossier.dossierId + ').');
+} else {
+  mkdirSync(outDir, { recursive: true });
+  for (const output of outputs) {
+    writeFileSync(path.join(outDir, output.name), output.content);
+  }
+  const warned = manifest.filter((m) => m.status !== 'ok').length;
+  console.log(
+    'Generated dossier data: ' +
+      entries.length +
+      ' dossier(s) scanned, latest=' +
+      latestDossier.dossierId +
+      ' (' +
+      latestDossier.source +
+      '), ' +
+      warned +
+      ' older dossier(s) with warnings.',
+  );
+}

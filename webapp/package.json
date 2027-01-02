@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "tsc && vite build",
+    "build": "npm run generate:data:check && tsc && vite build",
     "preview": "vite preview --host",
     "generate:data": "node scripts/generate-data.mjs",
+    "generate:data:check": "node scripts/generate-data.mjs --check",
     "predev": "npm run generate:data",
-    "prebuild": "npm run generate:data",
     "test": "node --test scripts/*.test.mjs"
   },
   "dependencies": {
