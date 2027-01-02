@@ -46,3 +46,6 @@ governance-validation-suite-report.json
 # Operational artifacts
 worm_batch_*.json
 monitor.log
+
+# Generated dossier data (webapp)
+webapp/src/data/generated/

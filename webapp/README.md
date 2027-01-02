@@ -50,7 +50,20 @@ compliance/promotion/promotion-gates.rego (package gien.promotion) is a deny-by-
 
 ## Data source of truth
 
-All rendered values derive from the latest sealed dossier lineage (currently the GIEN-DOSSIER-2027-001 fixtures (briefing, evidence, Dashboard) in src/data/; dossier-2026-365, -364, -362, -361, -359, -358, -356, -355, -351, -348, -346, -342, -336, -330, -324, -321, -318, and -316 are retained as archives). The app never presents a fixture as live telemetry; it is a rendering layer over the daily dossier corpus.
+All rendered values derive from the latest sealed dossier lineage. Dashboard headline cards and provenance are **generated at build time** from the sealed `GIEN_Daily_Dossier_YYYY-MM-DD.md` files at the repository root — see below. Hand-written fixtures in `src/data/` are retained as archives for the briefing, evidence, and compliance views.
+
+## Generated dossier data (build-time pipeline)
+
+`src/data/generated/` is produced by `scripts/generate-data.mjs` from the sealed dossier Markdown corpus:
+
+    npm run generate:data     # regenerate src/data/generated/
+    npm test                  # parser unit tests + integration checks against the latest sealed dossiers
+
+- The parser extracts the dossier ID, evaluation window, frozen Merkle root, PQC signature blocks, dashboard-checklist headlines (G-SRI / TEE / zkML), continuity status, and alert level.
+- **Strict sealed-anchor gate:** the *latest* dossier must yield all required fields or `generate:data` exits non-zero and the build fails — a format regression can never silently render stale or missing data.
+- Older dossiers are listed in `src/data/generated/manifest.ts` with warnings instead of failures (historical formats vary).
+- Generated files are gitignored. `predev` and `prebuild` run generation automatically; run `npm run generate:data` before standalone `tsc`.
+- Netlify builds `webapp/` from the repository root (`netlify.toml`), so the deployed site is the same app CI builds and tests.
 
 ## Shared band thresholds
 
