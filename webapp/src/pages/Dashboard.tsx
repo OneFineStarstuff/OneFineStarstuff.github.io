@@ -1,24 +1,23 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Landmark, ShieldCheck, Scale, Activity } from 'lucide-react';
-import { DOSSIER_2027_001, DOSSIER_2027_001_HEADLINES, DOSSIER_2027_001_PROVENANCE } from '../data/dossier-2027-001';
+import { latestDossier } from '../data/generated/latest';
 import { REGIMES } from '../data/regimes';
 import { Role } from '../types/gien';
 
 interface Props { role: Role; }
 
 export default function Dashboard({ role }: Props) {
-  const d = DOSSIER_2027_001;
-  const h = DOSSIER_2027_001_HEADLINES;
-  const p = DOSSIER_2027_001_PROVENANCE;
-  const provenanceLine = `Source: ${p.source} | ${p.dossierId} | Window: ${p.window} | ${p.label}`;
+  const d = latestDossier;
+  const h = d.headlines;
+  const provenanceLine = `Source: ${d.source} | ${d.dossierId} | Window: ${d.window} | ${d.provenanceLabel}`;
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Executive Summary - GIEN Supervisory Console</h1>
       <p className="text-sm text-slate-600 dark:text-slate-300">
-        Rendering layer over the daily dossier corpus. Current fixture: {d.dossierId} ({d.window}).
+        Rendering layer over the daily dossier corpus. Current sealed dossier: {d.dossierId} ({d.window}).
       </p>
       <p className="rounded-md border border-amber-400 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-xs font-semibold text-amber-900 dark:text-amber-200" role="note">
-        {p.label}. Values below are sealed simulation fixtures, not live telemetry and not evidence.
+        {d.provenanceLabel}. Values below are sealed simulation fixtures, not live telemetry and not evidence.
       </p>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="rounded-lg border border-green-300 dark:border-green-700 p-4">

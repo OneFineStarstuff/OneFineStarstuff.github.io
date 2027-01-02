@@ -50,7 +50,21 @@ compliance/promotion/promotion-gates.rego (package gien.promotion) is a deny-by-
 
 ## Data source of truth
 
-All rendered values derive from the latest sealed dossier lineage (currently the GIEN-DOSSIER-2027-001 fixtures (briefing, evidence, Dashboard) in src/data/; dossier-2026-365, -364, -362, -361, -359, -358, -356, -355, -351, -348, -346, -342, -336, -330, -324, -321, -318, and -316 are retained as archives). The app never presents a fixture as live telemetry; it is a rendering layer over the daily dossier corpus.
+All rendered values derive from the latest sealed dossier lineage. Dashboard headline cards and provenance are **generated at build time** from the sealed `GIEN_Daily_Dossier_YYYY-MM-DD.md` files at the repository root — see below. Hand-written fixtures in `src/data/` are retained as archives for the briefing, evidence, and compliance views.
+
+## Generated dossier data (build-time pipeline)
+
+`src/data/generated/` (`latest.ts`, `manifest.ts`, `latest.json`) is produced by `scripts/generate-data.mjs` from the sealed dossier Markdown corpus and **committed to the repository** so any tool (tsc, Vite, Playwright, Netlify) can consume it without running codegen:
+
+    npm run generate:data         # regenerate src/data/generated/ after dossier changes
+    npm run generate:data:check   # fail if committed generated files are stale
+    npm test                      # parser unit tests + freshness + integration checks
+
+- The parser extracts the dossier ID, evaluation window, frozen Merkle root, PQC signature blocks, dashboard-checklist headlines (G-SRI / TEE / zkML), continuity status, and alert level.
+- **Strict sealed-anchor gate:** the *latest* dossier must yield all required fields or generation exits non-zero — a format regression can never silently render stale or missing data.
+- **Freshness gate:** `npm run build` runs `generate:data:check` first, so a new dossier committed without regenerating fails the build. Older dossiers are listed in `manifest.ts` with warnings instead of failures (historical formats vary).
+- `latest.json` mirrors the latest dossier as plain JSON for tests and tooling (e.g. `tests/e2e/watermark.spec.ts` derives its provenance assertions from it).
+- Netlify builds `webapp/` from the repository root (`netlify.toml`), so the deployed site is the same app CI builds and tests.
 
 ## Shared band thresholds
 

@@ -1,4 +1,3 @@
 [build]
-  base = "next-app"
-  command = "npm install && npm run build"
-  publish = ".next"
+  command = "npm --prefix webapp ci && npm --prefix webapp run build"
+  publish = "webapp/dist"
