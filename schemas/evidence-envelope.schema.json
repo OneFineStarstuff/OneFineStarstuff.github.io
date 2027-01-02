@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/OneFineStarstuff/schemas/evidence-envelope.schema.json",
+  "title": "Evidence envelope",
+  "description": "Fail-closed evidence envelope. Verification defaults to UNVERIFIED; only a trusted backend may return VERIFIED.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence_id",
+    "source",
+    "digest",
+    "timestamps",
+    "privacy_classification",
+    "retention_reference",
+    "provenance"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^ev_[0-9a-z]{8,32}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "record_id", "revision"],
+      "properties": {
+        "system": {"type": "string", "minLength": 2, "maxLength": 64},
+        "record_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "revision": {"type": "string", "pattern": "^[0-9a-f]{7,64}$"}
+      }
+    },
+    "digest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "value"],
+      "properties": {
+        "algorithm": {"enum": ["sha256", "sha384", "sha512"]},
+        "value": {"type": "string", "pattern": "^[0-9a-f]{64}$|^[0-9a-f]{96}$|^[0-9a-f]{128}$"}
+      }
+    },
+    "timestamps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["created_at", "processed_at"],
+      "properties": {
+        "created_at": {"type": "string", "format": "date-time"},
+        "processed_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "privacy_classification": {
+      "enum": ["PUBLIC", "INTERNAL", "CONFIDENTIAL", "RESTRICTED"]
+    },
+    "retention_reference": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parent_ids"],
+      "properties": {
+        "parent_ids": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": {"type": "string", "pattern": "^ev_[0-9a-z]{8,32}$"}
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "lifecycle", "verification", "authority"],
+      "properties": {
+        "state": {
+          "enum": ["SIMULATED", "LIVE_VERIFIED", "REPORTED", "STALE", "UNAVAILABLE", "UNVERIFIED"]
+        },
+        "lifecycle": {
+          "enum": ["PROPOSED", "IMPLEMENTED", "TESTED", "DEPLOYED"]
+        },
+        "verification": {
+          "enum": ["UNVERIFIED", "VERIFIED", "REJECTED", "INDETERMINATE"]
+        },
+        "authority": {
+          "enum": ["NOT_ASSESSED", "GRANTED", "DENIED"]
+        },
+        "receipt_id": {"type": "string", "pattern": "^rcpt_[0-9a-z]{8,32}$"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "provenance": {
+            "required": ["verification"],
+            "properties": {"verification": {"const": "VERIFIED"}}
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "required": ["receipt_id"],
+            "properties": {
+              "receipt_id": {"type": "string", "pattern": "^rcpt_[0-9a-z]{8,32}$"}
+            }
+          }
+        }
+      }
+    }
+  ]
+}
