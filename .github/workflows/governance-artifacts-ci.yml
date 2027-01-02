@@ -1,5 +1,8 @@
 name: Governance Artifacts CI
 
+permissions:
+  contents: read
+
 on:
   pull_request:
     paths:
