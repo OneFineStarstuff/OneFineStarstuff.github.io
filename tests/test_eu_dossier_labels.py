@@ -8,6 +8,7 @@ dossier fixture. They are text checks only and do not run the webapp.
 
 from __future__ import annotations
 
+import json
 import re
 import unittest
 from pathlib import Path
@@ -34,17 +35,31 @@ class SimulatedDataLabelTests(unittest.TestCase):
             "17 regimes",
         ):
             self.assertNotIn(stale, text)
-        # WP-222 moved the dashboard onto the sealed 2027-001 fixture. The guard
-        # must track the current fixture, and must also fail if the dashboard
-        # falls back to the superseded 2026-365 one.
-        self.assertIn("DOSSIER_2027_001_HEADLINES", text)
-        self.assertIn("DOSSIER_2027_001_PROVENANCE", text)
+        # The dashboard renders the generated latest sealed dossier (built from
+        # the sealed Markdown corpus), never a hand-written per-dossier fixture,
+        # and renders provenance from data rather than drifting literals.
+        self.assertIn("latestDossier", text)
+        self.assertNotIn("../data/dossier-", text)
         self.assertNotIn("DOSSIER_365_HEADLINES", text)
         self.assertNotIn("DOSSIER_365_PROVENANCE", text)
         self.assertIn("REGIMES.length", text)
-        # The notice must be rendered from the fixture provenance label, not a
-        # literal that can drift away from the sealed dossier.
-        self.assertIn("p.label", text)
+        self.assertIn("d.provenanceLabel", text)
+        # Generated data must reference a real sealed dossier file and match the
+        # latest dossier in the corpus, with a well-formed frozen Merkle root.
+        generated = json.loads(
+            (ROOT / "webapp/src/data/generated/latest.json").read_text(encoding="utf-8")
+        )
+        self.assertTrue((ROOT / generated["source"]).is_file(), generated["source"])
+        dossier_ids = []
+        for path in ROOT.glob("GIEN_Daily_Dossier_????-??-??.md"):
+            match = re.search(
+                r"GIEN-DOSSIER-(\d{4}-\d{3})", path.read_text(encoding="utf-8")
+            )
+            if match:
+                dossier_ids.append(match.group(1))
+        self.assertTrue(dossier_ids, "no sealed dossier ids found in corpus")
+        self.assertEqual(generated["dossierId"], "GIEN-DOSSIER-" + max(dossier_ids))
+        self.assertRegex(generated["merkleRoot"], r"^0x[0-9a-f]{64}$")
 
     def test_fixture_headlines_match_dossier_365(self) -> None:
         text = (ROOT / "webapp/src/data/dossier-2026-365.ts").read_text(
