@@ -39,7 +39,7 @@ These are real strengths and several of them are better than most "governance da
 - **The evidence contract is real**: 12 payloads validated against a mirrored WP-096 schema at module load (`webapp/src/pages/BriefingViewer.tsx:12`, `webapp/src/lib/evidence.ts:19-77`), with the schema file checked in at `webapp/phase1/evidence-drawer.schema.json`. The current fixture passes with zero deviations.
 - **The drawer closes on Escape and on backdrop click** (`EvidenceDrawer.tsx:14-18`, `:25`) and uses `aria-haspopup="dialog"` on the trigger (`BriefingViewer.tsx:72`).
 - **`prefers-reduced-motion`-free Sparkline with `role="img"` and a text summary** (`webapp/src/components/Sparkline.tsx:26-28`) — well built, if unused.
-- **The app is genuinely static**: I recorded every network request on `/briefing`; the only three requests are the document, the stylesheet and one script. No third-party calls, no analytics, no fonts, no telemetry.
+- **The app is genuinely static**: I recorded every network request on `/briefing`; the only three requests are the document, the style sheet and one script. No third-party calls, no analytics, no fonts, no telemetry.
 
 ---
 
@@ -69,8 +69,8 @@ And the boundary itself is cosmetic: all fixtures are in the client bundle, and 
 
 - `computeBand()` and `thresholdsFor()` exist (`webapp/src/lib/bands.ts:18-31`) and are **never imported by any component** (grep of `src/**/*.tsx` shows only `lib/export` and `lib/evidence` imported). `bands.json` is therefore not in the production bundle at all.
 - Every band in every fixture is a literal: `dossier-2027-001.ts:20-32` (13 indices), `:35-44` (10 domains), `regimes.ts:30-47` (18 regimes), `drills.ts:25-32` (8 drills). Nothing checks them against `bands.json`.
-- The shared vocabulary does not line up. `bands.json` keys are `p_doom_pct` (`bands.json:36`), `p_doom_kernel_pct`, `drift_sigma` (`bands.json:61`), `zkml_health_pct`, `tee_density_pct`, `di_ratio`; the evidence ids are `p_doom`, `p_doom_kernel`, `drift` (`webapp/src/types/gien.ts:48-50`). `computeBand('p_doom', 0.05)` throws `No thresholds registered for index: p_doom` (`bands.ts:20`). The `IndexKey` union (`bands.ts:16`) and `EvidenceIndexId` (`types/gien.ts:48-50`) are disjoint.
-- The one test that claims to enforce the invariant, `tests/e2e/pdoom.spec.ts:6-18`, reads `bands.json` from disk with the key `p_doom_pct` and compares the rendered percentage against it. It never asks the app to compute anything, and its regex (`:14`) takes the first `p(doom)` match anywhere in `body`.
+- The shared vocabulary does not line up. `bands.json` keys are `p_doom_pct` (`bands.json:36`), `p_doom_kernel_pct`, `drift_sigma` (`bands.json:61`), `zkml_health_pct`, `tee_density_pct`, `di_ratio`; the evidence IDs are `p_doom`, `p_doom_kernel`, `drift` (`webapp/src/types/gien.ts:48-50`). `computeBand('p_doom', 0.05)` throws `No thresholds registered for index: p_doom` (`bands.ts:20`). The `IndexKey` union (`bands.ts:16`) and `EvidenceIndexId` (`types/gien.ts:48-50`) are disjoint.
+- The one test that claims to enforce the invariant, `tests/e2e/pdoom.spec.ts:6-18`, reads `bands.json` from disk with the key `p_doom_pct` and compares the rendered percentage against it. It never asks the app to compute anything, and its regular expression (`:14`) takes the first `p(doom)` match anywhere in `body`.
 - Consequence: a dashboard where every status is GREEN is not a weak signal, it is *no* signal. The system has never rendered AMBER or RED, so the colour path (`BandBadge.tsx:3-7`), the card borders and the drawer are all unexercised.
 
 ### 4. The fixture is one window behind the corpus and the register contradicts it
@@ -110,7 +110,7 @@ Measured with axe-core on the built app (full table further down): one **serious
 - Two current-fixture notes contradict their own labels and the evidence semantics: `CGR-I` is labelled "Constitutional-grade readiness" but annotated "Compute governance risk index" (`dossier-2027-001.ts:26`), and `CCR-I` is labelled "Cryptographic governance readiness" but annotated "Cryptographic governance risk index" (`:27`); the evidence payloads describe them as "Readiness of the constitutional governance layer" and "Readiness of the PQC / WORM ledger cryptographic stack" (`evidence-2026-364.ts:89`, `:93`).
 - Only 3 of 12 evidence payloads carry a series (27 points plus 2 appended, `evidence-2027-001.ts:20-24`), and the drawer renders it as numbers joined by arrows (`EvidenceDrawer.tsx:69-73`).
 
-**What A+ requires.** Bands computed from `bands.json` at render time and asserted in CI; a per-index leaf digest and a real inclusion proof (or the removal of the inspector); a single generated fixture module derived from the dossier markdown; consistency assertions (dossier indices ≡ evidence values ≡ bands; dossier regimes ⊆ matrix regimes); no hard-coded status strings; every claim traceable to a dossier line.
+**What A+ requires.** Bands computed from `bands.json` at render time and asserted in CI; a per-index leaf digest and a real inclusion proof (or the removal of the inspector); a single generated fixture module derived from the dossier Markdown; consistency assertions (dossier indices ≡ evidence values ≡ bands; dossier regimes ⊆ matrix regimes); no hard-coded status strings; every claim traceable to a dossier line.
 
 ### Security and privacy — B−
 
@@ -130,7 +130,7 @@ Measured with axe-core on the built app (full table further down): one **serious
 | Export menu | `role="menu"` with `menuitem` children but focus stays on the button, no arrow-key handling, no roving tabindex (measured) | 4.1.2 | `ExportMenu.tsx:76-97` | Implement the APG menu pattern or drop the ARIA roles and use a plain disclosure list |
 | Role selector | `role="tablist"` / `role="tab"` with no `tabpanel`, no `aria-controls`, no arrow keys | 4.1.2 | `RoleSelector.tsx:13-29` | Use a radio group or toggle buttons with `aria-pressed` |
 | Every route | Classification banner sits outside any landmark (axe: moderate, best-practice) | 1.3.1 | `App.tsx:31` | Wrap in `<header role="banner">` or a labelled `<aside>` |
-| Every route | No skip link; `main` has no id | 2.4.1 | `App.tsx:50` | Add a skip-to-content link and `id="main"` |
+| Every route | No skip link; `main` has no ID | 2.4.1 | `App.tsx:50` | Add a skip-to-content link and `id="main"` |
 | Dark theme | Focus ring computes to `rgb(16, 16, 16)` on `#0f172a` (measured with keyboard Tab in dark mode) | 2.4.7, 1.4.11 | No `focus-visible` styles anywhere in `src` | `focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400` |
 | Tables | No `<caption>`, no `scope` on header cells, 9 columns in the drills table | 1.3.1 | `ComplianceMatrixTable.tsx:14-22`, `DrillStatusTable.tsx:7-19`, `BriefingViewer.tsx:54-59` | Add captions and `scope="col"` |
 | All routes | One document title for every route; SPA navigation neither moves focus nor announces | 2.4.2, 4.1.3 | `index.html:6`; no `document.title` in `src` | Per-route `document.title`, focus the `h1` on navigation, `aria-live` route announcer |
@@ -150,7 +150,7 @@ Judged for the three declared audiences, the app currently gives them one screen
 
 **Educational.** The educational role adds exactly one paragraph, on the dashboard only (`Dashboard.tsx:60-66`), and reveals the same notes as the engineer. There are no learning notes in the drawer (despite `App.tsx:85` claiming "the Educational view adds learning notes"), no glossary link, no walkthrough, no "start here" sequence.
 
-**Everyone.** Role switching exists only on `/briefing` (`BriefingViewer.tsx:27`); the other four routes give no indication which role is active, and the role resets to Supervisor on every reload (measured). The theme resets too (`App.tsx:14`). The About page is a single 484-word, 3,960-character paragraph containing 17 WP numbers (`App.tsx:81`), with no version, build id, contact, repository link or glossary anchor. On a 375 px viewport the header overflows to 484 px on all five routes and clips the theme toggle (measured; nav 434 px + toggle). The compliance and drills tables scroll horizontally with no affordance. Exports give no confirmation when a file is produced and no error if one fails.
+**Everyone.** Role switching exists only on `/briefing` (`BriefingViewer.tsx:27`); the other four routes give no indication which role is active, and the role resets to Supervisor on every reload (measured). The theme resets too (`App.tsx:14`). The About page is a single 484-word, 3,960-character paragraph containing 17 WP numbers (`App.tsx:81`), with no version, build ID, contact, repository link or glossary anchor. On a 375 px viewport the header overflows to 484 px on all five routes and clips the theme toggle (measured; nav 434 px + toggle). The compliance and drills tables scroll horizontally with no affordance. Exports give no confirmation when a file is produced and no error if one fails.
 
 **What A+ requires.** A "what changed since the previous window" strip on the dashboard; at least one trend view per headline index using the existing series; the domain board and Omega-GAR rendered; the compliance matrix rebuilt as a filterable, artefact-linked table with a non-GREEN state; a role switcher in the header, persisted in the URL, with the active role named on every page; an About page that explains the console in 150 words and links the glossary, constitution and changelog; a mobile layout that fits 360 px; export feedback and error handling.
 
@@ -182,7 +182,7 @@ Initial load on `/` and `/briefing` is 271,446 bytes uncompressed (document + CS
 
 See finding 1. Additionally: no version or build stamp anywhere in the UI (About has none, `index.html` has none), so a screenshot cannot be tied to a commit; no `404.html`; no `robots.txt` or `sitemap.xml` (both 404 live); `vite.config.ts:7` ships source maps; `webapp/README.md:41` calls the output "SSG-friendly static output" when it is a client-rendered SPA with a router and no prerender; no preview deployment per pull request; no smoke test of the deployed artefact. The build itself is reproducible within a run (verified by reading the gate; not re-run here) and the app is static, so once a deploy exists, reliability will be high.
 
-**What A+ requires.** A deploy workflow (Pages or Netlify) that builds `webapp/` on every merge to `main`; `base` and `basename` set correctly for the chosen path; a `404.html` fallback; a post-deploy smoke check on all five routes; a visible version stamp (commit, build time, fixture id) in the footer and the About page; source maps off; a preview URL on pull requests.
+**What A+ requires.** A deploy workflow (Pages or Netlify) that builds `webapp/` on every merge to `main`; `base` and `basename` set correctly for the chosen path; a `404.html` fallback; a post-deploy smoke check on all five routes; a visible version stamp (commit, build time, fixture ID) in the footer and the About page; source maps off; a preview URL on pull requests.
 
 ### Documentation — C
 
@@ -217,7 +217,7 @@ Ordered by severity.
 13. **Exports give no feedback** — no success toast, no error message, no `aria-live` region; the only signal is the label briefly gaining an ellipsis (`ExportMenu.tsx:74`).
 14. **The PDF is visually broken** — metadata lines overlap the title and each other because `doc.text(..., {maxWidth})` wraps but `y` advances a fixed 12 pt (`export.ts:203-207`); column widths derived from character counts break words mid-token ("validat ed (fixtur e)", "OPA-R ego"); verified by rendering the exported file.
 15. **The CSV is not machine-readable** — the metadata block is appended as two-column rows after a nine-column table (`export.ts:128-132`); a parser sees malformed records.
-16. **The About page is a changelog** — 484 words, 17 WP ids, one paragraph, no version, no links, no glossary (`App.tsx:81`).
+16. **The About page is a changelog** — 484 words, 17 WP IDs, one paragraph, no version, no links, no glossary (`App.tsx:81`).
 17. **No 404 and no per-route title** — an unknown URL shows an empty page; every route is titled "GIEN Governance Platform — Supervisory Console".
 18. **The dashboard's three cards are not links**; only the CTA row below them navigates.
 19. **The educational role does not deliver learning notes** in the drawer, contrary to `App.tsx:84-86`.
@@ -250,7 +250,7 @@ Ordered by severity.
 | S4 | Production source maps published | Low | `vite.config.ts:7`; `dist/assets/*.map` | `sourcemap: false` for production |
 | S5 | PDF classification banner omits "FICTIONAL", unlike the on-screen banner | Medium (honesty model) | `export.ts:195` vs `ClassificationBanner.tsx:4` | Add the word to the PDF header and a footer line on every page |
 | S6 | PDFs are non-deterministic (local-timezone CreationDate) | Low | `pdfinfo` output: `+0630` | Fixed creation date and UTC; record export time in metadata if wanted |
-| S7 | No integrity metadata in exports (no commit, no generated-at, no content hash) | Low–Medium | `export.ts:38-44` | Add commit SHA, fixture id, root, generated-at (UTC) and a SHA-256 of the file body |
+| S7 | No integrity metadata in exports (no commit, no generated-at, no content hash) | Low–Medium | `export.ts:38-44` | Add commit SHA, fixture ID, root, generated-at (UTC) and a SHA-256 of the file body |
 | S8 | Supply chain: e2e job uses `npm install`, not `npm ci` | Low | `gien-trust-gates.yml:68` | Use `npm ci` |
 | S9 | No CSP/XSS sinks today; React escaping is relied on implicitly | Info | grep: no `dangerouslySetInnerHTML`/`eval`/`innerHTML` | Keep it that way; add an ESLint rule (`react/no-danger`) |
 | S10 | Public "TOP SECRET" banner could mislead a casual reader who lands mid-page | Low | `ClassificationBanner.tsx:4` | Keep the banner but ensure the fictional marker is adjacent on every surface (it is on screen; not in PDF) |
@@ -291,7 +291,7 @@ Thirty-nine questions, grouped. Each is meant to have a decision behind it; wher
 
 **Q12.** Should the app render the 10-domain board and Omega-GAR (both in the fixture, neither rendered), or should those fields be removed from the fixture type? The README currently claims the domain board is rendered.
 
-**Q13.** Should every number be clickable through to its source line in the dossier markdown (for example `GIEN_Daily_Dossier_2027-01-01.md`), the way the artifact path is shown today as plain text?
+**Q13.** Should every number be clickable through to its source line in the dossier Markdown (for example `GIEN_Daily_Dossier_2027-01-01.md`), the way the artifact path is shown today as plain text?
 
 **Q14.** Should "Artefacts sealed 26 / 26" be a real sealed-versus-expected count, or is the tautology acceptable? It currently renders `{n} / {n}` from one field.
 
@@ -329,7 +329,7 @@ Thirty-nine questions, grouped. Each is meant to have a decision behind it; wher
 
 **Q28.** Should production source maps be published? They are 3.7 MB next to 1.0 MB of code.
 
-**Q29.** Should the daily fixture be generated from the dossier markdown at build time (the direction of draft PR #459) instead of transcribed by hand, given that a swapped A-SRI / CGR-I pair has already reached `main` once?
+**Q29.** Should the daily fixture be generated from the dossier Markdown at build time (the direction of draft PR #459) instead of transcribed by hand, given that a swapped A-SRI / CGR-I pair has already reached `main` once?
 
 **Q30.** Should the evidence contract be validated against `webapp/phase1/evidence-drawer.schema.json` with a real JSON Schema validator in CI rather than a hand-mirrored validator that can drift?
 
@@ -353,7 +353,7 @@ Thirty-nine questions, grouped. Each is meant to have a decision behind it; wher
 
 **Q38.** Where should the app live: the domain root (replacing the RAG report), a `/webapp/` subpath (which needs `base`, Router `basename` and a `404.html`), or Netlify (whose config currently builds `next-app`)? And which of the five frontends is canonical — `webapp`, `next-app`, `gien-platform`, `gien-supervisory-brief`, `frontend` — given that all four Vite entry pages are currently served raw and blank?
 
-**Q39.** Should the About page and `webapp/README.md` become living documents (what this is, how to read it, glossary, version, build id, how to add a dossier), with history left to `CHANGELOG.md`? The README currently contains four statements that are no longer true.
+**Q39.** Should the About page and `webapp/README.md` become living documents (what this is, how to read it, glossary, version, build ID, how to add a dossier), with history left to `CHANGELOG.md`? The README currently contains four statements that are no longer true.
 
 ---
 
@@ -372,7 +372,7 @@ Impact and effort are relative to a solo owner with automation; "Owner" is a sug
 | QW5 | Add a 404 route, per-route `document.title`, and a skip link | Medium | S | Owner |
 | QW6 | Persist theme and role (`localStorage`, `prefers-color-scheme` default), move the role switcher to the header, name the active role on every page | Medium | S | Owner |
 | QW7 | Fix the PDF layout: advance `y` by wrapped line count, size columns by measured text, add page numbers, add "FICTIONAL" to the banner, set title metadata | High | S | Owner |
-| QW8 | Make CSV machine-readable: provenance as columns per row, not appended key/value rows | Medium | S | Owner |
+| QW8 | Make CSV machine-readable: provenance as columns per row, not appended key-value rows | Medium | S | Owner |
 | QW9 | Correct the four false README claims and drop "SSG-friendly" | Medium | S | Owner |
 | QW10 | Bump the fixture to GIEN-DOSSIER-2027-002 (or land PR #459) and add a visible "fixture lags corpus" line | High | S | Agent |
 | QW11 | Add `tabIndex={0}` + `role="region"` + label to the two scrollable table wrappers | Medium | S | Owner |
@@ -383,17 +383,17 @@ Impact and effort are relative to a solo owner with automation; "Owner" is a sug
 | # | Action | Impact | Effort | Owner |
 | --- | --- | --- | --- | --- |
 | S1 | Extend the build-time dossier pipeline (PR #459) from dashboard headlines to briefing, evidence, compliance and drills; generate one typed module; delete the hand-transcribed archive imports from the runtime graph | Critical | L | Agent + Owner |
-| S2 | Make `bands.json` the runtime source of bands: compute every band, align the key vocabulary with the evidence ids, assert fixture-vs-computed equality in CI, and render a non-GREEN demonstration | High | M | Owner |
+| S2 | Make `bands.json` the runtime source of bands: compute every band, align the key vocabulary with the evidence IDs, assert fixture-vs-computed equality in CI, and render a non-GREEN demonstration | High | M | Owner |
 | S3 | Rebuild the evidence model: per-index leaf digest, inclusion proof, real verification; either make the Merkle inspector verify a proof or remove it | High | L | Owner |
 | S4 | Implement the dialog and menu patterns properly (focus move, trap, restore, arrow keys, inert background) and add axe + keyboard tests to CI | High | M | Owner |
 | S5 | Route-level code splitting, `sourcemap: false`, a bundle budget, and a lighter PDF path | Medium | M | Owner |
-| S6 | Export provenance v2: dossier id, root, commit, generated-at UTC, content hash, deterministic PDF | Medium | M | Owner |
+| S6 | Export provenance v2: dossier ID, root, commit, generated-at UTC, content hash, deterministic PDF | Medium | M | Owner |
 | S7 | Rebuild the compliance matrix as data: filter/search/sort, per-row artefact digest link, "not assessed" and non-GREEN states, and reconcile it with the dossier's regime list | High | L | Owner |
-| S8 | Rebuild the drills register from the corpus with real outcomes (PASS / CONTAINED / FAIL), a timeline and no duplicate ids | High | M | Owner |
+| S8 | Rebuild the drills register from the corpus with real outcomes (PASS / CONTAINED / FAIL), a timeline and no duplicate IDs | High | M | Owner |
 | S9 | Add vitest units for `export.ts`, `evidence.ts`, `bands.ts`; Playwright for role gating, exports, keyboard, 404, axe; run e2e against the built artefact; path-filter the trust gates | High | M | Owner + CI |
 | S10 | Information architecture: "what changed" strip, trend charts using the existing Sparkline, the 10-domain board, Omega-GAR, an evidence-linked "why this band" panel | High | L | Owner |
 | S11 | Documentation: rewrite `webapp/README.md` as a living document, add an architecture page, a data dictionary and an ADR for the fixture pipeline; link from `docs/README.md` | Medium | M | Owner |
-| S12 | Release hygiene: version stamp in the footer and About (commit, build time, fixture id), preview URL per pull request, post-deploy smoke test | Medium | M | CI |
+| S12 | Release hygiene: version stamp in the footer and About (commit, build time, fixture ID), preview URL per pull request, post-deploy smoke test | Medium | M | CI |
 
 ### Sequencing
 
@@ -413,7 +413,7 @@ A+ is not "more features". It is the point at which a sceptical regulator, a gov
 
 - `https://onefinestarstuff.github.io/webapp/` (or the chosen canonical URL) serves the production build of current `main` within one hour of merge.
 - All five routes load directly by URL (deep link), including a refresh on `/briefing`, and an unknown path shows a real 404 page inside the app.
-- The footer and About page show the commit SHA, build time and fixture id; a screenshot can be traced to a build.
+- The footer and About page show the commit SHA, build time and fixture ID; a screenshot can be traced to a build.
 - A post-deploy check fetches all five routes and fails the pipeline if any is not 200 or does not contain the classification banner.
 
 ### Data and honesty
@@ -474,7 +474,7 @@ These six were sent earlier and are unanswered. Each has a default the code coul
 | Should the 2027-002 daily dossier become the live fixture automatically? | Yes — generate at build time from the latest sealed dossier, with a visible lag indicator and a freshness gate (PR #459 is the right direction) | Q8, Q29, S1 |
 | Is role gating a real access boundary or presentation mode? | Presentation mode, stated in the UI; one gating rule applied consistently on screen and in every export | Q16–Q20, finding 2 |
 | Is WCAG 2.2 AA a hard gate? | Yes — axe in CI, zero violations, keyboard tests; it is cheap now and expensive later | Q21–Q25, S4 |
-| Should exports embed dossier ID / Merkle root / timestamp? | Yes — dossier id, root, commit, generated-at UTC and a content hash; deterministic PDF | Q7, S6 |
+| Should exports embed dossier ID / Merkle root / timestamp? | Yes — dossier ID, root, commit, generated-at UTC and a content hash; deterministic PDF | Q7, S6 |
 | Should "live link always serves current `main`" be a release gate? | Yes — after the deploy exists; until then the gate is red by definition, which is the honest state | Q37, QW1, S12 |
 
 ---
@@ -525,7 +525,7 @@ These six were sent earlier and are unanswered. Each has a default the code coul
 | Live `/robots.txt`, `/sitemap.xml` | 404 |
 | `npm audit --omit=dev` | 0 vulnerabilities |
 | Commits touching `webapp/` | 17 |
-| About page paragraph | 484 words, 3,960 characters, 17 WP ids |
+| About page paragraph | 484 words, 3,960 characters, 17 WP IDs |
 
 ## Appendix B — file map of the reviewed app
 
