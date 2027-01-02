@@ -112,7 +112,7 @@ if (checkMode) {
   let stale = false;
   for (const output of outputs) {
     const target = path.join(outDir, output.name);
-    let current = null;
+    let current;
     try {
       current = readFileSync(target, 'utf8');
     } catch {
