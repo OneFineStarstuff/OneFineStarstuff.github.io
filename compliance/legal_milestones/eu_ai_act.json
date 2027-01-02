@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "instrument": "Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744",
+  "source_checked_on": "2026-12-15",
+  "sources": [
+    {
+      "label": "Regulation (EU) 2026/1744 (Digital Omnibus on AI), Official Journal",
+      "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng"
+    },
+    {
+      "label": "Consolidated Regulation (EU) 2024/1689 (consolidated text dated 27 July 2026)",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "general_application",
+      "date": "2026-08-02",
+      "label": "AI Act general application date",
+      "provision": "Article 113, first paragraph",
+      "scope": "General application date; individual provisions have earlier or later application dates."
+    },
+    {
+      "id": "article_5_amendments",
+      "date": "2026-12-02",
+      "label": "Specified amended Article 5 provisions apply",
+      "provision": "Article 113(3)(a)",
+      "scope": "Article 5(1), first subparagraph, points (ba) and (bb), and Article 5(1a) and (1b)."
+    },
+    {
+      "id": "article_50_2_transition",
+      "date": "2026-12-02",
+      "label": "Transition for certain pre-existing synthetic-content systems",
+      "provision": "Article 111(4)",
+      "scope": "Providers of AI systems, including GPAI systems, generating synthetic audio, image, video, or text content and placed on the market before 2 August 2026 must take the necessary steps to comply with Article 50(2)."
+    },
+    {
+      "id": "annex_iii_high_risk",
+      "date": "2027-12-02",
+      "label": "Staged application for Annex III high-risk AI systems",
+      "provision": "Article 113(3)(c)(i)",
+      "scope": "Chapter III, Sections 1–3 (except Article 6(5)) for systems classified as high-risk under Article 6(2) and Annex III."
+    },
+    {
+      "id": "annex_i_high_risk",
+      "date": "2028-08-02",
+      "label": "Staged application for Annex I product-related high-risk AI systems",
+      "provision": "Article 113(3)(c)(ii)",
+      "scope": "Chapter III, Sections 1–3 (except Article 6(5)) for systems classified as high-risk under Article 6(1) and Annex I."
+    },
+    {
+      "id": "public_authority_high_risk",
+      "date": "2030-08-02",
+      "label": "Outer date for covered public-authority high-risk AI systems",
+      "provision": "Article 111(2)",
+      "scope": "Providers and deployers of high-risk AI systems intended for use by public authorities must take the necessary steps to comply by this date."
+    }
+  ]
+}

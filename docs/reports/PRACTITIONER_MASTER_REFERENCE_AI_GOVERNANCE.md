@@ -11,12 +11,15 @@
 **Suite ID:** WP-PMREF-GSIFI-2026
 **Version:** 1.0.0
 **Date:** 2026-03-30
+**Document status:** ARCHIVAL — historical March 2026 snapshot; not the current EU AI Act application-date schedule.
 **Classification:** CONFIDENTIAL — Board / C-Suite / Regulators / Enterprise Architecture / AI Platform Engineering / Research
 **Supersedes:** UMREF-G2K-WP-014 v1.0.0, PRACT-GSIFI-WP-011 v1.0.0
 **Companion Documents:** GOV-GSIFI-WP-001 through UMREF-G2K-WP-014
 
 **Authors:** Chief Software Architect, Chief Risk Officer, VP AI Governance, Chief Scientist, CISO, VP Enterprise Strategy, General Counsel, Head of Model Risk, Chief AI Officer
 **Audience:** C-Suite, Board of Directors, Regulators, Enterprise Architects, AI Platform Engineers, Research Teams, CAIOs, G-SIFI Risk Committees, Sovereign Wealth Fund Committees, Financial Supervisors
+
+> **ARCHIVAL REGULATORY-TIMELINE NOTICE:** This reference is dated 30 March 2026 and predates Regulation (EU) 2026/1744. Its EU AI Act timetable is a historical snapshot, not current application-date guidance. Use the source-controlled schedule in `compliance/legal_milestones/eu_ai_act.json` and the current EUR-Lex consolidated text for present milestones.
 
 ---
 
@@ -136,7 +139,7 @@ A six-layer governance framework providing accountability roles, policy infrastr
 <title>Standards & Regulatory Alignment Framework</title>
 
 <abstract>
-Comprehensive alignment with 16 international standards and regulatory frameworks across 4 jurisdictions (EU, US, UK, Global). Current overall compliance score stands at 88.4 % against a 95 % target. This section maps every governance control to its regulatory obligation, details OPA rule counts per framework, and provides an implementation timeline for full compliance with the EU AI Act (August 2026 deadline), NIST AI RMF 1.0, ISO/IEC 42001, GDPR, FCRA/ECOA, SR 11-7, PRA SS1/23, and OECD AI Principles.
+Comprehensive alignment with 16 international standards and regulatory frameworks across 4 jurisdictions (EU, US, UK, Global). Current overall compliance score stands at 88.4 % against a 95 % target. This section maps every governance control to its regulatory obligation, details OPA rule counts per framework, and provides an implementation timeline for the EU AI Act (historical March 2026 timetable; superseded for current application dates by Regulation (EU) 2026/1744), NIST AI RMF 1.0, ISO/IEC 42001, GDPR, FCRA/ECOA, SR 11-7, PRA SS1/23, and OECD AI Principles.
 </abstract>
 
 <content>
@@ -228,7 +231,7 @@ Five production-grade reference architectures and their associated trust/complia
 
 ### 3.2 Trust/Compliance Stack Components
 
-```
+```text
 ┌──────────────────────────────────────────────────────────────────┐
 │  TRUST / COMPLIANCE STACK                                        │
 ├──────────────────────────────────────────────────────────────────┤
@@ -391,7 +394,7 @@ Specialised governance for G-SIFIs and financial institutions covering the Finan
 
 ### 5.3 Credit Scoring AI — Fairness Architecture
 
-```
+```text
 Credit Application → Pre-processing (PII removal, proxy detection)
     → Model Inference (XGBoost / Neural Net)
     → Fairness Gate (DI ≥ 0.80, SHAP explanations)
@@ -819,7 +822,7 @@ Integration of Sentinel AI Governance Platform v2.4, Enterprise AI Agent Interop
 
 ### 10.1 Integrated Platform Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────┐
 │                    ENTERPRISE AI GOVERNANCE PLATFORM                 │
 ├──────────────┬──────────────┬──────────────┬───────────────────────┤

@@ -1,4 +1,4 @@
-CI Trust and Knowledge Backbone Plan, Edition 2
+# CI Trust and Knowledge Backbone Plan, Edition 2
 
 | Field | Value |
 | --- | --- |
@@ -47,8 +47,31 @@ authoritative; summaries and press materials are never the basis
 of a gate. Public-record sequencing milestones (illustrative,
 not legal advice): DORA applies since 17 January 2025; the EU
 AI Act general application has been in force since
-2 August 2026; the next hard external milestone is the
-Article 6(1) high-risk product date, 2 August 2027.
+2 August 2026. The next staged high-risk milestone is
+2 December 2027 (Annex III / Article 6(2)); the following
+is 2 August 2028 (Annex I / Article 6(1)). Specified
+Article 5 amendments and the transition for covered pre-existing
+synthetic-content systems fell on 2 December 2026.
+
+<!-- BEGIN GENERATED EU AI ACT MILESTONE BLOCK -->
+**Amended EU AI Act application-date matrix (source-controlled):**
+
+| Date | Milestone | Legal provision | Scope and boundary |
+| --- | --- | --- | --- |
+| 2 August 2026 | AI Act general application date | Article 113, first paragraph | General application date; individual provisions have earlier or later application dates. |
+| 2 December 2026 | Specified amended Article 5 provisions apply | Article 113(3)(a) | Article 5(1), first subparagraph, points (ba) and (bb), and Article 5(1a) and (1b). |
+| 2 December 2026 | Transition for certain pre-existing synthetic-content systems | Article 111(4) | Providers of AI systems, including GPAI systems, generating synthetic audio, image, video, or text content and placed on the market before 2 August 2026 must take the necessary steps to comply with Article 50(2). |
+| 2 December 2027 | Staged application for Annex III high-risk AI systems | Article 113(3)(c)(i) | Chapter III, Sections 1–3 (except Article 6(5)) for systems classified as high-risk under Article 6(2) and Annex III. |
+| 2 August 2028 | Staged application for Annex I product-related high-risk AI systems | Article 113(3)(c)(ii) | Chapter III, Sections 1–3 (except Article 6(5)) for systems classified as high-risk under Article 6(1) and Annex I. |
+| 2 August 2030 | Outer date for covered public-authority high-risk AI systems | Article 111(2) | Providers and deployers of high-risk AI systems intended for use by public authorities must take the necessary steps to comply by this date. |
+
+**Interpretation control:** The general application date of 2 August 2026 is not the application date for every high-risk obligation. The Chapter III, Sections 1–3 dates are staged separately for Annex III / Article 6(2) systems and Annex I / Article 6(1) systems. Determine applicability from the system classification, operator role, sector rules, and transitional provisions; this matrix is not a legal opinion.
+
+**Primary sources:**
+- [Regulation (EU) 2026/1744 (Digital Omnibus on AI), Official Journal](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)
+- [Consolidated Regulation (EU) 2024/1689 (consolidated text dated 27 July 2026)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727)
+<!-- Source checked: 2026-12-15 -->
+<!-- END GENERATED EU AI ACT MILESTONE BLOCK -->
 
 ## 3. Repository gap analysis (state of main, 2026-12-06)
 
