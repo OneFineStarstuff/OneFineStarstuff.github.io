@@ -76,6 +76,11 @@
       "path": "docs/reports/GIEN_EU_PQC_RSI_DOSSIER_2027-01-02_INTRADAY.md",
       "audience": "regulator",
       "required": true
+    },
+    {
+      "path": "docs/reports/GIEN_EU_PQC_RSI_DOSSIER_2027-01-02_DAILY.md",
+      "audience": "regulator",
+      "required": true
     }
   ]
 }
