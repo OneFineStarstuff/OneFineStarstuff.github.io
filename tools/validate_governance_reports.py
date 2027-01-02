@@ -79,6 +79,11 @@ REPORT_RULES = {
         "# 9. EU and multi-jurisdictional applicability matrix",
         "# 11. Prioritized remediation, CI trust backbone and knowledge backbone plan",
     ],
+    "docs/reports/GIEN_EU_PQC_RSI_DOSSIER_2027-01-02_DAILY.md": [
+        "# 1. Executive determination",
+        "# 9. EU and multi-jurisdictional applicability matrix",
+        "# 11. Prioritized remediation, CI trust backbone and knowledge backbone plan",
+    ],
 }
 
 REQUIRED_TAGS = (
