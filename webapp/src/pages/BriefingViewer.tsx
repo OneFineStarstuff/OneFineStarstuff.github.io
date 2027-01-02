@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ShieldCheck, FileLock, Drill, Scale, GitBranch } from 'lucide-react';
-import { DOSSIER_364 } from '../data/dossier-2026-364';
-import { EVIDENCE_364 } from '../data/evidence-2026-364';
+import { DOSSIER_2027_001 } from '../data/dossier-2027-001';
+import { EVIDENCE_2027_001 } from '../data/evidence-2027-001';
 import { validateEvidenceContract } from '../lib/evidence';
 import { EvidenceIndexId, Role } from '../types/gien';
 import BandBadge from '../components/BandBadge';
@@ -9,12 +9,12 @@ import RoleSelector from '../components/RoleSelector';
 import EvidenceDrawer from '../components/EvidenceDrawer';
 import MerkleInspector from '../components/MerkleInspector';
 
-const CONTRACT = validateEvidenceContract(EVIDENCE_364);
+const CONTRACT = validateEvidenceContract(EVIDENCE_2027_001);
 
 interface Props { role: Role; onRoleChange: (r: Role) => void; }
 
 export default function BriefingViewer({ role, onRoleChange }: Props) {
-  const d = DOSSIER_364;
+  const d = DOSSIER_2027_001;
   const [openDrill, setOpenDrill] = useState<number | null>(null);
   const [openEvidence, setOpenEvidence] = useState<EvidenceIndexId | null>(null);
   const showHashes = role === 'engineer';
@@ -104,7 +104,7 @@ export default function BriefingViewer({ role, onRoleChange }: Props) {
       </section>
 
       <section className="rounded-lg border border-slate-200 dark:border-slate-700 p-4">
-        <h2 className="flex items-center gap-2 font-semibold mb-3"><Scale size={18} /> Regulatory alignment (17 regimes, all GREEN)</h2>
+        <h2 className="flex items-center gap-2 font-semibold mb-3"><Scale size={18} /> Regulatory alignment (simulated fixture: all GREEN)</h2>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-sm list-disc list-inside">
           {d.regimes.map((r) => <li key={r}>{r}</li>)}
         </ul>
@@ -115,14 +115,14 @@ export default function BriefingViewer({ role, onRoleChange }: Props) {
 
       {openEvidence && (
         <EvidenceDrawer
-          payload={EVIDENCE_364[openEvidence]}
+          payload={EVIDENCE_2027_001[openEvidence]}
           schemaErrors={CONTRACT.report[openEvidence] ?? []}
           role={role}
           onClose={() => setOpenEvidence(null)}
         />
       )}
       <p className="flex items-center gap-1.5 text-xs text-slate-400">
-        <GitBranch size={12} /> Evidence contract: {Object.keys(EVIDENCE_364).length} payloads, {CONTRACT.ok ? 'all conforming to' : 'deviations from'} the WP-096 evidence-drawer schema.
+        <GitBranch size={12} /> Evidence contract: {Object.keys(EVIDENCE_2027_001).length} payloads, {CONTRACT.ok ? 'all conforming to' : 'deviations from'} the WP-096 evidence-drawer schema.
       </p>
     </div>
   );
