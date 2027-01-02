@@ -7,7 +7,7 @@
 
 **Determination: HOLD — NOT READY FOR PRODUCTION OR REGULATORY SUBMISSION.**
 
-This is the full daily close for the window 2027-01-01T09:00:00Z to 2027-01-02T09:00:00Z (24 h). Collection ran from about 13:55Z to 14:45Z on 2027-01-02 against `main` at commit `5ad7882fa68b42dbfae69104225611e5f0c1b7a0`. That revision carries one post-window commit: PR #456, which merged at 09:48:54Z on 2027-01-02 and added the scheduled simulated fixture `GIEN_Daily_Dossier_2027-01-02.md` (committed 10:48:53Z). The last commit that landed inside the window is `61c7cf7` (PR #452, 2027-01-01T20:55:18Z). Everything after 09:00:00Z on 2027-01-02 is labelled post-window context; the window evidence is the state of `main` at `61c7cf7` plus GitHub telemetry timestamped inside the window. Local test runs were executed on `5ad7882`, which differs from `61c7cf7` only by the one added fixture file and its registration.
+This is the full daily close for the window 2027-01-01T09:00:00Z to 2027-01-02T09:00:00Z (24 h). Collection ran from about 13:55Z to 14:10Z on 2027-01-02, closing before this commit was created (commit timestamp 2027-01-02T14:15:54Z), against `main` at commit `5ad7882fa68b42dbfae69104225611e5f0c1b7a0`. That revision carries one post-window commit: PR #456, which merged at 09:48:54Z on 2027-01-02 and added the scheduled simulated fixture `GIEN_Daily_Dossier_2027-01-02.md` (committed 10:48:53Z). The last commit that landed inside the window is `61c7cf7` (PR #452, 2027-01-01T20:55:18Z). Everything after 09:00:00Z on 2027-01-02 is labelled post-window context; the window evidence is the state of `main` at `61c7cf7` plus GitHub telemetry timestamped inside the window. Local test runs were executed on `5ad7882`, which differs from `61c7cf7` only by the one added fixture file and its registration.
 
 The window produced the largest single-day governance change observed in this series and still left the core enforcement gaps open:
 
@@ -42,7 +42,7 @@ The principal decision blockers are:
 | Edition type | **FULL DAILY CLOSE** — complete 24-hour window |
 | Reporting cadence | Daily 09:00 UTC supervisory window |
 | Evaluation window | 2027-01-01T09:00:00Z — 2027-01-02T09:00:00Z (24 h) |
-| Collection interval | 2027-01-02T13:55:00Z — 2027-01-02T14:45:00Z (UTC) |
+| Collection interval | 2027-01-02T13:55:00Z — 2027-01-02T14:10:00Z (UTC); closed before the commit timestamp 2027-01-02T14:15:54Z |
 | Repository | `https://github.com/OneFineStarstuff/OneFineStarstuff.github.io` |
 | Branch / revision at collection | `main` / `5ad7882fa68b42dbfae69104225611e5f0c1b7a0` |
 | Last in-window revision | `61c7cf7` (PR #452, 2027-01-01T20:55:18Z) |
@@ -110,7 +110,7 @@ Effect on this estate, recorded plainly:
 
 # 4. Repository and DevSecOps evidence
 
-All times are UTC. Sources: git history and signature status on the local clone at `5ad7882`; GitHub GraphQL and REST responses retrieved 13:55Z–14:45Z on 2027-01-02; GitHub's push response of 2027-01-01T20:05Z recorded in the intraday collection.
+All times are UTC. Sources: git history and signature status on the local clone at `5ad7882`; GitHub GraphQL and REST responses retrieved 13:55Z–14:10Z on 2027-01-02, before this commit was created at 14:15:54Z; GitHub's push response of 2027-01-01T20:05Z recorded in the intraday collection.
 
 ## 4.1 Commit ledger for the window (14 commits on `main`)
 
@@ -470,7 +470,7 @@ Legal references below are EUR-Lex ELI addresses only; no secondary summaries ar
 | Ruleset enforcement | No required checks, zero required approvals, bypass exercised nine times by unsigned direct pushes; PR #453 proposes a fix, unmerged | `LOCAL_EXECUTION` |
 | Open vulnerabilities | 425 on the default branch (22 critical, 187 high, 183 moderate, 33 low) reported by GitHub on the 20:05Z push; no triage, no alert-endpoint read permission | `LOCAL_EXECUTION` (GitHub message) |
 | CI runs (independent in-window collection, window ending 16:21Z on 2027-01-01) | 681 completed runs: 500 success (73.4%), 90 action_required, 50 failure, 8 cancelled, 33 startup_failure; Pull Request Labeler last 30 runs all `startup_failure` | In-window `LOCAL_EXECUTION`, not re-performed |
-| Local test suites on `5ad7882` | validator 15 reports passed; unittest 22 OK; `pytest governance_artifacts` 11 passed; `pytest tests` 246 passed | `LOCAL_EXECUTION` |
+| Local test suites | Base `5ad7882`, before this report existed: validator 15 reports passed; unittest 22 OK; `pytest governance_artifacts` 11 passed; `pytest tests` 246 passed. Tree of this commit: validator 16 reports passed with this dossier registered; unittest 22 OK; both pytest suites unchanged | `LOCAL_EXECUTION` |
 | Build integrity (R4-recorded, not re-run) | `gien-supervisory-brief` `npm run build` failed on two TypeScript errors in `src/data/scenarioData.ts` (lines 497 and 702); deployed page ships raw `/src/main.tsx` and renders blank; site root title "RAG System — Executive Governance & Status Report"; `sitemap.xml` 404 | Prior-window `LOCAL_EXECUTION` |
 | Domain taxonomy conflict | `webapp/src/data/dossier-2027-001.ts` (added in-window, PR #447) names domains 01–10 differently from the sealed dossier text (section 6.2) | `LOCAL_EXECUTION` |
 | Fixture-versus-reality contradictions | GIEN-DOSSIER-2027-002 claims FIPS 203/204/205, ML-DSA-87, Falcon-1024, SLH-DSA, 26 sealed artefacts, 100% ZTAI-02 closure, signed commits and zero drift outside OPA envelope; none is supported by code, and nine of fourteen in-window commits are unsigned | `LOCAL_EXECUTION` |
@@ -619,7 +619,7 @@ This package transmits the full daily engineering assessment, document ID GIEN-E
 
 # 17. Next-window checklist
 
-- [x] Run the governance validator and its unit tests on `5ad7882` (15 reports passed; this dossier registered; 22 tests OK).
+- [x] Run the governance validator and its unit tests on the base `5ad7882` (15 reports passed; this dossier did not exist there) and on the tree of this commit (16 reports passed with this dossier registered); 22 unit tests OK.
 - [x] Run the local assurance and repository tests (`pytest governance_artifacts` — 11 passed: 7 ML-DSA-65 harness, 4 SARA/ACR routing; `pytest tests` — 246 passed).
 - [x] Inspect the ruleset and record the enforcement gap (empty required checks, zero approvals, bypass actor unchanged, nine unsigned direct pushes).
 - [x] Record the in-window draft contracts (PR #453 ruleset-as-code, Rego policy, evidence sealer, tests; PR #448 evidence envelope) and note they are unmerged.
