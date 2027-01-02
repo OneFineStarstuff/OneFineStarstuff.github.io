@@ -39,9 +39,15 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GA="$ROOT/governance_artifacts"
 export PATH="$PATH:$HOME/.local/bin"
-
 pass() { printf "  \033[32mPASS\033[0m  %s\n" "$1"; }
 fail() { printf "  \033[31mFAIL\033[0m  %s\n" "$1"; exit 1; }
+
+# Steps 7 and 10 compile Solidity with the pinned solc in the contracts package.
+# Install it on demand so a clean CI checkout can run the suite end to end.
+if [ ! -d "$ROOT/governance_blueprint/contracts/node_modules/solc" ]; then
+  ( cd "$ROOT/governance_blueprint/contracts" && npm ci --ignore-scripts --no-audit --no-fund >/tmp/contracts_npm.log 2>&1 ) \
+    || { cat /tmp/contracts_npm.log; fail "contracts npm ci (solc)"; }
+fi
 
 echo "=============================================================="
 echo " Sentinel v2.4 — Runnable Assurance Suite"
@@ -282,7 +288,7 @@ assert all(c["passed"] for c in r["results"])
 '; then
   pass "MultiJurisdictionOverrideConsistency holds ($(grep -oE '[0-9]+ distinct states' /tmp/tlc_mjo | head -1)); SGI v6.0 index truthful (24 artifacts, 8/8 checks)"
 else
-  cat /tmp/tlc_mjo 2>/dev/null | tail -20; cat /tmp/sgi_out 2>/dev/null | tail -30
+  tail -20 /tmp/tlc_mjo 2>/dev/null; tail -30 /tmp/sgi_out 2>/dev/null
   fail "multi-jurisdiction override / governance index check"
 fi
 

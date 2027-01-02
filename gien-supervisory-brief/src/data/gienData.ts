@@ -238,7 +238,7 @@ export const PQC_ALGORITHMS: PQCAlgorithm[] = [
   { name: 'ML-DSA-65', standard: 'NIST FIPS 204', status: 'ACTIVE', keySizeBytes: 1952, lastRotation: '2026-09-12T02:14:00Z' },
   { name: 'CRYSTALS-Dilithium', standard: 'NIST FIPS 204', status: 'ACTIVE', keySizeBytes: 2528, lastRotation: '2026-08-30T18:41:00Z' },
   { name: 'SPHINCS+', standard: 'NIST FIPS 205', status: 'ACTIVE', keySizeBytes: 64, lastRotation: '2026-09-28T04:09:00Z' },
-  { name: 'Falcon-512', standard: 'NIST FIPS 206', status: 'STANDBY', keySizeBytes: 897, lastRotation: '2026-07-15T11:27:00Z' },
+  { name: 'Falcon-512', standard: 'Not FIPS-approved (FN-DSA draft)', status: 'STANDBY', keySizeBytes: 897, lastRotation: '2026-07-15T11:27:00Z' },
   { name: 'CRYSTALS-Kyber', standard: 'NIST FIPS 203 (KEM)', status: 'ACTIVE', keySizeBytes: 800, lastRotation: '2026-10-01T07:33:00Z' },
 ];
 
