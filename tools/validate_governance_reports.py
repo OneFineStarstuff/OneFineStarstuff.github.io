@@ -85,7 +85,8 @@ REPORT_RULES = {
         "# 3. Authoritative EU and official technical sources",
         "# 4. Repository and DevSecOps evidence",
         "# 5. Systemic-risk telemetry indices and GIEN index analysis",
-        "# 6. Control domains 01\u201310, GIEN-ZTAI-02, OSCAL and OPA control-status assessment",
+        "# 6. Control domains 01\u201310, GIEN-ZTAI-02, OSCAL and OPA control-status"
+        " assessment",
         "# 7. Post-quantum WORM and Merkle-DAG audit-ledger integrity",
         "# 8. Control-plane assurance assessments",
         "# 9. EU and multi-jurisdictional applicability matrix",
