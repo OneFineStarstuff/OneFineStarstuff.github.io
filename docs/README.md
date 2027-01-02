@@ -20,6 +20,13 @@
 - See [GIEN / Sentinel EU Regulatory, Systemic-Risk, PQC and RSI Dossier — 31 December 2026](reports/GIEN_EU_PQC_RSI_DOSSIER_2026-12-31_INTERIM.md) for the interim 24-hour repository/CI review, EU legal-source register, PQC and RSI assurance gaps, simulated repository-priority proxy, remediation plan, templates and app-review questions.
 - The dossier is an internal evidence-labelled assessment, not a legal opinion, conformity assessment, certification or regulatory filing. GIEN indices and synthetic dashboard values are explicitly simulated.
 
+## Critical reviews
+
+- See [GIEN Governance Web App — Critical Review, 2 January 2027](reviews/GIEN_WEBAPP_CRITICAL_REVIEW_2027-01-02.md)
+  for the evidence-based review of `webapp` (scored rubric, UX, security and
+  accessibility findings with WCAG references, technical bottlenecks, probing
+  questions, an A+ roadmap and a definition of done).
+
 ## Linting
 
 - Markdown linting is enabled by default (`.markdownlint.json`).
