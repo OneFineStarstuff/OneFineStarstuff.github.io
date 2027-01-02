@@ -15,6 +15,11 @@
   not assert implemented runtime controls, completed experiments, regulatory
   certification, or production authorization.
 
+## EU regulatory, PQC and RSI dossier
+
+- See [GIEN / Sentinel EU Regulatory, Systemic-Risk, PQC and RSI Dossier — 31 December 2026](reports/GIEN_EU_PQC_RSI_DOSSIER_2026-12-31_INTERIM.md) for the interim 24-hour repository/CI review, EU legal-source register, PQC and RSI assurance gaps, simulated repository-priority proxy, remediation plan, templates and app-review questions.
+- The dossier is an internal evidence-labelled assessment, not a legal opinion, conformity assessment, certification or regulatory filing. GIEN indices and synthetic dashboard values are explicitly simulated.
+
 ## Linting
 
 - Markdown linting is enabled by default (`.markdownlint.json`).

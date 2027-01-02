@@ -8,13 +8,13 @@ catalogs + live assurance evidence, sharing the engine in crosswalk_common.
 For each of the four RMF functions (GOVERN / MAP / MEASURE / MANAGE, per
 nist_ai_rmf_map.yaml) it resolves the mapped controls, attaches live evidence,
 assigns an evidence_status, and computes a coverage analysis:
-  - functions SATISFIED (>=1 green runnable control)
+  - functions SATISFIED (all mapped controls have qualifying green evidence)
   - functions with only organisational evidence
   - functions with NO mapped control (uncovered) — reported honestly.
 
 Honesty constraints:
   - refuses to assemble on a non-conformant catalog or an unknown control id;
-  - a function is SATISFIED only when a mapped control's runnable check passed;
+  - a function is SATISFIED only when every mapped control has qualifying evidence that passed;
   - embeds a scope note and integrity statement (coverage crosswalk, NOT a
     certification).
 
@@ -89,7 +89,7 @@ def build_crosswalk(verify_evidence: bool = True) -> dict:
                 "This is a coverage crosswalk auto-assembled from OSCAL controls "
                 "that exist in the named catalogs (conformance verified: "
                 f"{conformance['failed']} failures) and assurance checks executed "
-                "in this run. A function is SATISFIED only when a mapped control's "
+                "in this run. A function is SATISFIED only when every mapped control's "
                 "runnable check passed here. NIST AI RMF is voluntary guidance; "
                 "this is a coverage crosswalk, NOT a certification or conformity "
                 "assessment."

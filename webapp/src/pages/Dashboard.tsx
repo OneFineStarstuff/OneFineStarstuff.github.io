@@ -1,33 +1,43 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Landmark, ShieldCheck, Scale, Activity } from 'lucide-react';
-import { DOSSIER_364 } from '../data/dossier-2026-364';
+import { DOSSIER_2027_001, DOSSIER_2027_001_HEADLINES, DOSSIER_2027_001_PROVENANCE } from '../data/dossier-2027-001';
+import { REGIMES } from '../data/regimes';
 import { Role } from '../types/gien';
 
 interface Props { role: Role; }
 
 export default function Dashboard({ role }: Props) {
-  const d = DOSSIER_364;
+  const d = DOSSIER_2027_001;
+  const h = DOSSIER_2027_001_HEADLINES;
+  const p = DOSSIER_2027_001_PROVENANCE;
+  const provenanceLine = `Source: ${p.source} | ${p.dossierId} | Window: ${p.window} | ${p.label}`;
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Executive Summary - GIEN Supervisory Console</h1>
       <p className="text-sm text-slate-600 dark:text-slate-300">
         Rendering layer over the daily dossier corpus. Current fixture: {d.dossierId} ({d.window}).
       </p>
+      <p className="rounded-md border border-amber-400 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-xs font-semibold text-amber-900 dark:text-amber-200" role="note">
+        {p.label}. Values below are sealed simulation fixtures, not live telemetry and not evidence.
+      </p>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="rounded-lg border border-green-300 dark:border-green-700 p-4">
           <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Systemic risk</p>
-          <p className="text-2xl font-bold font-mono">G-SRI {d.indices[1].value}</p>
-          <p className="text-sm text-slate-600 dark:text-slate-300">New epoch low; 75th improving window of the last 76.</p>
+          <p className="text-2xl font-bold font-mono">{h.systemicRisk.label}</p>
+          <p className="text-sm text-slate-600 dark:text-slate-300">{h.systemicRisk.detail}</p>
+          <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">{provenanceLine}</p>
         </div>
         <div className="rounded-lg border border-green-300 dark:border-green-700 p-4">
           <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Attestation</p>
-          <p className="text-2xl font-bold font-mono">TEE 52/52</p>
-          <p className="text-sm text-slate-600 dark:text-slate-300">99.7% density (record held; 45th window at or above 99.6%); ZTAI-02 76th closed window at 100%.</p>
+          <p className="text-2xl font-bold font-mono">{h.attestation.label}</p>
+          <p className="text-sm text-slate-600 dark:text-slate-300">{h.attestation.detail}</p>
+          <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">{provenanceLine}</p>
         </div>
         <div className="rounded-lg border border-green-300 dark:border-green-700 p-4">
           <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">zkML pipeline</p>
-          <p className="text-2xl font-bold font-mono">99.5%</p>
-          <p className="text-sm text-slate-600 dark:text-slate-300">Record held; p99 3.4 s; DI 0.952 (fresh Wednesday sampling); Stage C day 63.</p>
+          <p className="text-2xl font-bold font-mono">{h.zkml.label}</p>
+          <p className="text-sm text-slate-600 dark:text-slate-300">{h.zkml.detail}</p>
+          <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">{provenanceLine}</p>
         </div>
       </div>
       <div className="flex flex-wrap gap-4">
@@ -35,7 +45,7 @@ export default function Dashboard({ role }: Props) {
           Open the daily brief <ArrowRight size={16} />
         </Link>
         <Link to="/compliance" className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-slate-300 dark:border-slate-600 text-sm font-medium">
-          <Scale size={16} /> Compliance matrix (17 regimes)
+          <Scale size={16} /> Compliance matrix ({REGIMES.length} regimes)
         </Link>
         <Link to="/drills" className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-slate-300 dark:border-slate-600 text-sm font-medium">
           <Activity size={16} /> Drills register
