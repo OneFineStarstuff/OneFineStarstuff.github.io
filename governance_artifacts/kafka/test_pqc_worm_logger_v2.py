@@ -1,4 +1,4 @@
-"""Tests for PQC WORM Logger v2 (ML-DSA-65 signed, hash-chained audit log)."""
+"""Tests for the local in-memory ML-DSA-65 evidence-signing harness."""
 import os
 import sys
 
@@ -19,21 +19,37 @@ def test_alg_is_ml_dsa_65():
     assert ALG == "ML-DSA-65"
 
 
-def test_chain_verifies_clean():
+def test_chain_verifies_clean_in_memory_only():
     log = PQCWormLoggerV2(batch_size_threshold=3)
     _fill(log, 7)
     report = log.verify_chain()
     assert report["status"] == "VERIFIED"
     assert report["batches"] == 3
+    assert report["verification_scope"] == "local_in_memory_software_only"
+    assert report["persistence"] == "in_memory_only"
+    assert report["worm_enforcement"] == "not_implemented"
     assert not report["errors"]
 
 
-def test_retention_is_compliance_worm():
+def test_retention_metadata_is_descriptive_not_cloud_enforced():
     log = PQCWormLoggerV2(batch_size_threshold=2)
     _fill(log, 2)
-    batch = log._chain[0]
-    assert batch.retention["mode"] == "COMPLIANCE"
-    assert "retain_until" in batch.retention
+    retention = log._chain[0].retention
+    assert retention["mode_label"] == "COMPLIANCE"
+    assert "retain_until" in retention
+    assert retention["enforcement"] == "not_implemented"
+    assert retention["storage"] == "in_memory_metadata_only"
+
+
+def test_retention_metadata_tampering_is_detected():
+    log = PQCWormLoggerV2(batch_size_threshold=2)
+    _fill(log, 2)
+    log._chain[0].retention["retain_until"] = "2000-01-01T00:00:00+00:00"
+
+    report = log.verify_chain()
+
+    assert report["status"] == "FAILED"
+    assert any("retention" in error.lower() for error in report["errors"])
 
 
 def test_tamper_entry_detected():
