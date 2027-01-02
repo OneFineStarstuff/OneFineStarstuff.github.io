@@ -2,24 +2,26 @@
 <eaip:EAIPDocument xmlns:eaip="urn:eaip:v1"
                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:schemaLocation="urn:eaip:v1 eaip-spec-v3.xsd"
-                   specVersion="3.4.1">
+                   specVersion="3.5.0">
 
   <!-- ============================================================
        HEADER
        ============================================================ -->
   <eaip:Header>
-    <eaip:DocumentIdentifier>EAIP-SPEC-2026-001-FINAL</eaip:DocumentIdentifier>
+    <eaip:DocumentIdentifier>EAIP-SPEC-2026-002-DRAFT</eaip:DocumentIdentifier>
     <eaip:Title>Enterprise AI Agent Interoperability Protocol Technical Specification</eaip:Title>
-    <eaip:Status>FINALIZED</eaip:Status>
-    <eaip:Version>3.4.1</eaip:Version>
-    <eaip:EffectiveDate>2026-03-15</eaip:EffectiveDate>
+    <eaip:Status>DRAFT</eaip:Status>
+    <eaip:Version>3.5.0</eaip:Version>
+    <eaip:EffectiveDate>2026-12-20</eaip:EffectiveDate>
     <eaip:Classification>RESTRICTED — INTERNAL</eaip:Classification>
     <eaip:Abstract>
       This document defines the binding technical standards for all services participating in the
       Enterprise Agentic Integration Platform (EAIP). It mandates gRPC as the exclusive inter-service
       transport protocol, specifies the SPIFFE/SPIRE workload identity architecture for zero-trust
-      authentication, and formalizes the Recursive Context Envelope (RCE) protocol for distributed
-      state propagation across agentic pipelines.
+      authentication, formalizes the Recursive Context Envelope (RCE) protocol for distributed
+      state propagation across agentic pipelines, and — since v3.5.0 — defines the Safety Handshake
+      Profile governing trust verification before payload exchange and the Executive Cognitive
+      Orchestrator (ECO) oversight roles for high-risk agent interactions.
     </eaip:Abstract>
   </eaip:Header>
 
@@ -137,6 +139,46 @@
   </eaip:StateManagement>
 
   <!-- ============================================================
+       PART IV — SAFETY HANDSHAKE & OVERSIGHT LAYER (v3.5.0)
+       ============================================================ -->
+  <eaip:SafetyOversightLayer>
+    <eaip:ProtocolOverview>
+      Every inter-agent interaction that can mutate agent state, invoke tools, or cross a trust
+      boundary MUST begin with a Safety Handshake before any payload flows. Interactions touching
+      high-risk capability classes MAY additionally be placed under Executive Cognitive Orchestrator
+      (ECO) oversight. The handshake binds identity (SPIFFE SVID), intent (capability URI), and
+      safety constraints into the RCE session state before COMMIT.
+    </eaip:ProtocolOverview>
+    <eaip:HandshakeProfile>
+      <eaip:Phase order="1">HELLO — sender presents its SPIFFE ID, requested capability URI, and RCE schema_version; receiver extracts the peer SVID from the mTLS session.</eaip:Phase>
+      <eaip:Phase order="2">ATTEST — receiver verifies the SVID against the local trust bundle, checks trust-domain federation where cross-domain, and confirms the capability URI is registered for the sender; receiver returns ATTEST_ACK or ATTEST_NACK with reason code.</eaip:Phase>
+      <eaip:Phase order="3">AUTHORIZE — policy decision (OPA-Rego) evaluates intent against capability, session state, and active containment directives; receiver returns ALLOW or DENY with reason code. No payload may be exchanged before ALLOW.</eaip:Phase>
+      <eaip:Phase order="4">COMMIT — payload exchange proceeds under the RCE with handshake references (hello_id, attest_id, authorize_id) recorded in session_state; alternatively ABORT with reason code and lineage note, finalizing the sender's RCE frame as ABORTED.</eaip:Phase>
+    </eaip:HandshakeProfile>
+    <eaip:TrustVerification>
+      Trust verification MUST combine: (a) mTLS with short-lived X.509 SVIDs (TTL PT1H, rotation window PT30M);
+      (b) SPIFFE ID validation against the pattern spiffe://eaip.internal/ns/{namespace}/sa/{service-account};
+      (c) capability-registry lookup confirming the requested capability URI is bound to the presenter's
+      SPIFFE ID; and (d) RCE frame checksum validation per rules RCE-001..RCE-005. Where post-quantum
+      signature suites are deployed in the mesh, handshake attestations MUST use the approved FIPS 204/205
+      primitives (ML-DSA-87 primary, SLH-DSA backstop). Failed verification at any step returns
+      ATTEST_NACK and terminates the handshake without payload exchange.
+    </eaip:TrustVerification>
+    <eaip:ECOversight>
+      <eaip:Role name="ECO-SUPERVISOR">Approves interactions in high-risk capability classes (capability required=true); approval reference MUST be recorded in the RCE session_state before COMMIT.</eaip:Role>
+      <eaip:Role name="ECO-INTERVENTION">Triggers the Intervention Proof Verifier on detecting unsafe or drifting agent behavior; escalates to human-in-the-loop review and suspends the offending capability.</eaip:Role>
+      <eaip:Role name="ECO-CONTAINMENT">Holds kill-switch authority; issues CONTAIN directives to selected agents or mesh segments; every directed agent MUST acknowledge within PT30S or be isolated by the fabric.</eaip:Role>
+      <eaip:Role name="ECO-AUDIT">Receives continuous assurance traces from all handshakes and interventions; verifies zero-knowledge compliance proofs accompanying regulatory attestations.</eaip:Role>
+    </eaip:ECOversight>
+    <eaip:SafetyRules>
+      SAFE-001: No payload exchange before AUTHORIZE returns ALLOW.
+      SAFE-002: High-risk capabilities (required=true) MUST carry an ECO-SUPERVISOR approval reference in RCE session_state.
+      SAFE-003: CONTAIN directives MUST be acknowledged within PT30S; non-acknowledgement triggers automatic isolation.
+      SAFE-004: Handshake transcripts (HELLO/ATTEST/AUTHORIZE/COMMIT or ABORT) are audit-retained for P7Y, aligned with the RCE AuditRetention.
+    </eaip:SafetyRules>
+  </eaip:SafetyOversightLayer>
+
+  <!-- ============================================================
        APPENDICES
        ============================================================ -->
   <eaip:Appendices>
@@ -167,6 +209,7 @@
       </eaip:Content>
     </eaip:Appendix>
     <eaip:Changelog>
+      3.5.0 (2026-12-20): DRAFT. Added Safety Handshake Profile (HELLO/ATTEST/AUTHORIZE/COMMIT-ABORT), trust verification requirements, and Executive Cognitive Orchestrator oversight roles (WP-197).
       3.4.1 (2026-03-15): FINALIZED. Corrected RCE fan-in merge semantics.
       3.0.0 (2025-09-01): Major revision: replaced JWT with SPIFFE/SPIRE.
     </eaip:Changelog>

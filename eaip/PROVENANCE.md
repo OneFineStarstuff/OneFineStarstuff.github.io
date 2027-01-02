@@ -2,6 +2,12 @@
 
 Consolidated 2026-11-07 as WP-094 into the governance hub (OneFineStarstuff.github.io). First pushed during the 2026-11-06 estate-consolidation turn, then briefly withdrawn from the dossier-311 delivery branch (PR #233) to keep that pull request a pure dossier delivery, and re-delivered here unchanged.
 
+## Extensions after consolidation
+
+| Change | Work package | Date | Status |
+| --- | --- | --- | --- |
+| v3.5.0 draft: Safety Handshake Profile, trust verification, ECO oversight roles | WP-197 | 2026-12-20 | DRAFT (pull request) |
+
 ## Sources (migrated verbatim)
 
 | File in this directory | Source | Version |
