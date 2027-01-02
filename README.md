@@ -26,7 +26,8 @@ The governance and delivery repository for the **GIEN** planetary governance mes
 - **PQC standards addendum** — GIEN_PQC_STANDARDS_ADDENDUM.md (WP-151) describes FIPS 203/204/205, parameter sets, crypto-agility and migration. It distinguishes final NIST standards from experimental Falcon/FN-DSA candidates and documents the logger boundary. See also the PQC/WORM assurance profile: [GIEN_PQC_WORM_Assurance_Profile_2026-12-29.md](GIEN_PQC_WORM_Assurance_Profile_2026-12-29.md).
 - **Prompt-engineering questionnaire** — Regulator_Ready_Prompt_Engineering_Questionnaire.md (GIEN-PEQ-001, WP-142) defines audience, evidence, format and depth settings for reports.
 
-- **GitHub repository federation** — [GIEN_GITHUB_REPOSITORY_FEDERATION_ARCHITECTURE.md](GIEN_GITHUB_REPOSITORY_FEDERATION_ARCHITECTURE.md) defines six dedicated GIEN repositories; [gien-repository-map.yaml](gien-repository-map.yaml) is the machine-readable registry; [scripts/bootstrap-gien-repositories.sh](scripts/bootstrap-gien-repositories.sh) creates the missing repositories as private by default after local GitHub CLI authentication. The six repositories are planned and are not yet created.
+- **GitHub repository federation** — [GIEN_GITHUB_REPOSITORY_FEDERATION_ARCHITECTURE.md](GIEN_GITHUB_REPOSITORY_FEDERATION_ARCHITECTURE.md) defines six dedicated GIEN repositories;
+[gien-repository-map.yaml](gien-repository-map.yaml) is the machine-readable registry; [scripts/bootstrap-gien-repositories.sh](scripts/bootstrap-gien-repositories.sh) creates the missing repositories as private by default after local GitHub CLI authentication. The six repositories are planned and are not yet created.
 
 ## Delivery convention
 
