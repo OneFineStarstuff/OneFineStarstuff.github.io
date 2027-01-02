@@ -18,6 +18,28 @@
 **Authors:** Chief Software Architect, Chief Risk Officer, VP AI Governance, Chief Scientist, CISO, VP Enterprise Strategy, General Counsel, Head of Model Risk, Chief AI Officer
 **Audience:** C-Suite, Board of Directors, Regulators, Enterprise Architects, AI Platform Engineers, Research Teams, CAIOs, G-SIFI Risk Committees, Sovereign Wealth Fund Committees, Financial Supervisors
 
+
+> **ARCHIVAL STATUS — regulatory update 2026-12-18:** This document is a
+> 30 March 2026 snapshot. Its original “August 2026” high-risk timing
+> statements predate Regulation (EU) 2026/1744 and must not be used as
+> current implementation deadlines. The amended Article 113 timetable
+> sets Chapter III Sections 1–3 (except Article 6(5)) for Article 6(2) /
+> Annex III high-risk systems from **2 December 2027**, and for Article
+> 6(1) / Annex I high-risk systems from **2 August 2028**. The general
+> application date remains **2 August 2026**, but it does not activate
+> those deferred high-risk provisions. Specified additional Article 5
+> provisions and the Article 111(4) transition for qualifying pre-existing
+> synthetic-content systems under Article 50(2) apply by **2 December
+> 2026**; Article 111(2) sets **2 August 2030** for the necessary steps
+> by providers and deployers of high-risk systems intended for public
+> authorities; Article 111(1) sets **31 December 2030** only for qualifying
+> components of Annex X large-scale IT systems placed on the market or
+> put into service before 2 August 2027. Consult `compliance/eu_ai_act_milestones.json` and the
+> EUR-Lex consolidated text dated 27 July 2026 for current timing.
+> Individual system and operator scope must still be assessed; these
+> dates are not a blanket compliance determination or legal advice.
+
+
 ---
 
 ## Executive Summary
@@ -25,7 +47,7 @@
 <title>Practitioner-Focused Enterprise & Frontier AI Governance Master Reference 2026–2030</title>
 
 <abstract>
-This document is the definitive practitioner-focused master reference for Fortune 500, Global 2000, and G-SIFI organisations navigating enterprise and frontier AGI/ASI governance from 2026 to 2030. It consolidates ten governance pillars — multilayered governance architecture, standards alignment, reference architectures, global legal and compute governance, financial-services-specific frameworks, frontier AGI safety, compliance-as-code auditability, RAG implementation dashboards, autonomous agent risk analysis, and integrated platform deployment roadmaps — into a single authoritative document. The reference synthesises $57.6 M in five-year investment planning (NPV $96.2 M, IRR 39.8 %, payback 2.3 years), 847 Sentinel governance rules, 278 OPA policies, 16 regulatory frameworks across 4 jurisdictions, and production-grade specifications for Sentinel AI Governance Platform v2.4, EAIP v1.0, and WorkflowAI Pro. Every section is tagged with <title>, <abstract>, and <content> markup for multi-audience consumption by C-suite, board, regulators, enterprise architects, platform engineers, and research teams.
+This document is an archival March 2026 practitioner-focused master-reference snapshot for Fortune 500, Global 2000, and G-SIFI organisations considering enterprise and frontier AGI/ASI governance from 2026 to 2030. It consolidates ten governance pillars — multilayered governance architecture, standards alignment, reference architectures, global legal and compute governance, financial-services-specific frameworks, frontier AGI safety, compliance-as-code auditability, RAG implementation dashboards, autonomous agent risk analysis, and integrated platform deployment roadmaps — into a single authoritative document. The reference synthesises $57.6 M in five-year investment planning (NPV $96.2 M, IRR 39.8 %, payback 2.3 years), 847 Sentinel governance rules, 278 OPA policies, 16 regulatory frameworks across 4 jurisdictions, and production-grade specifications for Sentinel AI Governance Platform v2.4, EAIP v1.0, and WorkflowAI Pro. Every section is tagged with <title>, <abstract>, and <content> markup for multi-audience consumption by C-suite, board, regulators, enterprise architects, platform engineers, and research teams.
 </abstract>
 
 <content>
@@ -136,7 +158,7 @@ A six-layer governance framework providing accountability roles, policy infrastr
 <title>Standards & Regulatory Alignment Framework</title>
 
 <abstract>
-Comprehensive alignment with 16 international standards and regulatory frameworks across 4 jurisdictions (EU, US, UK, Global). Current overall compliance score stands at 88.4 % against a 95 % target. This section maps every governance control to its regulatory obligation, details OPA rule counts per framework, and provides an implementation timeline for full compliance with the EU AI Act (August 2026 deadline), NIST AI RMF 1.0, ISO/IEC 42001, GDPR, FCRA/ECOA, SR 11-7, PRA SS1/23, and OECD AI Principles.
+Comprehensive alignment with 16 international standards and regulatory frameworks across 4 jurisdictions (EU, US, UK, Global). Current overall compliance score stands at 88.4 % against a 95 % target. This section maps every governance control to its regulatory obligation, details OPA rule counts per framework, and provides an implementation timeline for full compliance with the EU AI Act (timeline as understood in this March 2026 archival edition; see the regulatory update above), NIST AI RMF 1.0, ISO/IEC 42001, GDPR, FCRA/ECOA, SR 11-7, PRA SS1/23, and OECD AI Principles.
 </abstract>
 
 <content>
@@ -228,7 +250,7 @@ Five production-grade reference architectures and their associated trust/complia
 
 ### 3.2 Trust/Compliance Stack Components
 
-```
+```text
 ┌──────────────────────────────────────────────────────────────────┐
 │  TRUST / COMPLIANCE STACK                                        │
 ├──────────────────────────────────────────────────────────────────┤
@@ -240,7 +262,7 @@ Five production-grade reference architectures and their associated trust/complia
 │  Layer 2: CI/CD Governance Gates │ 7-stage pipeline, bias tests  │
 │  Layer 1: Identity & Access      │ SPIFFE/SPIRE, mTLS, RBAC     │
 └──────────────────────────────────────────────────────────────────┘
-```
+```text
 
 ### 3.3 Model Registry Requirements
 
@@ -391,7 +413,7 @@ Specialised governance for G-SIFIs and financial institutions covering the Finan
 
 ### 5.3 Credit Scoring AI — Fairness Architecture
 
-```
+```text
 Credit Application → Pre-processing (PII removal, proxy detection)
     → Model Inference (XGBoost / Neural Net)
     → Fairness Gate (DI ≥ 0.80, SHAP explanations)
@@ -812,14 +834,14 @@ Deep risk analysis for autonomous AI agents including the Depths-class agent tax
 <title>Integrated Platform Deployment Roadmaps (Sentinel + EAIP + WorkflowAI Pro)</title>
 
 <abstract>
-Integration of Sentinel AI Governance Platform v2.4, Enterprise AI Agent Interoperability Protocol (EAIP/1.0), and WorkflowAI Pro orchestration into a unified, secure, compliant enterprise AI deployment roadmap spanning 2026–2030. Total programme investment: $57.6 M across five phases, delivering NPV $96.2 M, IRR 39.8 %, and payback in 2.3 years. This section provides the definitive implementation blueprint for platform engineers, enterprise architects, and DevSecOps teams.
+Integration of Sentinel AI Governance Platform v2.4, Enterprise AI Agent Interoperability Protocol (EAIP/1.0), and WorkflowAI Pro orchestration into a unified, secure, compliant enterprise AI deployment roadmap spanning 2026–2030. Total programme investment: $57.6 M across five phases, delivering NPV $96.2 M, IRR 39.8 %, and payback in 2.3 years. This section preserves the March 2026 implementation blueprint for historical reference by platform engineers, enterprise architects, and DevSecOps teams.
 </abstract>
 
 <content>
 
 ### 10.1 Integrated Platform Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────┐
 │                    ENTERPRISE AI GOVERNANCE PLATFORM                 │
 ├──────────────┬──────────────┬──────────────┬───────────────────────┤
