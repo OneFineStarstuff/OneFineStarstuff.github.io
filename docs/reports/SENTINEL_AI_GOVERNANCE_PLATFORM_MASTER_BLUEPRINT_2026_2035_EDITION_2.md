@@ -174,7 +174,7 @@ Failure behavior: a ledger write failure fails the sealing path closed; the wind
 | index_set | object | All published indices for the window, each with simulated_placeholder true |
 | artefacts | array | 26 entries, sha384 digests |
 | signatures | object | ML-DSA-87, Falcon-1024, SLH-DSA detached signatures |
-| replay | object | REPLAY id, check count, bit-identical boolean |
+| replay | object | REPLAY ID, check count, bit-identical boolean |
 
 ### 4.6 Export pipeline contract
 
@@ -275,7 +275,7 @@ Packaging rules: one assessment result per control per window; evidence hrefs re
 4. OSCAL validation of changed component definitions and assessment results
 5. OPA policy test suite on any Rego change
 6. Determinism replay smoke on any change touching the index engine or Panels fixtures
-7. Textlint and markdownlint on all governed markdown
+7. Textlint and markdownlint on all governed Markdown
 
 A red gate blocks merge; there is no override path except a documented, two-person emergency change with an immediate POA&M entry.
 
