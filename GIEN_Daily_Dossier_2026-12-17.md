@@ -50,7 +50,7 @@
 
 ## Transmission manifest
 
-- GitHub: this file at repo root on main via PR (WP-187), branch genspark_ai_developer.
+- GitHub: this file at repository root on main via PR (WP-187), branch genspark_ai_developer.
 - Google Drive: paired docx + PDF in folder 0AIoDPGpK9GFHUk9PVA.
 - Notion: Closing Summary — GIEN-DOSSIER-2026-351 under Genspark Integration.
 
