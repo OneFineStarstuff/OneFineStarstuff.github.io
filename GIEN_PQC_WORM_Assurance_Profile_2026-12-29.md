@@ -1,12 +1,11 @@
 <!-- markdownlint-disable MD013 MD033 MD041 -->
-<title>GIEN PQC WORM Assurance Profile — Draft v0.2 (2026-12-31)</title>
-<abstract>Draft v0.2 defines a target sealing and verification profile for RSI assurance evidence and corrects the implementation inventory. The repository contains a legacy local HMAC demonstration and a separate in-memory ML-DSA-65 software test harness. Neither implements Kafka persistence, S3 Object Lock, hardware key custody, hybrid Ed25519 plus ML-DSA signatures, SLH-DSA root anchoring, ML-KEM transport, or a production Merkle-DAG. A branch-only correction now binds local retention metadata into the test harness's signed payload; until independently validated and merged, it is not a main-branch control. This is a fictional-programme specification, not a certification, legal opinion, or regulatory attestation.</abstract>
+<title>GIEN PQC WORM Assurance Profile — Draft v0.2 (2026-12-29)</title>
+<abstract>Draft v0.2 defines a target sealing and verification profile for RSI assurance evidence and records the current implementation boundary. The repository contains a legacy local HMAC demonstration and a separate in-memory ML-DSA-65 software test harness. Neither implements Kafka persistence, S3 Object Lock, hardware key custody, hybrid Ed25519 plus ML-DSA signatures, SLH-DSA root anchoring, ML-KEM transport, or a production Merkle-DAG. Main-branch commit e44cfff binds local retention metadata into the test harness's signed payload; this is a local software correction, not production WORM assurance. This is a fictional-programme specification, not a certification, legal opinion, or regulatory attestation.</abstract>
 <content>
 
 # GIEN PQC WORM Assurance Profile (Draft v0.2)
 
-> **DRAFT — FICTIONAL PROGRAMME, WITH AN HONEST IMPLEMENTATION BOUNDARY.** This profile specifies a target assurance architecture. It separately inventories the legacy local HMAC demo and the in-memory ML-DSA-65 software test harness. Neither constitutes a deployed WORM service or an implemented hybrid PQC architecture. Nothing created by either local harness is production WORM, independently validated cryptographic evidence, or a regulatory attestation.
-> **DRAFT — FICTIONAL PROGRAMME, WITH AN HONEST IMPLEMENTATION BOUNDARY.** This profile specifies a target assurance architecture. It separately inventories the legacy local HMAC demo and the in-memory ML-DSA-65 software test harness. Neither constitutes a deployed WORM service or an implemented hybrid PQC architecture. Nothing created by either local harness is production WORM, independently validated cryptographic evidence, or a regulatory attestation.
+> **DRAFT — FICTIONAL PROGRAMME, WITH AN HONEST IMPLEMENTATION BOUNDARY.** This profile specifies a target assurance architecture. It separately inventories the legacy local HMAC demo and the in-memory ML-DSA-65 software test harness. Neither constitutes a deployed WORM service or an implemented hybrid PQC architecture. Main-branch commit `e44cfff` corrected local retention-metadata signing in the v2 harness, but nothing created by either local harness is production WORM, independently validated cryptographic evidence, or a regulatory attestation.
 
 ## 1. Document control
 
@@ -14,7 +13,7 @@
 |---|---|
 | Document ID | GIEN-PQC-WORM-ASSURANCE-PROFILE-2026-12-29 |
 | Version / status | 0.2 — DRAFT for engineering and supervisory review; not adopted |
-| Date | 2026-12-31 |
+| Date | 2026-12-29 |
 | Governed by | `GIEN_RSI_Assurance_Specification_2026-12-29.md` (draft v0.1) Sections 3 and 5; `GIEN_RSI_Evaluation_Benchmark_Plan_2026-12-27.md` (draft v0.2) §5.3, §6.4 |
 | Companion standards | `GIEN_PQC_STANDARDS_ADDENDUM.md` (algorithm profiles, REAL-CITATION sections); `pqc_worm_logger.py` (legacy HMAC simulation); `governance_artifacts/kafka/pqc_worm_logger_v2.py` (local ML-DSA-65 software test harness) |
 | Related documents | Daily dossier chain sealing convention (frozen Merkle root chain-linked per window); `GIEN_RSI_Pilot_Pre_Registration_DRYRUN_L0_2026-12-28.md` §8 |
@@ -29,7 +28,7 @@ The following inventory distinguishes source code on the repository's `main` bra
 |---|---|---|
 | Legacy logger | Root `pqc_worm_logger.py`: local JSON output, SHA-384 digesting and a demo HMAC-SHA512 placeholder; no remote object-lock service | Persistent audit transport and storage with independently verifiable write/read/retention receipts |
 | Newer logger harness | `governance_artifacts/kafka/pqc_worm_logger_v2.py`: local in-memory Python batches, ML-DSA-65 software signatures, SHA-256 previous-batch linkage; no Kafka/S3 client or durable persistence | Hybrid signatures, versioned evidence envelopes, durable event delivery, and independently verified archive |
-| Retention | On `main`, the v2 retention dictionary is local metadata and was not included in its signed payload; a tamper test reproduced a false `VERIFIED` result. A feature-branch change now signs this metadata, but is not yet part of `main` | Cloud-enforced Object Lock in compliance mode, policy-controlled retention, legal hold, readback, and provider-side receipts |
+| Retention | Main-branch commit `e44cfff` binds the v2 retention dictionary into the local signed payload; the harness remains in-memory and does not enforce cloud retention. | Cloud-enforced Object Lock in compliance mode, policy-controlled retention, legal hold, readback, and provider-side receipts |
 | Key custody | v2 generates a key pair in process; there is no durable key registry, managed key provider, hardware root of trust, rotation service, or revocation proof | HSM/KMS-backed key generation and custody, dual control, rotation, revocation, and independently bound identity |
 | Signature profile | v2 exercises ML-DSA-65 only. The code does not implement Ed25519 dual signing, SLH-DSA root signing, or ML-KEM key establishment | Explicitly versioned hybrid migration profile; ML-KEM only for key establishment, ML-DSA/SLH-DSA for signatures |
 | Merkle structure | A SHA-256 previous-batch hash link; not a Merkle tree or Merkle-DAG | Merkle-DAG or tree with canonical leaves, deterministic root construction, root signing, and chain anchoring |

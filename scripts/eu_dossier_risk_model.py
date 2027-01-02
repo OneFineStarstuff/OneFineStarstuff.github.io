@@ -117,18 +117,80 @@ def ci_posture(
     }
 
 
+# Fallback CI counts carried in the fixture for dossier-365. They are NOT live
+# telemetry and they diverge sharply from measured runs (see the 2027-01-01
+# dossier: 443 success / 90 action_required / 46 failure / 8 cancelled /
+# 31 startup_failure out of 618). Always pass --ci-* from collected telemetry;
+# the fixture values exist only so the script runs without arguments.
+FIXTURE_CI_POSTURE = {
+    "success": 13,
+    "action_required": 65,
+    "failure": 17,
+    "cancelled": 4,
+    "startup_failure": 1,
+}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
         "--json", action="store_true", help="emit machine-readable JSON"
     )
+    parser.add_argument(
+        "--ci-success", type=int, default=None, help="measured successful runs"
+    )
+    parser.add_argument(
+        "--ci-action-required",
+        type=int,
+        default=None,
+        help="measured runs held at action_required",
+    )
+    parser.add_argument(
+        "--ci-failure", type=int, default=None, help="measured failed runs"
+    )
+    parser.add_argument(
+        "--ci-cancelled", type=int, default=None, help="measured cancelled runs"
+    )
+    parser.add_argument(
+        "--ci-startup-failure",
+        type=int,
+        default=None,
+        help="measured runs that failed before job creation",
+    )
     args = parser.parse_args(argv)
+
+    supplied = {
+        "success": args.ci_success,
+        "action_required": args.ci_action_required,
+        "failure": args.ci_failure,
+        "cancelled": args.ci_cancelled,
+        "startup_failure": args.ci_startup_failure,
+    }
+    measured = {key: value for key, value in supplied.items() if value is not None}
+    if measured and len(measured) != len(supplied):
+        missing = sorted(set(supplied) - set(measured))
+        parser.error(
+            "partial CI telemetry is not accepted; also supply "
+            + ", ".join("--ci-" + m.replace("_", "-") for m in missing)
+        )
+    if measured:
+        counts = measured
+        ci_source = "MEASURED"
+    else:
+        counts = dict(FIXTURE_CI_POSTURE)
+        ci_source = "FIXTURE_365 (not telemetry)"
+
     result = {
         "composite": composite(DEFAULT_WEIGHTS),
         "ci_posture": ci_posture(
-            success=13, action_required=65, failure=17, cancelled=4, startup_failure=1
+            success=counts["success"],
+            action_required=counts["action_required"],
+            failure=counts["failure"],
+            cancelled=counts["cancelled"],
+            startup_failure=counts["startup_failure"],
         ),
     }
+    result["ci_posture"]["source"] = ci_source
     if args.json:
         print(json.dumps(result, indent=2, sort_keys=True))
     else:
@@ -137,7 +199,8 @@ def main(argv: list[str] | None = None) -> int:
         p = result["ci_posture"]
         print(
             f"CI runs in window: {p['total_runs']} success {p['success_pct']}% "
-            f"action_required {p['action_required_pct']}%"
+            f"action_required {p['action_required_pct']}% "
+            f"[source: {p['source']}]"
         )
     return 0
 

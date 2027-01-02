@@ -34,9 +34,19 @@ class SimulatedDataLabelTests(unittest.TestCase):
             "17 regimes",
         ):
             self.assertNotIn(stale, text)
-        self.assertIn("DOSSIER_365_HEADLINES", text)
-        self.assertIn("DOSSIER_365_PROVENANCE", text)
+        # WP-224 moved the dashboard onto the sealed 2027-002 fixture. The guard
+        # must track the current fixture, and must also fail if the dashboard
+        # falls back to the superseded Friday fixture.
+        self.assertIn("DOSSIER_2027_002_HEADLINES", text)
+        self.assertIn("DOSSIER_2027_002_PROVENANCE", text)
+        self.assertNotIn("DOSSIER_2027_001_HEADLINES", text)
+        self.assertNotIn("DOSSIER_2027_001_PROVENANCE", text)
+        self.assertNotIn("DOSSIER_365_HEADLINES", text)
+        self.assertNotIn("DOSSIER_365_PROVENANCE", text)
         self.assertIn("REGIMES.length", text)
+        # The notice must be rendered from the fixture provenance label, not a
+        # literal that can drift away from the sealed dossier.
+        self.assertIn("p.label", text)
 
     def test_fixture_headlines_match_dossier_365(self) -> None:
         text = (ROOT / "webapp/src/data/dossier-2026-365.ts").read_text(
@@ -51,6 +61,21 @@ class SimulatedDataLabelTests(unittest.TestCase):
         )
         self.assertIn("76th improving of last 77", dossier)
         self.assertIn("Stage C build day", dossier)
+
+    def test_fixture_headlines_match_dossier_2027_002(self) -> None:
+        text = (ROOT / "webapp/src/data/dossier-2027-002.ts").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("78th improving window of the last 79", text)
+        self.assertIn("Stage C build day 66", text)
+        self.assertIn("DI 0.955", text)
+        self.assertIn("prints delta -0.1", text)
+        self.assertIn("SIMULATED FIXTURE - NOT LIVE TELEMETRY", text)
+        dossier = (ROOT / "GIEN_Daily_Dossier_2027-01-02.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("78th improving of last 79", dossier)
+        self.assertIn("0.131", dossier)
 
     def test_regime_data_is_honest_about_kind_and_count(self) -> None:
         text = (ROOT / "webapp/src/data/regimes.ts").read_text(encoding="utf-8")

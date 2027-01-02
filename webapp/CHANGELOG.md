@@ -1,5 +1,14 @@
 # Changelog
 
+## WP-224 - Dashboard, briefing, evidence, and export provenance upgrade to GIEN-DOSSIER-2027-002 (2027-01-02)
+
+- New sealed fixture src/data/dossier-2027-002.ts transcribed from GIEN-DOSSIER-2027-002 (WP-222, PR #456, merged 2027-01-02 09:48:54Z). Frozen root 0x4b633aff56eba293107074efe17a297d407139c3d6ed1b5afb65599a3752791a. ML-DSA is labeled FIPS 204.
+- The sealed checklist prints S_sys 0.131 and delta -0.1. The step from the sealed Friday value 0.132 is -0.001. The series uses the sealed values and does not apply the printed delta.
+- C-SRI, G-SRI-VII, A-SRI, P-SRI, CGR-I, and CCR-I were not restated. Friday values are retained and marked not restated. They are not new Saturday observations.
+- Dashboard headlines, briefing viewer, and export provenance now resolve to GIEN-DOSSIER-2027-002. dossier-2027-001 retained as archive.
+- Fictional-simulation labeling preserved. GIEN-DOSSIER-2027-003 is not filed; its window is still open.
+
+
 ## WP-222 - Dashboard, briefing, evidence, and export provenance upgrade to GIEN-DOSSIER-2027-001 (2027-01-01)
 
 - New sealed fixture src/data/dossier-2027-001.ts transcribed from GIEN-DOSSIER-2027-001 (WP-220, PR #446, merged 2027-01-01 09:33Z): frozen root 0xfdbcf0980b979f83c6c56fa071d5ae0c2158d13ae27c3f16374061e5e32eb953, PQC signature blocks, 13 index tiles, the console domain board with Friday notes, drills, and regimes. ML-DSA is labeled FIPS 204. Omega-GAR is restated in the sealed Friday dossier.
