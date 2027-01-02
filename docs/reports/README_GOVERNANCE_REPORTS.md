@@ -17,6 +17,7 @@ This folder includes a multi-audience governance documentation pack:
 - `../specifications/GIEN_PHASE_VI_DELTA_TECHNICAL_SPECIFICATION.md` (Phase VI-δ technical specification)
 - `../specifications/SENTINEL_EDITION_1_GOVERNANCE_SPEC.md` (Edition 1 governance specification)
 - `GIEN_EU_PQC_RSI_DOSSIER_2027-01-02_INTRADAY.md` (intraday EU PQC/RSI supervisory dossier, 2027-01-02 partial-window edition)
+- `GIEN_EU_PQC_RSI_DOSSIER_2027-01-02_DAILY.md` (daily EU PQC/RSI supervisory dossier, 2027-01-02 full daily close)
 - `governance_reports_manifest.json` (machine-readable report inventory)
 - `../schemas/governance_reports_manifest.schema.json` (manifest reference schema)
 

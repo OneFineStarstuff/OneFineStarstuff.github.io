@@ -79,6 +79,26 @@ REPORT_RULES = {
         "# 9. EU and multi-jurisdictional applicability matrix",
         "# 11. Prioritized remediation, CI trust backbone and knowledge backbone plan",
     ],
+    "docs/reports/GIEN_EU_PQC_RSI_DOSSIER_2027-01-02_DAILY.md": [
+        "# 1. Executive determination",
+        "# 2. Scope, window, and evidence boundary",
+        "# 3. Authoritative EU and official technical sources",
+        "# 4. Repository and DevSecOps evidence",
+        "# 5. Systemic-risk telemetry indices and GIEN index analysis",
+        "# 6. Control domains 01\u201310, GIEN-ZTAI-02, OSCAL and OPA control-status"
+        " assessment",
+        "# 7. Post-quantum WORM and Merkle-DAG audit-ledger integrity",
+        "# 8. Control-plane assurance assessments",
+        "# 9. EU and multi-jurisdictional applicability matrix",
+        "# 10. Application quality, dashboard and UX probing questions",
+        "# 11. Prioritized remediation, CI trust backbone and knowledge backbone plan",
+        "# 12. Reusable daily dossier template",
+        "# 13. Supervisory submission readiness certificate",
+        "# 14. Supervisory transmittal letter",
+        "# 15. Transmission package manifest",
+        "# 16. Phase I sealed-dossier status and long-horizon alignment",
+        "# 17. Next-window checklist",
+    ],
 }
 
 REQUIRED_TAGS = (
