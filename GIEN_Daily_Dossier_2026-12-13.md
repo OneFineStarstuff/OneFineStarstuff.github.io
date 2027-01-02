@@ -76,7 +76,7 @@ Dossier GIEN-DOSSIER-2026-347 is sealed against frozen Merkle root 0xe60d72b43�
 **Transmission manifest**
 - Google Drive: paired .docx/.pdf in the daily-briefs folder 0AIoDPGpK9GFHUk9PVA.
 - Notion: Closing Summary — GIEN-DOSSIER-2026-347 under Genspark Integration (parent 252e11aa-13a9-8183-b3e7-ff81ba0dbce2).
-- GitHub: WP-173, file GIEN_Daily_Dossier_2026-12-13.md at repo root, PR from genspark_ai_developer → main (squash-merge).
+- GitHub: WP-173, file GIEN_Daily_Dossier_2026-12-13.md at repository root, PR from genspark_ai_developer → main (squash-merge).
 - Knowledge: projects-topic baseline bullet appended (duplicate-guarded).
 
 *This is a fictional governance simulation; all data are simulated.*
