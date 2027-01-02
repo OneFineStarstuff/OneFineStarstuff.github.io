@@ -1,8 +1,9 @@
 # GIEN Governance Web App — Critical Review, 2 January 2027
 
-**Subject:** the GIEN Governance Web Application at `webapp/` (React 18 + TypeScript, Vite 5, Tailwind 3, React Router 7, Lucide, jsPDF), reviewed at `main` commit `316f525`.
+**Subject:** the GIEN Governance Web Application at `webapp/` (React 18 + TypeScript, Vite 5, Tailwind 3, React Router 7, Lucide, jsPDF), reviewed at `main` commit `316f525`, and re-verified at `main` commit `44aafa9` after WP-224 (PR #460) upgraded the fixtures to GIEN-DOSSIER-2027-002 during the review.
+**Revision note (2 January 2027):** WP-224 landed on `main` as `44aafa9` while this review was in review. It moved the Dashboard, briefing, evidence and export provenance to GIEN-DOSSIER-2027-002. The fixture-lag finding, the affected evidence references and the file map below have been reconciled to `44aafa9`; the axe audit was re-run on the rebuilt app with the `wcag22a` tag included and the results are unchanged. Every other finding still holds at `44aafa9`.
 **Framing:** this is a fictional supervisory console. Its honesty model — every value is a rendering of a sealed simulated dossier corpus, never live telemetry — is a design asset and is judged here as such. The review asks whether the app is an A+ *regulator-facing supervisory dashboard* within that framing.
-**Method:** every source file in `webapp/src`, `webapp/phase1`, `webapp/README.md`, `webapp/CHANGELOG.md`, the e2e specs and the trust-gate workflow was read; the app was built and served locally; every route was run through axe-core 4.10.2 (WCAG 2.0/2.1/2.2 A + AA + best-practice) at 1280×900 and 375×812 in headless Chromium 131; the evidence drawer, export menu, theme toggle and role switch were driven by keyboard and mouse; CSV, JSON and PDF exports were generated and inspected; the live GitHub Pages URLs were probed. Numbers quoted below are measured, not estimated, and the reproduction steps are at the end.
+**Method:** every source file in `webapp/src`, `webapp/phase1`, `webapp/README.md`, `webapp/CHANGELOG.md`, the e2e specs and the trust-gate workflow was read; the app was built and served locally; every route was run through axe-core 4.10.2 (tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22a`, `wcag22aa`, `best-practice`) at 1280×900 and 375×812 in headless Chromium 131; the evidence drawer, export menu, theme toggle and role switch were driven by keyboard and mouse; CSV, JSON and PDF exports were generated and inspected; the live GitHub Pages URLs were probed. Numbers quoted below are measured, not estimated, and the reproduction steps are at the end.
 
 ---
 
@@ -10,7 +11,7 @@
 
 **Overall grade: C−.** The app has a genuinely good idea at its centre — a calm, labelled, provenance-first rendering of a sealed dossier — implemented with clean, strict, small TypeScript. It is not yet A+ for one blunt reason and several structural ones: **nobody can open it**. `https://onefinestarstuff.github.io/webapp/` returns the raw, unbuilt `index.html` (335 bytes, `<script type="module" src="/src/main.tsx">`), which a browser cannot execute, so the page is blank; `/webapp/briefing` returns 404; no workflow deploys `webapp/`, and `netlify.toml` builds `next-app` instead. Everything else in this review is about making the thing that is finally reachable actually trustworthy and usable.
 
-Beneath that, the three deepest problems are: the **role model is inconsistent and leaks** (the supervisor sees full drill notes on screen and in exports while the compliance notes are redacted, and the supervisor export prints the full Merkle root that the supervisor UI truncates); the **band/threshold system is decorative** (`lib/bands.ts` is never imported, `bands.json` is not even in the bundle, every band is a string literal, and all 18 regimes, 10 domains, 13 indices and 8 drills are GREEN); and the **fixture is already one window behind the corpus and contradicts the drills register** (GIEN-DOSSIER-2027-002 is sealed in `GIEN_Daily_Dossier_2027-01-02.md`, while the app still shows 2027-001 and says DRILL-055 is "planned" for a week the dossier says is closed).
+Beneath that, the three deepest problems are: the **role model is inconsistent and leaks** (the supervisor sees full drill notes on screen and in exports while the compliance notes are redacted, and the supervisor export prints the full Merkle root that the supervisor UI truncates); the **band/threshold system is decorative** (`lib/bands.ts` is never imported, `bands.json` is not even in the bundle, every band is a string literal, and all 18 regimes, 10 domains, 13 indices and 8 drills are GREEN); and the **drills register contradicts the sealed dossier** (the app now renders GIEN-DOSSIER-2027-002 after WP-224, but the register still stops on 2026-11-17 and says DRILL-055 is "planned" for a week the dossier says is closed, and the compliance matrix still disagrees with the briefing on how many regimes exist).
 
 | Dimension | Grade | One-line reason |
 | --- | --- | --- |
@@ -60,7 +61,7 @@ The documented contract is "Supervisor exports carry bands and outcomes only; en
 
 - `webapp/src/pages/Drills.tsx:12` renders `<DrillStatusTable />` with **no role prop**, and `DrillStatusTable.tsx:32` prints the full note for every role.
 - `buildDrillsDataset()` puts `d.note` in every row regardless of role (`export.ts:99`).
-- I exported the drills register as Supervisor and read the files: `gien-drills-2027-001.csv` contains "Choreography v0.1 comment window closed; adjudication under way…" and the JSON meta block simultaneously says `"Export role": "bands and outcomes only"`. A supervisor-facing file contradicts its own provenance block.
+- I exported the drills register as Supervisor and read the files: `gien-drills-2027-001.csv` (at `316f525`; the same code path now emits the 2027-002 name) contains "Choreography v0.1 comment window closed; adjudication under way…" and the JSON meta block simultaneously says `"Export role": "bands and outcomes only"`. A supervisor-facing file contradicts its own provenance block.
 - The supervisor UI truncates the Merkle root to 18 characters with "(unseal as Governance Engineer)" (`BriefingViewer.tsx:37`; the drawer does the same for digests and roots at `EvidenceDrawer.tsx:21`), yet the supervisor's compliance and drills exports print the **full 64-hex root** in `meta` (`export.ts:81`, `:109`), verified in the CSV tail.
 
 And the boundary itself is cosmetic: all fixtures are in the client bundle, and the "unseal" is a string slice in the browser. That is fine if the product says so — but the UI's wording ("unseal as Governance Engineer") implies an access control that does not exist. This is the answer to the open question "is role gating a real access boundary or presentation mode": it is presentation mode, and the app should say that in one sentence.
@@ -68,18 +69,18 @@ And the boundary itself is cosmetic: all fixtures are in the client bundle, and 
 ### 3. The banding system is decorative
 
 - `computeBand()` and `thresholdsFor()` exist (`webapp/src/lib/bands.ts:18-31`) and are **never imported by any component** (grep of `src/**/*.tsx` shows only `lib/export` and `lib/evidence` imported). `bands.json` is therefore not in the production bundle at all.
-- Every band in every fixture is a literal: `dossier-2027-001.ts:20-32` (13 indices), `:35-44` (10 domains), `regimes.ts:30-47` (18 regimes), `drills.ts:25-32` (8 drills). Nothing checks them against `bands.json`.
+- Every band in every fixture is a literal: `dossier-2027-002.ts:23-35` (13 indices), `:38-49` (10 domains), `regimes.ts:30-47` (18 regimes), `drills.ts:25-32` (8 drills). Nothing checks them against `bands.json`.
 - The shared vocabulary does not line up. `bands.json` keys are `p_doom_pct` (`bands.json:36`), `p_doom_kernel_pct`, `drift_sigma` (`bands.json:61`), `zkml_health_pct`, `tee_density_pct`, `di_ratio`; the evidence IDs are `p_doom`, `p_doom_kernel`, `drift` (`webapp/src/types/gien.ts:48-50`). `computeBand('p_doom', 0.05)` throws `No thresholds registered for index: p_doom` (`bands.ts:20`). The `IndexKey` union (`bands.ts:16`) and `EvidenceIndexId` (`types/gien.ts:48-50`) are disjoint.
 - The one test that claims to enforce the invariant, `tests/e2e/pdoom.spec.ts:6-18`, reads `bands.json` from disk with the key `p_doom_pct` and compares the rendered percentage against it. It never asks the app to compute anything, and its regular expression (`:14`) takes the first `p(doom)` match anywhere in `body`.
 - Consequence: a dashboard where every status is GREEN is not a weak signal, it is *no* signal. The system has never rendered AMBER or RED, so the colour path (`BandBadge.tsx:3-7`), the card borders and the drawer are all unexercised.
 
-### 4. The fixture is one window behind the corpus and the register contradicts it
+### 4. The fixture lag was closed during the review; the register still contradicts the dossier
 
-- The latest sealed dossier is in the repository: `GIEN_Daily_Dossier_2027-01-02.md:1` (`GIEN-DOSSIER-2027-002`), `:8` window `2027-01-01 09:00 UTC → 2027-01-02 09:00 UTC`, `:9` sealed root `0x4b633aff56eba293107074efe17a297d407139c3d6ed1b5afb65599a3752791a`. The app still renders `GIEN-DOSSIER-2027-001` (`dossier-2027-001.ts:9`) with provenance "Source: GIEN_Daily_Dossier_2027-01-01.md" (`:82`).
+- The latest sealed dossier is in the repository: `GIEN_Daily_Dossier_2027-01-02.md:1` (`GIEN-DOSSIER-2027-002`), `:8` window `2027-01-01 09:00 UTC → 2027-01-02 09:00 UTC`, `:9` sealed root `0x4b633aff56eba293107074efe17a297d407139c3d6ed1b5afb65599a3752791a`. At `316f525` the app still rendered `GIEN-DOSSIER-2027-001`; WP-224 (`44aafa9`, PR #460) has since moved the Dashboard, briefing, evidence and export provenance to 2027-002 (`dossier-2027-002.ts:13`, `evidence-2027-002.ts`, `watermark.spec.ts:18-19`), with sub-indices the Saturday file did not restate kept at Friday values and marked "not restated". The freshness gate and visible lag indicator are still missing: the bump is a manual transcription, so the next dossier will lag in the same way.
 - The drills register ends on **17 November 2026** (`drills.ts:26`) and lists `DRILL-055 Cobalt-Trellis` as `planned` for the "live week of 2026-11-23" (`drills.ts:25`). The current dossier says the opposite: "DRILL-055 week remains CLOSED" and "37th window under the confirmed 3 m 08 s / 3 m 07 s mark" (`dossier-2027-001.ts:11`, `:47`). The two views disagree on the same screen's sibling route.
-- The compliance matrix has 18 regimes (`regimes.ts:29-48`) and the briefing lists 14 (`dossier-2027-001.ts:50-54`). The matrix contains **no row for CRA or eIDAS 2.0**, both of which the dossier claims alignment with; the matrix adds FCRA/ECOA, HKMA Fintech 2030, ANSM, ICGC/GASO, Interstellar AI Governance Accord and Galactic Treaty Framework that the briefing omits.
-- `webapp/README.md:16` still says "17 regimes" (it is 18) and `:19` claims "the dossier-324 domain board is rendered" — the 10 domains (`dossier-2027-001.ts:34-45`) and Omega-GAR (`:57`) are in the fixture and rendered nowhere (no reference to `.domains` or `omegaGar` in any `.tsx`).
-- The dashboard's own comment says "Pages must render these from the fixture instead of hard-coding numbers from older dossiers" (`dossier-2027-001.ts:61-63`), and then hard-codes two of the three headline values: `'TEE 52/52'` (`:71`) and `'99.5%'` (`:75`). Only the G-SRI label is derived (`:67`). Those two numbers have no structured field anywhere in the dossier type, so they cannot be band-checked or trended.
+- The compliance matrix has 18 regimes (`regimes.ts:29-48`) and the briefing lists 14 (`dossier-2027-002.ts:54-58`). The matrix contains **no row for CRA or eIDAS 2.0**, both of which the dossier claims alignment with; the matrix adds FCRA/ECOA, HKMA Fintech 2030, ANSM, ICGC/GASO, Interstellar AI Governance Accord and Galactic Treaty Framework that the briefing omits.
+- `webapp/README.md:16` still says "17 regimes" (it is 18) and `:19` claims "the dossier-324 domain board is rendered" — the 10 domains (`dossier-2027-002.ts:38-49`) and Omega-GAR (`:61`) are in the fixture and rendered nowhere (no reference to `.domains` or `omegaGar` in any `.tsx`).
+- The dashboard's own comment says "Pages must render these from the fixture instead of hard-coding numbers from older dossiers" (`dossier-2027-001.ts:61-63`), and then hard-codes two of the three headline values: `'TEE 52/52'` (`dossier-2027-002.ts:70`) and `'99.5%'` (`:74`). Only the G-SRI label is derived (`:66`). Those two numbers have no structured field anywhere in the dossier type, so they cannot be band-checked or trended.
 
 ### 5. Accessibility is unverified and currently fails
 
@@ -103,7 +104,7 @@ Measured with axe-core on the built app (full table further down): one **serious
 
 **Weaknesses.** Beyond findings 2–4 above:
 
-- The evidence chain collapses at the artefact step. `evidence-2027-001.ts:5-11` defines one `ARTIFACT` whose `digest` **is** the dossier `merkleRoot`, and `with001()` assigns it to all 12 payloads (`:43`). So every index's "sealed artifact" is the same object, and "digest" and "root" are the same 64-hex string. The chain the schema promises — index → band → control → artifact → Merkle root (`evidence-drawer.schema.json:5`) — has its last two links identical.
+- The evidence chain collapses at the artefact step. `evidence-2027-002.ts:5-11` defines one `ARTIFACT` whose `digest` **is** the dossier `merkleRoot`, and `with002()` assigns it to all 12 payloads (`:54`); `evidence-2027-001.ts:5-11` does the same for the previous window. So every index's "sealed artifact" is the same object, and "digest" and "root" are the same 64-hex string. The chain the schema promises — index → band → control → artifact → Merkle root (`evidence-drawer.schema.json:5`) — has its last two links identical.
 - The drawer shows the same single artefact, same digest, same root, same verification note for all 12 indices. A reader who opens two drawers learns that the drawer is templated.
 - The briefing prints "Artefacts sealed: 26 / 26 (SHA-384 digests)" from a single field (`BriefingViewer.tsx:35`: `{d.artefacts} / {d.artefacts}`). It is a tautology; there is no expected count to compare against.
 - The briefing's "Regulatory alignment (simulated fixture: all GREEN)" is a hard-coded string in the heading (`BriefingViewer.tsx:107`) over a list of names (`:109`) that does not come from `REGIMES`; if a regime went AMBER the heading would still say all GREEN.
@@ -116,7 +117,7 @@ Measured with axe-core on the built app (full table further down): one **serious
 
 **Evidence.** No backend, no secrets, no third-party requests (verified: three requests total on load), no `dangerouslySetInnerHTML`, no `eval`, no `innerHTML` (grep). Artifact paths are rendered as text, not links (`EvidenceDrawer.tsx:98`). `npm audit --omit=dev` reports 0 vulnerabilities. CSV injection guarded. Actions pinned to SHAs. `package-lock.json` is committed.
 
-**Weaknesses.** The role model is not a boundary and the UI implies it is (finding 2). `index.html` has no Content-Security-Policy, no `referrer` policy, no `meta description`, no favicon (`index.html:3-7`). `vite.config.ts:7` sets `sourcemap: true`, so the production build emits 3.7 MB of source maps next to 1.0 MB of code — public source disclosure is harmless for an open repository, but it triples the deploy payload and is a habit worth breaking. The "TOP SECRET // SUPERVISORY EYES ONLY" banner on a public page is intentional fiction; it stays honest only while the word "FICTIONAL" travels with it. The on-screen banner includes it (`ClassificationBanner.tsx:4`); the PDF banner does not (`export.ts:195`), so a printed page's only fiction marker is a light-grey 36 pt watermark. PDFs also carry a local-timezone `CreationDate` (`pdfinfo`: `Sat Jan 2 22:18:07 2027 +0630`), so exports are not byte-reproducible.
+**Weaknesses.** The role model is not a boundary and the UI implies it is (finding 2). `index.html` has no Content-Security-Policy, no `referrer` policy, no `meta description`, no favicon (`index.html:3-7`). `vite.config.ts:7` sets `sourcemap: true`, so the production build emits 3.7 MB of source maps next to 1.0 MB of code — public source disclosure is harmless for an open repository, but it triples the deploy payload and is a habit worth breaking. The "TOP SECRET // SUPERVISORY EYES ONLY" banner on a public page is intentional fiction; it stays honest only while the word "FICTIONAL" travels with it. The on-screen banner includes it (`ClassificationBanner.tsx:4`); the PDF banner does not (`export.ts:195`). Each PDF does print the explicit fictional-simulation disclaimer once at the end of the table (`export.ts:240-245`), but the banner omits "FICTIONAL" and the disclaimer is not repeated per page, so a single printed page's only fiction marker is a light-grey 36 pt watermark. PDFs also carry a local-timezone `CreationDate` (`pdfinfo`: `Sat Jan 2 22:18:07 2027 +0630`), so exports are not byte-reproducible.
 
 **What A+ requires.** A meta CSP (`default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:`), `sourcemap: false` in production, the PDF banner brought into line with the on-screen banner, an explicit sentence in the UI and README that roles are presentation-only, and a deterministic export (fixed creation date, no local timezone).
 
@@ -126,7 +127,7 @@ Measured with axe-core on the built app (full table further down): one **serious
 | --- | --- | --- | --- | --- |
 | `/briefing` | Contrast 2.56:1, 12 px `text-slate-400` on white (axe: serious) | 1.4.3 | `BriefingViewer.tsx:124`; also the `—` placeholder at `:78` | Use `text-slate-600 dark:text-slate-300` |
 | `/compliance`, `/drills` at 375 px | Horizontally scrollable table wrapper is not keyboard-focusable (axe: serious) | 2.1.1, 2.1.3 | `ComplianceMatrixTable.tsx:13`, `DrillStatusTable.tsx:6` | `tabIndex={0}` + `role="region"` + `aria-label` on the wrapper |
-| Evidence drawer | `role="dialog" aria-modal="true"` but focus stays on the trigger; Tab moves behind the overlay (measured: escaped on the first Tab); no focus trap, no `inert` background | 4.1.2, 2.4.3 | `EvidenceDrawer.tsx:24-26` | Move focus to the heading or close button on open, trap Tab, restore focus, `aria-hidden`/`inert` on the app root |
+| Evidence drawer | `role="dialog" aria-modal="true"` but focus stays on the trigger; Tab moves behind the overlay (measured: escaped on the first Tab); no focus trap, no `inert` background | 4.1.2, 2.4.3 | `EvidenceDrawer.tsx:24-26` | Move focus to the heading or close button on open, trap Tab, restore focus; render the drawer in a portal outside the app root before marking the background `inert`/`aria-hidden`, or inert only the background siblings so the dialog itself stays reachable |
 | Export menu | `role="menu"` with `menuitem` children but focus stays on the button, no arrow-key handling, no roving tabindex (measured) | 4.1.2 | `ExportMenu.tsx:76-97` | Implement the APG menu pattern or drop the ARIA roles and use a plain disclosure list |
 | Role selector | `role="tablist"` / `role="tab"` with no `tabpanel`, no `aria-controls`, no arrow keys | 4.1.2 | `RoleSelector.tsx:13-29` | Use a radio group or toggle buttons with `aria-pressed` |
 | Every route | Classification banner sits outside any landmark (axe: moderate, best-practice) | 1.3.1 | `App.tsx:31` | Wrap in `<header role="banner">` or a labelled `<aside>` |
@@ -174,7 +175,7 @@ Initial load on `/` and `/briefing` is 271,446 bytes uncompressed (document + CS
 
 ### Testing and CI — D+
 
-**Evidence.** Two Playwright specs, seven tests: five route-level watermark checks (`tests/e2e/watermark.spec.ts:4-13`), one dashboard/compliance text check (`:15-23`), one p(doom) band check (`pdoom.spec.ts:6-18`). Zero unit tests (no vitest/jest in `webapp/package.json`), zero component tests, zero export tests, zero accessibility tests, zero visual regression. The e2e job runs the Vite **dev** server (`tests/e2e/playwright.config.ts:9`), so the production bundle is never smoke-tested. `watermark.spec.ts:19` pins the exact fixture sentence "77th improving window of the last 78", so every dossier upgrade requires editing the test. `pdoom.spec.ts:7` resolves `bands.json` through `process.cwd()`, which works only when Playwright is invoked from the repository root. The `e2e` job installs with `npm install` (`gien-trust-gates.yml:68`) while the reproducible-build gate uses `npm ci` (`scripts/reproducible-build.sh:15`). `gien-trust-gates.yml:6` triggers on every push and pull request with no path filter, in a repository with 24 workflows, so a docs-only push downloads Chromium.
+**Evidence.** Two Playwright specs, seven tests: five route-level watermark checks (`tests/e2e/watermark.spec.ts:4-13`), one dashboard/compliance text check (`:15-23`), one p(doom) band check (`pdoom.spec.ts:6-18`). Zero unit tests (no vitest/jest in `webapp/package.json`), zero component tests, zero export tests, zero accessibility tests, zero visual regression. The e2e job runs the Vite **dev** server (`tests/e2e/playwright.config.ts:9`), so the production bundle is never smoke-tested. `watermark.spec.ts:19` pins the exact fixture sentence "78th improving window of the last 79" (after WP-224 updated it from "77th … of the last 78"), so every dossier upgrade requires editing the test. `pdoom.spec.ts:7` resolves `bands.json` through `process.cwd()`, which works only when Playwright is invoked from the repository root. The `e2e` job installs with `npm install` (`gien-trust-gates.yml:68`) while the reproducible-build gate uses `npm ci` (`scripts/reproducible-build.sh:15`). `gien-trust-gates.yml:6` triggers on every push and pull request with no path filter, in a repository with 24 workflows, so a docs-only push downloads Chromium.
 
 **What A+ requires.** Unit tests for `export.ts` (CSV quoting, injection guard, role gating, metadata block), `evidence.ts` (validator, Merkle) and `bands.ts` (threshold edges); Playwright tests for role gating on all three routes, export downloads parsed and asserted, the dialog keyboard contract, the 404 route, and an axe scan; e2e against `vite preview` of the built artefact; path filters on the trust gates; `npm ci` everywhere; a bundle-size budget.
 
@@ -313,7 +314,7 @@ Thirty-nine questions, grouped. Each is meant to have a decision behind it; wher
 
 **Q21.** Is WCAG 2.2 AA a release gate or an aspiration? There is no accessibility check in CI, and axe currently finds one serious contrast failure and two serious keyboard failures.
 
-**Q22.** Should the evidence drawer implement the APG modal dialog pattern — focus on open, trap, restore, inert background? Today focus stays on the trigger and Tab walks behind the overlay on the first press.
+**Q22.** Should the evidence drawer implement the APG modal dialog pattern — focus on open, trap, restore, and inert only the background siblings (not the app root the drawer renders inside, or portal the drawer out first)? Today focus stays on the trigger and Tab walks behind the overlay on the first press.
 
 **Q23.** Should the dark theme be kept in its current form if its focus ring computes to `rgb(16, 16, 16)` on `#0f172a`?
 
@@ -341,7 +342,7 @@ Thirty-nine questions, grouped. Each is meant to have a decision behind it; wher
 
 **Q33.** Should the e2e gate run against the production build (`vite preview`) rather than the dev server, so that base path, hashed assets and minification are actually tested?
 
-**Q34.** Should the e2e assertions stop pinning fixture sentences such as "77th improving window of the last 78", so a dossier upgrade no longer requires editing tests?
+**Q34.** Should the e2e assertions stop pinning fixture sentences such as "78th improving window of the last 79", so a dossier upgrade no longer requires editing tests?
 
 **Q35.** Should `gien-trust-gates` be path-filtered to webapp and compliance changes, given that 24 workflows run on every push and the e2e job downloads Chromium for docs-only commits?
 
@@ -365,7 +366,7 @@ Impact and effort are relative to a solo owner with automation; "Owner" is a sug
 
 | # | Action | Impact | Effort | Owner |
 | --- | --- | --- | --- | --- |
-| QW1 | Add the GitHub Pages (or Netlify) deploy for `webapp/` with `base`, Router `basename` and a `404.html`; run a five-route smoke check after deploy | Critical | M | Owner + CI |
+| QW1 | Add the `webapp/` deploy with `base` and Router `basename`; prefer a host with SPA rewrites (Netlify or Vercel). GitHub Pages returns HTTP 404 for deep links even with a `404.html` shell, so on Pages use a `404.html` copy of `index.html` (or hash routing) and treat 200 only for the root; smoke-check the built app | Critical | M | Owner + CI |
 | QW2 | Make the drills table and drills export honour the supervisor role (`Drills.tsx:12`, `DrillStatusTable.tsx:32`, `export.ts:99`) | High | S | Owner |
 | QW3 | Fix the contrast failure (`BriefingViewer.tsx:124`, `:78`) and add global `focus-visible` outlines that work in dark mode | High | S | Owner |
 | QW4 | Stop the header overflow at 360–375 px (wrap the nav or collapse it) | High | S | Owner |
@@ -374,7 +375,7 @@ Impact and effort are relative to a solo owner with automation; "Owner" is a sug
 | QW7 | Fix the PDF layout: advance `y` by wrapped line count, size columns by measured text, add page numbers, add "FICTIONAL" to the banner, set title metadata | High | S | Owner |
 | QW8 | Make CSV machine-readable: provenance as columns per row, not appended key-value rows | Medium | S | Owner |
 | QW9 | Correct the four false README claims and drop "SSG-friendly" | Medium | S | Owner |
-| QW10 | Bump the fixture to GIEN-DOSSIER-2027-002 (or land PR #459) and add a visible "fixture lags corpus" line | High | S | Agent |
+| QW10 | Fixture bump to GIEN-DOSSIER-2027-002 is done (WP-224, `44aafa9`); remaining: add a visible "fixture lags corpus" line and a freshness gate so the next dossier cannot lag silently | High | S | Agent |
 | QW11 | Add `tabIndex={0}` + `role="region"` + label to the two scrollable table wrappers | Medium | S | Owner |
 | QW12 | Replace the three repeated provenance blocks on the dashboard with one page-level line | Medium | S | Owner |
 
@@ -385,7 +386,7 @@ Impact and effort are relative to a solo owner with automation; "Owner" is a sug
 | S1 | Extend the build-time dossier pipeline (PR #459) from dashboard headlines to briefing, evidence, compliance and drills; generate one typed module; delete the hand-transcribed archive imports from the runtime graph | Critical | L | Agent + Owner |
 | S2 | Make `bands.json` the runtime source of bands: compute every band, align the key vocabulary with the evidence IDs, assert fixture-vs-computed equality in CI, and render a non-GREEN demonstration | High | M | Owner |
 | S3 | Rebuild the evidence model: per-index leaf digest, inclusion proof, real verification; either make the Merkle inspector verify a proof or remove it | High | L | Owner |
-| S4 | Implement the dialog and menu patterns properly (focus move, trap, restore, arrow keys, inert background) and add axe + keyboard tests to CI | High | M | Owner |
+| S4 | Implement the dialog and menu patterns properly (focus move, trap, restore, arrow keys, inert background siblings with the drawer portalled outside) and add axe + keyboard tests to CI | High | M | Owner |
 | S5 | Route-level code splitting, `sourcemap: false`, a bundle budget, and a lighter PDF path | Medium | M | Owner |
 | S6 | Export provenance v2: dossier ID, root, commit, generated-at UTC, content hash, deterministic PDF | Medium | M | Owner |
 | S7 | Rebuild the compliance matrix as data: filter/search/sort, per-row artefact digest link, "not assessed" and non-GREEN states, and reconcile it with the dossier's regime list | High | L | Owner |
@@ -397,7 +398,7 @@ Impact and effort are relative to a solo owner with automation; "Owner" is a sug
 
 ### Sequencing
 
-1. **Week 1:** QW1 (deploy), QW2 (role leak), QW3–QW4 (accessibility regressions), QW10 (fixture freshness). These make the product reachable and honest.
+1. **Week 1:** QW1 (deploy), QW2 (role leak), QW3–QW4 (accessibility regressions), and the remaining QW10 freshness gate. These make the product reachable and honest.
 2. **Week 2:** QW5–QW9, QW11–QW12 (the remaining quick wins), then S4 and S9 (accessibility patterns and tests) so the fixes stay fixed.
 3. **Weeks 3–5:** S1 and S2 (generated data and computed bands). These remove the largest class of defects — hand transcription — and make every later feature cheap.
 4. **Weeks 6–9:** S3, S7, S8 (evidence model, compliance matrix, drills register), then S5–S6 (performance and export provenance).
@@ -414,7 +415,7 @@ A+ is not "more features". It is the point at which a sceptical regulator, a gov
 - `https://onefinestarstuff.github.io/webapp/` (or the chosen canonical URL) serves the production build of current `main` within one hour of merge.
 - All five routes load directly by URL (deep link), including a refresh on `/briefing`, and an unknown path shows a real 404 page inside the app.
 - The footer and About page show the commit SHA, build time and fixture ID; a screenshot can be traced to a build.
-- A post-deploy check fetches all five routes and fails the pipeline if any is not 200 or does not contain the classification banner.
+- A post-deploy check fetches all five routes and fails the pipeline if any does not return the app shell or does not contain the classification banner. On a host with SPA rewrites each route must return HTTP 200; on GitHub Pages the deep links return 404 by design, so the check accepts the `404.html` shell only there.
 
 ### Data and honesty
 
@@ -458,7 +459,7 @@ A+ is not "more features". It is the point at which a sceptical regulator, a gov
 ### Product
 
 - The dashboard answers "what changed since the previous window" in one strip, and each headline number links to its evidence drawer.
-- At least one trend chart per headline index uses the series already in the evidence payloads.
+- At least one trend chart uses the series already in the evidence payloads (S_sys, G-SRI and p(doom) carry daily-close series; TEE density and zkML health have none and need a sourced series before they can be charted).
 - The 10-domain board and Omega-GAR are rendered (or removed from the fixture type — not left as dead data).
 - The About page explains the console in under 200 words and links the glossary, constitution, changelog and source repository.
 
@@ -471,7 +472,7 @@ These six were sent earlier and are unanswered. Each has a default the code coul
 | Open question | Default I would adopt | Where it lands |
 | --- | --- | --- |
 | Which app is canonical? | `webapp` — it is the only one with a trust-gate suite, an evidence contract and a design pack; archive or redirect the others | Q38, S12, finding 1 |
-| Should the 2027-002 daily dossier become the live fixture automatically? | Yes — generate at build time from the latest sealed dossier, with a visible lag indicator and a freshness gate (PR #459 is the right direction) | Q8, Q29, S1 |
+| Should the 2027-002 daily dossier become the live fixture automatically? | Yes — generate at build time from the latest sealed dossier, with a visible lag indicator and a freshness gate (PR #459 is the right direction). The 2027-002 bump itself landed as WP-224 (`44aafa9`, PR #460); automation and the lag gate remain | Q8, Q29, S1 |
 | Is role gating a real access boundary or presentation mode? | Presentation mode, stated in the UI; one gating rule applied consistently on screen and in every export | Q16–Q20, finding 2 |
 | Is WCAG 2.2 AA a hard gate? | Yes — axe in CI, zero violations, keyboard tests; it is cheap now and expensive later | Q21–Q25, S4 |
 | Should exports embed dossier ID / Merkle root / timestamp? | Yes — dossier ID, root, commit, generated-at UTC and a content hash; deterministic PDF | Q7, S6 |
@@ -489,7 +490,7 @@ These six were sent earlier and are unanswered. Each has a default the code coul
 
 - **Commit:** `316f525` on `main` (`docs(reports): add GIEN-EU-PQC-RSI-2027-01-02-DAILY…`). Working tree clean before the review; the only changes are this document and a link from `docs/README.md`.
 - **Build:** `npm run build` in `webapp/` (Node v24.22.1, npm 11.19.1, Vite 5.4.21). Succeeded; sizes in the performance table. `tsc` clean.
-- **Runtime checks:** built app served with `vite preview`; Playwright 1.49.1 (Chromium 131 headless) drove the app at 1280×900 and 375×812; axe-core 4.10.2 injected with tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`, `best-practice`.
+- **Runtime checks:** built app served with `vite preview`; Playwright 1.49.1 (Chromium 131 headless) drove the app at 1280×900 and 375×812; axe-core 4.10.2 injected with tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22a`, `wcag22aa`, `best-practice`; re-run at `44aafa9` with the same tag set, results unchanged.
 - **Interaction checks:** drawer opened by keyboard (focus recorded before, during and after eight Tab presses and Escape); export menu opened by keyboard; theme toggled and reloaded; role switched and reloaded; unknown route visited.
 - **Export checks:** compliance and drills CSV, JSON and PDF generated as Supervisor and saved; CSV and JSON read directly; PDF inspected with `pdfinfo` and `pdftotext` and rendered to an image.
 - **Live probes:** HTTP status, size and first bytes of the GitHub Pages URLs listed in finding 1, on 2 January 2027.
@@ -524,7 +525,7 @@ These six were sent earlier and are unanswered. Each has a default the code coul
 | Live `/webapp/assets/` | 404 |
 | Live `/robots.txt`, `/sitemap.xml` | 404 |
 | `npm audit --omit=dev` | 0 vulnerabilities |
-| Commits touching `webapp/` | 17 |
+| Commits touching `webapp/` | 17 at `316f525`; 18 at `44aafa9` |
 | About page paragraph | 484 words, 3,960 characters, 17 WP IDs |
 
 ## Appendix B — file map of the reviewed app
@@ -551,8 +552,10 @@ These six were sent earlier and are unanswered. Each has a default the code coul
 | `webapp/src/lib/export.ts` | 258 | CSV, JSON, PDF builders |
 | `webapp/src/lib/bands.ts` | 31 | Threshold helper (unused) |
 | `webapp/src/lib/random.ts` | 23 | Crypto randomness helper (unused) |
-| `webapp/src/data/dossier-2027-001.ts` | 87 | Current sealed fixture plus headlines and provenance |
-| `webapp/src/data/evidence-2027-001.ts` | 61 | 12 evidence payloads derived from the 2026-365 set |
+| `webapp/src/data/dossier-2027-002.ts` | 85 | Current sealed fixture (GIEN-DOSSIER-2027-002) plus headlines and provenance, added by WP-224 |
+| `webapp/src/data/evidence-2027-002.ts` | 72 | 12 evidence payloads for 2027-002, derived from the 2027-001 set |
+| `webapp/src/data/dossier-2027-001.ts` | 87 | Previous sealed fixture, retained as archive |
+| `webapp/src/data/evidence-2027-001.ts` | 61 | 12 evidence payloads derived from the 2026-365 set, archive |
 | `webapp/src/data/regimes.ts` | 48 | 18 regime rows |
 | `webapp/src/data/drills.ts` | 33 | 8 drill rows (latest 2026-11-17) |
 | `webapp/src/data/bands.json` | 66 | Shared thresholds (not in the runtime bundle) |
