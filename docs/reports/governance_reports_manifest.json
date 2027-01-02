@@ -71,6 +71,16 @@
       "path": "docs/reports/SENTINEL_AI_GOVERNANCE_PLATFORM_MASTER_BLUEPRINT_2026_2035_EDITION_2.md",
       "audience": "multi-audience",
       "required": true
+    },
+    {
+      "path": "docs/reports/GIEN_EU_PQC_RSI_DOSSIER_2027-01-02_INTRADAY.md",
+      "audience": "regulator",
+      "required": true
+    },
+    {
+      "path": "docs/reports/GIEN_EU_PQC_RSI_DOSSIER_2027-01-02_DAILY.md",
+      "audience": "regulator",
+      "required": true
     }
   ]
 }
