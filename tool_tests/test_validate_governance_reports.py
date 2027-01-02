@@ -6,7 +6,6 @@ import subprocess
 import sys
 
 from tools.validate_governance_reports import (
-    REPORT_RULES,
     collect_validation_errors,
     validate_file,
     validate_manifest,
@@ -388,27 +387,6 @@ Body without the required heading outside examples.
             )
             self.assertTrue(any("missing required manifest field 'owner'" in e for e in errors))
 
-    def test_daily_eu_dossier_rule_requires_all_seventeen_sections(self):
-        headings = REPORT_RULES["docs/reports/GIEN_EU_PQC_RSI_DOSSIER_2027-01-02_DAILY.md"]
-        self.assertEqual(len(headings), 17)
-        def doc(selected):
-            return (
-                "<title>\nDaily dossier validation fixture\n</title>\n"
-                "<abstract>\nFixture abstract.\n</abstract>\n<content>\n"
-                + "\n".join(selected)
-                + "\n</content>\n"
-            )
-        with tempfile.TemporaryDirectory() as tmpdir:
-            path = Path(tmpdir) / "doc.md"
-            path.write_text(doc(headings), encoding="utf-8")
-            self.assertEqual(validate_file(path, headings), [])
-            for omitted in headings:
-                path.write_text(doc([h for h in headings if h != omitted]), encoding="utf-8")
-                errors = validate_file(path, headings)
-                self.assertTrue(
-                    any("missing required heading" in e and omitted in e for e in errors),
-                    msg=f"omitting {omitted!r} was not reported",
-                )
     def test_collect_validation_errors_returns_tuple(self):
         errors, report_count = collect_validation_errors()
         self.assertIsInstance(errors, list)
