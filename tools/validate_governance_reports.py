@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validate governance report artifacts for required XML-like wrappers and section anchors."""
+
 from __future__ import annotations
 
 import argparse
@@ -68,11 +69,15 @@ REPORT_RULES = {
         "## 4. Enterprise AI Agent Interoperability Protocol (EAIP) — Full Specification",
         "## 7. Dashboard and Widget Specifications — UX and Visualization Architecture",
     ],
-
     "docs/reports/SENTINEL_AI_GOVERNANCE_PLATFORM_MASTER_BLUEPRINT_2026_2035_EDITION_2.md": [
         "## 2. Delta Register — Changes from Edition 1 and Refreshed Baselines",
         "## 4. Deep Component Specifications — Interface Contracts and Data Models",
         "## 7. Extended Widget Contracts — Component APIs and Interaction Model",
+    ],
+    "docs/reports/GIEN_EU_PQC_RSI_DOSSIER_2027-01-02_INTRADAY.md": [
+        "# 1. Executive determination",
+        "# 9. EU and multi-jurisdictional applicability matrix",
+        "# 11. Prioritized remediation, CI trust backbone and knowledge backbone plan",
     ],
 }
 
